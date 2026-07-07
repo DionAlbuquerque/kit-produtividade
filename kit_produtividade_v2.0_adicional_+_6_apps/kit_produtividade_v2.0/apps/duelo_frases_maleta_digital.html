@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M8.67%2014H4C2.9%2014%202%2014.9%202%2016V22H8.67V14Z%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.5%22%20stroke-miterlimit%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M13.3302%2010H10.6602C9.56016%2010%208.66016%2010.9%208.66016%2012V22H15.3302V12C15.3302%2010.9%2014.4402%2010%2013.3302%2010Z%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.5%22%20stroke-miterlimit%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M20.0001%2017H15.3301V22H22.0001V19C22.0001%2017.9%2021.1001%2017%2020.0001%2017Z%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.5%22%20stroke-miterlimit%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%20%3Cpath%20opacity%3D%220.4%22%20d%3D%22M12.5202%202.06982L13.0502%203.12982C13.1202%203.27982%2013.3102%203.41982%2013.4702%203.43982L14.4302%203.59982C15.0402%203.69982%2015.1902%204.1498%2014.7502%204.5798L14.0002%205.3298C13.8702%205.4598%2013.8002%205.69981%2013.8402%205.86981L14.0502%206.78982C14.2202%207.51982%2013.8302%207.79983%2013.1902%207.41983L12.2902%206.88983C12.1302%206.78983%2011.8602%206.78983%2011.7002%206.88983L10.8002%207.41983C10.1602%207.79983%209.77023%207.51982%209.94023%206.78982L10.1502%205.86981C10.1902%205.69981%2010.1202%205.4498%209.99023%205.3298L9.25023%204.58981C8.81023%204.14981%208.95023%203.7098%209.57023%203.6098L10.5302%203.44983C10.6902%203.41983%2010.8802%203.27983%2010.9502%203.13983L11.4802%202.0798C11.7702%201.4998%2012.2302%201.49982%2012.5202%202.06982Z%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%20%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Duelo de Frases — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488; --cor-accent: #d97706; --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff; --cor-texto: #1c1917; --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4; --cor-primaria-suave: rgba(13,148,136,0.14);
+      --cor-accent-suave: rgba(217,119,6,0.14); --cor-erro: #dc2626;
+      --cor-erro-suave: rgba(220,38,38,0.1);
+      --cor-vitoria: #059669; --sombra-card: 0 1px 3px rgba(28,25,23,0.06);
+      --raio: 12px; --transicao: 150ms ease;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--cor-fundo);color:var(--cor-texto);line-height:1.5;min-height:100vh}
+    .header{position:sticky;top:0;z-index:100;background:var(--cor-superficie);border-bottom:1px solid var(--cor-borda);padding:6px 12px}
+    .header::before{content:'';display:block;height:3px;margin:-6px -12px 6px;background:linear-gradient(90deg,var(--cor-primaria),#14b8a6)}
+    .header-bar{display:flex;align-items:center;gap:8px;position:relative;min-height:32px}
+    .header-brand{display:flex;align-items:center;gap:8px;margin:0;min-width:0;flex-shrink:0}
+    .brand-logo{font-size:1.125rem;line-height:1;flex-shrink:0}
+    .brand-logo svg, .brand-logo .app-icone-svg-inner { width: 1.75rem; height: 1.75rem; display: block; }
+    .brand-inline{display:flex;align-items: center; gap: 6px;flex-wrap:wrap;min-width:0}
+    .brand-nome{font-size:1rem;font-weight:700;letter-spacing:-0.02em;white-space:nowrap}
+            .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+    a.brand-maleta-digital {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.brand-maleta-digital:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+.brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+
+.brand-word.brand-maleta{color:var(--cor-accent);font-weight:700}
+    .brand-word.brand-digital{color:var(--cor-primaria);font-weight:800}
+    #contagem{font-size:.6875rem;color:var(--cor-texto-suave);white-space:nowrap;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+    #contagem strong{color:var(--cor-texto);font-weight:600}
+    .btn-header-novo{height:28px;padding:0 10px;font-size:.75rem;flex-shrink:0;line-height:1}
+    .header-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--cor-borda);border-radius:6px;background:var(--cor-superficie);cursor:pointer;font-family:inherit;font-size:.875rem;flex-shrink:0}
+    .header-actions{display:none;position:absolute;top:calc(100% + 4px);right:0;flex-direction:column;gap:4px;min-width:200px;padding:6px;background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:120}
+    .header-actions.is-open{display:flex}
+    .header-actions .btn{width:100%;justify-content:flex-start;font-size:.8125rem;padding:7px 10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border:1px solid var(--cor-borda);border-radius:8px;background:var(--cor-superficie);font-size:.875rem;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background var(--transicao),filter var(--transicao),transform var(--transicao)}
+    .btn:hover:not(:disabled):not(.btn-primary):not(.btn-accent):not(.btn-vitoria){background:var(--cor-fundo)}
+    .btn:focus-visible{outline:2px solid var(--cor-primaria);outline-offset:2px}
+    .btn-sm{padding:5px 10px;font-size:.8rem}
+    .btn-primary{background:var(--cor-primaria);color:#fff;border-color:var(--cor-primaria)}
+    .btn-primary:hover:not(:disabled){filter:brightness(1.08)}
+    .btn-accent{background:var(--cor-accent);color:#fff;border-color:var(--cor-accent)}
+    .btn-accent:hover:not(:disabled){filter:brightness(1.08)}
+    .btn-vitoria{background:var(--cor-vitoria);color:#fff;border-color:var(--cor-vitoria)}
+    .btn-vitoria:hover:not(:disabled){filter:brightness(1.08)}
+    .btn-ghost{background:transparent;border-color:transparent;color:var(--cor-texto-suave)}
+    .btn-ghost:hover{background:var(--cor-fundo);color:var(--cor-texto)}
+    .btn-editar{color:var(--cor-primaria);border-color:rgba(13,148,136,.35);background:var(--cor-primaria-suave)}
+    .btn-editar:hover:not(:disabled){background:rgba(13,148,136,.22);color:#0f766e}
+    .btn-excluir{color:var(--cor-erro);border-color:rgba(220,38,38,.35);background:var(--cor-erro-suave)}
+    .btn-excluir:hover:not(:disabled){background:rgba(220,38,38,.16);color:#b91c1c}
+    main{max-width:1100px;margin:0 auto;padding:12px 16px 24px}
+    .hero{background:linear-gradient(135deg,var(--cor-primaria-suave),var(--cor-accent-suave));border:1px solid var(--cor-borda);border-radius:var(--raio);padding:20px;margin-bottom:16px;box-shadow:var(--sombra-card)}
+    .hero-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--cor-primaria);margin-bottom:10px}
+    .hero-texto{font-size:clamp(1.125rem,2.5vw,1.5rem);font-weight:500;line-height:1.45;margin-bottom:6px}
+    .hero-autor{font-size:.9375rem;font-style:italic;color:var(--cor-texto-suave);margin-bottom:10px}
+    .hero-stats{display:flex;flex-wrap:wrap;gap:12px;font-size:.8125rem;color:var(--cor-texto-suave)}
+    .hero-stats strong{color:var(--cor-accent);font-size:1rem}
+    .hero-empty{color:var(--cor-texto-suave);font-size:.9375rem}
+    .duelo-section{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:16px;margin-bottom:16px;box-shadow:var(--sombra-card)}
+    .duelo-titulo{font-size:.875rem;font-weight:700;margin-bottom:12px;text-align:center}
+    .duelo-arena{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+    .duelo-card{background:var(--cor-fundo);border:2px solid var(--cor-borda);border-radius:var(--raio);padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;transition:border-color var(--transicao),box-shadow var(--transicao)}
+    .duelo-card:hover{border-color:var(--cor-primaria);box-shadow:0 4px 16px rgba(13,148,136,.12)}
+    .duelo-card-texto{font-size:1rem;font-weight:500;line-height:1.45;flex:1}
+    .duelo-card-autor{font-size:.8125rem;color:var(--cor-texto-suave);font-style:italic}
+    .duelo-card-elo{font-size:.75rem;font-weight:600;color:var(--cor-accent)}
+    .duelo-vs{font-size:1.5rem;font-weight:800;color:var(--cor-texto-suave);display:flex;align-items:center;justify-content:center}
+    .duelo-nav{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+    .toolbar{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:12px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;box-shadow:var(--sombra-card)}
+    .busca{flex:1;min-width:140px;padding:9px 12px;border:1px solid var(--cor-borda);border-radius:8px;font-size:.875rem;font-family:inherit}
+    .busca:focus{outline:none;border-color:var(--cor-primaria);box-shadow:0 0 0 3px var(--cor-primaria-suave)}
+    .lista-ranking{display:flex;flex-direction:column;gap:8px}
+    .rank-item{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:12px 14px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;box-shadow:var(--sombra-card)}
+    .rank-item.top1{border-left:3px solid var(--cor-accent)}
+    .rank-pos{font-size:.75rem;font-weight:700;color:var(--cor-primaria);min-width:28px}
+    .rank-corpo{flex:1;min-width:0}
+    .rank-texto{font-size:.9375rem;margin-bottom:4px}
+    .rank-autor{font-size:.8125rem;color:var(--cor-texto-suave);font-style:italic}
+    .rank-meta{font-size:.75rem;color:var(--cor-texto-suave);display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+    .rank-meta .elo{color:var(--cor-accent);font-weight:700}
+    .rank-acoes{display:flex;flex-wrap:wrap;gap:4px}
+    .empty-state{text-align:center;padding:48px 20px;background:var(--cor-superficie);border:1px dashed var(--cor-borda);border-radius:var(--raio);color:var(--cor-texto-suave)}
+    .empty-state .icon{font-size:2.5rem;margin-bottom:10px}
+    .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity var(--transicao),visibility var(--transicao)}
+    .modal-overlay.open{opacity:1;visibility:visible}
+    .modal{background:var(--cor-superficie);border-radius:var(--raio);width:min(480px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.15)}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--cor-borda)}
+    .modal-header h2{font-size:1.125rem}
+    .modal-body{padding:16px}
+    .form-group{margin-bottom:14px}
+    .form-group label{display:block;font-size:.8125rem;font-weight:600;margin-bottom:6px}
+    .form-group input,.form-group textarea{width:100%;padding:10px 12px;border:1px solid var(--cor-borda);border-radius:8px;font-size:.9375rem;font-family:inherit}
+    .form-group textarea{min-height:90px;resize:vertical}
+    .form-hint{font-size:.75rem;color:var(--cor-texto-suave);margin-top:4px}
+    .form-actions{display:flex;gap:8px;justify-content:flex-end;padding:0 16px 16px}
+    .help-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.4);display:flex;align-items:center;padding:16px;opacity:0;visibility:hidden;transition:opacity var(--transicao),visibility var(--transicao)}
+    .help-overlay.open{opacity:1;visibility:visible}
+    .help-modal{background:var(--cor-superficie);border-radius:var(--raio);width:min(520px,100%);max-height:85vh;display:flex;flex-direction:column;margin:auto}
+    .help-header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--cor-borda)}
+    .help-body{flex:1;overflow-y:auto;padding:16px}
+    .help-topic{border-bottom:1px solid var(--cor-borda)}
+    .help-topic-toggle{width:100%;padding:12px 0;border:none;background:none;font-weight:600;text-align:left;cursor:pointer;font-family:inherit}
+    .help-topic-content{display:none;padding-bottom:12px;font-size:.875rem;color:var(--cor-texto-suave);line-height:1.55}
+    .help-topic.open .help-topic-content{display:block}
+    .help-topic-content ul{margin:8px 0 8px 18px}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);z-index:400;background:var(--cor-texto);color:#fff;padding:10px 18px;border-radius:999px;font-size:.875rem;opacity:0;visibility:hidden;transition:all 280ms ease}
+    .toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+    #input-import-json{display:none}
+    @media(max-width:767px){
+      .header{padding:5px 10px}.header::before{margin:-5px -10px 5px}
+      .brand-maleta-digital,#contagem{display:none}
+      .btn-header-novo span.btn-label{display:none}
+      .duelo-arena{grid-template-columns:1fr;gap:8px}
+      .duelo-vs{padding:4px 0}
+    }
+    @media(max-width:480px){.brand-nome{display:none}}
+  
+    .btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--cor-borda, #e7e5e4);
+      border-radius: 6px;
+      background: var(--cor-superficie, #fff);
+      color: var(--cor-texto, #1c1917);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-voltar[hidden] { display: none !important; }
+
+    .btn-voltar:hover { background: var(--cor-fundo, #f7f5f2); }
+
+    .btn-voltar:focus-visible {
+      outline: 2px solid var(--cor-primaria, #0d9488);
+      outline-offset: 2px;
+    }
+
+    .header-top .btn-voltar { margin-right: 4px; }
+
+  </style>
+</head>
+<body>
+  <header class="header" title="Duelo de frases — vote no melhor, offline.">
+    <div class="header-bar">
+      <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+      <h1 class="header-brand">
+        <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M8.67 14H4C2.9 14 2 14.9 2 16V22H8.67V14Z" stroke="#d97706" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M13.3302 10H10.6602C9.56016 10 8.66016 10.9 8.66016 12V22H15.3302V12C15.3302 10.9 14.4402 10 13.3302 10Z" stroke="#d97706" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M20.0001 17H15.3301V22H22.0001V19C22.0001 17.9 21.1001 17 20.0001 17Z" stroke="#d97706" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path> <path opacity="0.4" d="M12.5202 2.06982L13.0502 3.12982C13.1202 3.27982 13.3102 3.41982 13.4702 3.43982L14.4302 3.59982C15.0402 3.69982 15.1902 4.1498 14.7502 4.5798L14.0002 5.3298C13.8702 5.4598 13.8002 5.69981 13.8402 5.86981L14.0502 6.78982C14.2202 7.51982 13.8302 7.79983 13.1902 7.41983L12.2902 6.88983C12.1302 6.78983 11.8602 6.78983 11.7002 6.88983L10.8002 7.41983C10.1602 7.79983 9.77023 7.51982 9.94023 6.78982L10.1502 5.86981C10.1902 5.69981 10.1202 5.4498 9.99023 5.3298L9.25023 4.58981C8.81023 4.14981 8.95023 3.7098 9.57023 3.6098L10.5302 3.44983C10.6902 3.41983 10.8802 3.27983 10.9502 3.13983L11.4802 2.0798C11.7702 1.4998 12.2302 1.49982 12.5202 2.06982Z" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </svg></span>
+        <span class="brand-inline">
+          <span class="brand-nome">Duelo de Frases</span>
+          <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+        </span>
+      </h1>
+      <p id="contagem" aria-live="polite"></p>
+      <button type="button" class="btn btn-primary btn-header-novo" id="btn-nova-header">+<span class="btn-label"> Nova frase</span></button>
+      <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions" aria-label="Menu">☰</button>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" id="btn-exportar">💾 Exportar backup</button>
+        <button type="button" class="btn" id="btn-importar-json">📂 Importar JSON</button>
+        <button type="button" class="btn" id="btn-ajuda">📖 Ajuda</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero-campeao" aria-labelledby="hero-label">
+      <p class="hero-label" id="hero-label">🏆 Campeão do ranking</p>
+      <div id="hero-conteudo"></div>
+    </section>
+
+    <section class="duelo-section" aria-labelledby="duelo-titulo">
+      <p class="duelo-titulo" id="duelo-titulo">⚔️ Escolha a melhor frase</p>
+      <div class="duelo-arena" id="duelo-arena"></div>
+      <div class="duelo-nav">
+        <button type="button" class="btn" id="btn-pular-duelo">⏭ Pular par</button>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <input type="search" class="busca" id="busca" placeholder="Buscar frases…" aria-label="Buscar frases">
+      <select id="ordem-lista" aria-label="Ordenar lista">
+        <option value="elo">Maior Elo</option>
+        <option value="wins">Mais vitórias</option>
+        <option value="recentes">Mais recentes</option>
+        <option value="az">A → Z</option>
+      </select>
+    </div>
+
+    <div class="lista-ranking" id="lista" role="list"></div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="input-import-json" accept="application/json,.json">
+
+  <div class="modal-overlay" id="modal-edit" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-title">Nova frase</h2>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-fechar-modal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id" value="">
+        <div class="form-group">
+          <label for="edit-texto">Frase *</label>
+          <textarea id="edit-texto" rows="4" maxlength="2000" required placeholder="Digite a citação…"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="edit-autor">Autor (opcional)</label>
+          <input type="text" id="edit-autor" maxlength="200" placeholder="Quem disse ou escreveu">
+        </div>
+        <p class="form-hint">Novas frases começam com Elo 1000. Vitórias e derrotas são atualizadas nos duelos.</p>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="btn-cancelar">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-salvar">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog" aria-labelledby="help-title" aria-modal="true">
+      <div class="help-header">
+        <h2 id="help-title">📖 Ajuda — Duelo de Frases</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-ajuda" aria-label="Fechar">✕</button>
+      </div>
+      <div class="help-body">
+        <div class="help-topic open">
+          <button type="button" class="help-topic-toggle">Como funciona</button>
+          <div class="help-topic-content">
+            <p>Cadastre frases e vote nos duelos. O ranking usa um sistema simplificado de Elo.</p>
+            <ul>
+              <li><strong>Vencedor</strong> — +25 Elo e +1 vitória</li>
+              <li><strong>Perdedor</strong> — −15 Elo e +1 derrota</li>
+              <li><strong>Pular par</strong> — sorteia outro duelo sem alterar pontuação</li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Backup JSON</button>
+          <div class="help-topic-content">
+            <p>Exporte e importe com mesclagem: mesma id atualiza; novas entradas são adicionadas.</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Privacidade</button>
+          <div class="help-topic-content">
+            <p>Tudo fica no <strong>localStorage</strong>. Nada é enviado à rede.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+      function migrateStorageKey(newKey, oldKeys) {
+        if (localStorage.getItem(newKey) != null) return;
+        for (var i = 0; i < oldKeys.length; i++) {
+          var legacy = localStorage.getItem(oldKeys[i]);
+          if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+        }
+      }
+(function () {
+      'use strict';
+
+      var STORAGE = 'maletadigital-duelo-frases-data';
+      migrateStorageKey('maletadigital-duelo-frases-data', ['kitlocal-duelo-frases-data']);
+      var ELO_INICIAL = 1000;
+      var ELO_VITORIA = 25;
+      var ELO_DERROTA = 15;
+      var MAX_TEXTO = 2000;
+      var MAX_AUTOR = 200;
+
+      var frases = [];
+      var filtroBusca = '';
+      var parAtual = null;
+      var toastTimer = null;
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function gerarId() {
+        if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
+        return 'df_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function agoraIso() { return new Date().toISOString(); }
+
+      function toast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000);
+      }
+
+      function closeMenu() {
+        document.getElementById('header-actions').classList.remove('is-open');
+        document.getElementById('btn-header-menu').setAttribute('aria-expanded', 'false');
+      }
+
+      function openOverlay(id) {
+        var el = document.getElementById(id);
+        el.classList.add('open');
+        el.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeOverlay(id) {
+        var el = document.getElementById(id);
+        el.classList.remove('open');
+        el.setAttribute('aria-hidden', 'true');
+      }
+
+      function porId(id) {
+        return frases.find(function (f) { return f.id === id; });
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE, JSON.stringify({ frases: frases, versao: 1 }));
+        } catch (e) { /* quota */ }
+      }
+
+      function load() {
+        try {
+          var raw = localStorage.getItem(STORAGE);
+          if (!raw) return;
+          var data = JSON.parse(raw);
+          if (data && Array.isArray(data.frases)) {
+            frases = data.frases.map(function (f) {
+              return {
+                id: f.id,
+                texto: f.texto || '',
+                autor: f.autor || null,
+                elo: typeof f.elo === 'number' ? f.elo : ELO_INICIAL,
+                wins: typeof f.wins === 'number' ? f.wins : 0,
+                losses: typeof f.losses === 'number' ? f.losses : 0,
+                criadoEm: f.criadoEm || agoraIso(),
+                atualizadoEm: f.atualizadoEm || agoraIso()
+              };
+            });
+          }
+        } catch (e) { frases = []; }
+      }
+
+      function ordenarLista(lista) {
+        var ordem = document.getElementById('ordem-lista').value;
+        var copia = lista.slice();
+        if (ordem === 'elo') {
+          copia.sort(function (a, b) { return b.elo - a.elo || b.wins - a.wins; });
+        } else if (ordem === 'wins') {
+          copia.sort(function (a, b) { return b.wins - a.wins || b.elo - a.elo; });
+        } else if (ordem === 'recentes') {
+          copia.sort(function (a, b) { return b.atualizadoEm.localeCompare(a.atualizadoEm); });
+        } else if (ordem === 'az') {
+          copia.sort(function (a, b) { return a.texto.localeCompare(b.texto, 'pt-BR'); });
+        }
+        return copia;
+      }
+
+      function filtrarLista() {
+        if (!filtroBusca) return frases.slice();
+        var q = filtroBusca.toLowerCase();
+        return frases.filter(function (f) {
+          return f.texto.toLowerCase().indexOf(q) >= 0 ||
+            (f.autor || '').toLowerCase().indexOf(q) >= 0;
+        });
+      }
+
+      function campeao() {
+        if (!frases.length) return null;
+        return ordenarLista(frases)[0];
+      }
+
+      function renderHero() {
+        var el = document.getElementById('hero-conteudo');
+        var c = campeao();
+        if (!c) {
+          el.innerHTML = '<p class="hero-empty">Cadastre pelo menos uma frase para ver o campeão.</p>';
+          return;
+        }
+        el.innerHTML =
+          '<blockquote class="hero-texto">' + escapeHtml(c.texto) + '</blockquote>' +
+          (c.autor ? '<p class="hero-autor">— ' + escapeHtml(c.autor) + '</p>' : '') +
+          '<div class="hero-stats">' +
+            '<span>Elo <strong>' + c.elo + '</strong></span>' +
+            '<span>' + c.wins + ' vitória' + (c.wins !== 1 ? 's' : '') + '</span>' +
+            '<span>' + c.losses + ' derrota' + (c.losses !== 1 ? 's' : '') + '</span>' +
+          '</div>';
+      }
+
+      function sortearPar() {
+        if (frases.length < 2) {
+          parAtual = null;
+          return null;
+        }
+        var a = frases[Math.floor(Math.random() * frases.length)];
+        var candidatos = frases.filter(function (f) { return f.id !== a.id; });
+        if (!candidatos.length) { parAtual = null; return null; }
+        var b = candidatos[Math.floor(Math.random() * candidatos.length)];
+        parAtual = { a: a.id, b: b.id };
+        return parAtual;
+      }
+
+      function cardDueloHtml(f, lado) {
+        return '<article class="duelo-card" data-lado="' + lado + '" data-id="' + escapeHtml(f.id) + '">' +
+          '<p class="duelo-card-texto">' + escapeHtml(f.texto) + '</p>' +
+          (f.autor ? '<p class="duelo-card-autor">— ' + escapeHtml(f.autor) + '</p>' : '') +
+          '<span class="duelo-card-elo">Elo ' + f.elo + '</span>' +
+          '<button type="button" class="btn btn-sm btn-vitoria" data-vencer="' + escapeHtml(f.id) + '">Esta vence ⚔️</button>' +
+        '</article>';
+      }
+
+      function renderDuelo() {
+        var arena = document.getElementById('duelo-arena');
+        if (frases.length < 2) {
+          arena.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="icon">⚔️</div><p>Cadastre pelo menos <strong>2 frases</strong> para duelar.</p></div>';
+          return;
+        }
+        if (!parAtual) sortearPar();
+        if (!parAtual) {
+          arena.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><p>Não foi possível sortear um par.</p></div>';
+          return;
+        }
+        var fa = porId(parAtual.a);
+        var fb = porId(parAtual.b);
+        if (!fa || !fb) { sortearPar(); renderDuelo(); return; }
+        arena.innerHTML =
+          cardDueloHtml(fa, 'esq') +
+          '<div class="duelo-vs" aria-hidden="true">VS</div>' +
+          cardDueloHtml(fb, 'dir');
+        arena.querySelectorAll('[data-vencer]').forEach(function (btn) {
+          btn.onclick = function () { registrarVitoria(btn.dataset.vencer); };
+        });
+      }
+
+      function registrarVitoria(vencedorId) {
+        if (!parAtual) return;
+        var vId = vencedorId;
+        var pId = parAtual.a === vId ? parAtual.b : parAtual.a;
+        var v = porId(vId);
+        var p = porId(pId);
+        if (!v || !p) return;
+        v.elo += ELO_VITORIA;
+        v.wins += 1;
+        v.atualizadoEm = agoraIso();
+        p.elo = Math.max(0, p.elo - ELO_DERROTA);
+        p.losses += 1;
+        p.atualizadoEm = agoraIso();
+        save();
+        toast('+' + ELO_VITORIA + ' Elo para a vencedora!');
+        sortearPar();
+        render();
+      }
+
+      function renderLista() {
+        var vis = ordenarLista(filtrarLista());
+        var el = document.getElementById('lista');
+        document.getElementById('contagem').innerHTML =
+          '<strong>' + frases.length + '</strong> frase' + (frases.length !== 1 ? 's' : '');
+
+        if (!frases.length) {
+          el.innerHTML = '<div class="empty-state" role="listitem"><div class="icon">⚔️</div><p>Adicione frases para começar os duelos.</p><button type="button" class="btn btn-primary" style="margin-top:12px" id="btn-empty-nova">+ Nova frase</button></div>';
+          var b = document.getElementById('btn-empty-nova');
+          if (b) b.onclick = function () { abrirEdit(null); };
+          return;
+        }
+
+        if (!vis.length) {
+          el.innerHTML = '<div class="empty-state" role="listitem"><p>Nenhuma frase encontrada.</p></div>';
+          return;
+        }
+
+        var rankGlobal = ordenarLista(frases);
+        el.innerHTML = vis.map(function (f) {
+          var pos = rankGlobal.indexOf(f) + 1;
+          return '<article class="rank-item' + (pos === 1 ? ' top1' : '') + '" role="listitem">' +
+            '<span class="rank-pos">#' + pos + '</span>' +
+            '<div class="rank-corpo">' +
+              '<p class="rank-texto">' + escapeHtml(f.texto) + '</p>' +
+              (f.autor ? '<p class="rank-autor">— ' + escapeHtml(f.autor) + '</p>' : '') +
+              '<div class="rank-meta">' +
+                '<span class="elo">Elo ' + f.elo + '</span>' +
+                '<span>' + f.wins + 'V · ' + f.losses + 'D</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="rank-acoes">' +
+              '<button type="button" class="btn btn-sm btn-editar" data-a="edit" data-id="' + escapeHtml(f.id) + '">Editar</button>' +
+              '<button type="button" class="btn btn-sm btn-excluir" data-a="del" data-id="' + escapeHtml(f.id) + '">Excluir</button>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        el.querySelectorAll('[data-a]').forEach(function (btn) {
+          btn.onclick = function () {
+            var f = porId(btn.dataset.id);
+            if (!f) return;
+            if (btn.dataset.a === 'edit') abrirEdit(f);
+            else if (btn.dataset.a === 'del' && confirm('Excluir esta frase permanentemente?')) {
+              frases = frases.filter(function (x) { return x.id !== f.id; });
+              if (parAtual && (parAtual.a === f.id || parAtual.b === f.id)) parAtual = null;
+              save();
+              render();
+              toast('Frase excluída');
+            }
+          };
+        });
+      }
+
+      function render() {
+        renderHero();
+        renderDuelo();
+        renderLista();
+      }
+
+      function abrirEdit(f) {
+        document.getElementById('modal-title').textContent = f ? 'Editar frase' : 'Nova frase';
+        document.getElementById('edit-id').value = f ? f.id : '';
+        document.getElementById('edit-texto').value = f ? f.texto : '';
+        document.getElementById('edit-autor').value = f ? (f.autor || '') : '';
+        openOverlay('modal-edit');
+      }
+
+      function salvarEdit() {
+        var texto = document.getElementById('edit-texto').value.trim();
+        if (!texto) { alert('Digite a frase.'); return; }
+        var autor = document.getElementById('edit-autor').value.trim() || null;
+        var id = document.getElementById('edit-id').value;
+        if (id) {
+          var f = porId(id);
+          if (f) {
+            f.texto = texto.slice(0, MAX_TEXTO);
+            f.autor = autor ? autor.slice(0, MAX_AUTOR) : null;
+            f.atualizadoEm = agoraIso();
+          }
+        } else {
+          frases.unshift({
+            id: gerarId(),
+            texto: texto.slice(0, MAX_TEXTO),
+            autor: autor ? autor.slice(0, MAX_AUTOR) : null,
+            elo: ELO_INICIAL,
+            wins: 0,
+            losses: 0,
+            criadoEm: agoraIso(),
+            atualizadoEm: agoraIso()
+          });
+        }
+        save();
+        closeOverlay('modal-edit');
+        render();
+        toast('Frase salva');
+      }
+
+      function exportarJson() {
+        var blob = new Blob([JSON.stringify({ frases: frases, versao: 1, exportadoEm: agoraIso() }, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'duelo_frases_maleta_digital_backup.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        toast('Backup exportado');
+      }
+
+      function importarJson(file) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(reader.result);
+            var lista = Array.isArray(data) ? data : (data.frases || []);
+            if (!Array.isArray(lista)) throw new Error('formato');
+            var novas = 0, atualizadas = 0;
+            lista.forEach(function (item) {
+              var texto = String(item.texto || '').trim();
+              if (!texto) return;
+              var existente = item.id && porId(item.id);
+              if (existente) {
+                existente.texto = texto.slice(0, MAX_TEXTO);
+                existente.autor = item.autor ? String(item.autor).slice(0, MAX_AUTOR) : null;
+                if (typeof item.elo === 'number') existente.elo = item.elo;
+                if (typeof item.wins === 'number') existente.wins = item.wins;
+                if (typeof item.losses === 'number') existente.losses = item.losses;
+                existente.atualizadoEm = agoraIso();
+                atualizadas++;
+              } else {
+                frases.push({
+                  id: item.id || gerarId(),
+                  texto: texto.slice(0, MAX_TEXTO),
+                  autor: item.autor ? String(item.autor).slice(0, MAX_AUTOR) : null,
+                  elo: typeof item.elo === 'number' ? item.elo : ELO_INICIAL,
+                  wins: typeof item.wins === 'number' ? item.wins : 0,
+                  losses: typeof item.losses === 'number' ? item.losses : 0,
+                  criadoEm: item.criadoEm || agoraIso(),
+                  atualizadoEm: item.atualizadoEm || agoraIso()
+                });
+                novas++;
+              }
+            });
+            save();
+            parAtual = null;
+            render();
+            toast('Importado: ' + novas + ' nova(s), ' + atualizadas + ' atualizada(s)');
+          } catch (e) {
+            alert('Arquivo JSON inválido.');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      document.getElementById('btn-header-menu').onclick = function (e) {
+        e.stopPropagation();
+        var p = document.getElementById('header-actions');
+        var o = !p.classList.contains('is-open');
+        p.classList.toggle('is-open', o);
+        this.setAttribute('aria-expanded', o);
+      };
+      document.addEventListener('click', closeMenu);
+      document.getElementById('header-actions').addEventListener('click', function (e) { e.stopPropagation(); });
+
+      document.getElementById('btn-nova-header').onclick = function () { abrirEdit(null); closeMenu(); };
+      document.getElementById('btn-salvar').onclick = salvarEdit;
+      document.getElementById('btn-cancelar').onclick = function () { closeOverlay('modal-edit'); };
+      document.getElementById('btn-fechar-modal').onclick = function () { closeOverlay('modal-edit'); };
+      document.getElementById('btn-pular-duelo').onclick = function () { sortearPar(); renderDuelo(); toast('Novo par sorteado'); };
+      document.getElementById('busca').oninput = function () { filtroBusca = this.value.trim(); renderLista(); };
+      document.getElementById('ordem-lista').onchange = function () { renderLista(); };
+
+      document.getElementById('btn-exportar').onclick = function () { exportarJson(); closeMenu(); };
+      document.getElementById('btn-importar-json').onclick = function () { document.getElementById('input-import-json').click(); closeMenu(); };
+      document.getElementById('input-import-json').onchange = function () {
+        if (this.files && this.files[0]) importarJson(this.files[0]);
+        this.value = '';
+      };
+
+      document.getElementById('btn-ajuda').onclick = function () { openOverlay('help-overlay'); closeMenu(); };
+      document.getElementById('btn-fechar-ajuda').onclick = function () { closeOverlay('help-overlay'); };
+      document.getElementById('help-overlay').onclick = function (e) { if (e.target.id === 'help-overlay') closeOverlay('help-overlay'); };
+      document.querySelectorAll('.help-topic-toggle').forEach(function (btn) {
+        btn.onclick = function () { btn.closest('.help-topic').classList.toggle('open'); };
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeMenu();
+          closeOverlay('modal-edit');
+          closeOverlay('help-overlay');
+        }
+      });
+
+      load();
+      sortearPar();
+      render();
+    })();
+  </script>
+
+<script>
+(function () {
+  var btn = document.getElementById('btn-voltar');
+  if (!btn) return;
+  if (window.history.length <= 1) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    history.back();
+  });
+})();
+</script>
+</body>
+</html>

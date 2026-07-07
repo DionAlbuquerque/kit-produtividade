@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2060%2060%22%20fill%3D%22%23000000%22%3E%20%3Cpolyline%20fill%3D%22none%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-miterlimit%3D%2210%22%20points%3D%22%2032.594%2C13.253%202%2C13.253%202%2C53.078%2049.88%2C53.078%2049.88%2C30.414%20%22%3E%3C%2Fpolyline%3E%20%3Cg%3E%20%3Cline%20fill%3D%22none%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-miterlimit%3D%2210%22%20x1%3D%2249.88%22%20y1%3D%224.633%22%20x2%3D%2249.88%22%20y2%3D%2221.873%22%3E%3C%2Fline%3E%20%3Cline%20fill%3D%22none%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-miterlimit%3D%2210%22%20x1%3D%2258.5%22%20y1%3D%2213.253%22%20x2%3D%2241.26%22%20y2%3D%2213.253%22%3E%3C%2Fline%3E%20%3C%2Fg%3E%20%3Cg%3E%20%3Cline%20fill%3D%22none%22%20stroke%3D%22%230d9488%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-miterlimit%3D%2210%22%20x1%3D%2212.235%22%20y1%3D%2228.077%22%20x2%3D%2231.87%22%20y2%3D%2228.077%22%3E%3C%2Fline%3E%20%3Cline%20fill%3D%22none%22%20stroke%3D%22%230d9488%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-miterlimit%3D%2210%22%20x1%3D%2212.235%22%20y1%3D%2238.254%22%20x2%3D%2239.645%22%20y2%3D%2238.254%22%3E%3C%2Fline%3E%20%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Lorem Ipsum — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488;
+      --cor-accent: #d97706;
+      --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff;
+      --cor-texto: #1c1917;
+      --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4;
+      --cor-primaria-suave: rgba(13, 148, 136, 0.14);
+      --cor-accent-suave: rgba(217, 119, 6, 0.14);
+      --sombra-card: 0 1px 3px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.04);
+      --sombra-card-hover: 0 4px 14px rgba(28, 25, 23, 0.1);
+      --raio: 12px;
+      --transicao: 150ms ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--cor-superficie);
+      border-bottom: 1px solid var(--cor-borda);
+      padding: 6px 12px;
+    }
+
+    .header::before {
+      content: '';
+      display: block;
+      height: 3px;
+      margin: -6px -12px 6px;
+      background: linear-gradient(90deg, var(--cor-primaria), #14b8a6);
+    }
+
+    .header-bar {
+      display: flex; align-items: center; gap: 8px;
+      position: relative; min-height: 32px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .brand-inline {
+      display: flex; align-items: center; gap: 6px;
+      flex-wrap: wrap; min-width: 0;
+    }
+
+    .brand-logo { font-size: 1.125rem; line-height: 1; flex-shrink: 0; }
+    .brand-logo svg, .brand-logo .app-icone-svg-inner { width: 1.75rem; height: 1.75rem; display: block; }
+
+    .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+    a.brand-maleta-digital {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.brand-maleta-digital:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+.brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+
+.brand-nome { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+
+    .brand-word.brand-maleta {
+      color: var(--cor-accent);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-word.brand-digital {
+
+    .header-tools {
+      flex: 1; display: flex; align-items: center; gap: 6px;
+      min-width: 0; margin-left: auto; justify-content: flex-end;
+    }
+
+    .btn-header-action {
+      height: 28px; padding: 0 10px; font-size: 0.75rem;
+      flex-shrink: 0; line-height: 1;
+    }
+
+    .header-menu-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; padding: 0;
+      border: 1px solid var(--cor-borda); border-radius: 6px;
+      background: var(--cor-superficie); cursor: pointer;
+      font-family: inherit; font-size: 0.875rem; flex-shrink: 0;
+    }
+
+    .header-menu-btn:hover { background: var(--cor-fundo); }
+
+    .header-menu-btn:focus-visible {
+      outline: 2px solid var(--cor-primaria); outline-offset: 2px;
+    }
+
+    .header-menu-btn[aria-expanded="true"] {
+      background: var(--cor-fundo); border-color: var(--cor-primaria);
+      color: var(--cor-primaria);
+    }
+
+    .header-actions {
+      display: none; position: absolute; top: calc(100% + 4px); right: 0;
+      flex-direction: column; gap: 4px; min-width: 200px;
+      padding: 6px; background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda); border-radius: var(--raio);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 120;
+    }
+
+    .header-actions.is-open { display: flex; }
+
+    .header-actions .btn {
+      width: 100%; justify-content: flex-start;
+      font-size: 0.8125rem; padding: 7px 10px;
+    }
+      color: var(--cor-primaria);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      background: var(--cor-superficie);
+      color: var(--cor-texto);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--transicao), border-color var(--transicao), filter var(--transicao);
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn:hover:not(.btn-accent):not(.btn-primary) { background: var(--cor-fundo); }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+    .btn-accent {
+      background: var(--cor-accent);
+      color: #fff;
+      border-color: var(--cor-accent);
+    }
+
+    .btn-accent:hover { filter: brightness(1.08); }
+
+    .btn-primary {
+      background: var(--cor-primaria);
+      color: #fff;
+      border-color: var(--cor-primaria);
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .btn-block { width: 100%; }
+
+    main { padding: 16px; max-width: 960px; margin: 0 auto; }
+
+    .layout-main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra-card);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .panel-header h2 { font-size: 0.9375rem; font-weight: 600; }
+    .panel-body { padding: 16px; }
+
+    /* Options panel */
+    #options-panel {
+      border: none;
+      padding: 0;
+      margin: 0;
+      min-width: 0;
+    }
+
+    #options-panel legend {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: 0;
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .modo-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .modo-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      background: var(--cor-fundo);
+      cursor: pointer;
+      transition: border-color var(--transicao), background var(--transicao);
+    }
+
+    .modo-option:hover { border-color: rgba(13, 148, 136, 0.35); }
+
+    .modo-option:has(input:checked) {
+      border-color: var(--cor-primaria);
+      background: var(--cor-primaria-suave);
+    }
+
+    .modo-option input { accent-color: var(--cor-primaria); flex-shrink: 0; }
+
+    .modo-option-text { flex: 1; min-width: 0; }
+
+    .modo-option-text strong {
+      display: block;
+      font-size: 0.875rem;
+    }
+
+    .modo-option-text span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .quantidade-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quantidade-row label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .quantidade-row input[type="number"] {
+      width: 100px;
+      padding: 8px 10px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-family: inherit;
+    }
+
+    .quantidade-row input[type="number"]:focus {
+      outline: none;
+      border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px var(--cor-primaria-suave);
+    }
+
+    .quantidade-hint {
+      font-size: 0.75rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .checkbox-item input { accent-color: var(--cor-primaria); margin-top: 3px; flex-shrink: 0; }
+
+    .checkbox-item span { line-height: 1.4; }
+
+    .checkbox-item small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--cor-texto-suave);
+      margin-top: 2px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kbd-hint {
+      font-size: 0.75rem;
+      color: var(--cor-texto-suave);
+      margin-top: 10px;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 4px;
+      background: var(--cor-fundo);
+      font-size: 0.7rem;
+      font-family: inherit;
+    }
+
+    /* Output */
+    .output-wrap {
+      position: relative;
+    }
+
+    #lorem-output {
+      width: 100%;
+      min-height: 240px;
+      padding: 14px 16px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      font-size: 0.9375rem;
+      font-family: inherit;
+      line-height: 1.65;
+      resize: vertical;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      transition: border-color var(--transicao), box-shadow var(--transicao);
+    }
+
+    #lorem-output:focus {
+      outline: none;
+      border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px var(--cor-primaria-suave);
+      background: var(--cor-superficie);
+    }
+
+    .empty-state {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      pointer-events: none;
+      color: var(--cor-texto-suave);
+      border-radius: 8px;
+      background: rgba(247, 245, 242, 0.92);
+      border: 1px dashed var(--cor-borda);
+    }
+
+    .empty-state.hidden { display: none; }
+
+    .empty-state-icon { font-size: 2rem; margin-bottom: 8px; opacity: 0.7; }
+
+    .empty-state p {
+      font-size: 0.875rem;
+      max-width: 320px;
+      line-height: 1.5;
+    }
+
+    .output-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    #summary-bar {
+      padding: 10px 16px;
+      background: var(--cor-fundo);
+      border-top: 1px solid var(--cor-borda);
+      font-size: 0.8125rem;
+      color: var(--cor-texto-suave);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    #summary-bar strong { color: var(--cor-texto); font-weight: 600; }
+
+    #summary-bar .sep { opacity: 0.4; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--cor-texto);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      z-index: 500;
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 250ms ease, opacity 250ms ease, visibility 250ms ease;
+      pointer-events: none;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transicao), visibility var(--transicao);
+    }
+
+    .drawer-overlay.open { opacity: 1; visibility: visible; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(420px, 100vw);
+      height: 100vh;
+      background: var(--cor-superficie);
+      z-index: 201;
+      transform: translateX(100%);
+      transition: transform 250ms ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      border-bottom: 1px solid var(--cor-borda);
+      flex-shrink: 0;
+    }
+
+    .drawer-header h2 {
+      font-size: 1.125rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px; }
+
+    .drawer-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--cor-borda);
+      flex-shrink: 0;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-family: inherit;
+    }
+
+    .form-group input[type="number"]:focus {
+      outline: none;
+      border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px var(--cor-primaria-suave);
+    }
+
+    .form-hint {
+      font-size: 0.75rem;
+      color: var(--cor-texto-suave);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .prefs-note {
+      font-size: 0.8rem;
+      color: var(--cor-texto-suave);
+      background: var(--cor-fundo);
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+
+    /* Help */
+    .help-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 300;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transicao), visibility var(--transicao);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .help-overlay.open { opacity: 1; visibility: visible; }
+
+    .help-modal {
+      background: var(--cor-superficie);
+      border-radius: var(--raio);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+      width: min(640px, 100%);
+      max-height: min(85vh, 720px);
+      display: flex;
+      flex-direction: column;
+      transform: translateY(12px) scale(0.98);
+      transition: transform 250ms ease;
+    }
+
+    .help-overlay.open .help-modal { transform: translateY(0) scale(1); }
+
+    .help-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--cor-borda);
+      flex-shrink: 0;
+    }
+
+    .help-header h2 {
+      font-size: 1.125rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .help-intro {
+      padding: 12px 18px;
+      font-size: 0.875rem;
+      color: var(--cor-texto-suave);
+      border-bottom: 1px solid var(--cor-borda);
+      flex-shrink: 0;
+      line-height: 1.5;
+    }
+
+    .help-body { overflow-y: auto; padding: 12px 18px 18px; flex: 1; }
+
+    .help-topics { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+    .help-topic {
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color var(--transicao);
+    }
+
+    .help-topic.open { border-color: rgba(13, 148, 136, 0.35); }
+
+    .help-topic-toggle {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: none;
+      background: var(--cor-fundo);
+      cursor: pointer;
+      text-align: left;
+      transition: background var(--transicao);
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .help-topic-toggle:hover { background: #eef2f7; }
+
+    .help-topic-toggle:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: -2px;
+    }
+
+    .help-topic-icon { font-size: 1.25rem; line-height: 1; flex-shrink: 0; }
+    .help-topic-summary { flex: 1; min-width: 0; }
+
+    .help-topic-title {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .help-topic-preview {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--cor-texto-suave);
+      line-height: 1.35;
+    }
+
+    .help-topic-chevron {
+      font-size: 0.7rem;
+      color: var(--cor-texto-suave);
+      flex-shrink: 0;
+      margin-top: 4px;
+      transition: transform var(--transicao);
+    }
+
+    .help-topic.open .help-topic-chevron { transform: rotate(180deg); }
+
+    .help-topic-content {
+      display: none;
+      padding: 0 14px 14px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      border-top: 1px solid var(--cor-borda);
+      background: var(--cor-superficie);
+    }
+
+    .help-topic.open .help-topic-content { display: block; padding-top: 12px; }
+    .help-topic-content p { margin-bottom: 8px; }
+    .help-topic-content p:last-child { margin-bottom: 0; }
+
+    .help-callout {
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.25);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.8125rem;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 767px) {
+      .brand-maleta-digital { display: none; }
+      .btn-header-action .btn-label { display: none; }
+
+      .header { padding: 10px 12px; }
+
+      .header-bar { gap: 8px; }
+
+      .brand-maleta-digital { font-size: 0.625rem; }
+
+      .brand-nome { font-size: 1.125rem; }
+
+      .brand-logo { font-size: 1.375rem; }.header-actions .btn {
+        width: 100%;
+        padding: 10px 12px;
+        font-size: 0.875rem;
+        white-space: nowrap;
+        text-align: left;
+        justify-content: flex-start;
+        line-height: 1.25;
+      }
+
+      .actions-row .btn,
+      .output-actions .btn { flex: 1; min-width: calc(50% - 4px); }
+      .actions-row .btn-primary { width: 100%; flex: 1 1 100%; }
+    }
+
+    @media (max-width: 380px) {
+      }
+  
+    .btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--cor-borda, #e7e5e4);
+      border-radius: 6px;
+      background: var(--cor-superficie, #fff);
+      color: var(--cor-texto, #1c1917);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-voltar[hidden] { display: none !important; }
+
+    .btn-voltar:hover { background: var(--cor-fundo, #f7f5f2); }
+
+    .btn-voltar:focus-visible {
+      outline: 2px solid var(--cor-primaria, #0d9488);
+      outline-offset: 2px;
+    }
+
+    .header-bar .btn-voltar { margin-right: 4px; }
+
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-bar">
+      <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+      <h1 class="header-brand" id="header-nome">
+        <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" fill="#000000"> <polyline fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points=" 32.594,13.253 2,13.253 2,53.078 49.88,53.078 49.88,30.414 "></polyline> <g> <line fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="49.88" y1="4.633" x2="49.88" y2="21.873"></line> <line fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="58.5" y1="13.253" x2="41.26" y2="13.253"></line> </g> <g> <line fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="12.235" y1="28.077" x2="31.87" y2="28.077"></line> <line fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="12.235" y1="38.254" x2="39.645" y2="38.254"></line> </g></svg></span>
+        <span class="brand-inline">
+          <span class="brand-nome">Lorem Ipsum</span>
+          <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+        </span>
+      </h1>
+      <div class="header-tools">
+        <button type="button" class="btn btn-header-action btn-primary" id="btn-gerar-mobile">Gerar</button>
+        <button type="button" class="btn btn-header-action btn-accent" id="btn-copiar-mobile">
+          <span aria-hidden="true">📋</span> Copiar texto
+        </button>
+      </div>
+      <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions" aria-label="Menu">☰</button>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" id="btn-prefs">
+          <span aria-hidden="true">⚙️</span> Preferências
+        </button>
+        <button type="button" class="btn" id="btn-ajuda">
+          <span aria-hidden="true">📖</span> Ajuda
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="layout-main">
+      <section class="panel" aria-labelledby="options-title">
+        <div class="panel-header">
+          <h2 id="options-title">Opções</h2>
+        </div>
+        <div class="panel-body">
+          <fieldset id="options-panel">
+            <legend class="hidden">Configurações de geração</legend>
+
+            <div class="modo-grid" role="radiogroup" aria-label="Modo de geração">
+              <label class="modo-option">
+                <input type="radio" name="modo" id="modo-paragrafos" value="paragrafos" checked>
+                <span class="modo-option-text">
+                  <strong>Parágrafos</strong>
+                  <span>Blocos com 3–5 frases cada, separados por linha em branco</span>
+                </span>
+              </label>
+              <label class="modo-option">
+                <input type="radio" name="modo" id="modo-palavras" value="palavras">
+                <span class="modo-option-text">
+                  <strong>Palavras</strong>
+                  <span>Texto contínuo com quantidade exata de palavras</span>
+                </span>
+              </label>
+              <label class="modo-option">
+                <input type="radio" name="modo" id="modo-linhas" value="linhas">
+                <span class="modo-option-text">
+                  <strong>Linhas</strong>
+                  <span>Uma linha por vez, 8–12 palavras ou ~80 caracteres</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="quantidade-row">
+              <label for="quantidade">Quantidade</label>
+              <input type="number" id="quantidade" min="1" max="20" value="3" aria-describedby="quantidade-hint">
+              <span class="quantidade-hint" id="quantidade-hint">1–20 parágrafos</span>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="checkbox-item">
+                <input type="checkbox" id="inicio-classico" checked>
+                <span>
+                  Início clássico
+                  <small>Começa com “Lorem ipsum dolor sit amet, consectetur adipiscing elit…”</small>
+                </span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" id="wrap-html">
+                <span>
+                  Envolver em HTML
+                  <small>Adiciona &lt;p&gt;…&lt;/p&gt; em cada parágrafo</small>
+                </span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" id="modo-lista">
+                <span>
+                  Modo lista
+                  <small>Prefixo “- ” em cada bloco (incompatível com HTML)</small>
+                </span>
+              </label>
+            </div>
+
+            <div class="actions-row">
+              <button type="button" class="btn btn-primary" id="btn-gerar">Gerar</button>
+            </div>
+            <p class="kbd-hint">Atalho: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para gerar</p>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="output-title">
+        <div class="panel-header">
+          <h2 id="output-title">Texto gerado</h2>
+        </div>
+        <div class="panel-body">
+          <div class="output-wrap">
+            <label for="lorem-output" class="hidden">Texto lorem ipsum gerado</label>
+            <textarea id="lorem-output" readonly spellcheck="false" aria-describedby="empty-state-msg"></textarea>
+            <div class="empty-state" id="empty-state" aria-hidden="false">
+              <span class="empty-state-icon" aria-hidden="true">📜</span>
+              <p id="empty-state-msg">Escolha o modo, ajuste a quantidade e clique em <strong>Gerar</strong> para criar seu texto placeholder.</p>
+            </div>
+          </div>
+          <div class="output-actions">
+            <button type="button" class="btn btn-accent" id="btn-copiar" disabled>
+              <span aria-hidden="true">📋</span> Copiar texto
+            </button>
+            <button type="button" class="btn" id="btn-limpar" disabled>Limpar</button>
+          </div>
+        </div>
+        <div id="summary-bar" aria-live="polite" aria-atomic="true">
+          <span id="summary-content">Aguardando geração…</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Preferências -->
+  <div class="drawer-overlay" id="prefs-overlay" aria-hidden="true">
+    <aside class="drawer" id="prefs-drawer" role="dialog" aria-labelledby="prefs-title" aria-modal="true">
+      <div class="drawer-header">
+        <h2 id="prefs-title"><span aria-hidden="true">⚙️</span> Preferências</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-prefs" aria-label="Fechar preferências">✕</button>
+      </div>
+      <div class="drawer-body">
+        <p class="form-hint" style="margin-bottom: 14px;">Valores padrão ao abrir a página. O último modo usado também é lembrado.</p>
+        <div class="form-group">
+          <label for="pref-default-paragrafos">Padrão — parágrafos</label>
+          <input type="number" id="pref-default-paragrafos" min="1" max="20" value="3">
+        </div>
+        <div class="form-group">
+          <label for="pref-default-palavras">Padrão — palavras</label>
+          <input type="number" id="pref-default-palavras" min="1" max="5000" value="50">
+        </div>
+        <div class="form-group">
+          <label for="pref-default-linhas">Padrão — linhas</label>
+          <input type="number" id="pref-default-linhas" min="1" max="100" value="5">
+        </div>
+        <div class="form-group">
+          <label class="checkbox-item" style="cursor: pointer;">
+            <input type="checkbox" id="pref-inicio-classico" checked>
+            <span>Início clássico ativado por padrão</span>
+          </label>
+        </div>
+        <div class="prefs-note">
+          Preferências salvas neste navegador (<code>maletadigital-lorem-prefs</code>). Nenhum texto é enviado à internet.
+        </div>
+      </div>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-primary" id="btn-salvar-prefs">Salvar preferências</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Ajuda -->
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog" aria-labelledby="help-title" aria-modal="true">
+      <div class="help-header">
+        <h2 id="help-title"><span aria-hidden="true">📖</span> Ajuda — Lorem Ipsum</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-ajuda" aria-label="Fechar ajuda">✕</button>
+      </div>
+      <p class="help-intro">
+        Gere texto placeholder offline para preencher layouts e mockups. Clique nos tópicos abaixo para detalhes.
+      </p>
+      <div class="help-body">
+        <ul class="help-topics">
+          <li class="help-topic">
+            <button type="button" class="help-topic-toggle" aria-expanded="false">
+              <span class="help-topic-icon" aria-hidden="true">📄</span>
+              <span class="help-topic-summary">
+                <span class="help-topic-title">Modo parágrafos</span>
+                <span class="help-topic-preview">Blocos realistas para artigos, landing pages e cards.</span>
+              </span>
+              <span class="help-topic-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="help-topic-content">
+              <p>Gera de 1 a 20 parágrafos. Cada um tem entre 3 e 5 frases com vocabulário latino clássico.</p>
+              <p>Os blocos são separados por linha em branco — ideal para simular conteúdo editorial.</p>
+            </div>
+          </li>
+          <li class="help-topic">
+            <button type="button" class="help-topic-toggle" aria-expanded="false">
+              <span class="help-topic-icon" aria-hidden="true">🔢</span>
+              <span class="help-topic-summary">
+                <span class="help-topic-title">Modo palavras</span>
+                <span class="help-topic-preview">Quantidade exata — útil para limites de caracteres/palavras.</span>
+              </span>
+              <span class="help-topic-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="help-topic-content">
+              <p>Gera um texto contínuo com exatamente N palavras (1 a 5.000). Perfeito para testar campos com limite fixo.</p>
+              <p>Com <strong>Início clássico</strong>, as primeiras palavras seguem a frase tradicional do Lorem Ipsum.</p>
+            </div>
+          </li>
+          <li class="help-topic">
+            <button type="button" class="help-topic-toggle" aria-expanded="false">
+              <span class="help-topic-icon" aria-hidden="true">↵</span>
+              <span class="help-topic-summary">
+                <span class="help-topic-title">Modo linhas</span>
+                <span class="help-topic-preview">Uma linha por vez, simulando listas ou blocos estreitos.</span>
+              </span>
+              <span class="help-topic-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="help-topic-content">
+              <p>Gera de 1 a 100 linhas. Cada linha tem entre 8 e 12 palavras, limitada a cerca de 80 caracteres.</p>
+              <p>Útil para testar componentes com altura fixa ou colunas estreitas.</p>
+            </div>
+          </li>
+          <li class="help-topic">
+            <button type="button" class="help-topic-toggle" aria-expanded="false">
+              <span class="help-topic-icon" aria-hidden="true">⚙️</span>
+              <span class="help-topic-summary">
+                <span class="help-topic-title">Opções extras</span>
+                <span class="help-topic-preview">Início clássico, HTML e modo lista.</span>
+              </span>
+              <span class="help-topic-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="help-topic-content">
+              <p><strong>Início clássico:</strong> o primeiro bloco começa com “Lorem ipsum dolor sit amet, consectetur adipiscing elit”.</p>
+              <p><strong>Envolver em HTML:</strong> cada parágrafo fica dentro de <code>&lt;p&gt;…&lt;/p&gt;</code>.</p>
+              <p><strong>Modo lista:</strong> adiciona “- ” no início de cada bloco. Não combina com HTML — ao marcar um, o outro desliga.</p>
+            </div>
+          </li>
+          <li class="help-topic">
+            <button type="button" class="help-topic-toggle" aria-expanded="false">
+              <span class="help-topic-icon" aria-hidden="true">🔒</span>
+              <span class="help-topic-summary">
+                <span class="help-topic-title">Privacidade</span>
+                <span class="help-topic-preview">100% local, sem internet.</span>
+              </span>
+              <span class="help-topic-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="help-topic-content">
+              <p>Tudo roda no seu navegador via <kbd>file://</kbd>. O vocabulário está embutido na página — nada é baixado ou enviado.</p>
+              <div class="help-callout">
+                <strong>Maleta Digital:</strong> ferramentas práticas para autônomos e designers, sem depender de sites externos.
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  
+      function migrateStorageKey(newKey, oldKeys) {
+        if (localStorage.getItem(newKey) != null) return;
+        for (var i = 0; i < oldKeys.length; i++) {
+          var legacy = localStorage.getItem(oldKeys[i]);
+          if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+        }
+      }
+(function () {
+    'use strict';
+
+    var STORAGE_PREFS = 'maletadigital-lorem-prefs';
+      migrateStorageKey('maletadigital-lorem-prefs', ['kitlocal-lorem-prefs']);
+
+    var LOREM_WORDS = [
+      'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'consectetur', 'adipiscing', 'elit',
+      'sed', 'do', 'eiusmod', 'tempor', 'incididunt', 'ut', 'labore', 'et', 'dolore',
+      'magna', 'aliqua', 'enim', 'ad', 'minim', 'veniam', 'quis', 'nostrud',
+      'exercitation', 'ullamco', 'laboris', 'nisi', 'aliquip', 'ex', 'ea', 'commodo',
+      'consequat', 'duis', 'aute', 'irure', 'in', 'reprehenderit', 'voluptate',
+      'velit', 'esse', 'cillum', 'fugiat', 'nulla', 'pariatur', 'excepteur', 'sint',
+      'occaecat', 'cupidatat', 'non', 'proident', 'sunt', 'culpa', 'qui', 'officia',
+      'deserunt', 'mollit', 'anim', 'id', 'est', 'laborum', 'magna', 'facilisis',
+      'viverra', 'accumsan', 'lacinia', 'mauris', 'semper', 'porta', 'vitae'
+    ];
+
+    var CLASSIC_WORDS = [
+      'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'consectetur', 'adipiscing', 'elit'
+    ];
+
+    var MODO_LIMITS = {
+      paragrafos: { min: 1, max: 20, default: 3, hint: '1–20 parágrafos' },
+      palavras: { min: 1, max: 5000, default: 50, hint: '1–5.000 palavras' },
+      linhas: { min: 1, max: 100, default: 5, hint: '1–100 linhas' }
+    };
+
+    var DEFAULT_PREFS = {
+      ultimoModo: 'paragrafos',
+      inicioClassico: true,
+      defaults: {
+        paragrafos: 3,
+        palavras: 50,
+        linhas: 5
+      }
+    };
+
+    var prefs = loadPrefs();
+    var hasGenerated = false;
+    var toastTimer = null;
+
+    var el = {
+      quantidade: document.getElementById('quantidade'),
+      quantidadeHint: document.getElementById('quantidade-hint'),
+      inicioClassico: document.getElementById('inicio-classico'),
+      wrapHtml: document.getElementById('wrap-html'),
+      modoLista: document.getElementById('modo-lista'),
+      loremOutput: document.getElementById('lorem-output'),
+      emptyState: document.getElementById('empty-state'),
+      summaryContent: document.getElementById('summary-content'),
+      btnCopiar: document.getElementById('btn-copiar'),
+      btnLimpar: document.getElementById('btn-limpar'),
+      btnGerar: document.getElementById('btn-gerar'),
+      toast: document.getElementById('toast'),
+      prefsOverlay: document.getElementById('prefs-overlay'),
+      prefsDrawer: document.getElementById('prefs-drawer'),
+      helpOverlay: document.getElementById('help-overlay'),
+      headerActions: document.getElementById('header-actions'),
+      headerMenuBtn: document.getElementById('btn-header-menu'),
+      prefDefaultParagrafos: document.getElementById('pref-default-paragrafos'),
+      prefDefaultPalavras: document.getElementById('pref-default-palavras'),
+      prefDefaultLinhas: document.getElementById('pref-default-linhas'),
+      prefInicioClassico: document.getElementById('pref-inicio-classico')
+    };
+
+    function loadPrefs() {
+      try {
+        var raw = localStorage.getItem(STORAGE_PREFS);
+        if (!raw) return deepClone(DEFAULT_PREFS);
+        var parsed = JSON.parse(raw);
+        return {
+          ultimoModo: MODO_LIMITS[parsed.ultimoModo] ? parsed.ultimoModo : DEFAULT_PREFS.ultimoModo,
+          inicioClassico: typeof parsed.inicioClassico === 'boolean' ? parsed.inicioClassico : DEFAULT_PREFS.inicioClassico,
+          defaults: {
+            paragrafos: clampNumber(parsed.defaults && parsed.defaults.paragrafos, 1, 20, DEFAULT_PREFS.defaults.paragrafos),
+            palavras: clampNumber(parsed.defaults && parsed.defaults.palavras, 1, 5000, DEFAULT_PREFS.defaults.palavras),
+            linhas: clampNumber(parsed.defaults && parsed.defaults.linhas, 1, 100, DEFAULT_PREFS.defaults.linhas)
+          }
+        };
+      } catch (e) {
+        return deepClone(DEFAULT_PREFS);
+      }
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
+      } catch (e) {
+        showToast('Não foi possível salvar as preferências.');
+      }
+    }
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function clampNumber(value, min, max, fallback) {
+      var n = Number(value);
+      if (isNaN(n)) return fallback;
+      return Math.min(max, Math.max(min, Math.round(n)));
+    }
+
+    function randomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function randomWord() {
+      return LOREM_WORDS[randomInt(0, LOREM_WORDS.length - 1)];
+    }
+
+    function capitalize(word) {
+      if (!word) return word;
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    }
+
+    function buildSentence(wordCount, fixedStart) {
+      var words = [];
+      if (fixedStart) {
+        var parts = fixedStart.replace(/\.$/, '').split(/\s+/);
+        words = parts.slice();
+        wordCount = Math.max(wordCount, words.length);
+      }
+      while (words.length < wordCount) {
+        words.push(randomWord());
+      }
+      words[0] = capitalize(words[0]);
+      return words.join(' ') + '.';
+    }
+
+    function buildParagraph(numSentences, useClassicStart) {
+      var sentences = [];
+      for (var s = 0; s < numSentences; s++) {
+        var wordCount = randomInt(6, 14);
+        if (useClassicStart && s === 0) {
+          sentences.push(buildSentence(wordCount, 'Lorem ipsum dolor sit amet, consectetur adipiscing elit'));
+        } else {
+          sentences.push(buildSentence(wordCount, null));
+        }
+      }
+      return sentences.join(' ');
+    }
+
+    function buildLineSimple(useClassicStart) {
+      var words = [];
+      var targetWords = randomInt(8, 12);
+      if (useClassicStart) {
+        for (var i = 0; i < CLASSIC_WORDS.length && words.length < targetWords; i++) {
+          words.push(CLASSIC_WORDS[i]);
+        }
+      }
+      while (words.length < targetWords) {
+        words.push(randomWord());
+      }
+      var line = words.join(' ');
+      while (line.length > 80 && words.length > 3) {
+        words.pop();
+        line = words.join(' ');
+      }
+      words[0] = capitalize(words[0]);
+      return words.join(' ') + '.';
+    }
+
+    function formatBlock(content, wrapHtml, modoLista) {
+      var block = content;
+      if (modoLista) block = '- ' + block;
+      if (wrapHtml) block = '<p>' + block + '</p>';
+      return block;
+    }
+
+    function gerarParagrafos(quantidade, inicioClassico, wrapHtml, modoLista) {
+      var blocks = [];
+      for (var i = 0; i < quantidade; i++) {
+        var numSentences = randomInt(3, 5);
+        var para = buildParagraph(numSentences, inicioClassico && i === 0);
+        blocks.push(formatBlock(para, wrapHtml, modoLista));
+      }
+      return blocks.join(wrapHtml ? '\n' : '\n\n');
+    }
+
+    function gerarPalavras(quantidade, inicioClassico) {
+      var words = [];
+      if (inicioClassico) {
+        for (var i = 0; i < CLASSIC_WORDS.length && words.length < quantidade; i++) {
+          words.push(CLASSIC_WORDS[i]);
+        }
+      }
+      while (words.length < quantidade) {
+        words.push(randomWord());
+      }
+      words = words.slice(0, quantidade);
+      words[0] = capitalize(words[0]);
+      return words.join(' ') + '.';
+    }
+
+    function gerarLinhas(quantidade, inicioClassico, modoLista) {
+      var lines = [];
+      for (var i = 0; i < quantidade; i++) {
+        var line = buildLineSimple(inicioClassico && i === 0);
+        if (modoLista) line = '- ' + line;
+        lines.push(line);
+      }
+      return lines.join('\n');
+    }
+
+    function gerarLorem(opts) {
+      var modo = opts.modo || 'paragrafos';
+      var quantidade = clampNumber(opts.quantidade, MODO_LIMITS[modo].min, MODO_LIMITS[modo].max, MODO_LIMITS[modo].default);
+      var inicioClassico = !!opts.inicioClassico;
+      var wrapHtml = !!opts.wrapHtml;
+      var modoLista = !!opts.modoLista;
+
+      if (modo === 'paragrafos') {
+        return gerarParagrafos(quantidade, inicioClassico, wrapHtml, modoLista);
+      }
+      if (modo === 'palavras') {
+        return gerarPalavras(quantidade, inicioClassico);
+      }
+      if (modo === 'linhas') {
+        return gerarLinhas(quantidade, inicioClassico, modoLista);
+      }
+      return '';
+    }
+
+    function getSelectedModo() {
+      var checked = document.querySelector('input[name="modo"]:checked');
+      return checked ? checked.value : 'paragrafos';
+    }
+
+    function updateQuantidadeLimits() {
+      var modo = getSelectedModo();
+      var limits = MODO_LIMITS[modo];
+      el.quantidade.min = limits.min;
+      el.quantidade.max = limits.max;
+      el.quantidadeHint.textContent = limits.hint;
+      var current = clampNumber(el.quantidade.value, limits.min, limits.max, prefs.defaults[modo] || limits.default);
+      el.quantidade.value = current;
+
+      var wrapDisabled = modo !== 'paragrafos';
+      el.wrapHtml.disabled = wrapDisabled;
+      if (wrapDisabled) el.wrapHtml.checked = false;
+
+      el.modoLista.parentElement.style.opacity = '1';
+    }
+
+    function calcularResumo(texto) {
+      if (!texto.trim()) {
+        return { palavras: 0, chars: 0, paragrafos: 0 };
+      }
+      var plain = texto.replace(/<[^>]+>/g, ' ').replace(/^\-\s+/gm, '');
+      var palavras = plain.trim().split(/\s+/).filter(Boolean).length;
+      var paragrafos = plain.trim().split(/\n\s*\n/).filter(function (b) { return b.trim().length > 0; }).length;
+      if (paragrafos === 0 && plain.trim()) paragrafos = 1;
+      return {
+        palavras: palavras,
+        chars: texto.length,
+        paragrafos: paragrafos
+      };
+    }
+
+    function updateSummary(texto) {
+      var res = calcularResumo(texto);
+      el.summaryContent.innerHTML =
+        '<strong>' + formatNumber(res.palavras) + '</strong> palavras' +
+        '<span class="sep">·</span>' +
+        '<strong>' + formatNumber(res.chars) + '</strong> caracteres' +
+        '<span class="sep">·</span>' +
+        '<strong>' + formatNumber(res.paragrafos) + '</strong> parágrafos';
+    }
+
+    function formatNumber(n) {
+      return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function setOutputState(texto) {
+      var hasText = !!texto;
+      el.loremOutput.value = texto;
+      el.emptyState.classList.toggle('hidden', hasText);
+      el.emptyState.setAttribute('aria-hidden', hasText ? 'true' : 'false');
+      el.btnCopiar.disabled = !hasText;
+      el.btnLimpar.disabled = !hasText;
+      if (hasText) {
+        updateSummary(texto);
+      } else {
+        el.summaryContent.textContent = 'Aguardando geração…';
+      }
+    }
+
+    function gerar() {
+      var modo = getSelectedModo();
+      var limits = MODO_LIMITS[modo];
+      var quantidade = clampNumber(el.quantidade.value, limits.min, limits.max, limits.default);
+      el.quantidade.value = quantidade;
+
+      var wrapHtml = el.wrapHtml.checked;
+      var modoLista = el.modoLista.checked;
+
+      var texto = gerarLorem({
+        modo: modo,
+        quantidade: quantidade,
+        inicioClassico: el.inicioClassico.checked,
+        wrapHtml: wrapHtml,
+        modoLista: modoLista
+      });
+
+      hasGenerated = true;
+      prefs.ultimoModo = modo;
+      savePrefs();
+      setOutputState(texto);
+      showToast('Texto gerado!');
+    }
+
+    function copyText() {
+      var texto = el.loremOutput.value;
+      if (!texto) {
+        showToast('Gere um texto antes de copiar.');
+        return;
+      }
+      copyToClipboard(texto, '📋 Texto copiado!');
+    }
+
+    function clearOutput() {
+      var texto = el.loremOutput.value;
+      if (!texto) return;
+      if (texto.length > 500) {
+        if (!window.confirm('O texto gerado tem mais de 500 caracteres. Deseja limpar?')) return;
+      }
+      hasGenerated = false;
+      setOutputState('');
+      showToast('Texto limpo.');
+    }
+
+    function copyToClipboard(text, successMsg) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast(successMsg);
+        }).catch(function () {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Não foi possível copiar.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function toggleExclusiveCheckboxes(changed) {
+      if (changed === 'wrap' && el.wrapHtml.checked) {
+        el.modoLista.checked = false;
+      }
+      if (changed === 'lista' && el.modoLista.checked) {
+        el.wrapHtml.checked = false;
+      }
+    }
+
+    function openPrefs() {
+      syncPrefsToForm();
+      el.prefsOverlay.classList.add('open');
+      el.prefsOverlay.setAttribute('aria-hidden', 'false');
+      el.prefsDrawer.classList.add('open');
+      el.prefDefaultParagrafos.focus();
+    }
+
+    function closePrefs() {
+      el.prefsOverlay.classList.remove('open');
+      el.prefsOverlay.setAttribute('aria-hidden', 'true');
+      el.prefsDrawer.classList.remove('open');
+    }
+
+    function openHelp() {
+      el.helpOverlay.classList.add('open');
+      el.helpOverlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeHelp() {
+      el.helpOverlay.classList.remove('open');
+      el.helpOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    function syncPrefsToForm() {
+      el.prefDefaultParagrafos.value = prefs.defaults.paragrafos;
+      el.prefDefaultPalavras.value = prefs.defaults.palavras;
+      el.prefDefaultLinhas.value = prefs.defaults.linhas;
+      el.prefInicioClassico.checked = prefs.inicioClassico;
+    }
+
+    function readPrefsFromForm() {
+      prefs.defaults.paragrafos = clampNumber(el.prefDefaultParagrafos.value, 1, 20, DEFAULT_PREFS.defaults.paragrafos);
+      prefs.defaults.palavras = clampNumber(el.prefDefaultPalavras.value, 1, 5000, DEFAULT_PREFS.defaults.palavras);
+      prefs.defaults.linhas = clampNumber(el.prefDefaultLinhas.value, 1, 100, DEFAULT_PREFS.defaults.linhas);
+      prefs.inicioClassico = el.prefInicioClassico.checked;
+      syncPrefsToForm();
+    }
+
+    function applyPrefsToUI() {
+      var modo = prefs.ultimoModo;
+      var radio = document.getElementById('modo-' + modo);
+      if (radio) radio.checked = true;
+      el.inicioClassico.checked = prefs.inicioClassico;
+      updateQuantidadeLimits();
+      el.quantidade.value = prefs.defaults[modo];
+    }
+
+    function closeHeaderMenu() {
+      el.headerActions.classList.remove('is-open');
+      el.headerMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleHeaderMenu() {
+      var open = !el.headerActions.classList.contains('is-open');
+      el.headerActions.classList.toggle('is-open', open);
+      el.headerMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function initHelpAccordion() {
+      document.querySelectorAll('.help-topic-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var topic = btn.closest('.help-topic');
+          var isOpen = topic.classList.contains('open');
+          document.querySelectorAll('.help-topic').forEach(function (t) {
+            t.classList.remove('open');
+            var toggle = t.querySelector('.help-topic-toggle');
+            if (toggle) toggle.setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            topic.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+
+    function initEvents() {
+      document.querySelectorAll('input[name="modo"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          updateQuantidadeLimits();
+          var modo = getSelectedModo();
+          el.quantidade.value = prefs.defaults[modo];
+        });
+      });
+
+      el.quantidade.addEventListener('change', function () {
+        var modo = getSelectedModo();
+        var limits = MODO_LIMITS[modo];
+        el.quantidade.value = clampNumber(el.quantidade.value, limits.min, limits.max, limits.default);
+      });
+
+      el.wrapHtml.addEventListener('change', function () {
+        toggleExclusiveCheckboxes('wrap');
+      });
+
+      el.modoLista.addEventListener('change', function () {
+        toggleExclusiveCheckboxes('lista');
+      });
+
+      el.btnGerar.addEventListener('click', gerar);
+      document.getElementById('btn-gerar-mobile').addEventListener('click', gerar);
+
+      el.btnCopiar.addEventListener('click', copyText);
+      document.getElementById('btn-copiar-mobile').addEventListener('click', copyText);
+
+      el.btnLimpar.addEventListener('click', clearOutput);
+
+      document.getElementById('btn-prefs').addEventListener('click', openPrefs);
+      document.getElementById('btn-fechar-prefs').addEventListener('click', closePrefs);
+      el.prefsOverlay.addEventListener('click', function (e) {
+        if (e.target === el.prefsOverlay) closePrefs();
+      });
+
+      document.getElementById('btn-salvar-prefs').addEventListener('click', function () {
+        readPrefsFromForm();
+        savePrefs();
+        applyPrefsToUI();
+        closePrefs();
+        showToast('Preferências salvas.');
+      });
+
+      document.getElementById('btn-ajuda').addEventListener('click', openHelp);
+      document.getElementById('btn-fechar-ajuda').addEventListener('click', closeHelp);
+      el.helpOverlay.addEventListener('click', function (e) {
+        if (e.target === el.helpOverlay) closeHelp();
+      });
+
+      el.headerMenuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleHeaderMenu();
+      });
+
+      el.headerActions.querySelectorAll('.btn').forEach(function (btn) {
+        btn.addEventListener('click', closeHeaderMenu);
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!el.headerActions.classList.contains('is-open')) return;
+        if (el.headerActions.contains(e.target) || el.headerMenuBtn.contains(e.target)) return;
+        closeHeaderMenu();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (el.prefsOverlay.classList.contains('open')) closePrefs();
+          if (el.helpOverlay.classList.contains('open')) closeHelp();
+          if (el.headerActions.classList.contains('is-open')) closeHeaderMenu();
+        }
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          gerar();
+        }
+      });
+    }
+
+    function init() {
+      initHelpAccordion();
+      initEvents();
+      applyPrefsToUI();
+      setOutputState('');
+    }
+
+    init();
+  })();
+  </script>
+
+<script>
+(function () {
+  var btn = document.getElementById('btn-voltar');
+  if (!btn) return;
+  if (window.history.length <= 1) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    history.back();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20opacity%3D%220.4%22%20d%3D%22M16.1898%202H7.81976C4.17976%202%202.00977%204.17%202.00977%207.81V16.18C2.00977%2019.82%204.17976%2021.99%207.81976%2021.99H16.1898C19.8298%2021.99%2021.9998%2019.82%2021.9998%2016.18V7.81C21.9998%204.17%2019.8298%202%2016.1898%202Z%22%20fill%3D%22%23d97706%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M8.19%2016.78H9.68C10.77%2016.78%2011.62%2015.93%2011.62%2014.84V13.35C11.62%2012.26%2010.77%2011.41%209.68%2011.41H7.77C7.85%209.59997%208.27%209.33%209.48%208.62C9.84%208.41%209.95%207.95003%209.74%207.59003C9.6%207.35003%209.35%207.21997%209.09%207.21997C8.96%207.21997%208.83%207.25001%208.71%207.32001C6.92%208.38001%206.25%209.07002%206.25%2012.15V14.82C6.25%2015.91%207.12%2016.78%208.19%2016.78Z%22%20fill%3D%22%23d97706%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M14.3209%2016.78H15.8109C16.9009%2016.78%2017.7509%2015.93%2017.7509%2014.84V13.35C17.7509%2012.26%2016.9009%2011.41%2015.8109%2011.41H13.9009C13.9809%209.59997%2014.4009%209.33%2015.6109%208.62C15.9709%208.41%2016.0809%207.95003%2015.8709%207.59003C15.7309%207.35003%2015.4809%207.21997%2015.2209%207.21997C15.0909%207.21997%2014.9609%207.25001%2014.8409%207.32001C13.0509%208.38001%2012.3809%209.07002%2012.3809%2012.15V14.82C12.3909%2015.91%2013.2609%2016.78%2014.3209%2016.78Z%22%20fill%3D%22%23d97706%22%3E%3C%2Fpath%3E%20%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Frases — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488;
+      --cor-accent: #d97706;
+      --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff;
+      --cor-texto: #1c1917;
+      --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4;
+      --cor-primaria-suave: rgba(13, 148, 136, 0.14);
+      --cor-accent-suave: rgba(217, 119, 6, 0.14);
+      --cor-erro: #dc2626;
+      --sombra-card: 0 1px 3px rgba(28, 25, 23, 0.06);
+      --raio: 12px;
+      --transicao: 150ms ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .header {
+      position: sticky; top: 0; z-index: 100; flex-shrink: 0;
+      background: var(--cor-superficie);
+      border-bottom: 1px solid var(--cor-borda);
+      padding: 6px 12px;
+    }
+    .header::before {
+      content: ''; display: block; height: 3px;
+      margin: -6px -12px 6px;
+      background: linear-gradient(90deg, var(--cor-primaria), #14b8a6);
+    }
+
+    .header-bar {
+      display: flex; align-items: center; gap: 8px;
+      position: relative; min-height: 32px;
+    }
+
+    .header-brand {
+      display: flex; align-items: center; gap: 8px;
+      margin: 0; min-width: 0; flex-shrink: 0;
+    }
+    .brand-logo { font-size: 1.125rem; line-height: 1; flex-shrink: 0; }
+    .brand-logo svg, .brand-logo .app-icone-svg-inner { width: 1.75rem; height: 1.75rem; display: block; }
+    .brand-inline {
+      display: flex; align-items: center; gap: 6px;
+      flex-wrap: wrap; min-width: 0;
+    }
+    .brand-nome {
+      font-size: 1rem; font-weight: 700;
+      letter-spacing: -0.02em; white-space: nowrap;
+    }
+            .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+    a.brand-maleta-digital {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.brand-maleta-digital:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+.brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+
+.brand-word.brand-maleta { color: var(--cor-accent); font-weight: 700; }
+    .brand-word.brand-digital { color: var(--cor-primaria); font-weight: 800; }
+
+    #contagem {
+      font-size: 0.6875rem; color: var(--cor-texto-suave);
+      white-space: nowrap; flex: 1; min-width: 0;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    #contagem strong { color: var(--cor-texto); font-weight: 600; }
+
+    .btn-header-novo {
+      height: 28px; padding: 0 10px; font-size: 0.75rem;
+      flex-shrink: 0; line-height: 1;
+    }
+
+    .header-menu-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; padding: 0;
+      border: 1px solid var(--cor-borda);
+      border-radius: 6px; background: var(--cor-superficie);
+      cursor: pointer; font-family: inherit; font-size: 0.875rem;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: none; position: absolute; top: calc(100% + 4px); right: 0;
+      flex-direction: column; gap: 4px; min-width: 200px;
+      padding: 6px; background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda); border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 120;
+    }
+    .header-actions.is-open { display: flex; }
+    .header-actions .btn { width: 100%; justify-content: flex-start; font-size: 0.8125rem; padding: 7px 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border: 1px solid var(--cor-borda); border-radius: 8px;
+      background: var(--cor-superficie); font-size: 0.875rem; font-weight: 500;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+      transition: background var(--transicao), filter var(--transicao);
+    }
+    .btn:hover:not(:disabled):not(.btn-primary):not(.btn-accent) { background: var(--cor-fundo); }
+    .btn:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .btn-primary { background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-accent { background: var(--cor-accent); color: #fff; border-color: var(--cor-accent); }
+    .btn-accent:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--cor-texto-suave); }
+    .btn-ghost:hover { background: var(--cor-fundo); color: var(--cor-texto); }
+    .btn-fav.ativo { color: var(--cor-accent); }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 12px 16px 16px; }
+
+    #hero-frase-do-dia {
+      background: linear-gradient(135deg, var(--cor-primaria-suave), var(--cor-accent-suave));
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio);
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--sombra-card);
+    }
+    #hero-frase-do-dia.oculto { display: none; }
+
+    .hero-label {
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--cor-primaria); margin-bottom: 12px;
+    }
+    .hero-texto {
+      font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+      font-weight: 500; line-height: 1.45; margin-bottom: 8px;
+    }
+    .hero-autor { font-size: 0.9375rem; font-style: italic; color: var(--cor-texto-suave); margin-bottom: 16px; }
+    .hero-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-empty { color: var(--cor-texto-suave); font-size: 0.9375rem; }
+
+    #toolbar {
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio);
+      padding: 12px;
+      margin-bottom: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: var(--sombra-card);
+    }
+    .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .toolbar-row label { font-size: 0.8125rem; font-weight: 600; color: var(--cor-texto-suave); }
+
+    #busca-frases {
+      flex: 1; min-width: 160px;
+      padding: 9px 12px; border: 1px solid var(--cor-borda);
+      border-radius: 8px; font-size: 0.875rem; font-family: inherit;
+    }
+    #busca-frases:focus {
+      outline: none; border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px var(--cor-primaria-suave);
+    }
+
+    #chips-categorias {
+      display: flex; flex-wrap: nowrap; gap: 6px;
+      overflow-x: auto; scrollbar-width: none;
+      padding: 2px 0; width: 100%;
+    }
+    #chips-categorias::-webkit-scrollbar { display: none; }
+
+    .chip-cat {
+      flex-shrink: 0;
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--cor-borda); background: var(--cor-superficie);
+      font-size: 0.8125rem; cursor: pointer; font-family: inherit;
+      transition: all var(--transicao);
+    }
+    .chip-cat[aria-selected="true"] {
+      background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria);
+    }
+
+    .toggle-fav {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.8125rem; cursor: pointer; user-select: none;
+    }
+    .toggle-fav input { accent-color: var(--cor-accent); }
+
+    #ordem-lista {
+      padding: 7px 10px; border: 1px solid var(--cor-borda);
+      border-radius: 8px; font-size: 0.8125rem; font-family: inherit;
+    }
+
+    #lista-frases {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .frase-card {
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio);
+      padding: 14px 16px;
+      box-shadow: var(--sombra-card);
+      display: flex; flex-direction: column;
+      gap: 8px;
+      transition: box-shadow var(--transicao);
+    }
+    .frase-card.focado { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .frase-card.favorito { border-left: 3px solid var(--cor-accent); }
+
+    .frase-card-texto {
+      font-size: 0.9375rem; line-height: 1.45;
+      word-break: break-word; flex: 1;
+    }
+    .frase-card-autor { font-size: 0.8125rem; font-style: italic; color: var(--cor-texto-suave); }
+    .badge-cat {
+      display: inline-block; font-size: 0.6875rem; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px;
+      background: var(--cor-fundo); color: var(--cor-texto-suave);
+      border: 1px solid var(--cor-borda); width: fit-content;
+    }
+    .frase-card-acoes { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center; padding: 48px 20px;
+      background: var(--cor-superficie); border: 1px dashed var(--cor-borda);
+      border-radius: var(--raio); color: var(--cor-texto-suave);
+    }
+    .empty-state .icon { font-size: 2.5rem; margin-bottom: 10px; }
+
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.45);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; opacity: 0; visibility: hidden;
+      transition: opacity var(--transicao), visibility var(--transicao);
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+
+    .modal {
+      background: var(--cor-superficie); border-radius: var(--raio);
+      width: min(480px, 100%); max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px; border-bottom: 1px solid var(--cor-borda);
+    }
+    .modal-header h2 { font-size: 1.125rem; }
+    .modal-body { padding: 16px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 10px 12px;
+      border: 1px solid var(--cor-borda); border-radius: 8px;
+      font-size: 0.9375rem; font-family: inherit;
+    }
+    .form-group textarea { min-height: 100px; resize: vertical; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none; border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px var(--cor-primaria-suave);
+    }
+    .form-hint { font-size: 0.75rem; color: var(--cor-texto-suave); margin-top: 4px; }
+    .form-row { display: flex; gap: 8px; align-items: flex-end; }
+    .form-row .form-group { flex: 1; margin-bottom: 0; }
+    .form-actions { display: flex; gap: 8px; justify-content: flex-end; padding: 0 16px 16px; }
+
+    .drawer-overlay, .help-overlay {
+      position: fixed; inset: 0; z-index: 250;
+      background: rgba(0,0,0,0.4); opacity: 0; visibility: hidden;
+      transition: opacity var(--transicao), visibility var(--transicao);
+    }
+    .drawer-overlay.open, .help-overlay.open { opacity: 1; visibility: visible; }
+    .drawer {
+      position: fixed; top: 0; right: 0; width: min(400px, 100vw); height: 100vh;
+      background: var(--cor-superficie); z-index: 251;
+      transform: translateX(100%); transition: transform 250ms ease;
+      display: flex; flex-direction: column;
+    }
+    .drawer-overlay.open .drawer { transform: translateX(0); }
+    .drawer-header, .help-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px; border-bottom: 1px solid var(--cor-borda);
+    }
+    .drawer-body, .help-body { flex: 1; overflow-y: auto; padding: 16px; }
+    .drawer-footer { padding: 12px 16px; border-top: 1px solid var(--cor-borda); }
+
+    .help-overlay { display: flex; align-items: center; padding: 16px; z-index: 300; }
+    .help-modal {
+      background: var(--cor-superficie); border-radius: var(--raio);
+      width: min(520px, 100%); max-height: 85vh;
+      display: flex; flex-direction: column; margin: auto;
+    }
+    .help-topic { border-bottom: 1px solid var(--cor-borda); }
+    .help-topic-toggle {
+      width: 100%; padding: 12px 0; border: none; background: none;
+      font-weight: 600; text-align: left; cursor: pointer; font-family: inherit;
+    }
+    .help-topic-content { display: none; padding-bottom: 12px; font-size: 0.875rem; color: var(--cor-texto-suave); line-height: 1.55; }
+    .help-topic.open .help-topic-content { display: block; }
+    .help-topic-content ul { margin: 8px 0 8px 18px; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px);
+      z-index: 400; background: var(--cor-texto); color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-size: 0.875rem;
+      opacity: 0; visibility: hidden; transition: all 280ms ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
+
+    #input-import-json { display: none; }
+
+    @media (max-width: 767px) {
+      .header { padding: 5px 10px; }
+      .header::before { margin: -5px -10px 5px; }
+      .brand-maleta-digital { display: none; }
+      #contagem { display: none; }
+      .btn-header-novo span.btn-label { display: none; }
+      #lista-frases { grid-template-columns: 1fr; }
+      .help-overlay { align-items: flex-end; padding: 0; }
+      .help-modal { width: 100%; max-height: 92vh; border-radius: var(--raio) var(--raio) 0 0; }
+    }
+
+    @media (max-width: 480px) {
+      .brand-nome { display: none; }
+    }
+  
+    .btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--cor-borda, #e7e5e4);
+      border-radius: 6px;
+      background: var(--cor-superficie, #fff);
+      color: var(--cor-texto, #1c1917);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-voltar[hidden] { display: none !important; }
+
+    .btn-voltar:hover { background: var(--cor-fundo, #f7f5f2); }
+
+    .btn-voltar:focus-visible {
+      outline: 2px solid var(--cor-primaria, #0d9488);
+      outline-offset: 2px;
+    }
+
+    .header-top .btn-voltar { margin-right: 4px; }
+
+  </style>
+</head>
+<body>
+  <header class="header" title="Guarde citações e inspiração — copie na hora, offline.">
+    <div class="header-bar">
+      <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+      <h1 class="header-brand">
+        <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path opacity="0.4" d="M16.1898 2H7.81976C4.17976 2 2.00977 4.17 2.00977 7.81V16.18C2.00977 19.82 4.17976 21.99 7.81976 21.99H16.1898C19.8298 21.99 21.9998 19.82 21.9998 16.18V7.81C21.9998 4.17 19.8298 2 16.1898 2Z" fill="#d97706"></path> <path d="M8.19 16.78H9.68C10.77 16.78 11.62 15.93 11.62 14.84V13.35C11.62 12.26 10.77 11.41 9.68 11.41H7.77C7.85 9.59997 8.27 9.33 9.48 8.62C9.84 8.41 9.95 7.95003 9.74 7.59003C9.6 7.35003 9.35 7.21997 9.09 7.21997C8.96 7.21997 8.83 7.25001 8.71 7.32001C6.92 8.38001 6.25 9.07002 6.25 12.15V14.82C6.25 15.91 7.12 16.78 8.19 16.78Z" fill="#d97706"></path> <path d="M14.3209 16.78H15.8109C16.9009 16.78 17.7509 15.93 17.7509 14.84V13.35C17.7509 12.26 16.9009 11.41 15.8109 11.41H13.9009C13.9809 9.59997 14.4009 9.33 15.6109 8.62C15.9709 8.41 16.0809 7.95003 15.8709 7.59003C15.7309 7.35003 15.4809 7.21997 15.2209 7.21997C15.0909 7.21997 14.9609 7.25001 14.8409 7.32001C13.0509 8.38001 12.3809 9.07002 12.3809 12.15V14.82C12.3909 15.91 13.2609 16.78 14.3209 16.78Z" fill="#d97706"></path> </svg></span>
+        <span class="brand-inline">
+          <span class="brand-nome">Frases</span>
+          <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+        </span>
+      </h1>
+      <p id="contagem" aria-live="polite" aria-atomic="true"></p>
+      <button type="button" class="btn btn-primary btn-header-novo" id="btn-nova-header" aria-label="Nova frase">+<span class="btn-label"> Nova frase</span></button>
+      <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions" aria-label="Menu">☰</button>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" id="btn-importar-lote">📥 Importar lote</button>
+        <button type="button" class="btn" id="btn-exportar">💾 Exportar backup</button>
+        <button type="button" class="btn" id="btn-importar-json">📂 Importar JSON</button>
+        <button type="button" class="btn" id="btn-prefs">⚙️ Preferências</button>
+        <button type="button" class="btn" id="btn-ajuda">📖 Ajuda</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero-frase-do-dia" aria-labelledby="hero-label">
+      <p class="hero-label" id="hero-label">✨ Frase do dia</p>
+      <div id="hero-conteudo"></div>
+    </section>
+
+    <div id="toolbar" role="toolbar" aria-label="Filtrar frases">
+      <div class="toolbar-row">
+        <input type="search" id="busca-frases" placeholder="Buscar frases…" aria-label="Buscar frases">
+        <select id="ordem-lista" aria-label="Ordenar lista">
+          <option value="recentes">Mais recentes</option>
+          <option value="antigas">Mais antigas</option>
+          <option value="az">A → Z</option>
+          <option value="za">Z → A</option>
+        </select>
+      </div>
+      <div class="toolbar-row">
+        <div id="chips-categorias" role="tablist" aria-label="Categorias"></div>
+      </div>
+      <div class="toolbar-row">
+        <label class="toggle-fav">
+          <input type="checkbox" id="filtro-favoritos"> ★ Só favoritos
+        </label>
+      </div>
+    </div>
+
+    <div id="lista-frases" role="list"></div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="input-import-json" accept="application/json,.json">
+
+  <div class="modal-overlay" id="modal-frase" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modal-frase-title" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-frase-title">Nova frase</h2>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-fechar-frase" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-frase-id" value="">
+        <div class="form-group">
+          <label for="frase-texto">Frase *</label>
+          <textarea id="frase-texto" rows="4" maxlength="2000" required placeholder="Digite a citação…"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="frase-autor">Autor (opcional)</label>
+          <input type="text" id="frase-autor" maxlength="200" placeholder="Quem disse ou escreveu">
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="flex:1;margin-bottom:14px">
+            <label for="frase-categoria">Categoria</label>
+            <select id="frase-categoria"></select>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-nova-categoria" style="margin-bottom:14px">+ Nova categoria</button>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="btn-cancelar-frase">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-salvar-frase">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-lote" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modal-lote-title" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-lote-title">Importar lote</h2>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-fechar-lote" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="lote-texto">Uma frase por linha</label>
+          <textarea id="lote-texto" rows="8" placeholder="Ex.:&#10;A persistência é o caminho do êxito. — Albert Einstein&#10;Foco no cliente."></textarea>
+          <p class="form-hint">Use <strong> — </strong> ou <strong> - </strong> para separar autor (opcional).</p>
+        </div>
+        <div class="form-group">
+          <label for="lote-categoria">Categoria padrão</label>
+          <select id="lote-categoria"></select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="btn-cancelar-lote">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-importar-lote-ok">Importar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-overlay" id="prefs-overlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-labelledby="prefs-title" aria-modal="true">
+      <div class="drawer-header">
+        <h2 id="prefs-title">⚙️ Preferências</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-prefs" aria-label="Fechar">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="form-group">
+          <label for="pref-formato-copia">Formato ao copiar</label>
+          <select id="pref-formato-copia">
+            <option value="texto">Só texto</option>
+            <option value="citacao">Citação — autor</option>
+            <option value="whatsapp">WhatsApp (*negrito*)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" id="pref-frase-dia-fav"> Frase do dia só entre favoritos</label>
+        </div>
+        <div class="form-group">
+          <label for="pref-ordem">Ordenação padrão da lista</label>
+          <select id="pref-ordem">
+            <option value="recentes">Mais recentes</option>
+            <option value="antigas">Mais antigas</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pref-seed">Seed extra (muda a frase do dia)</label>
+          <input type="text" id="pref-seed" placeholder="Opcional">
+        </div>
+        <p class="form-hint">Dados salvos apenas neste navegador.</p>
+      </div>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-primary" id="btn-salvar-prefs">Salvar</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog" aria-labelledby="help-title" aria-modal="true">
+      <div class="help-header">
+        <h2 id="help-title">📖 Ajuda — Frases</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-ajuda" aria-label="Fechar">✕</button>
+      </div>
+      <div class="help-body">
+        <div class="help-topic open">
+          <button type="button" class="help-topic-toggle">Como funciona</button>
+          <div class="help-topic-content">
+            <p>Guarde citações, versículos e lemas. Organize por categoria, favorite as melhores e copie em um clique.</p>
+            <ul>
+              <li><strong>Frase do dia</strong> — muda a cada dia (determinística)</li>
+              <li><strong>Outra frase</strong> — sorteia outra do pool</li>
+              <li><strong>Ctrl+N</strong> nova · <strong>Ctrl+F</strong> busca · <strong>Ctrl+Shift+C</strong> copiar</li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Importar lote</button>
+          <div class="help-topic-content">
+            <p>Uma frase por linha. Formato opcional: <code>Texto da frase — Nome do autor</code></p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Backup JSON</button>
+          <div class="help-topic-content">
+            <p>Exporte e importe com mesclagem: mesma id atualiza; texto idêntico é ignorado.</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Privacidade</button>
+          <div class="help-topic-content">
+            <p>Tudo fica no <strong>localStorage</strong>. Nada é enviado à rede.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+      function migrateStorageKey(newKey, oldKeys) {
+        if (localStorage.getItem(newKey) != null) return;
+        for (var i = 0; i < oldKeys.length; i++) {
+          var legacy = localStorage.getItem(oldKeys[i]);
+          if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+        }
+      }
+(function () {
+      'use strict';
+
+      var STORAGE_DATA = 'maletadigital-frases-data';
+      migrateStorageKey('maletadigital-frases-data', ['kitlocal-frases-kit-local-data']);
+      var STORAGE_PREFS = 'maletadigital-frases-prefs';
+      migrateStorageKey('maletadigital-frases-prefs', ['kitlocal-frases-kit-local-prefs']);
+      var CATEGORIAS_PADRAO = ['Geral', 'Trabalho', 'Fé', 'Vendas', 'Motivação', 'Humor'];
+      var MAX_TEXTO = 2000;
+      var MAX_AUTOR = 200;
+
+      var frases = [];
+      var categoriasCustom = [];
+      var prefs = {
+        formatoCopia: 'citacao',
+        fraseDoDiaSoFavoritos: false,
+        ordemLista: 'recentes',
+        seedExtra: ''
+      };
+
+      var filtroBusca = '';
+      var filtroCategoria = 'Todas';
+      var filtroFavoritos = false;
+      var focadoId = null;
+      var heroFraseId = null;
+      var heroModoAleatorio = false;
+      var toastTimer = null;
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+
+      function gerarId() {
+        if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
+        return 'fr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function agoraIso() { return new Date().toISOString(); }
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+
+      function hojeStr() {
+        var d = new Date();
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+
+      function hashStr(s) {
+        var h = 0;
+        for (var i = 0; i < s.length; i++) {
+          h = ((h << 5) - h) + s.charCodeAt(i);
+          h |= 0;
+        }
+        return Math.abs(h);
+      }
+
+      function todasCategorias() {
+        var set = {};
+        CATEGORIAS_PADRAO.forEach(function (c) { set[c] = true; });
+        categoriasCustom.forEach(function (c) { if (c) set[c] = true; });
+        frases.forEach(function (f) { if (f.categoria) set[f.categoria] = true; });
+        return Object.keys(set).sort(function (a, b) {
+          return a.localeCompare(b, 'pt-BR');
+        });
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_DATA, JSON.stringify({
+            frases: frases,
+            categoriasCustom: categoriasCustom,
+            versao: 1
+          }));
+        } catch (e) { /* quota */ }
+      }
+
+      function loadData() {
+        try {
+          var raw = localStorage.getItem(STORAGE_DATA);
+          if (!raw) return;
+          var data = JSON.parse(raw);
+          if (data && Array.isArray(data.frases)) frases = data.frases;
+          if (data && Array.isArray(data.categoriasCustom)) categoriasCustom = data.categoriasCustom;
+        } catch (e) {
+          frases = [];
+          categoriasCustom = [];
+        }
+      }
+
+      function savePrefs() {
+        try { localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs)); } catch (e) {}
+      }
+
+      function loadPrefs() {
+        try {
+          var p = JSON.parse(localStorage.getItem(STORAGE_PREFS) || '{}');
+          if (p.formatoCopia) prefs.formatoCopia = p.formatoCopia;
+          if (typeof p.fraseDoDiaSoFavoritos === 'boolean') prefs.fraseDoDiaSoFavoritos = p.fraseDoDiaSoFavoritos;
+          if (p.ordemLista) prefs.ordemLista = p.ordemLista;
+          if (typeof p.seedExtra === 'string') prefs.seedExtra = p.seedExtra;
+        } catch (e) {}
+        document.getElementById('pref-formato-copia').value = prefs.formatoCopia;
+        document.getElementById('pref-frase-dia-fav').checked = prefs.fraseDoDiaSoFavoritos;
+        document.getElementById('pref-ordem').value = prefs.ordemLista;
+        document.getElementById('pref-seed').value = prefs.seedExtra;
+        document.getElementById('ordem-lista').value = prefs.ordemLista;
+      }
+
+      function toast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000);
+      }
+
+      function porId(id) {
+        return frases.find(function (f) { return f.id === id; });
+      }
+
+      function poolFraseDoDia() {
+        var pool = prefs.fraseDoDiaSoFavoritos
+          ? frases.filter(function (f) { return f.favorito; })
+          : frases.slice();
+        return pool;
+      }
+
+      function fraseDoDiaDeterministica() {
+        var pool = poolFraseDoDia();
+        if (!pool.length) return null;
+        var seed = hashStr(hojeStr() + (prefs.seedExtra || ''));
+        return pool[seed % pool.length];
+      }
+
+      function outraFraseAleatoria(excluirId) {
+        var pool = poolFraseDoDia();
+        if (!pool.length) return null;
+        if (pool.length === 1) return pool[0];
+        var candidatos = pool.filter(function (f) { return f.id !== excluirId; });
+        if (!candidatos.length) candidatos = pool;
+        return candidatos[Math.floor(Math.random() * candidatos.length)];
+      }
+
+      function formatarParaCopiar(frase, modo) {
+        modo = modo || prefs.formatoCopia;
+        var t = frase.texto.trim();
+        var a = (frase.autor || '').trim();
+        if (modo === 'texto') return t;
+        if (modo === 'whatsapp') {
+          return a ? '*' + t + '*\n_' + a + '_' : '*' + t + '*';
+        }
+        return a ? '\u00AB' + t + '\u00BB \u2014 ' + a : '\u00AB' + t + '\u00BB';
+      }
+
+      function copiarTexto(texto) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(texto).then(function () {
+            toast('Frase copiada!');
+          }).catch(fallbackCopiar);
+        }
+        return fallbackCopiar(texto);
+      }
+
+      function fallbackCopiar(texto) {
+        var ta = document.createElement('textarea');
+        ta.value = texto;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          toast('Frase copiada!');
+        } catch (e) {
+          toast('Não foi possível copiar.');
+        }
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      }
+
+      function filtrarFrases(lista) {
+        return lista.filter(function (f) {
+          if (filtroFavoritos && !f.favorito) return false;
+          if (filtroCategoria !== 'Todas' && f.categoria !== filtroCategoria) return false;
+          if (filtroBusca) {
+            var q = filtroBusca.toLowerCase();
+            var noTexto = f.texto.toLowerCase().indexOf(q) >= 0;
+            var noAutor = (f.autor || '').toLowerCase().indexOf(q) >= 0;
+            if (!noTexto && !noAutor) return false;
+          }
+          return true;
+        });
+      }
+
+      function ordenarLista(lista) {
+        var ordem = document.getElementById('ordem-lista').value || prefs.ordemLista;
+        var copia = lista.slice();
+        if (ordem === 'recentes') {
+          copia.sort(function (a, b) { return b.atualizadoEm.localeCompare(a.atualizadoEm); });
+        } else if (ordem === 'antigas') {
+          copia.sort(function (a, b) { return a.criadoEm.localeCompare(b.criadoEm); });
+        } else if (ordem === 'az') {
+          copia.sort(function (a, b) { return a.texto.localeCompare(b.texto, 'pt-BR'); });
+        } else if (ordem === 'za') {
+          copia.sort(function (a, b) { return b.texto.localeCompare(a.texto, 'pt-BR'); });
+        }
+        return copia;
+      }
+
+      function adicionarFrase(dados) {
+        var f = {
+          id: gerarId(),
+          texto: dados.texto.trim().slice(0, MAX_TEXTO),
+          autor: dados.autor ? dados.autor.trim().slice(0, MAX_AUTOR) : null,
+          categoria: dados.categoria || 'Geral',
+          favorito: false,
+          criadoEm: agoraIso(),
+          atualizadoEm: agoraIso()
+        };
+        frases.unshift(f);
+        saveData();
+        return f;
+      }
+
+      function editarFrase(id, dados) {
+        var f = porId(id);
+        if (!f) return;
+        f.texto = dados.texto.trim().slice(0, MAX_TEXTO);
+        f.autor = dados.autor ? dados.autor.trim().slice(0, MAX_AUTOR) : null;
+        f.categoria = dados.categoria || 'Geral';
+        f.atualizadoEm = agoraIso();
+        saveData();
+      }
+
+      function excluirFrase(id) {
+        if (!confirm('Excluir esta frase permanentemente?')) return;
+        frases = frases.filter(function (f) { return f.id !== id; });
+        if (focadoId === id) focadoId = null;
+        if (heroFraseId === id) { heroFraseId = null; heroModoAleatorio = false; }
+        saveData();
+        render();
+        toast('Frase excluída');
+      }
+
+      function toggleFavorito(id) {
+        var f = porId(id);
+        if (!f) return;
+        f.favorito = !f.favorito;
+        f.atualizadoEm = agoraIso();
+        saveData();
+        render();
+      }
+
+      function parseLinhaLote(linha) {
+        var m = linha.match(/^(.+?)\s+[—\-]\s+(.+)$/);
+        if (m) return { texto: m[1].trim(), autor: m[2].trim() };
+        return { texto: linha.trim(), autor: null };
+      }
+
+      function importarLote(texto, categoriaDefault) {
+        var linhas = texto.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        var count = 0;
+        linhas.forEach(function (linha) {
+          var p = parseLinhaLote(linha);
+          if (!p.texto) return;
+          adicionarFrase({
+            texto: p.texto,
+            autor: p.autor,
+            categoria: categoriaDefault || 'Geral'
+          });
+          count++;
+        });
+        if (count) {
+          render();
+          toast(count + ' frase' + (count !== 1 ? 's' : '') + ' importada' + (count !== 1 ? 's' : ''));
+        }
+        return count;
+      }
+
+      function exportarJson() {
+        var blob = new Blob([JSON.stringify({
+          frases: frases,
+          categoriasCustom: categoriasCustom,
+          versao: 1,
+          exportadoEm: agoraIso()
+        }, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'frases_maleta_digital_backup.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        toast('Backup exportado');
+      }
+
+      function importarJson(file) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(reader.result);
+            var lista = Array.isArray(data) ? data : (data.frases || []);
+            if (!Array.isArray(lista)) throw new Error('formato');
+            var novas = 0;
+            var atualizadas = 0;
+            var ignoradas = 0;
+            if (data.categoriasCustom) {
+              data.categoriasCustom.forEach(function (c) {
+                if (c && categoriasCustom.indexOf(c) < 0) categoriasCustom.push(c);
+              });
+            }
+            lista.forEach(function (item) {
+              var texto = String(item.texto || '').trim().slice(0, MAX_TEXTO);
+              if (!texto) return;
+              var existenteId = item.id && porId(item.id);
+              var duplicataTexto = frases.some(function (f) {
+                return f.texto.trim() === texto && (!existenteId || f.id !== item.id);
+              });
+              if (duplicataTexto && !existenteId) { ignoradas++; return; }
+              if (existenteId) {
+                existenteId.texto = texto;
+                existenteId.autor = item.autor ? String(item.autor).slice(0, MAX_AUTOR) : null;
+                existenteId.categoria = item.categoria || existenteId.categoria;
+                existenteId.favorito = !!item.favorito;
+                existenteId.atualizadoEm = agoraIso();
+                atualizadas++;
+              } else {
+                frases.push({
+                  id: item.id || gerarId(),
+                  texto: texto,
+                  autor: item.autor ? String(item.autor).slice(0, MAX_AUTOR) : null,
+                  categoria: item.categoria || 'Geral',
+                  favorito: !!item.favorito,
+                  criadoEm: item.criadoEm || agoraIso(),
+                  atualizadoEm: item.atualizadoEm || agoraIso()
+                });
+                novas++;
+              }
+            });
+            saveData();
+            render();
+            toast('Importado: ' + novas + ' nova(s), ' + atualizadas + ' atualizada(s), ' + ignoradas + ' ignorada(s)');
+          } catch (err) {
+            alert('Arquivo JSON inválido.');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function preencherSelectCategorias(selectEl, valor) {
+        var cats = todasCategorias();
+        selectEl.innerHTML = cats.map(function (c) {
+          return '<option value="' + escapeHtml(c) + '"' + (c === valor ? ' selected' : '') + '>' + escapeHtml(c) + '</option>';
+        }).join('');
+      }
+
+      function renderChips() {
+        var cats = ['Todas'].concat(todasCategorias());
+        var html = cats.map(function (c) {
+          return '<button type="button" class="chip-cat" role="tab" data-cat="' + escapeHtml(c) + '" ' +
+            'aria-selected="' + (filtroCategoria === c ? 'true' : 'false') + '">' + escapeHtml(c) + '</button>';
+        }).join('');
+        document.getElementById('chips-categorias').innerHTML = html;
+        document.querySelectorAll('.chip-cat').forEach(function (chip) {
+          chip.onclick = function () {
+            filtroCategoria = chip.dataset.cat;
+            render();
+          };
+        });
+      }
+
+      function renderHero() {
+        var hero = document.getElementById('hero-frase-do-dia');
+        var conteudo = document.getElementById('hero-conteudo');
+        var pool = poolFraseDoDia();
+
+        if (!pool.length) {
+          hero.classList.remove('oculto');
+          conteudo.innerHTML = '<p class="hero-empty">Cadastre frases para ver a Frase do dia.</p>';
+          heroFraseId = null;
+          return;
+        }
+
+        var frase;
+        if (heroModoAleatorio && heroFraseId) {
+          frase = porId(heroFraseId);
+        } else {
+          frase = fraseDoDiaDeterministica();
+          heroModoAleatorio = false;
+          heroFraseId = frase ? frase.id : null;
+        }
+
+        if (!frase) {
+          hero.classList.add('oculto');
+          return;
+        }
+
+        hero.classList.remove('oculto');
+        var autorHtml = frase.autor
+          ? '<p class="hero-autor">\u2014 ' + escapeHtml(frase.autor) + '</p>'
+          : '';
+        conteudo.innerHTML =
+          '<blockquote class="hero-texto">' + escapeHtml(frase.texto) + '</blockquote>' +
+          autorHtml +
+          '<div class="hero-acoes">' +
+            '<button type="button" class="btn btn-accent" data-hero="copiar" data-id="' + escapeHtml(frase.id) + '">Copiar frase</button>' +
+            '<button type="button" class="btn" data-hero="outra">Outra frase</button>' +
+            '<button type="button" class="btn btn-ghost btn-fav' + (frase.favorito ? ' ativo' : '') + '" data-hero="fav" data-id="' + escapeHtml(frase.id) + '" aria-pressed="' + frase.favorito + '">★ Favoritar</button>' +
+          '</div>';
+
+        conteudo.querySelector('[data-hero="copiar"]').onclick = function () {
+          copiarTexto(formatarParaCopiar(frase));
+        };
+        conteudo.querySelector('[data-hero="outra"]').onclick = function () {
+          var outra = outraFraseAleatoria(heroFraseId);
+          if (outra) {
+            heroModoAleatorio = true;
+            heroFraseId = outra.id;
+            renderHero();
+          }
+        };
+        conteudo.querySelector('[data-hero="fav"]').onclick = function () {
+          toggleFavorito(frase.id);
+        };
+      }
+
+      function renderLista() {
+        var visiveis = ordenarLista(filtrarFrases(frases));
+        var container = document.getElementById('lista-frases');
+        var total = frases.length;
+        var favs = frases.filter(function (f) { return f.favorito; }).length;
+
+        document.getElementById('contagem').innerHTML =
+          '<strong>' + total + '</strong> frase' + (total !== 1 ? 's' : '') +
+          (favs ? ' · <strong>' + favs + '</strong> favorita' + (favs !== 1 ? 's' : '') : '') +
+          (visiveis.length !== total ? ' · <strong>' + visiveis.length + '</strong> exibida' + (visiveis.length !== 1 ? 's' : '') : '');
+
+        if (!total) {
+          container.innerHTML =
+            '<div class="empty-state" role="listitem">' +
+              '<div class="icon" aria-hidden="true">💬</div>' +
+              '<p>Adicione sua primeira frase ou <strong>importe um lote</strong>.</p>' +
+              '<button type="button" class="btn btn-primary" style="margin-top:12px" id="btn-empty-nova">+ Nova frase</button>' +
+            '</div>';
+          var btn = document.getElementById('btn-empty-nova');
+          if (btn) btn.onclick = abrirModalNova;
+          return;
+        }
+
+        if (!visiveis.length) {
+          container.innerHTML =
+            '<div class="empty-state" role="listitem">' +
+              '<p>Nenhuma frase encontrada.</p>' +
+            '</div>';
+          return;
+        }
+
+        container.innerHTML = visiveis.map(function (f) {
+          var trecho = f.texto.length > 60 ? f.texto.slice(0, 60) + '…' : f.texto;
+          return '<article class="frase-card' + (f.favorito ? ' favorito' : '') + (focadoId === f.id ? ' focado' : '') + '" ' +
+            'role="listitem" data-id="' + escapeHtml(f.id) + '" aria-label="Frase: ' + escapeHtml(trecho) + '" tabindex="0">' +
+            '<span class="badge-cat">' + escapeHtml(f.categoria) + '</span>' +
+            '<p class="frase-card-texto">' + escapeHtml(f.texto) + '</p>' +
+            (f.autor ? '<p class="frase-card-autor">\u2014 ' + escapeHtml(f.autor) + '</p>' : '') +
+            '<div class="frase-card-acoes">' +
+              '<button type="button" class="btn btn-sm btn-accent" data-action="copiar" data-id="' + escapeHtml(f.id) + '">Copiar frase</button>' +
+              '<button type="button" class="btn btn-sm btn-ghost btn-fav' + (f.favorito ? ' ativo' : '') + '" data-action="fav" data-id="' + escapeHtml(f.id) + '" aria-pressed="' + f.favorito + '" aria-label="Favoritar">★</button>' +
+              '<button type="button" class="btn btn-sm btn-ghost" data-action="editar" data-id="' + escapeHtml(f.id) + '">Editar</button>' +
+              '<button type="button" class="btn btn-sm btn-ghost" data-action="excluir" data-id="' + escapeHtml(f.id) + '">Excluir</button>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        container.querySelectorAll('.frase-card').forEach(function (card) {
+          card.addEventListener('click', function (e) {
+            if (e.target.closest('button')) return;
+            focadoId = card.dataset.id;
+            renderLista();
+          });
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              if (e.target.closest('button')) return;
+              focadoId = card.dataset.id;
+              renderLista();
+            }
+          });
+        });
+
+        container.querySelectorAll('[data-action]').forEach(function (btn) {
+          btn.onclick = function (e) {
+            e.stopPropagation();
+            var id = btn.dataset.id;
+            var action = btn.dataset.action;
+            if (action === 'copiar') copiarTexto(formatarParaCopiar(porId(id)));
+            else if (action === 'fav') toggleFavorito(id);
+            else if (action === 'editar') abrirModalEditar(id);
+            else if (action === 'excluir') excluirFrase(id);
+          };
+        });
+      }
+
+      function render() {
+        renderChips();
+        renderHero();
+        renderLista();
+      }
+
+      function abrirModal(id) {
+        var overlay = document.getElementById('modal-frase');
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.getElementById('frase-texto').focus();
+      }
+
+      function fecharModalFrase() {
+        var overlay = document.getElementById('modal-frase');
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+
+      function abrirModalNova() {
+        document.getElementById('modal-frase-title').textContent = 'Nova frase';
+        document.getElementById('edit-frase-id').value = '';
+        document.getElementById('frase-texto').value = '';
+        document.getElementById('frase-autor').value = '';
+        preencherSelectCategorias(document.getElementById('frase-categoria'), 'Geral');
+        abrirModal();
+      }
+
+      function abrirModalEditar(id) {
+        var f = porId(id);
+        if (!f) return;
+        document.getElementById('modal-frase-title').textContent = 'Editar frase';
+        document.getElementById('edit-frase-id').value = id;
+        document.getElementById('frase-texto').value = f.texto;
+        document.getElementById('frase-autor').value = f.autor || '';
+        preencherSelectCategorias(document.getElementById('frase-categoria'), f.categoria);
+        abrirModal();
+      }
+
+      function salvarFraseModal() {
+        var texto = document.getElementById('frase-texto').value.trim();
+        if (!texto) { alert('Digite o texto da frase.'); return; }
+        var payload = {
+          texto: texto,
+          autor: document.getElementById('frase-autor').value,
+          categoria: document.getElementById('frase-categoria').value
+        };
+        var id = document.getElementById('edit-frase-id').value;
+        if (id) editarFrase(id, payload);
+        else adicionarFrase(payload);
+        fecharModalFrase();
+        render();
+      }
+
+      function abrirModalLote() {
+        document.getElementById('lote-texto').value = '';
+        preencherSelectCategorias(document.getElementById('lote-categoria'), 'Geral');
+        var overlay = document.getElementById('modal-lote');
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.getElementById('lote-texto').focus();
+      }
+
+      function fecharModalLote() {
+        var overlay = document.getElementById('modal-lote');
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+
+      function copiarFocadoOuHero() {
+        if (focadoId) {
+          var f = porId(focadoId);
+          if (f) return copiarTexto(formatarParaCopiar(f));
+        }
+        var hero = heroFraseId ? porId(heroFraseId) : fraseDoDiaDeterministica();
+        if (hero) return copiarTexto(formatarParaCopiar(hero));
+        toast('Nenhuma frase para copiar.');
+        return Promise.resolve();
+      }
+
+      /* Eventos */
+      document.getElementById('btn-nova-header').onclick = function () { abrirModalNova(); closeMenu(); };
+      document.getElementById('btn-salvar-frase').onclick = salvarFraseModal;
+      document.getElementById('btn-cancelar-frase').onclick = fecharModalFrase;
+      document.getElementById('btn-fechar-frase').onclick = fecharModalFrase;
+      document.getElementById('modal-frase').onclick = function (e) {
+        if (e.target.id === 'modal-frase') fecharModalFrase();
+      };
+
+      document.getElementById('btn-importar-lote').onclick = function () { abrirModalLote(); closeMenu(); };
+      document.getElementById('btn-importar-lote-ok').onclick = function () {
+        var n = importarLote(document.getElementById('lote-texto').value, document.getElementById('lote-categoria').value);
+        if (n) fecharModalLote();
+      };
+      document.getElementById('btn-cancelar-lote').onclick = fecharModalLote;
+      document.getElementById('btn-fechar-lote').onclick = fecharModalLote;
+      document.getElementById('modal-lote').onclick = function (e) {
+        if (e.target.id === 'modal-lote') fecharModalLote();
+      };
+
+      document.getElementById('btn-nova-categoria').onclick = function () {
+        var nome = prompt('Nome da nova categoria:');
+        if (!nome) return;
+        nome = nome.trim();
+        if (!nome) return;
+        if (todasCategorias().indexOf(nome) >= 0) {
+          document.getElementById('frase-categoria').value = nome;
+          return;
+        }
+        categoriasCustom.push(nome);
+        saveData();
+        preencherSelectCategorias(document.getElementById('frase-categoria'), nome);
+      };
+
+      document.getElementById('busca-frases').addEventListener('input', function () {
+        filtroBusca = this.value.trim();
+        renderLista();
+      });
+
+      document.getElementById('filtro-favoritos').addEventListener('change', function () {
+        filtroFavoritos = this.checked;
+        renderLista();
+      });
+
+      document.getElementById('ordem-lista').addEventListener('change', function () {
+        prefs.ordemLista = this.value;
+        savePrefs();
+        renderLista();
+      });
+
+      document.getElementById('btn-exportar').onclick = function () { exportarJson(); closeMenu(); };
+      document.getElementById('btn-importar-json').onclick = function () {
+        document.getElementById('input-import-json').click();
+        closeMenu();
+      };
+      document.getElementById('input-import-json').onchange = function () {
+        if (this.files && this.files[0]) importarJson(this.files[0]);
+        this.value = '';
+      };
+
+      function openPrefs() {
+        document.getElementById('prefs-overlay').classList.add('open');
+        document.getElementById('prefs-overlay').setAttribute('aria-hidden', 'false');
+      }
+      function closePrefs() {
+        document.getElementById('prefs-overlay').classList.remove('open');
+        document.getElementById('prefs-overlay').setAttribute('aria-hidden', 'true');
+      }
+
+      document.getElementById('btn-prefs').onclick = function () { openPrefs(); closeMenu(); };
+      document.getElementById('btn-fechar-prefs').onclick = closePrefs;
+      document.getElementById('btn-salvar-prefs').onclick = function () {
+        prefs.formatoCopia = document.getElementById('pref-formato-copia').value;
+        prefs.fraseDoDiaSoFavoritos = document.getElementById('pref-frase-dia-fav').checked;
+        prefs.ordemLista = document.getElementById('pref-ordem').value;
+        prefs.seedExtra = document.getElementById('pref-seed').value.trim();
+        document.getElementById('ordem-lista').value = prefs.ordemLista;
+        savePrefs();
+        heroModoAleatorio = false;
+        closePrefs();
+        render();
+      };
+      document.getElementById('prefs-overlay').onclick = function (e) {
+        if (e.target.id === 'prefs-overlay') closePrefs();
+      };
+
+      function openHelp() {
+        document.getElementById('help-overlay').classList.add('open');
+        document.getElementById('help-overlay').setAttribute('aria-hidden', 'false');
+      }
+      function closeHelp() {
+        document.getElementById('help-overlay').classList.remove('open');
+        document.getElementById('help-overlay').setAttribute('aria-hidden', 'true');
+      }
+      document.getElementById('btn-ajuda').onclick = function () { openHelp(); closeMenu(); };
+      document.getElementById('btn-fechar-ajuda').onclick = closeHelp;
+      document.getElementById('help-overlay').onclick = function (e) {
+        if (e.target.id === 'help-overlay') closeHelp();
+      };
+      document.querySelectorAll('.help-topic-toggle').forEach(function (btn) {
+        btn.onclick = function () { btn.closest('.help-topic').classList.toggle('open'); };
+      });
+
+      function closeMenu() {
+        document.getElementById('header-actions').classList.remove('is-open');
+        document.getElementById('btn-header-menu').setAttribute('aria-expanded', 'false');
+      }
+      document.getElementById('btn-header-menu').onclick = function (e) {
+        e.stopPropagation();
+        var p = document.getElementById('header-actions');
+        var o = !p.classList.contains('is-open');
+        p.classList.toggle('is-open', o);
+        this.setAttribute('aria-expanded', o);
+      };
+      document.addEventListener('click', function () { closeMenu(); });
+      document.getElementById('header-actions').addEventListener('click', function (e) { e.stopPropagation(); });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeMenu();
+          fecharModalFrase();
+          fecharModalLote();
+          closePrefs();
+          closeHelp();
+          return;
+        }
+        if (e.ctrlKey && (e.key === 'n' || e.key === 'N')) {
+          e.preventDefault();
+          abrirModalNova();
+          return;
+        }
+        if (e.ctrlKey && (e.key === 'f' || e.key === 'F')) {
+          e.preventDefault();
+          document.getElementById('busca-frases').focus();
+          return;
+        }
+        if (e.ctrlKey && e.shiftKey && (e.key === 'c' || e.key === 'C')) {
+          e.preventDefault();
+          copiarFocadoOuHero();
+        }
+      });
+
+      loadPrefs();
+      loadData();
+      render();
+    })();
+  </script>
+
+<script>
+(function () {
+  var btn = document.getElementById('btn-voltar');
+  if (!btn) return;
+  if (window.history.length <= 1) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    history.back();
+  });
+})();
+</script>
+</body>
+</html>

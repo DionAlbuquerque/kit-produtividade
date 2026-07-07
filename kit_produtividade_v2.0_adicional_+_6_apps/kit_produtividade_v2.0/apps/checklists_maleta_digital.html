@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%3Crect%20x%3D%2218%22%20y%3D%2214%22%20width%3D%2228%22%20height%3D%2240%22%20rx%3D%223%22%20fill%3D%22%23fff%22%20stroke%3D%22%230d9488%22%20stroke-width%3D%222.5%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2210%22%20width%3D%2216%22%20height%3D%228%22%20rx%3D%222%22%20fill%3D%22%230d9488%22%20opacity%3D%220.3%22%2F%3E%3Cpath%20d%3D%22M26%2030l4%204%208-8M26%2042l4%204%208-8%22%20stroke%3D%22%230d9488%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Checklists — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488;
+      --cor-primaria-escura: #0f766e;
+      --cor-accent: #d97706;
+      --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff;
+      --cor-texto: #1c1917;
+      --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4;
+      --cor-primaria-suave: rgba(13, 148, 136, 0.14);
+      --cor-accent-suave: rgba(217, 119, 6, 0.14);
+      --cor-erro: #dc2626;
+      --cor-erro-suave: #fef2f2;
+      --sombra-card: 0 1px 3px rgba(28, 25, 23, 0.06);
+      --sombra-elevada: 0 12px 40px rgba(28, 25, 23, 0.12);
+      --raio: 12px;
+      --raio-sm: 8px;
+      --raio-lg: 16px;
+      --transicao: 150ms ease;
+    }
+
+    html { font-size: 100%; }
+    html.fonte-grande { font-size: 112.5%; }
+    html.fonte-muito-grande { font-size: 125%; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.55;
+      min-height: 100vh;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    /* ===== Header ===== */
+    .header {
+      position: sticky; top: 0; z-index: 500;
+      background: var(--cor-superficie);
+      border-bottom: 1px solid var(--cor-borda);
+      padding: 6px max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
+    }
+    .header::before {
+      content: ''; display: block; height: 3px;
+      margin: -6px -12px 6px;
+      background: linear-gradient(90deg, var(--cor-primaria), #14b8a6);
+    }
+    .header-bar { display: flex; flex-direction: column; gap: 0; position: relative; }
+    .header-row { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+    .header-row--top { padding-bottom: 4px; }
+    .header-row--tools { gap: 6px; padding-top: 2px; }
+
+    .header-brand { display: flex; align-items: center; gap: 10px; margin: 0; min-width: 0; flex: 1; }
+    .brand-logo { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; line-height: 1; }
+    .brand-logo svg { width: 1.75rem; height: 1.75rem; display: block; }
+    .brand-inline { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+    .brand-nome { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1; text-decoration: none; color: inherit;
+    }
+    .brand-maleta-digital:hover { background: rgba(13, 148, 136, 0.2); }
+    .brand-maleta-digital:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .brand-maleta-digital .brand-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 1em; height: 1em; font-size: 0.6875rem; line-height: 1; }
+    .brand-maleta-digital .brand-label { display: inline-flex; align-items: center; gap: 0.15em; line-height: 1; transform: translateY(1px); }
+    .brand-word { line-height: 1; display: inline-block; }
+    .brand-word.brand-maleta { color: var(--cor-accent); font-weight: 700; }
+    .brand-word.brand-digital { color: var(--cor-primaria); font-weight: 800; }
+
+    .header-actions-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: auto; }
+
+    .btn-voltar {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; height: 28px; padding: 0 10px;
+      border: 1px solid var(--cor-borda); border-radius: var(--raio-sm);
+      background: var(--cor-superficie); color: var(--cor-texto);
+      font-size: 0.75rem; font-weight: 500; font-family: inherit;
+      cursor: pointer; line-height: 1; white-space: nowrap; text-decoration: none;
+    }
+    .btn-voltar[hidden] { display: none !important; }
+    .btn-voltar:hover { background: var(--cor-fundo); }
+    .btn-voltar:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+
+    .header-tools { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; width: 100%; }
+    .busca-wrap { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
+    .busca-wrap::before {
+      content: '⌕'; position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+      font-size: 0.875rem; color: var(--cor-texto-suave); pointer-events: none; opacity: 0.7;
+    }
+    .busca-input {
+      height: 28px; padding: 0 30px; width: 100%;
+      border: 1px solid var(--cor-borda); border-radius: var(--raio-sm);
+      font-size: 0.875rem; font-family: inherit; background: var(--cor-fundo);
+      transition: border-color var(--transicao), box-shadow var(--transicao);
+    }
+    .busca-input:focus { outline: none; border-color: var(--cor-primaria); box-shadow: 0 0 0 3px var(--cor-primaria-suave); background: var(--cor-superficie); }
+    .busca-limpar {
+      position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+      width: 24px; height: 24px; padding: 0; border: none; border-radius: 6px;
+      background: transparent; color: var(--cor-texto-suave); font-size: 1.125rem; line-height: 1; cursor: pointer;
+    }
+    .busca-limpar:hover { background: var(--cor-borda); color: var(--cor-texto); }
+    .busca-limpar[hidden] { display: none !important; }
+
+    .filtro-status { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; overflow-x: auto; scrollbar-width: none; }
+    .filtro-status::-webkit-scrollbar { display: none; }
+    .chip-filtro {
+      height: 26px; padding: 0 10px; border-radius: 999px;
+      border: 1px solid var(--cor-borda); background: var(--cor-superficie);
+      font-size: 0.75rem; font-weight: 600; font-family: inherit; cursor: pointer;
+      white-space: nowrap; flex-shrink: 0; transition: all var(--transicao);
+    }
+    .chip-filtro:hover { border-color: var(--cor-primaria); color: var(--cor-primaria-escura); }
+    .chip-filtro:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .chip-filtro.ativo {
+      background: linear-gradient(135deg, var(--cor-primaria), #14b8a6);
+      color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+    }
+
+    .btn-header-novo { height: 28px; padding: 0 12px; font-size: 0.8125rem; flex-shrink: 0; line-height: 1; }
+    .btn-header-novo .btn-label { white-space: nowrap; }
+
+    .header-menu-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; padding: 0;
+      border: 1px solid var(--cor-borda); border-radius: var(--raio-sm);
+      background: var(--cor-superficie); cursor: pointer; font-family: inherit; font-size: 1rem; flex-shrink: 0;
+      transition: all var(--transicao);
+    }
+    .header-menu-btn:hover { background: var(--cor-fundo); border-color: var(--cor-primaria); }
+    .header-menu-btn:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .header-menu-btn[aria-expanded="true"] { background: var(--cor-primaria-suave); border-color: var(--cor-primaria); color: var(--cor-primaria-escura); }
+
+    .header-actions {
+      display: none; position: absolute; top: calc(100% + 4px); right: 0;
+      flex-direction: column; gap: 4px;
+      min-width: min(240px, calc(100vw - 20px)); max-width: calc(100vw - 20px);
+      max-height: min(70vh, calc(100dvh - 80px)); overflow-y: auto;
+      padding: 6px; background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda); border-radius: var(--raio);
+      box-shadow: var(--sombra-elevada); z-index: 600;
+    }
+    .header-actions.is-open { display: flex; }
+    .header-actions .btn { width: 100%; justify-content: flex-start; font-size: 0.8125rem; padding: 8px 10px; }
+    .menu-separador { height: 1px; background: var(--cor-borda); margin: 2px 0; }
+
+    /* ===== Botões ===== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border: 1px solid var(--cor-borda); border-radius: var(--raio-sm);
+      background: var(--cor-superficie); font-size: 0.875rem; font-weight: 500;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+      transition: background var(--transicao), filter var(--transicao), border-color var(--transicao);
+    }
+    .btn:hover:not(:disabled):not(.btn-primary):not(.btn-accent) { background: var(--cor-fundo); }
+    .btn:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .btn-primary { background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-accent { background: var(--cor-accent); color: #fff; border-color: var(--cor-accent); }
+    .btn-accent:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--cor-texto-suave); }
+    .btn-ghost:hover { background: rgba(0,0,0,0.05); color: var(--cor-texto); }
+    .btn-danger { color: var(--cor-erro); border-color: #fecaca; }
+    .btn-danger:hover { background: var(--cor-erro-suave); }
+    .btn-block { width: 100%; }
+
+    /* ===== Main ===== */
+    main { max-width: 1100px; margin: 0 auto; padding: 14px 16px calc(28px + env(safe-area-inset-bottom)); }
+
+    .stats-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .stat-pill {
+      flex: 1; min-width: 100px; display: flex; flex-direction: column; gap: 2px;
+      padding: 10px 14px; background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda); border-radius: var(--raio); box-shadow: var(--sombra-card);
+    }
+    .stat-pill--destaque { border-color: rgba(217,119,6,0.35); background: linear-gradient(135deg, #fff, var(--cor-accent-suave)); }
+    .stat-pill--destaque .stat-pill-valor { color: var(--cor-accent); }
+    .stat-pill-label { font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cor-texto-suave); }
+    .stat-pill-valor { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--cor-primaria-escura); }
+
+    .workspace { display: block; }
+    .lista-modelos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+
+    .modelo-card {
+      background: var(--cor-superficie); border: 1px solid var(--cor-borda);
+      border-radius: var(--raio); padding: 14px 16px; box-shadow: var(--sombra-card);
+      display: flex; flex-direction: column; gap: 10px;
+      border-left: 3px solid var(--cor-primaria);
+      position: relative; transition: border-color var(--transicao), box-shadow var(--transicao);
+    }
+    .modelo-card.arquivado { border-left-color: var(--cor-texto-suave); opacity: 0.85; }
+    .modelo-card.concluido-hoje {
+      border-left-color: var(--cor-accent);
+      background: linear-gradient(135deg, #fff 0%, rgba(255,251,235,0.6) 100%);
+    }
+    .modelo-card.favorito { border-color: rgba(217, 119, 6, 0.45); box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.15), var(--sombra-card); }
+    .modelo-card.selecionado { outline: 2px solid var(--cor-primaria); outline-offset: 2px; box-shadow: 0 0 0 4px var(--cor-primaria-suave); }
+    .modelo-card.tem-pendente { border-left-color: #6366f1; }
+    .modelo-card-corpo { cursor: pointer; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .modelo-card-corpo:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; border-radius: var(--raio-sm); }
+    .modelo-card-topo { display: flex; align-items: flex-start; gap: 8px; }
+    .btn-favorito {
+      width: 32px; height: 32px; padding: 0; flex-shrink: 0;
+      border: 1px solid var(--cor-borda); border-radius: var(--raio-sm);
+      background: var(--cor-superficie); cursor: pointer;
+      font-size: 1.125rem; line-height: 1; color: var(--cor-texto-suave);
+      font-family: inherit; transition: color var(--transicao), border-color var(--transicao), background var(--transicao);
+    }
+    .btn-favorito:hover { border-color: rgba(217, 119, 6, 0.45); color: var(--cor-accent); background: var(--cor-accent-suave); }
+    .btn-favorito.ativo { color: var(--cor-accent); border-color: rgba(217, 119, 6, 0.45); background: var(--cor-accent-suave); }
+    .btn-favorito:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .modelo-card-titulo { font-size: 1rem; font-weight: 700; line-height: 1.3; word-break: break-word; flex: 1; display: flex; align-items: flex-start; gap: 6px; }
+    .titulo-check {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.25rem; height: 1.25rem; border-radius: 999px;
+      background: var(--cor-accent-suave); color: var(--cor-accent);
+      font-size: 0.75rem; font-weight: 800; flex-shrink: 0; line-height: 1;
+    }
+    .modelo-card-desc { font-size: 0.8125rem; color: var(--cor-texto-suave); line-height: 1.45; word-break: break-word; }
+    .modelo-card-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.75rem; color: var(--cor-texto-suave); }
+    .modelo-card-meta strong { color: var(--cor-texto); font-weight: 600; }
+    .modelo-alerta {
+      font-size: 0.75rem; color: #92400e; background: #fffbeb;
+      border: 1px solid #fde68a; border-radius: var(--raio-sm); padding: 6px 10px; line-height: 1.4;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.6875rem; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      background: var(--cor-fundo); color: var(--cor-texto-suave); border: 1px solid var(--cor-borda);
+    }
+    .badge-arquivado { background: #f5f5f4; color: var(--cor-texto-suave); }
+    .badge-exec { background: var(--cor-primaria-suave); color: var(--cor-primaria-escura); border-color: rgba(13,148,136,0.25); }
+    .badge-exec-completo { background: var(--cor-accent-suave); color: #92400e; border-color: rgba(217,119,6,0.35); }
+    .badge-exec-parcial { background: #f5f5f4; color: var(--cor-texto); border-color: var(--cor-borda); }
+    .badge-streak { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    .badge-pendente { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
+    .modelo-card-acoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; align-items: center; }
+    .modelo-card-acoes .btn-executar { flex: 1; min-width: 110px; }
+    .btn-secundario-card { /* visível no desktop */ }
+    @media (max-width: 720px) {
+      .modelo-card-acoes .btn-secundario-card { display: none; }
+      .card-menu-wrap { display: block; margin-left: auto; }
+    }
+    @media (min-width: 721px) {
+      .card-menu-wrap { display: none; }
+    }
+
+    .card-menu-wrap { position: relative; flex-shrink: 0; }
+    .card-menu-btn {
+      width: 30px; height: 30px; padding: 0; border: 1px solid var(--cor-borda); border-radius: var(--raio-sm);
+      background: var(--cor-superficie); cursor: pointer; font-size: 1.125rem; line-height: 1;
+      color: var(--cor-texto-suave); font-family: inherit;
+    }
+    .card-menu-btn:hover { background: var(--cor-fundo); color: var(--cor-texto); border-color: var(--cor-primaria); }
+    .card-menu-btn:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .card-menu {
+      display: none; position: absolute; top: calc(100% + 4px); right: 0; z-index: 50;
+      min-width: 180px; padding: 4px; background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda); border-radius: var(--raio-sm); box-shadow: var(--sombra-elevada);
+      flex-direction: column; gap: 2px;
+    }
+    .card-menu.is-open { display: flex; }
+    .card-menu .btn { width: 100%; justify-content: flex-start; font-size: 0.8125rem; padding: 7px 10px; }
+
+    /* ===== Painel detalhe (desktop split) ===== */
+    .painel-detalhe {
+      display: none; background: var(--cor-superficie); border: 1px solid var(--cor-borda);
+      border-radius: var(--raio); padding: 18px 20px; box-shadow: var(--sombra-card);
+      flex-direction: column; gap: 14px; min-height: 280px;
+    }
+    .painel-detalhe-vazio { color: var(--cor-texto-suave); font-size: 0.9rem; text-align: center; padding: 40px 16px; }
+    .painel-detalhe h2 { font-size: 1.125rem; line-height: 1.3; }
+    .painel-detalhe-desc { font-size: 0.875rem; color: var(--cor-texto-suave); line-height: 1.5; }
+    .painel-preview-itens { list-style: none; display: flex; flex-direction: column; gap: 4px; max-height: 220px; overflow-y: auto; }
+    .painel-preview-itens li { font-size: 0.875rem; padding: 6px 10px; background: var(--cor-fundo); border-radius: var(--raio-sm); }
+    .painel-detalhe-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+
+    .empty-state {
+      grid-column: 1 / -1; text-align: center; padding: 44px 20px;
+      background: var(--cor-superficie); border: 1px dashed var(--cor-borda);
+      border-radius: var(--raio); color: var(--cor-texto-suave);
+    }
+    .empty-state .icon { width: 56px; height: 56px; margin: 0 auto 12px; opacity: 0.85; }
+    .empty-state .icon svg { width: 100%; height: 100%; }
+    .empty-state h2 { font-size: 1.0625rem; color: var(--cor-texto); margin-bottom: 6px; }
+    .empty-state p { font-size: 0.9rem; margin-bottom: 16px; }
+    .empty-state-acoes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+    /* ===== Modal genérico ===== */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 700; background: rgba(0,0,0,0.45);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      opacity: 0; visibility: hidden; transition: opacity var(--transicao), visibility var(--transicao);
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+    .modal {
+      background: var(--cor-superficie); border-radius: var(--raio); width: min(540px, 100%);
+      max-height: 90vh; max-height: 90dvh; overflow-y: auto; box-shadow: var(--sombra-elevada);
+      display: flex; flex-direction: column;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 16px; border-bottom: 1px solid var(--cor-borda); position: sticky; top: 0; background: var(--cor-superficie); }
+    .modal-header h2 { font-size: 1.0625rem; }
+    .modal-fechar { width: 30px; height: 30px; border: none; background: transparent; font-size: 1.25rem; line-height: 1; cursor: pointer; border-radius: 6px; color: var(--cor-texto-suave); }
+    .modal-fechar:hover { background: var(--cor-fundo); color: var(--cor-texto); }
+    .modal-body { padding: 16px; }
+    .modal-footer { display: flex; gap: 8px; justify-content: flex-end; padding: 12px 16px 16px; flex-wrap: wrap; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px; }
+    .form-group input[type="text"], .form-group textarea, .form-group select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cor-borda); border-radius: var(--raio-sm);
+      font-size: 1rem; font-family: inherit; background: var(--cor-superficie);
+    }
+    .form-group textarea { min-height: 70px; resize: vertical; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--cor-primaria); box-shadow: 0 0 0 3px var(--cor-primaria-suave); }
+    .form-hint { font-size: 0.75rem; color: var(--cor-texto-suave); margin-top: 5px; }
+
+    /* ===== Editor de itens ===== */
+    .item-add-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .item-add-row input { flex: 1; }
+    .itens-lista { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .item-editor {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--cor-fundo); border: 1px solid var(--cor-borda); border-radius: var(--raio-sm); padding: 6px 8px;
+    }
+    .item-editor .item-handle { color: var(--cor-texto-suave); font-size: 0.875rem; flex-shrink: 0; cursor: default; user-select: none; }
+    .item-editor input.item-texto { flex: 1; border: none; background: transparent; font-size: 0.9375rem; font-family: inherit; padding: 4px 2px; min-width: 0; }
+    .item-editor input.item-texto:focus { outline: none; }
+    .item-mini {
+      width: 30px; height: 30px; padding: 0; border: 1px solid transparent; border-radius: 6px;
+      background: transparent; cursor: pointer; font-size: 0.95rem; line-height: 1; color: var(--cor-texto-suave); flex-shrink: 0;
+    }
+    .item-mini:hover:not(:disabled) { background: var(--cor-superficie); border-color: var(--cor-borda); color: var(--cor-texto); }
+    .item-mini:disabled { opacity: 0.3; cursor: not-allowed; }
+    .item-mini.excluir:hover { background: var(--cor-erro-suave); color: var(--cor-erro); border-color: #fecaca; }
+    .itens-vazio { font-size: 0.8125rem; color: var(--cor-texto-suave); text-align: center; padding: 14px; border: 1px dashed var(--cor-borda); border-radius: var(--raio-sm); }
+
+    /* ===== Drawer (preferências) ===== */
+    .drawer-overlay {
+      position: fixed; inset: 0; z-index: 720; background: rgba(0,0,0,0.4);
+      opacity: 0; visibility: hidden; transition: opacity var(--transicao), visibility var(--transicao);
+    }
+    .drawer-overlay.open { opacity: 1; visibility: visible; }
+    .drawer {
+      position: fixed; top: 0; right: 0; width: min(400px, 100vw); height: 100vh; height: 100dvh;
+      background: var(--cor-superficie); z-index: 721; transform: translateX(100%);
+      transition: transform 250ms ease; display: flex; flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .drawer-overlay.open .drawer { transform: translateX(0); }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; padding: 16px; border-bottom: 1px solid var(--cor-borda); }
+    .drawer-header h2 { font-size: 1.0625rem; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px; }
+    .drawer-footer { padding: 12px 16px; border-top: 1px solid var(--cor-borda); }
+    .pref-group { margin-bottom: 20px; }
+    .pref-group > .pref-titulo { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--cor-texto-suave); margin-bottom: 10px; }
+    .pref-linha { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .pref-linha label { font-size: 0.9rem; }
+    .pref-linha .pref-desc { font-size: 0.75rem; color: var(--cor-texto-suave); margin-top: 2px; }
+    .pref-linha input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--cor-primaria); flex-shrink: 0; }
+    .seg { display: inline-flex; border: 1px solid var(--cor-borda); border-radius: var(--raio-sm); overflow: hidden; }
+    .seg button { border: none; background: var(--cor-superficie); padding: 8px 12px; font-size: 0.8125rem; font-family: inherit; cursor: pointer; color: var(--cor-texto-suave); }
+    .seg button + button { border-left: 1px solid var(--cor-borda); }
+    .seg button.ativo { background: var(--cor-primaria); color: #fff; font-weight: 600; }
+    .pref-rodape { font-size: 0.75rem; color: var(--cor-texto-suave); text-align: center; }
+
+    /* ===== Ajuda ===== */
+    .help-topic { border-bottom: 1px solid var(--cor-borda); }
+    .help-topic-toggle { width: 100%; padding: 12px 0; border: none; background: none; font-weight: 600; text-align: left; cursor: pointer; font-family: inherit; font-size: 0.9375rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .help-topic-toggle::after { content: '+'; color: var(--cor-texto-suave); font-weight: 400; font-size: 1.1rem; }
+    .help-topic.open .help-topic-toggle::after { content: '−'; }
+    .help-topic-content { display: none; padding-bottom: 12px; font-size: 0.875rem; color: var(--cor-texto-suave); line-height: 1.6; }
+    .help-topic.open .help-topic-content { display: block; }
+    .help-topic-content ul, .help-topic-content ol { margin: 8px 0 8px 20px; }
+    .help-topic-content li { margin-bottom: 4px; }
+    kbd { background: var(--cor-fundo); border: 1px solid var(--cor-borda); border-radius: 4px; padding: 1px 5px; font-family: inherit; font-size: 0.8em; }
+
+    /* ===== Sobre ===== */
+    .sobre-logo { width: 48px; height: 48px; margin: 0 auto 10px; }
+    .sobre-logo svg { width: 100%; height: 100%; }
+    .sobre-corpo { text-align: center; }
+    .sobre-corpo h3 { font-size: 1.125rem; margin-bottom: 2px; }
+    .sobre-versao { font-size: 0.8125rem; color: var(--cor-texto-suave); margin-bottom: 12px; }
+    .sobre-corpo p { font-size: 0.875rem; color: var(--cor-texto-suave); line-height: 1.6; margin-bottom: 10px; }
+    .sobre-corpo a { color: var(--cor-primaria); font-weight: 600; }
+
+    /* ===== Confirmação ===== */
+    .confirm-modal { width: min(420px, 100%); }
+    #confirm-overlay { z-index: 850; }
+    .confirm-msg { font-size: 0.9375rem; line-height: 1.55; color: var(--cor-texto); }
+    .confirm-extra { margin-top: 14px; }
+    .confirm-extra[hidden] { display: none; }
+    .confirm-extra label { display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px; }
+    .confirm-extra input { width: 100%; padding: 9px 12px; border: 1px solid var(--cor-borda); border-radius: var(--raio-sm); font-size: 1rem; font-family: inherit; }
+    .confirm-extra input:focus { outline: none; border-color: var(--cor-erro); box-shadow: 0 0 0 3px var(--cor-erro-suave); }
+
+    /* ===== Execução (tela cheia) ===== */
+    .exec-overlay {
+      position: fixed; inset: 0; z-index: 800; background: var(--cor-fundo);
+      display: flex; flex-direction: column;
+      opacity: 0; visibility: hidden; transition: opacity var(--transicao), visibility var(--transicao);
+    }
+    .exec-overlay.open { opacity: 1; visibility: visible; }
+    .exec-header {
+      flex-shrink: 0; background: var(--cor-superficie); border-bottom: 1px solid var(--cor-borda);
+      padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+    }
+    .exec-header::before { content: ''; display: block; height: 3px; margin: -8px -12px 8px; background: linear-gradient(90deg, var(--cor-primaria), #14b8a6); }
+    .exec-header-row { display: flex; align-items: center; gap: 10px; min-height: 36px; }
+    .exec-titulo { font-size: 1.0625rem; font-weight: 700; flex: 1; min-width: 0; line-height: 1.25; word-break: break-word; }
+    .exec-progresso-num { font-size: 0.9375rem; font-weight: 800; color: var(--cor-primaria-escura); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .exec-barra { height: 6px; border-radius: 999px; background: var(--cor-borda); margin-top: 8px; overflow: hidden; }
+    .exec-barra-fill { height: 100%; background: linear-gradient(90deg, var(--cor-primaria), #14b8a6); width: 0%; transition: width 250ms ease; border-radius: 999px; }
+    .exec-barra-fill.completo { background: linear-gradient(90deg, var(--cor-accent), #ea580c); }
+
+    .exec-corpo { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .exec-corpo-inner { max-width: 760px; margin: 0 auto; padding: 14px 16px 24px; }
+    .exec-itens { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .exec-item {
+      display: flex; align-items: center; gap: 14px; width: 100%;
+      padding: 14px 16px; min-height: 56px;
+      background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio);
+      cursor: pointer; text-align: left; font-family: inherit; box-shadow: var(--sombra-card);
+      transition: background var(--transicao), border-color var(--transicao);
+    }
+    .exec-item:hover { border-color: var(--cor-primaria); }
+    .exec-item:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .exec-item-box {
+      width: 28px; height: 28px; flex-shrink: 0; border-radius: 8px;
+      border: 2px solid var(--cor-borda); background: var(--cor-superficie);
+      display: flex; align-items: center; justify-content: center; color: #fff;
+      transition: all var(--transicao);
+    }
+    .exec-item-box svg { width: 18px; height: 18px; opacity: 0; transition: opacity var(--transicao); }
+    .exec-item-texto { font-size: 1.0625rem; line-height: 1.4; word-break: break-word; flex: 1; }
+    .exec-item.marcado .exec-item-box { background: var(--cor-primaria); border-color: var(--cor-primaria); }
+    .exec-item.marcado .exec-item-box svg { opacity: 1; }
+    .exec-item.marcado .exec-item-texto { color: var(--cor-texto-suave); text-decoration: line-through; }
+
+    .exec-concluido-aviso {
+      margin-top: 16px; padding: 14px; text-align: center;
+      background: var(--cor-accent-suave); border: 1px solid rgba(217,119,6,0.3); border-radius: var(--raio);
+      font-size: 0.9375rem; font-weight: 600; color: #92400e;
+    }
+    .exec-concluido-aviso[hidden] { display: none; }
+
+    .exec-footer {
+      flex-shrink: 0; background: var(--cor-superficie); border-top: 1px solid var(--cor-borda);
+      display: flex; gap: 8px; padding: 12px max(12px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    }
+    .exec-footer .btn { flex: 1; padding: 12px; font-size: 0.9375rem; min-height: 48px; }
+
+    /* ===== Histórico ===== */
+    .hist-lista { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .hist-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--cor-fundo); border: 1px solid var(--cor-borda); border-radius: var(--raio-sm); }
+    .hist-percent { font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 48px; text-align: center; color: var(--cor-primaria-escura); }
+    .hist-percent.completo { color: var(--cor-accent); }
+    .hist-info { flex: 1; min-width: 0; }
+    .hist-data { font-size: 0.875rem; font-weight: 600; }
+    .hist-detalhe { font-size: 0.75rem; color: var(--cor-texto-suave); }
+    .hist-vazio { text-align: center; padding: 24px; color: var(--cor-texto-suave); font-size: 0.9rem; }
+
+    /* ===== Toast ===== */
+    .toast {
+      position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(120px); z-index: 900;
+      display: flex; align-items: center; gap: 14px;
+      background: var(--cor-texto); color: #fff; padding: 10px 14px 10px 18px; border-radius: 999px;
+      font-size: 0.875rem; box-shadow: var(--sombra-elevada);
+      opacity: 0; visibility: hidden; transition: all 280ms ease; max-width: calc(100vw - 32px);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
+    .toast-undo { background: transparent; border: none; color: #5eead4; font-weight: 700; font-family: inherit; font-size: 0.875rem; cursor: pointer; padding: 4px 8px; border-radius: 6px; flex-shrink: 0; }
+    .toast-undo:hover { background: rgba(255,255,255,0.12); }
+    .toast-undo[hidden] { display: none; }
+
+    /* ===== Responsivo ===== */
+    @media (min-width: 900px) {
+      .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 16px; align-items: start; }
+      .lista-modelos { grid-template-columns: 1fr; }
+      .painel-detalhe { display: flex; position: sticky; top: 72px; }
+    }
+    @media (max-width: 899px) {
+      .painel-detalhe { display: none !important; }
+    }
+    @media (max-width: 720px) {
+      .lista-modelos { grid-template-columns: 1fr; }
+      .header-row--tools { flex-wrap: nowrap; }
+    }
+    @media (max-width: 600px) {
+      .brand-maleta-digital { display: none; }
+      .btn-header-novo .btn-label { display: none; }
+      .modal-overlay { align-items: flex-end; padding: 0; }
+      .modal { width: 100%; max-height: 92vh; max-height: 92dvh; border-radius: var(--raio-lg) var(--raio-lg) 0 0; }
+      .modal.confirm-modal { width: 100%; }
+    }
+    @media (max-width: 420px) {
+      .stat-pill-valor { font-size: 1.2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-bar">
+      <div class="header-row header-row--top">
+        <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+        <h1 class="header-brand">
+          <span class="brand-logo" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="18" y="14" width="28" height="40" rx="3" fill="#fff" stroke="#0d9488" stroke-width="2.5"/><rect x="24" y="10" width="16" height="8" rx="2" fill="#0d9488" opacity="0.3"/><path d="M26 30l4 4 8-8M26 42l4 4 8-8" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-inline">
+            <span class="brand-nome">Checklists</span>
+            <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+          </span>
+        </h1>
+        <div class="header-actions-group">
+          <button type="button" class="btn btn-primary btn-header-novo" id="btn-novo-header" aria-label="Novo checklist">+<span class="btn-label"> Novo</span></button>
+          <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions" aria-label="Menu">☰</button>
+          <div class="header-actions" id="header-actions" role="menu">
+            <button type="button" class="btn btn-danger" id="btn-limpar-tudo" role="menuitem">🗑️ Limpar todos os dados</button>
+            <button type="button" class="btn" id="btn-exportar" role="menuitem">💾 Exportar JSON</button>
+            <button type="button" class="btn" id="btn-importar" role="menuitem">📂 Importar JSON</button>
+            <div class="menu-separador" role="presentation"></div>
+            <button type="button" class="btn" id="btn-prefs" role="menuitem">⚙️ Preferências</button>
+            <button type="button" class="btn" id="btn-ajuda" role="menuitem">📖 Ajuda</button>
+            <button type="button" class="btn" id="btn-sobre" role="menuitem">ℹ️ Sobre</button>
+          </div>
+        </div>
+      </div>
+      <div class="header-row header-row--tools">
+        <div class="header-tools">
+          <div class="busca-wrap">
+            <input type="search" class="busca-input" id="busca" placeholder="Buscar modelos…" aria-label="Buscar modelos de checklist">
+            <button type="button" class="busca-limpar" id="busca-limpar" hidden aria-label="Limpar busca">×</button>
+          </div>
+          <div class="filtro-status" role="tablist" aria-label="Filtrar modelos">
+            <button type="button" class="chip-filtro ativo" data-filtro="ativos" role="tab" aria-selected="true">Ativos</button>
+            <button type="button" class="chip-filtro" data-filtro="favoritos" role="tab" aria-selected="false">★ Favoritos</button>
+            <button type="button" class="chip-filtro" data-filtro="hoje" role="tab" aria-selected="false">Concluídos hoje</button>
+            <button type="button" class="chip-filtro" data-filtro="arquivados" role="tab" aria-selected="false">Arquivados</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="stats-bar" id="stats-bar" aria-live="polite"></div>
+    <div class="workspace">
+      <div class="lista-modelos" id="lista-modelos"></div>
+      <aside class="painel-detalhe" id="painel-detalhe" aria-label="Detalhes do checklist" hidden>
+        <p class="painel-detalhe-vazio" id="painel-vazio">Selecione um checklist para ver detalhes.</p>
+        <div id="painel-conteudo" hidden></div>
+      </aside>
+    </div>
+  </main>
+
+  <input type="file" id="input-import" accept="application/json,.json" hidden>
+
+  <!-- ===== Modal: Editor de modelo ===== -->
+  <div class="modal-overlay" id="modal-editor" role="dialog" aria-modal="true" aria-labelledby="editor-title" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="editor-title">Novo checklist</h2>
+        <button type="button" class="modal-fechar" id="btn-fechar-editor" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editor-id">
+        <div class="form-group">
+          <label for="editor-titulo">Nome do checklist</label>
+          <input type="text" id="editor-titulo" placeholder="Ex.: Abertura da loja" maxlength="120" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="editor-descricao">Descrição <span style="font-weight:400;color:var(--cor-texto-suave)">(opcional)</span></label>
+          <textarea id="editor-descricao" placeholder="Quando usar este checklist…" maxlength="280"></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom:8px">
+          <label for="editor-item-input">Itens</label>
+          <div class="item-add-row">
+            <input type="text" id="editor-item-input" placeholder="Adicionar item e pressionar Enter" maxlength="200" autocomplete="off">
+            <button type="button" class="btn btn-primary" id="btn-add-item">Adicionar</button>
+          </div>
+          <ul class="itens-lista" id="editor-itens"></ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="btn-cancelar-editor">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-salvar-editor">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Modal: Histórico ===== -->
+  <div class="modal-overlay" id="modal-historico" role="dialog" aria-modal="true" aria-labelledby="hist-title" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="hist-title">Histórico</h2>
+        <button type="button" class="modal-fechar" id="btn-fechar-historico" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="hist-subtitulo" style="font-size:0.8125rem;color:var(--cor-texto-suave);margin-bottom:12px"></p>
+        <ul class="hist-lista" id="hist-lista"></ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" id="btn-limpar-historico">Limpar histórico</button>
+        <button type="button" class="btn" id="btn-fechar-historico-2">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Modal: Importar ===== -->
+  <div class="modal-overlay" id="modal-import" role="dialog" aria-modal="true" aria-labelledby="import-title" aria-hidden="true">
+    <div class="modal confirm-modal">
+      <div class="modal-header">
+        <h2 id="import-title">Importar backup</h2>
+        <button type="button" class="modal-fechar" id="btn-fechar-import" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-msg" id="import-msg"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="btn-import-cancelar">Cancelar</button>
+        <button type="button" class="btn" id="btn-import-mesclar">Mesclar</button>
+        <button type="button" class="btn btn-primary" id="btn-import-substituir">Substituir tudo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Drawer: Preferências ===== -->
+  <div class="drawer-overlay" id="prefs-overlay" aria-hidden="true">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="prefs-title">
+      <div class="drawer-header">
+        <h2 id="prefs-title">⚙️ Preferências</h2>
+        <button type="button" class="modal-fechar" id="btn-fechar-prefs" aria-label="Fechar">×</button>
+      </div>
+      <div class="drawer-body">
+        <div class="pref-group">
+          <p class="pref-titulo">Aparência</p>
+          <div class="pref-linha">
+            <div style="flex:1">
+              <label id="lbl-fonte">Tamanho da fonte</label>
+              <div class="pref-desc">Aumenta o texto em toda a ferramenta.</div>
+              <div class="seg" id="seg-fonte" role="group" aria-labelledby="lbl-fonte" style="margin-top:8px">
+                <button type="button" data-fonte="normal">Normal</button>
+                <button type="button" data-fonte="grande">Grande</button>
+                <button type="button" data-fonte="muito-grande">Maior</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pref-group">
+          <p class="pref-titulo">Biblioteca</p>
+          <div class="pref-linha">
+            <div style="flex:1">
+              <label for="pref-ordenacao">Ordenação padrão</label>
+              <div class="pref-desc">Como os modelos aparecem na lista.</div>
+              <select id="pref-ordenacao" style="margin-top:8px;width:100%;padding:9px 12px;border:1px solid var(--cor-borda);border-radius:var(--raio-sm);font-family:inherit;font-size:0.9rem">
+                <option value="recentes">Mais recentes</option>
+                <option value="favoritos">Favoritos primeiro</option>
+                <option value="pendentes-hoje">Pendentes hoje primeiro</option>
+                <option value="nunca">Nunca executados primeiro</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="pref-group">
+          <p class="pref-titulo">Execução</p>
+          <div class="pref-linha">
+            <input type="checkbox" id="pref-salvar-auto">
+            <div>
+              <label for="pref-salvar-auto">Salvar ao concluir tudo</label>
+              <div class="pref-desc">Quando todos os itens forem marcados, registra a execução automaticamente.</div>
+            </div>
+          </div>
+          <div class="pref-linha">
+            <input type="checkbox" id="pref-confirmar-parcial" checked>
+            <div>
+              <label for="pref-confirmar-parcial">Confirmar ao salvar incompleto</label>
+              <div class="pref-desc">Pede confirmação se concluir com itens pendentes.</div>
+            </div>
+          </div>
+        </div>
+        <div class="pref-group">
+          <p class="pref-titulo">Segurança</p>
+          <div class="pref-linha">
+            <input type="checkbox" id="pref-exigir-limpar">
+            <div>
+              <label for="pref-exigir-limpar">Exigir digitar "LIMPAR"</label>
+              <div class="pref-desc">Proteção extra antes de apagar todos os dados.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-primary btn-block" id="btn-salvar-prefs">Salvar preferências</button>
+        <p class="pref-rodape" style="margin-top:10px">Dados salvos apenas neste navegador.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Modal: Ajuda ===== -->
+  <div class="modal-overlay" id="help-overlay" role="dialog" aria-modal="true" aria-labelledby="help-title" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="help-title">📖 Ajuda — Checklists</h2>
+        <button type="button" class="modal-fechar" id="btn-fechar-ajuda" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="help-topic open">
+          <button type="button" class="help-topic-toggle">Como funciona</button>
+          <div class="help-topic-content">
+            <p>Checklists guarda <strong>modelos</strong> de rotinas que se repetem (abrir a loja, conferir o caixa, montar uma encomenda). Cada vez que você segue um modelo, isso é uma <strong>execução</strong>.</p>
+            <ul>
+              <li><strong>Modelo:</strong> a lista de itens que não muda.</li>
+              <li><strong>Execução:</strong> marcar os itens hoje, do zero, sem apagar o modelo.</li>
+              <li><strong>Histórico:</strong> registro de quando você executou e quanto concluiu.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Passo a passo</button>
+          <div class="help-topic-content">
+            <ol>
+              <li>Toque em <strong>+ Novo</strong> e dê um nome ao checklist.</li>
+              <li>Adicione os itens (digite e pressione <kbd>Enter</kbd>).</li>
+              <li>Salve e toque em <strong>Executar</strong> para usar em tela cheia.</li>
+              <li>Marque os itens conforme avança; use <strong>Reiniciar</strong> para começar de novo.</li>
+              <li>Toque em <strong>Concluir</strong> para registrar a execução no histórico.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Biblioteca e progresso</button>
+          <div class="help-topic-content">
+            <ul>
+              <li><strong>Concluídos hoje:</strong> filtro e destaque âmbar nos modelos com 100% registrado hoje.</li>
+              <li><strong>Favoritos:</strong> toque na estrela ★ para fixar rotinas principais; use o filtro <strong>★ Favoritos</strong> ou a ordenação <strong>Favoritos primeiro</strong>.</li>
+              <li><strong>Em andamento:</strong> ao sair de uma execução, o progresso pode ser salvo para retomar depois.</li>
+              <li><strong>Streak:</strong> badge com dias seguidos em que você concluiu 100% do mesmo modelo.</li>
+              <li><strong>Toque no card</strong> (celular) inicia a execução; no desktop, use o painel à direita.</li>
+              <li><strong>Ordenação:</strong> em Preferências, escolha recentes, pendentes hoje ou nunca executados.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Backup (JSON)</button>
+          <div class="help-topic-content">
+            <p>Use o menu <strong>☰</strong> para <strong>Exportar JSON</strong> (backup completo) ou exporte um único checklist pelo card / painel lateral.</p>
+            <ul>
+              <li><strong>Substituir tudo:</strong> apaga o que existe e usa o backup.</li>
+              <li><strong>Mesclar:</strong> mantém o que você já tem e adiciona/atualiza pelo identificador de cada item.</li>
+            </ul>
+            <p>O backup só é aceito se tiver sido gerado por esta ferramenta.</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Perguntas frequentes</button>
+          <div class="help-topic-content">
+            <ul>
+              <li><strong>Funciona offline?</strong> Sim. Depois de abrir uma vez, funciona sem internet.</li>
+              <li><strong>Onde ficam meus dados?</strong> Só neste navegador/aparelho. Para levar a outro, use Exportar/Importar.</li>
+              <li><strong>Apaguei sem querer?</strong> Excluir checklist e remover item no editor mostram <strong>Desfazer</strong> por alguns segundos.</li>
+              <li><strong>Limpar o navegador apaga tudo?</strong> Sim. Faça backup com frequência.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Privacidade</button>
+          <div class="help-topic-content">
+            <p>Tudo roda no seu navegador. Nada é enviado para a internet. O backup dos seus dados é responsabilidade sua.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Modal: Sobre ===== -->
+  <div class="modal-overlay" id="modal-sobre" role="dialog" aria-modal="true" aria-labelledby="sobre-title" aria-hidden="true">
+    <div class="modal confirm-modal">
+      <div class="modal-header">
+        <h2 id="sobre-title">ℹ️ Sobre</h2>
+        <button type="button" class="modal-fechar" id="btn-fechar-sobre" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body sobre-corpo">
+        <div class="sobre-logo" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="18" y="14" width="28" height="40" rx="3" fill="#fff" stroke="#0d9488" stroke-width="2.5"/><rect x="24" y="10" width="16" height="8" rx="2" fill="#0d9488" opacity="0.3"/><path d="M26 30l4 4 8-8M26 42l4 4 8-8" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Checklists</h3>
+        <p class="sobre-versao" id="sobre-versao">Versão 1.0.0</p>
+        <p>Rotinas reutilizáveis para o comércio local, consultório, feira/evento e qualquer operação que se repete.</p>
+        <p>Roda 100% no navegador, offline, sem instalar.</p>
+        <p><a href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer">maletadigital.com.br</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Modal: Confirmação ===== -->
+  <div class="modal-overlay" id="confirm-overlay" role="alertdialog" aria-modal="true" aria-labelledby="confirm-titulo" aria-describedby="confirm-msg" aria-hidden="true">
+    <div class="modal confirm-modal">
+      <div class="modal-header">
+        <h2 id="confirm-titulo">Confirmar</h2>
+        <button type="button" class="modal-fechar" id="btn-confirm-x" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-msg" id="confirm-msg"></p>
+        <div class="confirm-extra" id="confirm-extra" hidden>
+          <label for="confirm-extra-input" id="confirm-extra-label">Digite LIMPAR para confirmar</label>
+          <input type="text" id="confirm-extra-input" autocomplete="off">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="btn-confirm-cancelar">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-ok">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Execução (tela cheia) ===== -->
+  <div class="exec-overlay" id="exec-overlay" role="dialog" aria-modal="true" aria-labelledby="exec-titulo" aria-hidden="true">
+    <div class="exec-header">
+      <div class="exec-header-row">
+        <button type="button" class="btn-voltar" id="btn-exec-voltar" aria-label="Sair da execução">← Sair</button>
+        <h2 class="exec-titulo" id="exec-titulo"></h2>
+        <span class="exec-progresso-num" id="exec-progresso" aria-live="polite">0/0</span>
+      </div>
+      <div class="exec-barra"><div class="exec-barra-fill" id="exec-barra-fill"></div></div>
+    </div>
+    <div class="exec-corpo">
+      <div class="exec-corpo-inner">
+        <ul class="exec-itens" id="exec-itens"></ul>
+        <div class="exec-concluido-aviso" id="exec-concluido-aviso" hidden>🎉 Tudo concluído! Toque em "Concluir" para registrar.</div>
+      </div>
+    </div>
+    <div class="exec-footer">
+      <button type="button" class="btn" id="btn-exec-reiniciar">↺ Reiniciar</button>
+      <button type="button" class="btn btn-primary" id="btn-exec-concluir">✓ Concluir</button>
+    </div>
+  </div>
+
+  <!-- ===== Toast ===== -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-texto"></span>
+    <button type="button" class="toast-undo" id="toast-undo" hidden>Desfazer</button>
+  </div>
+
+  <script>
+    'use strict';
+    (function () {
+      var APP_ID = 'maletadigital-checklists';
+      var APP_VERSION = '1.2.0';
+      var SCHEMA_VERSION = 1;
+      var STORAGE_DATA = 'maletadigital-checklists-data';
+      var STORAGE_PREFS = 'maletadigital-checklists-prefs';
+
+      /* ===== Estado ===== */
+      var state = { checklists: [], execucoes: [], execucoesPendentes: {} };
+      var prefs = { fonte: 'normal', salvarAuto: false, exigirLimpar: false, ordenacao: 'recentes', confirmarParcial: true };
+      var filtroAtivo = 'ativos';
+      var termoBusca = '';
+      var cardSelecionadoId = null;
+      var cardMenuAbertoId = null;
+
+      // Execução em andamento (efêmero, em memória)
+      var execAtual = null; // { checklistId, titulo, itens:[{id,texto}], marcados:{id:true}, iniciadoEm }
+      // Edição de itens em andamento (efêmero)
+      var editorItens = [];
+      // Contexto do histórico aberto
+      var histChecklistId = null;
+      // Backup pendente de importação
+      var importPendente = null;
+      // Callback do confirm
+      var confirmResolver = null;
+      // Foco a restaurar ao fechar overlay
+      var focoAnterior = null;
+      var toastTimer = null;
+      var toastUndoFn = null;
+
+      /* ===== Utilidades ===== */
+      function gerarId() {
+        return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      }
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function pad(n) { return n < 10 ? '0' + n : '' + n; }
+      function hojeStr() {
+        var d = new Date();
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+      function isoParaDataStr(iso) {
+        if (!iso) return '';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+      function isDesktopSplit() {
+        return window.matchMedia('(min-width: 900px)').matches;
+      }
+      function vibrarLeve() {
+        try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+      }
+      function formatarDataHora(iso) {
+        if (!iso) return '';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' às ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+      function formatarDataCurta(iso) {
+        if (!iso) return '';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
+      }
+      function formatarDuracao(ms) {
+        if (!ms || ms < 0) return '';
+        var seg = Math.round(ms / 1000);
+        if (seg < 60) return seg + 's';
+        var min = Math.floor(seg / 60);
+        if (min < 60) return min + ' min';
+        var h = Math.floor(min / 60);
+        var m = min % 60;
+        return h + 'h' + (m ? ' ' + m + 'min' : '');
+      }
+
+      /* ===== Persistência ===== */
+      function loadData() {
+        try {
+          var raw = JSON.parse(localStorage.getItem(STORAGE_DATA) || '{}');
+          if (Array.isArray(raw.checklists)) state.checklists = raw.checklists;
+          if (Array.isArray(raw.execucoes)) state.execucoes = raw.execucoes;
+          if (raw.execucoesPendentes && typeof raw.execucoesPendentes === 'object') state.execucoesPendentes = raw.execucoesPendentes;
+        } catch (e) { /* dados corrompidos: começa vazio */ }
+        if (!state.execucoesPendentes) state.execucoesPendentes = {};
+        // Saneamento
+        state.checklists = state.checklists.filter(function (c) { return c && c.id; }).map(function (c) {
+          return {
+            id: c.id,
+            titulo: c.titulo || 'Sem nome',
+            descricao: c.descricao || '',
+            itens: Array.isArray(c.itens) ? c.itens.filter(function (i) { return i && i.id; }).map(function (i) { return { id: i.id, texto: i.texto || '' }; }) : [],
+            criadoEm: c.criadoEm || new Date().toISOString(),
+            atualizadoEm: c.atualizadoEm || c.criadoEm || new Date().toISOString(),
+            arquivadoEm: c.arquivadoEm || null,
+            favorito: !!c.favorito
+          };
+        });
+        state.execucoes = state.execucoes.filter(function (e) { return e && e.id && e.checklistId; });
+      }
+      function saveData() {
+        try { localStorage.setItem(STORAGE_DATA, JSON.stringify(state)); } catch (e) { /* quota */ }
+      }
+      function loadPrefs() {
+        try {
+          var p = JSON.parse(localStorage.getItem(STORAGE_PREFS) || '{}');
+          if (p.fonte === 'normal' || p.fonte === 'grande' || p.fonte === 'muito-grande') prefs.fonte = p.fonte;
+          if (typeof p.salvarAuto === 'boolean') prefs.salvarAuto = p.salvarAuto;
+          if (typeof p.exigirLimpar === 'boolean') prefs.exigirLimpar = p.exigirLimpar;
+          if (p.ordenacao === 'recentes' || p.ordenacao === 'nunca' || p.ordenacao === 'pendentes-hoje' || p.ordenacao === 'favoritos') prefs.ordenacao = p.ordenacao;
+          if (typeof p.confirmarParcial === 'boolean') prefs.confirmarParcial = p.confirmarParcial;
+        } catch (e) {}
+        aplicarFonte();
+      }
+      function savePrefs() {
+        try { localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs)); } catch (e) {}
+      }
+      function aplicarFonte() {
+        var c = document.documentElement.classList;
+        c.remove('fonte-grande', 'fonte-muito-grande');
+        if (prefs.fonte === 'grande') c.add('fonte-grande');
+        else if (prefs.fonte === 'muito-grande') c.add('fonte-muito-grande');
+      }
+
+      /* ===== Toast ===== */
+      function mostrarToast(texto, undoFn) {
+        var toast = document.getElementById('toast');
+        document.getElementById('toast-texto').textContent = texto;
+        var btn = document.getElementById('toast-undo');
+        toastUndoFn = undoFn || null;
+        btn.hidden = !undoFn;
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(esconderToast, undoFn ? 6000 : 2600);
+      }
+      function esconderToast() {
+        document.getElementById('toast').classList.remove('show');
+        toastUndoFn = null;
+      }
+      document.getElementById('toast-undo').onclick = function () {
+        if (toastUndoFn) { var fn = toastUndoFn; toastUndoFn = null; esconderToast(); fn(); }
+      };
+
+      /* ===== Confirmação reutilizável ===== */
+      function confirmarDialog(mensagem, opcoes) {
+        opcoes = opcoes || {};
+        return new Promise(function (resolve) {
+          confirmResolver = resolve;
+          document.getElementById('confirm-titulo').textContent = opcoes.titulo || 'Confirmar';
+          document.getElementById('confirm-msg').textContent = mensagem;
+          var okBtn = document.getElementById('btn-confirm-ok');
+          okBtn.textContent = opcoes.okLabel || 'Confirmar';
+          okBtn.classList.toggle('btn-danger', !!opcoes.danger);
+          okBtn.classList.toggle('btn-primary', !opcoes.danger);
+
+          var extra = document.getElementById('confirm-extra');
+          var input = document.getElementById('confirm-extra-input');
+          input.value = '';
+          if (opcoes.exigirTexto) {
+            extra.hidden = false;
+            document.getElementById('confirm-extra-label').textContent = 'Digite ' + opcoes.exigirTexto + ' para confirmar';
+            okBtn.disabled = true;
+            input.oninput = function () { okBtn.disabled = input.value.trim().toUpperCase() !== opcoes.exigirTexto.toUpperCase(); };
+          } else {
+            extra.hidden = true;
+            okBtn.disabled = false;
+            input.oninput = null;
+          }
+          abrirOverlay('confirm-overlay');
+          (opcoes.exigirTexto ? input : okBtn).focus();
+        });
+      }
+      function resolverConfirm(valor) {
+        fecharOverlay('confirm-overlay');
+        if (confirmResolver) { var r = confirmResolver; confirmResolver = null; r(valor); }
+      }
+      document.getElementById('btn-confirm-ok').onclick = function () { resolverConfirm(true); };
+      document.getElementById('btn-confirm-cancelar').onclick = function () { resolverConfirm(false); };
+      document.getElementById('btn-confirm-x').onclick = function () { resolverConfirm(false); };
+      document.getElementById('confirm-overlay').onclick = function (e) { if (e.target.id === 'confirm-overlay') resolverConfirm(false); };
+
+      /* ===== Overlays (abrir/fechar + foco) ===== */
+      function abrirOverlay(id) {
+        var el = document.getElementById(id);
+        if (!el.classList.contains('open')) focoAnterior = document.activeElement;
+        el.classList.add('open');
+        el.setAttribute('aria-hidden', 'false');
+      }
+      function fecharOverlay(id) {
+        var el = document.getElementById(id);
+        el.classList.remove('open');
+        el.setAttribute('aria-hidden', 'true');
+        if (focoAnterior && typeof focoAnterior.focus === 'function') { try { focoAnterior.focus(); } catch (e) {} }
+      }
+      function algumOverlayAberto() {
+        return !!document.querySelector('.modal-overlay.open, .drawer-overlay.open');
+      }
+
+      /* ===== Cálculos de checklist ===== */
+      function getChecklist(id) {
+        return state.checklists.find(function (c) { return c.id === id; });
+      }
+      function execucoesDe(id) {
+        return state.execucoes.filter(function (e) { return e.checklistId === id; })
+          .sort(function (a, b) { return (b.finalizadoEm || '') < (a.finalizadoEm || '') ? -1 : 1; });
+      }
+      function ultimaExecucao(id) {
+        var lista = execucoesDe(id);
+        return lista.length ? lista[0] : null;
+      }
+      function execucaoPendente(id) {
+        return state.execucoesPendentes[id] || null;
+      }
+      function concluidoHoje(id) {
+        var hoje = hojeStr();
+        return state.execucoes.some(function (e) {
+          return e.checklistId === id && e.percentualConcluido === 100 && isoParaDataStr(e.finalizadoEm) === hoje;
+        });
+      }
+      function calcStreak(id) {
+        var dias = {};
+        state.execucoes.forEach(function (e) {
+          if (e.checklistId === id && e.percentualConcluido === 100) {
+            var d = isoParaDataStr(e.finalizadoEm);
+            if (d) dias[d] = true;
+          }
+        });
+        var streak = 0;
+        var d = new Date();
+        for (var i = 0; i < 366; i++) {
+          var key = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+          if (dias[key]) { streak++; d.setDate(d.getDate() - 1); }
+          else break;
+        }
+        return streak;
+      }
+      function modeloEditadoAposUltimaExec(c) {
+        var ult = ultimaExecucao(c.id);
+        if (!ult || !ult.finalizadoEm || !c.atualizadoEm) return false;
+        return (c.atualizadoEm || '') > (ult.finalizadoEm || '');
+      }
+      function contarConcluidosHoje() {
+        var hoje = hojeStr();
+        var ids = {};
+        state.execucoes.forEach(function (e) {
+          if (e.percentualConcluido === 100 && isoParaDataStr(e.finalizadoEm) === hoje) ids[e.checklistId] = true;
+        });
+        return Object.keys(ids).length;
+      }
+      function contarFavoritos() {
+        return state.checklists.filter(function (c) { return c.favorito && !c.arquivadoEm; }).length;
+      }
+      function ordenarModelos(lista) {
+        var ord = prefs.ordenacao || 'recentes';
+        return lista.slice().sort(function (a, b) {
+          if (ord === 'favoritos') {
+            var favA = a.favorito ? 0 : 1;
+            var favB = b.favorito ? 0 : 1;
+            if (favA !== favB) return favA - favB;
+          } else if (ord === 'nunca') {
+            var na = ultimaExecucao(a.id) ? 1 : 0;
+            var nb = ultimaExecucao(b.id) ? 1 : 0;
+            if (na !== nb) return na - nb;
+          } else if (ord === 'pendentes-hoje') {
+            var pa = concluidoHoje(a.id) ? 1 : 0;
+            var pb = concluidoHoje(b.id) ? 1 : 0;
+            if (pa !== pb) return pa - pb;
+            var ea = execucaoPendente(a.id) ? 0 : 1;
+            var eb = execucaoPendente(b.id) ? 0 : 1;
+            if (ea !== eb) return ea - eb;
+          }
+          return (b.atualizadoEm || '') < (a.atualizadoEm || '') ? -1 : 1;
+        });
+      }
+      function fecharCardMenu() {
+        cardMenuAbertoId = null;
+        document.querySelectorAll('.card-menu.is-open').forEach(function (m) { m.classList.remove('is-open'); });
+        document.querySelectorAll('[data-menu-toggle]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      }
+      function selecionarCard(id) {
+        cardSelecionadoId = id;
+        renderPainelDetalhe();
+        document.querySelectorAll('.modelo-card').forEach(function (card) {
+          card.classList.toggle('selecionado', card.dataset.id === id);
+        });
+      }
+
+      /* ===== Render: biblioteca ===== */
+      function render() {
+        renderStats();
+        renderLista();
+        renderPainelDetalhe();
+      }
+
+      function renderStats() {
+        var bar = document.getElementById('stats-bar');
+        var ativos = state.checklists.filter(function (c) { return !c.arquivadoEm; }).length;
+        var arquivados = state.checklists.length - ativos;
+        var execs = state.execucoes.length;
+        var hoje = contarConcluidosHoje();
+        var favs = contarFavoritos();
+        var html = '';
+        html += pill('Modelos ativos', ativos);
+        if (favs) html += pill('Favoritos', favs);
+        if (hoje) html += pill('Concluídos hoje', hoje, true);
+        html += pill('Execuções', execs);
+        if (arquivados) html += pill('Arquivados', arquivados);
+        bar.innerHTML = html;
+        bar.style.display = state.checklists.length ? 'flex' : 'none';
+      }
+      function pill(label, valor, destaque) {
+        return '<div class="stat-pill' + (destaque ? ' stat-pill--destaque' : '') + '"><span class="stat-pill-label">' + escapeHtml(label) + '</span><span class="stat-pill-valor">' + valor + '</span></div>';
+      }
+
+      function modelosFiltrados() {
+        var q = termoBusca.trim().toLowerCase();
+        var lista = state.checklists.filter(function (c) {
+          var arq = !!c.arquivadoEm;
+          if (filtroAtivo === 'ativos' && arq) return false;
+          if (filtroAtivo === 'favoritos') {
+            if (arq || !c.favorito) return false;
+          }
+          if (filtroAtivo === 'arquivados' && !arq) return false;
+          if (filtroAtivo === 'hoje') {
+            if (arq || !concluidoHoje(c.id)) return false;
+          }
+          if (q) {
+            var alvo = (c.titulo + ' ' + (c.descricao || '') + ' ' + c.itens.map(function (i) { return i.texto; }).join(' ')).toLowerCase();
+            if (alvo.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+        return ordenarModelos(lista);
+      }
+
+      function renderLista() {
+        var cont = document.getElementById('lista-modelos');
+        var lista = modelosFiltrados();
+
+        if (!lista.length) {
+          cont.innerHTML = estadoVazio();
+          bindEstadoVazio();
+          if (cardSelecionadoId) { cardSelecionadoId = null; renderPainelDetalhe(); }
+          return;
+        }
+
+        if (cardSelecionadoId && !lista.some(function (c) { return c.id === cardSelecionadoId; })) {
+          cardSelecionadoId = lista[0] ? lista[0].id : null;
+        }
+        if (isDesktopSplit() && !cardSelecionadoId && lista.length) cardSelecionadoId = lista[0].id;
+
+        cont.innerHTML = lista.map(renderCard).join('');
+        bindCards();
+        renderPainelDetalhe();
+      }
+
+      function estadoVazio() {
+        if (termoBusca.trim()) {
+          return '<div class="empty-state"><div class="icon" aria-hidden="true">' + iconeClipboard() + '</div>' +
+            '<h2>Nada encontrado</h2><p>Nenhum modelo combina com "' + escapeHtml(termoBusca) + '".</p>' +
+            '<div class="empty-state-acoes"><button type="button" class="btn" id="ev-limpar-busca">Limpar busca</button></div></div>';
+        }
+        if (filtroAtivo === 'favoritos') {
+          return '<div class="empty-state"><div class="icon" aria-hidden="true">' + iconeClipboard() + '</div>' +
+            '<h2>Nenhum favorito</h2><p>Toque na estrela ★ de um checklist para fixar suas rotinas principais aqui.</p>' +
+            '<div class="empty-state-acoes"><button type="button" class="btn" id="ev-ver-ativos">Ver modelos ativos</button></div></div>';
+        }
+        if (filtroAtivo === 'hoje') {
+          return '<div class="empty-state"><div class="icon" aria-hidden="true">' + iconeClipboard() + '</div>' +
+            '<h2>Nenhum concluído hoje</h2><p>Execute um checklist e marque todos os itens para aparecer aqui.</p>' +
+            '<div class="empty-state-acoes"><button type="button" class="btn" id="ev-ver-ativos">Ver modelos ativos</button></div></div>';
+        }
+        if (filtroAtivo === 'arquivados') {
+          return '<div class="empty-state"><div class="icon" aria-hidden="true">' + iconeClipboard() + '</div>' +
+            '<h2>Nenhum modelo arquivado</h2><p>Modelos que você arquivar aparecem aqui.</p></div>';
+        }
+        return '<div class="empty-state"><div class="icon" aria-hidden="true">' + iconeClipboard() + '</div>' +
+          '<h2>Crie seu primeiro checklist</h2>' +
+          '<p>Monte rotinas que se repetem — abrir a loja, conferir o caixa, montar uma encomenda — e execute quando precisar.</p>' +
+          '<div class="empty-state-acoes">' +
+            '<button type="button" class="btn btn-primary" id="ev-novo">+ Criar meu primeiro checklist</button>' +
+            '<button type="button" class="btn" id="ev-exemplo">Criar exemplo</button>' +
+          '</div></div>';
+      }
+      function bindEstadoVazio() {
+        var n = document.getElementById('ev-novo'); if (n) n.onclick = function () { abrirEditor(); };
+        var ex = document.getElementById('ev-exemplo'); if (ex) ex.onclick = criarExemplo;
+        var lb = document.getElementById('ev-limpar-busca'); if (lb) lb.onclick = function () { setBusca(''); };
+        var va = document.getElementById('ev-ver-ativos');
+        if (va) va.onclick = function () {
+          filtroAtivo = 'ativos';
+          document.querySelectorAll('[data-filtro]').forEach(function (c) {
+            var on = c.dataset.filtro === 'ativos';
+            c.classList.toggle('ativo', on);
+            c.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          renderLista();
+        };
+      }
+      function iconeClipboard() {
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="18" y="14" width="28" height="40" rx="3" fill="#fff" stroke="#0d9488" stroke-width="2.5"/><rect x="24" y="10" width="16" height="8" rx="2" fill="#0d9488" opacity="0.3"/><path d="M26 30l4 4 8-8M26 42l4 4 8-8" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"/></svg>';
+      }
+
+      function renderCard(c) {
+        var arq = !!c.arquivadoEm;
+        var ult = ultimaExecucao(c.id);
+        var hoje = concluidoHoje(c.id);
+        var pend = execucaoPendente(c.id);
+        var streak = calcStreak(c.id);
+        var editado = modeloEditadoAposUltimaExec(c);
+
+        var classes = ['modelo-card'];
+        if (arq) classes.push('arquivado');
+        if (c.favorito) classes.push('favorito');
+        if (hoje) classes.push('concluido-hoje');
+        if (pend) classes.push('tem-pendente');
+        if (cardSelecionadoId === c.id) classes.push('selecionado');
+
+        var tituloHtml = escapeHtml(c.titulo);
+        if (hoje) tituloHtml = '<span class="titulo-check" aria-hidden="true">✓</span>' + tituloHtml;
+
+        var meta = '<span class="badge">' + c.itens.length + (c.itens.length === 1 ? ' item' : ' itens') + '</span>';
+        if (arq) {
+          meta = '<span class="badge badge-arquivado">Arquivado</span>' + meta;
+        } else if (hoje) {
+          meta += '<span class="badge badge-exec-completo">Concluído hoje</span>';
+        } else if (pend) {
+          var pctPend = c.itens.length ? Math.round(Object.keys(pend.marcados || {}).length / c.itens.length * 100) : 0;
+          meta += '<span class="badge badge-pendente">Em andamento · ' + pctPend + '%</span>';
+        } else if (ult) {
+          if (ult.percentualConcluido === 100) {
+            meta += '<span class="badge badge-exec-completo">Última: ' + escapeHtml(formatarDataCurta(ult.finalizadoEm)) + ' · 100%</span>';
+          } else {
+            meta += '<span class="badge badge-exec-parcial">Última: ' + escapeHtml(formatarDataCurta(ult.finalizadoEm)) + ' · ' + ult.percentualConcluido + '%</span>';
+          }
+        } else {
+          meta += '<span class="badge">Nunca executado</span>';
+        }
+        if (!arq && streak >= 2) meta += '<span class="badge badge-streak">🔥 ' + streak + ' dias</span>';
+
+        var alerta = editado && !arq ? '<p class="modelo-alerta">Modelo editado após a última execução.</p>' : '';
+
+        var btnExecLabel, btnExecAcao;
+        if (arq) {
+          btnExecLabel = ''; btnExecAcao = '';
+        } else if (pend) {
+          btnExecLabel = '▶ Retomar'; btnExecAcao = 'retomar';
+        } else if (hoje) {
+          btnExecLabel = '↺ Executar de novo'; btnExecAcao = 'executar-novo';
+        } else {
+          btnExecLabel = '▶ Executar'; btnExecAcao = 'executar';
+        }
+
+        var acoesSec = arq
+          ? '<button type="button" class="btn btn-sm btn-secundario-card" data-acao="desarquivar" data-id="' + c.id + '">Desarquivar</button>' +
+            '<button type="button" class="btn btn-sm btn-danger btn-secundario-card" data-acao="excluir" data-id="' + c.id + '">Excluir</button>'
+          : '<button type="button" class="btn btn-sm btn-secundario-card" data-acao="editar" data-id="' + c.id + '">Editar</button>' +
+            '<button type="button" class="btn btn-sm btn-ghost btn-secundario-card" data-acao="duplicar" data-id="' + c.id + '">Duplicar</button>' +
+            '<button type="button" class="btn btn-sm btn-ghost btn-secundario-card" data-acao="historico" data-id="' + c.id + '">Histórico</button>' +
+            '<button type="button" class="btn btn-sm btn-ghost btn-secundario-card" data-acao="exportar-um" data-id="' + c.id + '">Exportar</button>' +
+            '<button type="button" class="btn btn-sm btn-ghost btn-secundario-card" data-acao="arquivar" data-id="' + c.id + '">Arquivar</button>';
+
+        var menuItens = arq
+          ? '<button type="button" class="btn btn-ghost" data-acao="desarquivar" data-id="' + c.id + '">Desarquivar</button>' +
+            '<button type="button" class="btn btn-ghost" data-acao="excluir" data-id="' + c.id + '">Excluir</button>'
+          : '<button type="button" class="btn btn-ghost" data-acao="editar" data-id="' + c.id + '">Editar</button>' +
+            '<button type="button" class="btn btn-ghost" data-acao="duplicar" data-id="' + c.id + '">Duplicar</button>' +
+            '<button type="button" class="btn btn-ghost" data-acao="historico" data-id="' + c.id + '">Histórico</button>' +
+            '<button type="button" class="btn btn-ghost" data-acao="exportar-um" data-id="' + c.id + '">Exportar JSON</button>' +
+            '<button type="button" class="btn btn-ghost" data-acao="' + (c.favorito ? 'desfavoritar' : 'favoritar') + '" data-id="' + c.id + '">' + (c.favorito ? '★ Desfavoritar' : '☆ Favoritar') + '</button>' +
+            '<button type="button" class="btn btn-ghost" data-acao="arquivar" data-id="' + c.id + '">Arquivar</button>';
+
+        var estrela = '<button type="button" class="btn-favorito' + (c.favorito ? ' ativo' : '') + '" data-favorito="' + c.id + '" aria-label="' + (c.favorito ? 'Remover dos favoritos' : 'Adicionar aos favoritos') + '" aria-pressed="' + (c.favorito ? 'true' : 'false') + '">★</button>';
+
+        var acoes = '';
+        if (!arq) {
+          acoes += '<button type="button" class="btn btn-sm btn-primary btn-executar" data-acao="' + btnExecAcao + '" data-id="' + c.id + '" ' + (c.itens.length ? '' : 'disabled title="Adicione itens primeiro"') + '>' + btnExecLabel + '</button>';
+        }
+        acoes += acoesSec;
+        acoes += '<div class="card-menu-wrap">' +
+          '<button type="button" class="card-menu-btn" data-menu-toggle="' + c.id + '" aria-label="Mais ações" aria-expanded="' + (cardMenuAbertoId === c.id ? 'true' : 'false') + '">⋯</button>' +
+          '<div class="card-menu' + (cardMenuAbertoId === c.id ? ' is-open' : '') + '" role="menu">' + menuItens + '</div></div>';
+
+        return '<article class="' + classes.join(' ') + '" data-id="' + c.id + '">' +
+          '<div class="modelo-card-corpo" tabindex="0" role="button" aria-label="Executar ' + escapeHtml(c.titulo) + '">' +
+            '<div class="modelo-card-topo"><h3 class="modelo-card-titulo">' + tituloHtml + '</h3>' + estrela + '</div>' +
+            (c.descricao ? '<p class="modelo-card-desc">' + escapeHtml(c.descricao) + '</p>' : '') +
+            '<div class="modelo-card-meta">' + meta + '</div>' +
+            alerta +
+          '</div>' +
+          '<div class="modelo-card-acoes">' + acoes + '</div>' +
+          '</article>';
+      }
+
+      function renderPainelDetalhe() {
+        var painel = document.getElementById('painel-detalhe');
+        var vazio = document.getElementById('painel-vazio');
+        var cont = document.getElementById('painel-conteudo');
+        if (!isDesktopSplit()) {
+          painel.hidden = true;
+          return;
+        }
+        painel.hidden = false;
+        if (!cardSelecionadoId) {
+          vazio.hidden = false;
+          cont.hidden = true;
+          return;
+        }
+        var c = getChecklist(cardSelecionadoId);
+        if (!c) {
+          vazio.hidden = false;
+          cont.hidden = true;
+          return;
+        }
+        var ult = ultimaExecucao(c.id);
+        var hoje = concluidoHoje(c.id);
+        var pend = execucaoPendente(c.id);
+        var streak = calcStreak(c.id);
+        var meta = [];
+        if (c.favorito) meta.push('<span class="badge badge-streak">★ Favorito</span>');
+        if (hoje) meta.push('<span class="badge badge-exec-completo">Concluído hoje</span>');
+        if (pend) meta.push('<span class="badge badge-pendente">Em andamento</span>');
+        if (streak >= 2) meta.push('<span class="badge badge-streak">🔥 ' + streak + ' dias seguidos</span>');
+        if (ult) meta.push('<span class="badge">Última execução: ' + escapeHtml(formatarDataHora(ult.finalizadoEm)) + ' · ' + ult.percentualConcluido + '%</span>');
+        var preview = c.itens.length
+          ? '<ul class="painel-preview-itens">' + c.itens.map(function (it) { return '<li>' + escapeHtml(it.texto) + '</li>'; }).join('') + '</ul>'
+          : '<p class="painel-detalhe-desc">Sem itens. Edite o modelo para adicionar.</p>';
+        var btnLabel = pend ? '▶ Retomar' : (hoje ? '↺ Executar de novo' : '▶ Executar');
+        var btnAcao = pend ? 'retomar' : (hoje ? 'executar-novo' : 'executar');
+        vazio.hidden = true;
+        cont.hidden = false;
+        cont.innerHTML =
+          '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">' +
+            '<h2 style="flex:1">' + escapeHtml(c.titulo) + '</h2>' +
+            '<button type="button" class="btn-favorito' + (c.favorito ? ' ativo' : '') + '" data-painel-favorito="' + c.id + '" aria-label="' + (c.favorito ? 'Remover dos favoritos' : 'Adicionar aos favoritos') + '" aria-pressed="' + (c.favorito ? 'true' : 'false') + '">★</button>' +
+          '</div>' +
+          (c.descricao ? '<p class="painel-detalhe-desc">' + escapeHtml(c.descricao) + '</p>' : '') +
+          '<div class="modelo-card-meta">' + meta.join('') + '</div>' +
+          (modeloEditadoAposUltimaExec(c) ? '<p class="modelo-alerta">Modelo editado após a última execução.</p>' : '') +
+          preview +
+          '<div class="painel-detalhe-acoes">' +
+            (!c.arquivadoEm ? '<button type="button" class="btn btn-primary" data-painel-acao="' + btnAcao + '" data-id="' + c.id + '" ' + (c.itens.length ? '' : 'disabled') + '>' + btnLabel + '</button>' : '') +
+            '<button type="button" class="btn" data-painel-acao="editar" data-id="' + c.id + '">Editar</button>' +
+            '<button type="button" class="btn btn-ghost" data-painel-acao="historico" data-id="' + c.id + '">Histórico</button>' +
+            '<button type="button" class="btn btn-ghost" data-painel-acao="exportar-um" data-id="' + c.id + '">Exportar</button>' +
+          '</div>';
+        cont.querySelectorAll('[data-painel-acao]').forEach(function (btn) {
+          btn.onclick = function () { executarAcaoCard(btn.dataset.painelAcao, btn.dataset.id); };
+        });
+        var favBtn = cont.querySelector('[data-painel-favorito]');
+        if (favBtn) {
+          favBtn.onclick = function (e) {
+            e.stopPropagation();
+            toggleFavorito(favBtn.dataset.painelFavorito);
+          };
+        }
+      }
+
+      function toggleFavorito(id) {
+        var c = getChecklist(id);
+        if (!c) return;
+        c.favorito = !c.favorito;
+        c.atualizadoEm = new Date().toISOString();
+        saveData();
+        render();
+        mostrarToast(c.favorito ? 'Adicionado aos favoritos.' : 'Removido dos favoritos.');
+      }
+
+      function executarAcaoCard(acao, id) {
+        fecharCardMenu();
+        if (acao === 'executar' || acao === 'executar-novo') iniciarExecucao(id, { novo: acao === 'executar-novo' });
+        else if (acao === 'retomar') iniciarExecucao(id, { novo: false });
+        else if (acao === 'editar') abrirEditor(id);
+        else if (acao === 'duplicar') duplicarChecklist(id);
+        else if (acao === 'historico') abrirHistorico(id);
+        else if (acao === 'favoritar' || acao === 'desfavoritar') toggleFavorito(id);
+        else if (acao === 'arquivar') arquivarChecklist(id, true);
+        else if (acao === 'desarquivar') arquivarChecklist(id, false);
+        else if (acao === 'excluir') excluirChecklist(id);
+        else if (acao === 'exportar-um') exportarChecklistUnico(id);
+      }
+
+      function bindCards() {
+        document.querySelectorAll('.modelo-card-corpo').forEach(function (corpo) {
+          corpo.onclick = function (e) {
+            if (e.target.closest('button, a, input')) return;
+            var id = corpo.closest('.modelo-card').dataset.id;
+            var c = getChecklist(id);
+            selecionarCard(id);
+            if (isDesktopSplit()) return;
+            if (c && !c.arquivadoEm && c.itens.length) {
+              var pend = execucaoPendente(id);
+              if (pend) iniciarExecucao(id, { novo: false });
+              else if (concluidoHoje(id)) iniciarExecucao(id, { novo: true });
+              else iniciarExecucao(id, { novo: true });
+            }
+          };
+          corpo.onkeydown = function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); corpo.click(); }
+          };
+        });
+        document.querySelectorAll('.modelo-card').forEach(function (card) {
+          card.addEventListener('click', function (e) {
+            if (!e.target.closest('.modelo-card-corpo, .modelo-card-acoes, .card-menu-wrap')) {
+              selecionarCard(card.dataset.id);
+            }
+          });
+        });
+        document.querySelectorAll('.modelo-card [data-acao]').forEach(function (btn) {
+          btn.onclick = function (e) {
+            e.stopPropagation();
+            executarAcaoCard(btn.dataset.acao, btn.dataset.id);
+          };
+        });
+        document.querySelectorAll('[data-favorito]').forEach(function (btn) {
+          btn.onclick = function (e) {
+            e.stopPropagation();
+            toggleFavorito(btn.dataset.favorito);
+          };
+        });
+        document.querySelectorAll('[data-menu-toggle]').forEach(function (btn) {
+          btn.onclick = function (e) {
+            e.stopPropagation();
+            var id = btn.dataset.menuToggle;
+            var menu = btn.parentElement.querySelector('.card-menu');
+            if (cardMenuAbertoId === id) {
+              cardMenuAbertoId = null;
+              menu.classList.remove('is-open');
+              btn.setAttribute('aria-expanded', 'false');
+            } else {
+              fecharCardMenu();
+              cardMenuAbertoId = id;
+              menu.classList.add('is-open');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          };
+        });
+      }
+
+      /* ===== Busca / filtros ===== */
+      function setBusca(v) {
+        termoBusca = v;
+        var inp = document.getElementById('busca');
+        if (inp.value !== v) inp.value = v;
+        document.getElementById('busca-limpar').hidden = !v;
+        renderLista();
+      }
+      document.getElementById('busca').addEventListener('input', function () { setBusca(this.value); });
+      document.getElementById('busca-limpar').onclick = function () { setBusca(''); document.getElementById('busca').focus(); };
+      document.querySelectorAll('[data-filtro]').forEach(function (chip) {
+        chip.onclick = function () {
+          filtroAtivo = chip.dataset.filtro;
+          fecharCardMenu();
+          document.querySelectorAll('[data-filtro]').forEach(function (c) {
+            var on = c === chip;
+            c.classList.toggle('ativo', on);
+            c.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          renderLista();
+        };
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.card-menu-wrap')) fecharCardMenu();
+      });
+      window.addEventListener('resize', function () { renderPainelDetalhe(); });
+
+      /* ===== CRUD modelos ===== */
+      function abrirEditor(id) {
+        document.getElementById('editor-id').value = id || '';
+        document.getElementById('editor-title').textContent = id ? 'Editar checklist' : 'Novo checklist';
+        document.getElementById('editor-item-input').value = '';
+        if (id) {
+          var c = getChecklist(id);
+          if (!c) return;
+          document.getElementById('editor-titulo').value = c.titulo;
+          document.getElementById('editor-descricao').value = c.descricao || '';
+          editorItens = c.itens.map(function (i) { return { id: i.id, texto: i.texto }; });
+        } else {
+          document.getElementById('editor-titulo').value = '';
+          document.getElementById('editor-descricao').value = '';
+          editorItens = [];
+        }
+        renderEditorItens();
+        abrirOverlay('modal-editor');
+        setTimeout(function () { document.getElementById('editor-titulo').focus(); }, 50);
+      }
+      function fecharEditor() { fecharOverlay('modal-editor'); }
+
+      function renderEditorItens() {
+        var ul = document.getElementById('editor-itens');
+        if (!editorItens.length) {
+          ul.innerHTML = '<li class="itens-vazio">Nenhum item ainda. Adicione o primeiro acima.</li>';
+          return;
+        }
+        ul.innerHTML = editorItens.map(function (it, idx) {
+          return '<li class="item-editor" data-idx="' + idx + '">' +
+            '<span class="item-handle" aria-hidden="true">⋮⋮</span>' +
+            '<input type="text" class="item-texto" value="' + escapeHtml(it.texto) + '" maxlength="200" aria-label="Texto do item ' + (idx + 1) + '">' +
+            '<button type="button" class="item-mini subir" data-idx="' + idx + '" aria-label="Mover para cima" ' + (idx === 0 ? 'disabled' : '') + '>↑</button>' +
+            '<button type="button" class="item-mini descer" data-idx="' + idx + '" aria-label="Mover para baixo" ' + (idx === editorItens.length - 1 ? 'disabled' : '') + '>↓</button>' +
+            '<button type="button" class="item-mini excluir" data-idx="' + idx + '" aria-label="Remover item">×</button>' +
+            '</li>';
+        }).join('');
+
+        ul.querySelectorAll('input.item-texto').forEach(function (inp) {
+          inp.onchange = function () { var i = +inp.closest('.item-editor').dataset.idx; if (editorItens[i]) editorItens[i].texto = inp.value; };
+        });
+        ul.querySelectorAll('.item-mini.subir').forEach(function (b) { b.onclick = function () { moverItem(+b.dataset.idx, -1); }; });
+        ul.querySelectorAll('.item-mini.descer').forEach(function (b) { b.onclick = function () { moverItem(+b.dataset.idx, 1); }; });
+        ul.querySelectorAll('.item-mini.excluir').forEach(function (b) { b.onclick = function () { removerItemEditor(+b.dataset.idx); }; });
+      }
+      function sincronizarTextosEditor() {
+        document.querySelectorAll('#editor-itens input.item-texto').forEach(function (inp) {
+          var i = +inp.closest('.item-editor').dataset.idx;
+          if (editorItens[i]) editorItens[i].texto = inp.value;
+        });
+      }
+      function adicionarItemEditor() {
+        var inp = document.getElementById('editor-item-input');
+        var txt = inp.value.trim();
+        if (!txt) { inp.focus(); return; }
+        sincronizarTextosEditor();
+        editorItens.push({ id: gerarId(), texto: txt });
+        inp.value = '';
+        renderEditorItens();
+        inp.focus();
+      }
+      function moverItem(idx, dir) {
+        sincronizarTextosEditor();
+        var alvo = idx + dir;
+        if (alvo < 0 || alvo >= editorItens.length) return;
+        var tmp = editorItens[idx]; editorItens[idx] = editorItens[alvo]; editorItens[alvo] = tmp;
+        renderEditorItens();
+      }
+      function removerItemEditor(idx) {
+        sincronizarTextosEditor();
+        var removido = editorItens[idx];
+        var pos = idx;
+        editorItens.splice(idx, 1);
+        renderEditorItens();
+        mostrarToast('Item removido.', function () {
+          editorItens.splice(pos, 0, removido);
+          renderEditorItens();
+          mostrarToast('Remoção desfeita.');
+        });
+      }
+      function salvarEditor() {
+        sincronizarTextosEditor();
+        var titulo = document.getElementById('editor-titulo').value.trim();
+        if (!titulo) { mostrarToast('Dê um nome ao checklist.'); document.getElementById('editor-titulo').focus(); return; }
+        var itens = editorItens.map(function (i) { return { id: i.id, texto: i.texto.trim() }; }).filter(function (i) { return i.texto; });
+        var descricao = document.getElementById('editor-descricao').value.trim();
+        var id = document.getElementById('editor-id').value;
+        var agora = new Date().toISOString();
+        if (id) {
+          var c = getChecklist(id);
+          if (c) { c.titulo = titulo; c.descricao = descricao; c.itens = itens; c.atualizadoEm = agora; }
+          mostrarToast('Checklist atualizado.');
+        } else {
+          state.checklists.unshift({ id: gerarId(), titulo: titulo, descricao: descricao, itens: itens, criadoEm: agora, atualizadoEm: agora, arquivadoEm: null, favorito: false });
+          mostrarToast('Checklist criado.');
+        }
+        saveData();
+        fecharEditor();
+        render();
+      }
+
+      function duplicarChecklist(id) {
+        var c = getChecklist(id);
+        if (!c) return;
+        var agora = new Date().toISOString();
+        state.checklists.unshift({
+          id: gerarId(),
+          titulo: c.titulo + ' (cópia)',
+          descricao: c.descricao,
+          itens: c.itens.map(function (i) { return { id: gerarId(), texto: i.texto }; }),
+          criadoEm: agora, atualizadoEm: agora, arquivadoEm: null, favorito: false
+        });
+        saveData();
+        render();
+        mostrarToast('Checklist duplicado.');
+      }
+
+      function arquivarChecklist(id, arquivar) {
+        var c = getChecklist(id);
+        if (!c) return;
+        c.arquivadoEm = arquivar ? new Date().toISOString() : null;
+        c.atualizadoEm = new Date().toISOString();
+        saveData();
+        render();
+        mostrarToast(arquivar ? 'Checklist arquivado.' : 'Checklist reativado.');
+      }
+
+      function excluirChecklist(id) {
+        var c = getChecklist(id);
+        if (!c) return;
+        confirmarDialog('Excluir "' + c.titulo + '" e todo o seu histórico? Esta ação não pode ser desfeita.', { titulo: 'Excluir checklist', danger: true, okLabel: 'Excluir' })
+          .then(function (ok) {
+            if (!ok) return;
+            var backupChecklist = c;
+            var backupExecs = state.execucoes.filter(function (e) { return e.checklistId === id; });
+            state.checklists = state.checklists.filter(function (x) { return x.id !== id; });
+            state.execucoes = state.execucoes.filter(function (e) { return e.checklistId !== id; });
+            delete state.execucoesPendentes[id];
+            if (cardSelecionadoId === id) cardSelecionadoId = null;
+            saveData();
+            render();
+            mostrarToast('Checklist excluído.', function () {
+              state.checklists.unshift(backupChecklist);
+              state.execucoes = state.execucoes.concat(backupExecs);
+              saveData();
+              render();
+              mostrarToast('Exclusão desfeita.');
+            });
+          });
+      }
+
+      function criarExemplo() {
+        var agora = new Date().toISOString();
+        state.checklists.unshift({
+          id: gerarId(),
+          titulo: 'Abertura da loja',
+          descricao: 'Rotina de exemplo — edite à vontade ou exclua.',
+          itens: [
+            { id: gerarId(), texto: 'Desligar alarme e acender as luzes' },
+            { id: gerarId(), texto: 'Conferir o fundo de caixa' },
+            { id: gerarId(), texto: 'Ligar maquininha e sistema de vendas' },
+            { id: gerarId(), texto: 'Organizar vitrine e balcão' },
+            { id: gerarId(), texto: 'Abrir a porta no horário' }
+          ],
+          criadoEm: agora, atualizadoEm: agora, arquivadoEm: null, favorito: false
+        });
+        saveData();
+        filtroAtivo = 'ativos';
+        document.querySelectorAll('[data-filtro]').forEach(function (c) {
+          var on = c.dataset.filtro === 'ativos';
+          c.classList.toggle('ativo', on);
+          c.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        render();
+        mostrarToast('Exemplo criado.');
+      }
+
+      /* ===== Execução ===== */
+      function iniciarExecucao(id, opcoes) {
+        opcoes = opcoes || {};
+        var c = getChecklist(id);
+        if (!c || !c.itens.length) return;
+        var pend = !opcoes.novo ? execucaoPendente(id) : null;
+        if (pend && pend.marcados) {
+          execAtual = {
+            checklistId: c.id,
+            titulo: c.titulo,
+            itens: c.itens.map(function (i) { return { id: i.id, texto: i.texto }; }),
+            marcados: Object.assign({}, pend.marcados),
+            iniciadoEm: pend.iniciadoEm || new Date().toISOString()
+          };
+        } else {
+          execAtual = {
+            checklistId: c.id,
+            titulo: c.titulo,
+            itens: c.itens.map(function (i) { return { id: i.id, texto: i.texto }; }),
+            marcados: {},
+            iniciadoEm: new Date().toISOString()
+          };
+        }
+        document.getElementById('exec-titulo').textContent = c.titulo;
+        renderExecucao();
+        abrirOverlay('exec-overlay');
+      }
+
+      function renderExecucao() {
+        if (!execAtual) return;
+        var ul = document.getElementById('exec-itens');
+        ul.innerHTML = execAtual.itens.map(function (it) {
+          var marcado = !!execAtual.marcados[it.id];
+          return '<li><button type="button" class="exec-item' + (marcado ? ' marcado' : '') + '" data-id="' + it.id + '" aria-pressed="' + marcado + '">' +
+            '<span class="exec-item-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+            '<span class="exec-item-texto">' + escapeHtml(it.texto) + '</span></button></li>';
+        }).join('');
+        ul.querySelectorAll('.exec-item').forEach(function (btn) {
+          btn.onclick = function () { toggleItemExec(btn.dataset.id); };
+        });
+        atualizarProgresso();
+        scrollProximoItem();
+      }
+
+      function scrollProximoItem() {
+        var ul = document.getElementById('exec-itens');
+        if (!ul) return;
+        var prox = ul.querySelector('.exec-item:not(.marcado)');
+        if (prox) {
+          try { prox.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) {}
+        }
+      }
+
+      function marcadosCount() {
+        if (!execAtual) return 0;
+        return execAtual.itens.reduce(function (n, it) { return n + (execAtual.marcados[it.id] ? 1 : 0); }, 0);
+      }
+      function atualizarProgresso() {
+        if (!execAtual) return;
+        var total = execAtual.itens.length;
+        var feitos = marcadosCount();
+        var pct = total ? Math.round(feitos / total * 100) : 0;
+        document.getElementById('exec-progresso').textContent = feitos + '/' + total;
+        var fill = document.getElementById('exec-barra-fill');
+        fill.style.width = pct + '%';
+        fill.classList.toggle('completo', pct === 100);
+        document.getElementById('exec-concluido-aviso').hidden = pct !== 100;
+      }
+      function toggleItemExec(itemId) {
+        if (!execAtual) return;
+        var marcando = !execAtual.marcados[itemId];
+        if (execAtual.marcados[itemId]) delete execAtual.marcados[itemId];
+        else execAtual.marcados[itemId] = true;
+        var btn = document.querySelector('.exec-item[data-id="' + itemId + '"]');
+        if (btn) { var on = !!execAtual.marcados[itemId]; btn.classList.toggle('marcado', on); btn.setAttribute('aria-pressed', on); }
+        if (marcando) vibrarLeve();
+        atualizarProgresso();
+        if (marcando) scrollProximoItem();
+        if (prefs.salvarAuto && execAtual.itens.length && marcadosCount() === execAtual.itens.length) {
+          concluirExecucao(true);
+        }
+      }
+      function reiniciarExecucao() {
+        if (!execAtual) return;
+        execAtual.marcados = {};
+        execAtual.iniciadoEm = new Date().toISOString();
+        delete state.execucoesPendentes[execAtual.checklistId];
+        saveData();
+        renderExecucao();
+        mostrarToast('Execução reiniciada.');
+      }
+      function registrarExecucao(snapshot, automatico) {
+        if (!snapshot || !snapshot.checklistId) return;
+        state.execucoes.unshift({
+          id: gerarId(),
+          checklistId: snapshot.checklistId,
+          iniciadoEm: snapshot.iniciadoEm,
+          finalizadoEm: new Date().toISOString(),
+          percentualConcluido: snapshot.pct,
+          duracaoMs: snapshot.dur
+        });
+        delete state.execucoesPendentes[snapshot.checklistId];
+        saveData();
+        if (execAtual && execAtual.checklistId === snapshot.checklistId) execAtual = null;
+        fecharOverlay('exec-overlay');
+        fecharOverlay('confirm-overlay');
+        render();
+        mostrarToast(automatico ? 'Tudo concluído! Execução salva.' : ('Execução salva (' + snapshot.pct + '%).'));
+      }
+      function concluirExecucao(automatico) {
+        if (!execAtual) return;
+        var total = execAtual.itens.length;
+        var feitos = marcadosCount();
+        var pct = total ? Math.round(feitos / total * 100) : 0;
+        var inicio = new Date(execAtual.iniciadoEm).getTime();
+        var dur = isNaN(inicio) ? null : (Date.now() - inicio);
+        var snapshot = {
+          checklistId: execAtual.checklistId,
+          iniciadoEm: execAtual.iniciadoEm,
+          pct: pct,
+          dur: dur
+        };
+        if (!automatico && pct < 100 && prefs.confirmarParcial) {
+          confirmarDialog('Concluir com ' + feitos + ' de ' + total + ' itens marcados (' + pct + '%)?', { titulo: 'Salvar incompleto', okLabel: 'Salvar assim' })
+            .then(function (ok) { if (ok) registrarExecucao(snapshot, false); });
+          return;
+        }
+        registrarExecucao(snapshot, automatico);
+      }
+      function salvarPendenteExec() {
+        if (!execAtual) return;
+        var feitos = marcadosCount();
+        if (feitos === 0) {
+          delete state.execucoesPendentes[execAtual.checklistId];
+        } else {
+          state.execucoesPendentes[execAtual.checklistId] = {
+            checklistId: execAtual.checklistId,
+            marcados: Object.assign({}, execAtual.marcados),
+            iniciadoEm: execAtual.iniciadoEm,
+            salvoEm: new Date().toISOString()
+          };
+        }
+        saveData();
+      }
+      function sairExecucao() {
+        if (!execAtual) { fecharOverlay('exec-overlay'); return; }
+        var feitos = marcadosCount();
+        if (feitos === 0) {
+          delete state.execucoesPendentes[execAtual.checklistId];
+          saveData();
+          execAtual = null;
+          fecharOverlay('exec-overlay');
+          render();
+          return;
+        }
+        confirmarDialog('Salvar o progresso para retomar depois?', { titulo: 'Sair da execução', okLabel: 'Salvar e sair' })
+          .then(function (ok) {
+            if (!ok || !execAtual) return;
+            salvarPendenteExec();
+            execAtual = null;
+            fecharOverlay('exec-overlay');
+            render();
+            mostrarToast('Progresso salvo. Retome quando quiser.');
+          });
+      }
+      document.getElementById('btn-exec-voltar').onclick = sairExecucao;
+      document.getElementById('btn-exec-reiniciar').onclick = reiniciarExecucao;
+      document.getElementById('btn-exec-concluir').onclick = function () { concluirExecucao(false); };
+
+      /* ===== Histórico ===== */
+      function abrirHistorico(id) {
+        var c = getChecklist(id);
+        if (!c) return;
+        histChecklistId = id;
+        document.getElementById('hist-title').textContent = 'Histórico — ' + c.titulo;
+        renderHistorico();
+        abrirOverlay('modal-historico');
+      }
+      function renderHistorico() {
+        var lista = execucoesDe(histChecklistId);
+        var sub = document.getElementById('hist-subtitulo');
+        var ul = document.getElementById('hist-lista');
+        document.getElementById('btn-limpar-historico').disabled = !lista.length;
+        if (!lista.length) {
+          sub.textContent = '';
+          ul.innerHTML = '<li class="hist-vazio">Nenhuma execução registrada ainda.</li>';
+          return;
+        }
+        sub.textContent = lista.length + (lista.length === 1 ? ' execução registrada' : ' execuções registradas');
+        ul.innerHTML = lista.map(function (e) {
+          var dur = formatarDuracao(e.duracaoMs);
+          return '<li class="hist-item">' +
+            '<span class="hist-percent' + (e.percentualConcluido === 100 ? ' completo' : '') + '">' + e.percentualConcluido + '%</span>' +
+            '<span class="hist-info"><span class="hist-data">' + escapeHtml(formatarDataHora(e.finalizadoEm)) + '</span>' +
+            (dur ? '<span class="hist-detalhe">Duração: ' + escapeHtml(dur) + '</span>' : '') + '</span></li>';
+        }).join('');
+      }
+      function fecharHistorico() { fecharOverlay('modal-historico'); histChecklistId = null; }
+      document.getElementById('btn-fechar-historico').onclick = fecharHistorico;
+      document.getElementById('btn-fechar-historico-2').onclick = fecharHistorico;
+      document.getElementById('modal-historico').onclick = function (e) { if (e.target.id === 'modal-historico') fecharHistorico(); };
+      document.getElementById('btn-limpar-historico').onclick = function () {
+        var id = histChecklistId;
+        if (!id) return;
+        confirmarDialog('Apagar o histórico de execuções deste checklist? O modelo é mantido.', { titulo: 'Limpar histórico', danger: true, okLabel: 'Limpar' })
+          .then(function (ok) {
+            if (!ok) return;
+            state.execucoes = state.execucoes.filter(function (e) { return e.checklistId !== id; });
+            saveData();
+            renderHistorico();
+            render();
+            mostrarToast('Histórico apagado.');
+          });
+      };
+
+      /* ===== Editor: binds ===== */
+      document.getElementById('btn-salvar-editor').onclick = salvarEditor;
+      document.getElementById('btn-cancelar-editor').onclick = fecharEditor;
+      document.getElementById('btn-fechar-editor').onclick = fecharEditor;
+      document.getElementById('modal-editor').onclick = function (e) { if (e.target.id === 'modal-editor') fecharEditor(); };
+      document.getElementById('btn-add-item').onclick = adicionarItemEditor;
+      document.getElementById('editor-item-input').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); adicionarItemEditor(); }
+      });
+      document.getElementById('btn-novo-header').onclick = function () { fecharMenu(); abrirEditor(); };
+
+      /* ===== Menu ===== */
+      function fecharMenu() {
+        document.getElementById('header-actions').classList.remove('is-open');
+        document.getElementById('btn-header-menu').setAttribute('aria-expanded', 'false');
+      }
+      document.getElementById('btn-header-menu').onclick = function (e) {
+        e.stopPropagation();
+        var p = document.getElementById('header-actions');
+        var abrir = !p.classList.contains('is-open');
+        p.classList.toggle('is-open', abrir);
+        this.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      };
+      document.addEventListener('click', function (e) {
+        var menu = document.getElementById('header-actions');
+        if (menu.classList.contains('is-open') && !menu.contains(e.target) && e.target.id !== 'btn-header-menu') fecharMenu();
+      });
+
+      /* ===== Preferências ===== */
+      function abrirPrefs() {
+        document.querySelectorAll('#seg-fonte button').forEach(function (b) { b.classList.toggle('ativo', b.dataset.fonte === prefs.fonte); });
+        document.getElementById('pref-salvar-auto').checked = prefs.salvarAuto;
+        document.getElementById('pref-exigir-limpar').checked = prefs.exigirLimpar;
+        document.getElementById('pref-ordenacao').value = prefs.ordenacao || 'recentes';
+        document.getElementById('pref-confirmar-parcial').checked = prefs.confirmarParcial !== false;
+        abrirOverlay('prefs-overlay');
+      }
+      document.querySelectorAll('#seg-fonte button').forEach(function (b) {
+        b.onclick = function () {
+          document.querySelectorAll('#seg-fonte button').forEach(function (x) { x.classList.remove('ativo'); });
+          b.classList.add('ativo');
+          prefs.fonte = b.dataset.fonte;
+          aplicarFonte();
+        };
+      });
+      document.getElementById('btn-prefs').onclick = function () { fecharMenu(); abrirPrefs(); };
+      document.getElementById('btn-fechar-prefs').onclick = function () { aplicarFonte(); fecharOverlay('prefs-overlay'); };
+      document.getElementById('prefs-overlay').onclick = function (e) { if (e.target.id === 'prefs-overlay') { aplicarFonte(); fecharOverlay('prefs-overlay'); } };
+      document.getElementById('btn-salvar-prefs').onclick = function () {
+        prefs.salvarAuto = document.getElementById('pref-salvar-auto').checked;
+        prefs.exigirLimpar = document.getElementById('pref-exigir-limpar').checked;
+        prefs.ordenacao = document.getElementById('pref-ordenacao').value;
+        prefs.confirmarParcial = document.getElementById('pref-confirmar-parcial').checked;
+        savePrefs();
+        aplicarFonte();
+        fecharOverlay('prefs-overlay');
+        render();
+        mostrarToast('Preferências salvas.');
+      };
+
+      /* ===== Ajuda / Sobre ===== */
+      document.getElementById('btn-ajuda').onclick = function () { fecharMenu(); abrirOverlay('help-overlay'); };
+      document.getElementById('btn-fechar-ajuda').onclick = function () { fecharOverlay('help-overlay'); };
+      document.getElementById('help-overlay').onclick = function (e) { if (e.target.id === 'help-overlay') fecharOverlay('help-overlay'); };
+      document.querySelectorAll('.help-topic-toggle').forEach(function (btn) {
+        btn.onclick = function () { btn.closest('.help-topic').classList.toggle('open'); };
+      });
+      document.getElementById('sobre-versao').textContent = 'Versão ' + APP_VERSION;
+      document.getElementById('btn-sobre').onclick = function () { fecharMenu(); abrirOverlay('modal-sobre'); };
+      document.getElementById('btn-fechar-sobre').onclick = function () { fecharOverlay('modal-sobre'); };
+      document.getElementById('modal-sobre').onclick = function (e) { if (e.target.id === 'modal-sobre') fecharOverlay('modal-sobre'); };
+
+      /* ===== Exportar / Importar ===== */
+      function exportarChecklistUnico(id) {
+        var c = getChecklist(id);
+        if (!c) return;
+        fecharCardMenu();
+        var payload = {
+          app: APP_ID,
+          versao: SCHEMA_VERSION,
+          tipo: 'checklist-unico',
+          exportadoEm: new Date().toISOString(),
+          dados: { checklist: c, execucoes: execucoesDe(id) }
+        };
+        var slug = (c.titulo || 'checklist').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'checklist';
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'checklist-' + slug + '-' + hojeStr() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(a.href);
+        mostrarToast('Checklist exportado.');
+      }
+      function exportar() {
+        fecharMenu();
+        var payload = {
+          app: APP_ID,
+          versao: SCHEMA_VERSION,
+          exportadoEm: new Date().toISOString(),
+          dados: { checklists: state.checklists, execucoes: state.execucoes, execucoesPendentes: state.execucoesPendentes }
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'checklists-backup-' + hojeStr() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(a.href);
+        mostrarToast('Backup exportado.');
+      }
+      document.getElementById('btn-exportar').onclick = exportar;
+
+      document.getElementById('btn-importar').onclick = function () { fecharMenu(); document.getElementById('input-import').click(); };
+      document.getElementById('input-import').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            var dados = JSON.parse(ev.target.result);
+            if (dados.app !== APP_ID) { mostrarToast('Este backup é de outra ferramenta.'); return; }
+            var d = dados.dados || {};
+            if (dados.tipo === 'checklist-unico' && d.checklist) {
+              importPendente = {
+                checklists: [d.checklist],
+                execucoes: Array.isArray(d.execucoes) ? d.execucoes : [],
+                execucoesPendentes: {}
+              };
+            } else if (!Array.isArray(d.checklists)) { mostrarToast('Arquivo inválido.'); return; }
+            else {
+              importPendente = {
+                checklists: d.checklists,
+                execucoes: Array.isArray(d.execucoes) ? d.execucoes : [],
+                execucoesPendentes: d.execucoesPendentes && typeof d.execucoesPendentes === 'object' ? d.execucoesPendentes : {}
+              };
+            }
+            document.getElementById('import-msg').textContent =
+              'Backup com ' + importPendente.checklists.length + (importPendente.checklists.length === 1 ? ' modelo' : ' modelos') + '. Como deseja importar?';
+            abrirOverlay('modal-import');
+          } catch (err) {
+            mostrarToast('Não foi possível ler o arquivo.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+      function fecharImport() { fecharOverlay('modal-import'); importPendente = null; }
+      document.getElementById('btn-fechar-import').onclick = fecharImport;
+      document.getElementById('btn-import-cancelar').onclick = fecharImport;
+      document.getElementById('modal-import').onclick = function (e) { if (e.target.id === 'modal-import') fecharImport(); };
+      document.getElementById('btn-import-substituir').onclick = function () {
+        if (!importPendente) return;
+        state.checklists = sanearImportChecklists(importPendente.checklists);
+        state.execucoes = sanearImportExecucoes(importPendente.execucoes);
+        state.execucoesPendentes = importPendente.execucoesPendentes || {};
+        saveData(); fecharImport(); render();
+        mostrarToast('Backup importado (substituído).');
+      };
+      document.getElementById('btn-import-mesclar').onclick = function () {
+        if (!importPendente) return;
+        var novosChecklists = sanearImportChecklists(importPendente.checklists);
+        novosChecklists.forEach(function (nc) {
+          var i = state.checklists.findIndex(function (c) { return c.id === nc.id; });
+          if (i >= 0) state.checklists[i] = nc; else state.checklists.push(nc);
+        });
+        var novasExec = sanearImportExecucoes(importPendente.execucoes);
+        novasExec.forEach(function (ne) {
+          if (!state.execucoes.some(function (e) { return e.id === ne.id; })) state.execucoes.push(ne);
+        });
+        if (importPendente.execucoesPendentes) {
+          Object.keys(importPendente.execucoesPendentes).forEach(function (k) {
+            state.execucoesPendentes[k] = importPendente.execucoesPendentes[k];
+          });
+        }
+        saveData(); fecharImport(); render();
+        mostrarToast('Backup mesclado.');
+      };
+      function sanearImportChecklists(arr) {
+        return arr.filter(function (c) { return c && c.id; }).map(function (c) {
+          return {
+            id: c.id, titulo: c.titulo || 'Sem nome', descricao: c.descricao || '',
+            itens: Array.isArray(c.itens) ? c.itens.filter(function (i) { return i && i.id; }).map(function (i) { return { id: i.id, texto: i.texto || '' }; }) : [],
+            criadoEm: c.criadoEm || new Date().toISOString(),
+            atualizadoEm: c.atualizadoEm || new Date().toISOString(),
+            arquivadoEm: c.arquivadoEm || null,
+            favorito: !!c.favorito
+          };
+        });
+      }
+      function sanearImportExecucoes(arr) {
+        return arr.filter(function (e) { return e && e.id && e.checklistId; }).map(function (e) {
+          return {
+            id: e.id, checklistId: e.checklistId,
+            iniciadoEm: e.iniciadoEm || null, finalizadoEm: e.finalizadoEm || null,
+            percentualConcluido: typeof e.percentualConcluido === 'number' ? e.percentualConcluido : 0,
+            duracaoMs: typeof e.duracaoMs === 'number' ? e.duracaoMs : null
+          };
+        });
+      }
+
+      /* ===== Limpar tudo ===== */
+      document.getElementById('btn-limpar-tudo').onclick = function () {
+        fecharMenu();
+        var opc = { titulo: 'Limpar todos os dados', danger: true, okLabel: 'Limpar tudo' };
+        if (prefs.exigirLimpar) opc.exigirTexto = 'LIMPAR';
+        confirmarDialog('Isso apaga permanentemente todos os checklists e o histórico deste navegador. Não há como desfazer.', opc)
+          .then(function (ok) {
+            if (!ok) return;
+            try { localStorage.removeItem(STORAGE_DATA); } catch (e) {}
+            state.checklists = [];
+            state.execucoes = [];
+            state.execucoesPendentes = {};
+            cardSelecionadoId = null;
+            filtroAtivo = 'ativos';
+            setBusca('');
+            document.querySelectorAll('[data-filtro]').forEach(function (c) {
+              var on = c.dataset.filtro === 'ativos';
+              c.classList.toggle('ativo', on);
+              c.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            render();
+            mostrarToast('Dados apagados.');
+          });
+      };
+
+      /* ===== Teclado global ===== */
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (document.getElementById('confirm-overlay').classList.contains('open')) { resolverConfirm(false); return; }
+          if (document.getElementById('exec-overlay').classList.contains('open')) { sairExecucao(); return; }
+          if (document.getElementById('modal-editor').classList.contains('open')) { fecharEditor(); return; }
+          if (document.getElementById('modal-historico').classList.contains('open')) { fecharHistorico(); return; }
+          if (document.getElementById('modal-import').classList.contains('open')) { fecharImport(); return; }
+          if (document.getElementById('prefs-overlay').classList.contains('open')) { aplicarFonte(); fecharOverlay('prefs-overlay'); return; }
+          if (document.getElementById('help-overlay').classList.contains('open')) { fecharOverlay('help-overlay'); return; }
+          if (document.getElementById('modal-sobre').classList.contains('open')) { fecharOverlay('modal-sobre'); return; }
+          if (document.getElementById('header-actions').classList.contains('is-open')) { fecharMenu(); return; }
+          return;
+        }
+        if (e.key === '/' && !algumOverlayAberto() && !document.getElementById('exec-overlay').classList.contains('open')) {
+          var ativo = document.activeElement;
+          var digitando = ativo && (ativo.tagName === 'INPUT' || ativo.tagName === 'TEXTAREA');
+          if (!digitando) { e.preventDefault(); document.getElementById('busca').focus(); }
+        }
+      });
+
+      /* ===== Botão voltar ===== */
+      (function () {
+        var btn = document.getElementById('btn-voltar');
+        if (btn && window.history.length > 1) {
+          btn.hidden = false;
+          btn.addEventListener('click', function () { history.back(); });
+        }
+      })();
+
+      /* ===== Inicialização ===== */
+      loadPrefs();
+      loadData();
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20fill%3D%22%23000000%22%3E%20%3Cpath%20style%3D%22fill%3A%230d9488%3B%22%20d%3D%22M81.752%2C139.362c14.378-14.38%2C33.499-22.299%2C53.834-22.299c16.108%2C0%2C31.452%2C4.969%2C44.282%2C14.18%20V91.743c0-41.98%2C34.153-76.133%2C76.133-76.133v326.061l-50.868%2C48.925c-12.163%2C12.096-28.302%2C18.755-45.462%2C18.755%20c-17.224%2C0-33.416-6.706-45.595-18.885c-25.14-25.14-25.14-66.047%2C0-91.189l13.506-11.92L82.59%2C247.816l-0.838-0.787%20C52.068%2C217.345%2C52.068%2C169.046%2C81.752%2C139.362z%22%3E%3C%2Fpath%3E%20%3Cg%3E%20%3Cpath%20style%3D%22fill%3A%23d97706%3B%22%20d%3D%22M441.288%2C128.325c-17.327-17.329-40.364-26.871-64.873-26.871c-8.62%2C0-15.61%2C6.989-15.61%2C15.61%20s6.99%2C15.61%2C15.61%2C15.61c16.167%2C0%2C31.367%2C6.295%2C42.796%2C17.727c11.409%2C11.408%2C17.692%2C26.606%2C17.692%2C42.796%20s-6.283%2C31.387-17.724%2C42.827l-45.064%2C39.612c-3.372%2C2.963-5.304%2C7.235-5.304%2C11.725c0%2C4.489%2C1.933%2C8.762%2C5.304%2C11.726%20l12.486%2C10.974l0.457%2C0.428c9.104%2C9.191%2C14.115%2C21.393%2C14.115%2C34.386c0%2C13.073-5.073%2C25.346-14.285%2C34.557%20c-9.229%2C9.23-21.501%2C14.313-34.556%2C14.313c-13.003%2C0-25.24-5.048-34.457-14.213c-6.111-6.079-15.997-6.052-22.076%2C0.062%20c-6.08%2C6.113-6.052%2C15.997%2C0.062%2C22.076c15.107%2C15.023%2C35.161%2C23.296%2C56.471%2C23.296c21.393%2C0%2C41.507-8.331%2C56.63-23.457%20c15.109-15.107%2C23.431-35.219%2C23.431-56.631c0-21.412-8.32-41.526-23.427-56.633c-0.123-0.122-0.247-0.242-0.373-0.361%20l-0.542-0.507l32.097-28.21c0.262-0.231%2C0.517-0.47%2C0.763-0.718l0.375-0.376c17.305-17.304%2C26.835-40.344%2C26.835-64.872%20S458.593%2C145.628%2C441.288%2C128.325z%22%3E%3C%2Fpath%3E%20%3Cpath%20style%3D%22fill%3A%23d97706%3B%22%20d%3D%22M271.611%2C33.301c20.182%2C5.442%2C36.722%2C21.167%2C42.621%2C41.914c2.359%2C8.292%2C10.993%2C13.101%2C19.285%2C10.744%20c8.294-2.359%2C13.103-10.993%2C10.746-19.285C333.1%2C27.417%2C296.805%2C0%2C256.001%2C0c-50.586%2C0-91.741%2C41.156-91.743%2C91.743v14.253%20c-9.151-3-18.798-4.544-28.671-4.544c-24.508%2C0-47.546%2C9.542-64.873%2C26.871c-17.305%2C17.304-26.835%2C40.342-26.835%2C64.872%20s9.53%2C47.567%2C26.835%2C64.873c0.116%2C0.116%2C0.233%2C0.228%2C0.353%2C0.34l0.838%2C0.787c0.125%2C0.117%2C0.251%2C0.233%2C0.381%2C0.347l31.677%2C27.842%20l-0.217%2C0.192c-0.244%2C0.215-0.481%2C0.437-0.709%2C0.667c-0.963%2C0.963-1.897%2C1.948-2.805%2C2.952c-0.18%2C0.2-0.347%2C0.407-0.524%2C0.607%20c-0.726%2C0.818-1.442%2C1.641-2.131%2C2.484c-0.105%2C0.128-0.2%2C0.259-0.303%2C0.387c-0.752%2C0.932-1.486%2C1.873-2.192%2C2.833%20c-0.008%2C0.009-0.014%2C0.02-0.022%2C0.03c-10.026%2C13.637-15.449%2C30.063-15.449%2C47.339c0%2C17.286%2C5.429%2C33.721%2C15.466%2C47.362l0.002%2C0.002%20c0.713%2C0.969%2C1.455%2C1.92%2C2.213%2C2.86c0.097%2C0.12%2C0.186%2C0.243%2C0.283%2C0.362c0.699%2C0.855%2C1.425%2C1.691%2C2.162%2C2.519%20c0.167%2C0.189%2C0.323%2C0.384%2C0.493%2C0.571c0.909%2C1.004%2C1.844%2C1.989%2C2.807%2C2.953c15.124%2C15.126%2C35.238%2C23.457%2C56.631%2C23.457%20c21.264%2C0%2C41.279-8.237%2C56.375-23.201l46.58-44.802l4.198-4.037l0%2C0l0.002-0.002c1.962-1.887%2C3.32-4.163%2C4.077-6.591%20c0.014-0.045%2C0.023-0.092%2C0.036-0.137c0.133-0.442%2C0.251-0.887%2C0.345-1.336c0.031-0.153%2C0.048-0.309%2C0.076-0.464%20c0.061-0.347%2C0.122-0.693%2C0.159-1.043c0.022-0.197%2C0.027-0.396%2C0.041-0.595c0.022-0.314%2C0.045-0.628%2C0.048-0.943%20c0-0.047%2C0.008-0.094%2C0.008-0.14V33.301H271.611z%20M125.113%2C379.428c-0.585-0.585-1.154-1.183-1.703-1.79%20c-0.133-0.147-0.254-0.298-0.386-0.446c-0.415-0.471-0.829-0.943-1.224-1.425c-0.094-0.114-0.178-0.233-0.27-0.347%20c-0.423-0.528-0.841-1.058-1.239-1.6c-0.037-0.05-0.072-0.103-0.109-0.155c-4.752-6.508-7.697-13.933-8.829-21.579%20c-0.347-2.366-0.524-4.777-0.524-7.215c0-1.586%2C0.076-3.158%2C0.225-4.716c0.022-0.228%2C0.053-0.454%2C0.078-0.682%20c0.058-0.528%2C0.117-1.054%2C0.19-1.578c0.064-0.445%2C0.142-0.888%2C0.217-1.333c0.052-0.301%2C0.097-0.603%2C0.155-0.902%20c0.116-0.612%2C0.248-1.219%2C0.389-1.828c0.03-0.131%2C0.056-0.265%2C0.087-0.396c0.173-0.727%2C0.364-1.45%2C0.571-2.171%20c0.005-0.014%2C0.008-0.028%2C0.011-0.042c1.086-3.759%2C2.632-7.412%2C4.636-10.869c0.002-0.003%2C0.003-0.006%2C0.005-0.008%20c0.375-0.645%2C0.766-1.282%2C1.172-1.912c0.034-0.055%2C0.067-0.111%2C0.103-0.164c0.368-0.568%2C0.757-1.127%2C1.152-1.683%20c0.08-0.111%2C0.153-0.226%2C0.234-0.336c0.362-0.5%2C0.741-0.99%2C1.124-1.478c0.122-0.156%2C0.237-0.315%2C0.361-0.47%20c0.359-0.446%2C0.737-0.884%2C1.113-1.321c0.159-0.184%2C0.309-0.373%2C0.471-0.554c0.426-0.479%2C0.869-0.946%2C1.317-1.411%20c0.12-0.125%2C0.233-0.254%2C0.354-0.378l13.114-11.575c3.361-2.967%2C5.286-7.237%2C5.281-11.72c-0.005-4.485-1.937-8.749-5.304-11.709%20l-44.794-39.37l-0.465-0.437c-11.303-11.391-17.527-26.52-17.527-42.631c0-16.189%2C6.283-31.387%2C17.692-42.796%20c11.43-11.431%2C26.629-17.727%2C42.796-17.727c12.763%2C0%2C24.928%2C3.89%2C35.175%2C11.25c4.759%2C3.415%2C11.025%2C3.881%2C16.23%2C1.208%20c5.209-2.672%2C8.486-8.034%2C8.486-13.888V91.743c0-0.968%2C0.028-1.931%2C0.073-2.888c0.014-0.308%2C0.039-0.612%2C0.059-0.916%20c0.041-0.652%2C0.087-1.302%2C0.148-1.948c0.033-0.353%2C0.073-0.702%2C0.112-1.054c0.067-0.604%2C0.144-1.205%2C0.229-1.803%20c0.05-0.351%2C0.101-0.701%2C0.158-1.049c0.1-0.618%2C0.212-1.233%2C0.331-1.845c0.059-0.311%2C0.116-0.621%2C0.18-0.93%20c0.165-0.788%2C0.348-1.572%2C0.543-2.349c0.03-0.12%2C0.055-0.244%2C0.086-0.364c0.231-0.894%2C0.485-1.781%2C0.757-2.658%20c0.083-0.268%2C0.175-0.532%2C0.261-0.798c0.198-0.612%2C0.401-1.221%2C0.618-1.825c0.116-0.318%2C0.236-0.635%2C0.356-0.952%20c0.209-0.551%2C0.425-1.097%2C0.648-1.641c0.131-0.318%2C0.265-0.637%2C0.401-0.954c0.239-0.551%2C0.489-1.097%2C0.743-1.639%20c0.134-0.286%2C0.265-0.574%2C0.404-0.859c0.315-0.646%2C0.645-1.283%2C0.983-1.915c0.091-0.169%2C0.173-0.34%2C0.265-0.509%20c0.432-0.795%2C0.885-1.577%2C1.352-2.348c0.126-0.209%2C0.261-0.412%2C0.39-0.618c0.35-0.562%2C0.704-1.121%2C1.072-1.67%20c0.181-0.27%2C0.368-0.537%2C0.553-0.804c0.334-0.482%2C0.671-0.96%2C1.018-1.431c0.201-0.275%2C0.406-0.546%2C0.612-0.818%20c0.356-0.467%2C0.72-0.927%2C1.088-1.383c0.203-0.251%2C0.403-0.503%2C0.609-0.751c0.431-0.517%2C0.874-1.024%2C1.322-1.525%20c0.151-0.17%2C0.298-0.343%2C0.451-0.512c0.606-0.665%2C1.227-1.316%2C1.862-1.953c0.142-0.144%2C0.292-0.279%2C0.436-0.421%20c0.498-0.489%2C1.001-0.972%2C1.516-1.445c0.233-0.214%2C0.471-0.421%2C0.707-0.632c0.442-0.393%2C0.887-0.78%2C1.339-1.161%20c0.259-0.217%2C0.52-0.431%2C0.782-0.645c0.454-0.368%2C0.915-0.731%2C1.38-1.085c0.259-0.198%2C0.517-0.396%2C0.779-0.59%20c0.52-0.384%2C1.049-0.757%2C1.581-1.125c0.212-0.147%2C0.42-0.298%2C0.634-0.442c0.749-0.504%2C1.509-0.993%2C2.281-1.464%20c0.122-0.075%2C0.248-0.142%2C0.37-0.215c0.652-0.392%2C1.313-0.773%2C1.982-1.141c0.268-0.147%2C0.54-0.287%2C0.81-0.429%20c0.537-0.284%2C1.076-0.564%2C1.622-0.832c0.304-0.15%2C0.61-0.295%2C0.916-0.439c0.534-0.251%2C1.071-0.495%2C1.613-0.731%20c0.306-0.133%2C0.61-0.267%2C0.918-0.395c0.59-0.245%2C1.186-0.478%2C1.784-0.706c0.261-0.098%2C0.518-0.203%2C0.78-0.298%20c0.865-0.314%2C1.736-0.612%2C2.618-0.888c0.039-0.012%2C0.08-0.022%2C0.119-0.034c0.746-0.231%2C1.502-0.44%2C2.259-0.643v301.754%20l-21.056%2C20.252l-25.024%2C24.067c-0.061%2C0.061-0.123%2C0.122-0.186%2C0.183c-9.216%2C9.166-21.454%2C14.214-34.456%2C14.214%20C146.616%2C393.742%2C134.343%2C388.658%2C125.113%2C379.428z%22%3E%3C%2Fpath%3E%20%3Cpath%20style%3D%22fill%3A%23d97706%3B%22%20d%3D%22M256.001%2C512c-8.62%2C0-15.61-6.989-15.61-15.61v-154.72c0-8.621%2C6.99-15.61%2C15.61-15.61%20c8.62%2C0%2C15.61%2C6.989%2C15.61%2C15.61v154.72C271.611%2C505.011%2C264.622%2C512%2C256.001%2C512z%22%3E%3C%2Fpath%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Jardim Haiku — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488; --cor-accent: #d97706; --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff; --cor-texto: #1c1917; --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4; --cor-primaria-suave: rgba(13,148,136,0.14);
+      --cor-accent-suave: rgba(217,119,6,0.14);
+      --jardim-fundo: #e8f5e9; --jardim-grama: #a5d6a7; --jardim-caminho: #c8e6c9;
+      --jardim-accent: #66bb6a; --sombra-card: 0 1px 3px rgba(28,25,23,0.06);
+      --raio: 12px; --transicao: 150ms ease;
+    }
+    body.estacao-verao {
+      --jardim-fundo: #fff8e1; --jardim-grama: #ffe082; --jardim-caminho: #ffecb3;
+      --jardim-accent: #ffb300;
+    }
+    body.estacao-outono {
+      --jardim-fundo: #fbe9e7; --jardim-grama: #ffab91; --jardim-caminho: #ffccbc;
+      --jardim-accent: #e64a19;
+    }
+    body.estacao-inverno {
+      --jardim-fundo: #e3f2fd; --jardim-grama: #bbdefb; --jardim-caminho: #e1f5fe;
+      --jardim-accent: #42a5f5;
+    }
+    body.estacao-primavera {
+      --jardim-fundo: #f3e5f5; --jardim-grama: #ce93d8; --jardim-caminho: #e1bee7;
+      --jardim-accent: #ab47bc;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--cor-fundo);color:var(--cor-texto);line-height:1.5;min-height:100vh;transition:background .4s ease}
+    .header{position:sticky;top:0;z-index:100;background:var(--cor-superficie);border-bottom:1px solid var(--cor-borda);padding:6px 12px}
+    .header::before{content:'';display:block;height:3px;margin:-6px -12px 6px;background:linear-gradient(90deg,var(--cor-primaria),#14b8a6)}
+    .header-bar{display:flex;align-items:center;gap:8px;position:relative;min-height:32px}
+    .header-brand{display:flex;align-items:center;gap:8px;margin:0;min-width:0;flex-shrink:0}
+    .brand-logo{font-size:1.125rem;line-height:1;flex-shrink:0}
+    .brand-logo svg, .brand-logo .app-icone-svg-inner { width: 1.75rem; height: 1.75rem; display: block; }
+    .brand-inline{display:flex;align-items: center; gap: 6px;flex-wrap:wrap;min-width:0}
+    .brand-nome{font-size:1rem;font-weight:700;letter-spacing:-0.02em;white-space:nowrap}
+            .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+    a.brand-maleta-digital {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.brand-maleta-digital:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+.brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+
+.brand-word.brand-maleta{color:var(--cor-accent);font-weight:700}
+    .brand-word.brand-digital{color:var(--cor-primaria);font-weight:800}
+    #contagem{font-size:.6875rem;color:var(--cor-texto-suave);white-space:nowrap;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+    #contagem strong{color:var(--cor-texto);font-weight:600}
+    .btn-header-novo{height:28px;padding:0 10px;font-size:.75rem;flex-shrink:0;line-height:1}
+    .header-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--cor-borda);border-radius:6px;background:var(--cor-superficie);cursor:pointer;font-family:inherit;font-size:.875rem;flex-shrink:0}
+    .header-actions{display:none;position:absolute;top:calc(100% + 4px);right:0;flex-direction:column;gap:4px;min-width:200px;padding:6px;background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:120}
+    .header-actions.is-open{display:flex}
+    .header-actions .btn{width:100%;justify-content:flex-start;font-size:.8125rem;padding:7px 10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border:1px solid var(--cor-borda);border-radius:8px;background:var(--cor-superficie);font-size:.875rem;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background var(--transicao),filter var(--transicao)}
+    .btn:hover:not(:disabled):not(.btn-primary):not(.btn-accent){background:var(--cor-fundo)}
+    .btn:focus-visible{outline:2px solid var(--cor-primaria);outline-offset:2px}
+    .btn-sm{padding:5px 10px;font-size:.8rem}
+    .btn-primary{background:var(--cor-primaria);color:#fff;border-color:var(--cor-primaria)}
+    .btn-primary:hover:not(:disabled){filter:brightness(1.08)}
+    .btn-accent{background:var(--cor-accent);color:#fff;border-color:var(--cor-accent)}
+    .btn-ghost{background:transparent;border-color:transparent;color:var(--cor-texto-suave)}
+    .btn-ghost:hover{background:var(--cor-fundo);color:var(--cor-texto)}
+    main{max-width:1100px;margin:0 auto;padding:12px 16px 24px}
+    .view-tabs{display:flex;gap:6px;margin-bottom:12px}
+    .view-tab{padding:8px 14px;border:1px solid var(--cor-borda);border-radius:999px;background:var(--cor-superficie);font-size:.8125rem;cursor:pointer;font-family:inherit}
+    .view-tab.ativo{background:var(--cor-primaria);color:#fff;border-color:var(--cor-primaria)}
+    .estacao-bar{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:10px 12px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;box-shadow:var(--sombra-card)}
+    .estacao-bar label{font-size:.8125rem;font-weight:600;color:var(--cor-texto-suave)}
+    .chips{display:flex;flex-wrap:wrap;gap:6px}
+    .chip{padding:6px 12px;border-radius:999px;border:1px solid var(--cor-borda);background:var(--cor-superficie);font-size:.8125rem;cursor:pointer;font-family:inherit}
+    .chip.ativo{background:var(--jardim-accent);color:#fff;border-color:var(--jardim-accent)}
+    #jardim-wrap{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:12px;margin-bottom:16px;box-shadow:var(--sombra-card);transition:background .4s ease}
+    #jardim{
+      position:relative;min-height:320px;border-radius:10px;overflow:hidden;
+      background:var(--jardim-fundo);
+      background-image:
+        radial-gradient(ellipse 80% 40% at 50% 100%, var(--jardim-grama) 0%, transparent 70%),
+        repeating-linear-gradient(45deg, transparent, transparent 20px, var(--jardim-caminho) 20px, var(--jardim-caminho) 22px);
+      display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);
+      gap:8px;padding:20px;
+    }
+    .jardim-elemento{
+      display:flex;align-items:center;justify-content:center;
+      font-size:clamp(1.5rem,4vw,2.25rem);cursor:pointer;
+      border:none;background:rgba(255,255,255,.35);border-radius:50%;
+      aspect-ratio:1;width:100%;max-width:72px;margin:auto;
+      transition:transform var(--transicao),box-shadow var(--transicao),background var(--transicao);
+      box-shadow:0 2px 8px rgba(0,0,0,.08);
+    }
+    .jardim-elemento:hover{transform:scale(1.12) translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.12);background:rgba(255,255,255,.6)}
+    .jardim-elemento:focus-visible{outline:2px solid var(--cor-primaria);outline-offset:2px}
+    .jardim-vazio{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--cor-texto-suave);padding:40px 20px}
+    .jardim-vazio .icon{font-size:2.5rem;margin-bottom:8px}
+    .toolbar{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:12px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;box-shadow:var(--sombra-card)}
+    .busca{flex:1;min-width:140px;padding:9px 12px;border:1px solid var(--cor-borda);border-radius:8px;font-size:.875rem;font-family:inherit}
+    .busca:focus{outline:none;border-color:var(--cor-primaria);box-shadow:0 0 0 3px var(--cor-primaria-suave)}
+    .lista-view{display:none}
+    .lista-view.ativo{display:block}
+    .jardim-view{display:none}
+    .jardim-view.ativo{display:block}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+    .card{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:14px 16px;box-shadow:var(--sombra-card);display:flex;flex-direction:column;gap:8px}
+    .card-texto{font-size:.9375rem;font-style:italic;line-height:1.5}
+    .badge{display:inline-block;font-size:.6875rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--cor-fundo);color:var(--cor-texto-suave);border:1px solid var(--cor-borda);width:fit-content}
+    .card-acoes{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+    .empty-state{grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--cor-superficie);border:1px dashed var(--cor-borda);border-radius:var(--raio);color:var(--cor-texto-suave)}
+    .empty-state .icon{font-size:2.5rem;margin-bottom:10px}
+    .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity var(--transicao),visibility var(--transicao)}
+    .modal-overlay.open{opacity:1;visibility:visible}
+    .modal{background:var(--cor-superficie);border-radius:var(--raio);width:min(480px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.15)}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--cor-borda)}
+    .modal-header h2{font-size:1.125rem}
+    .modal-body{padding:16px}
+    .form-group{margin-bottom:14px}
+    .form-group label{display:block;font-size:.8125rem;font-weight:600;margin-bottom:6px}
+    .form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 12px;border:1px solid var(--cor-borda);border-radius:8px;font-size:.9375rem;font-family:inherit}
+    .form-group textarea{min-height:70px;resize:vertical}
+    .form-hint{font-size:.75rem;color:var(--cor-texto-suave);margin-top:4px}
+    .form-actions{display:flex;gap:8px;justify-content:flex-end;padding:0 16px 16px}
+    .help-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.4);display:flex;align-items:center;padding:16px;opacity:0;visibility:hidden;transition:opacity var(--transicao),visibility var(--transicao)}
+    .help-overlay.open{opacity:1;visibility:visible}
+    .help-modal{background:var(--cor-superficie);border-radius:var(--raio);width:min(520px,100%);max-height:85vh;display:flex;flex-direction:column;margin:auto}
+    .help-header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--cor-borda)}
+    .help-body{flex:1;overflow-y:auto;padding:16px}
+    .help-topic{border-bottom:1px solid var(--cor-borda)}
+    .help-topic-toggle{width:100%;padding:12px 0;border:none;background:none;font-weight:600;text-align:left;cursor:pointer;font-family:inherit}
+    .help-topic-content{display:none;padding-bottom:12px;font-size:.875rem;color:var(--cor-texto-suave);line-height:1.55}
+    .help-topic.open .help-topic-content{display:block}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);z-index:400;background:var(--cor-texto);color:#fff;padding:10px 18px;border-radius:999px;font-size:.875rem;opacity:0;visibility:hidden;transition:all 280ms ease}
+    .toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+    #input-import-json{display:none}
+    @media(max-width:767px){
+      .header{padding:5px 10px}.header::before{margin:-5px -10px 5px}
+      .brand-maleta-digital,#contagem{display:none}
+      .btn-header-novo span.btn-label{display:none}
+      #jardim{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);min-height:280px}
+      .grid{grid-template-columns:1fr}
+    }
+    @media(max-width:480px){.brand-nome{display:none}}
+  
+    .btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--cor-borda, #e7e5e4);
+      border-radius: 6px;
+      background: var(--cor-superficie, #fff);
+      color: var(--cor-texto, #1c1917);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-voltar[hidden] { display: none !important; }
+
+    .btn-voltar:hover { background: var(--cor-fundo, #f7f5f2); }
+
+    .btn-voltar:focus-visible {
+      outline: 2px solid var(--cor-primaria, #0d9488);
+      outline-offset: 2px;
+    }
+
+    .header-top .btn-voltar { margin-right: 4px; }
+
+  </style>
+</head>
+<body class="estacao-primavera">
+  <header class="header" title="Microtextos em um jardim visual — offline.">
+    <div class="header-bar">
+      <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+      <h1 class="header-brand">
+        <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#000000"> <path style="fill:#0d9488;" d="M81.752,139.362c14.378-14.38,33.499-22.299,53.834-22.299c16.108,0,31.452,4.969,44.282,14.18 V91.743c0-41.98,34.153-76.133,76.133-76.133v326.061l-50.868,48.925c-12.163,12.096-28.302,18.755-45.462,18.755 c-17.224,0-33.416-6.706-45.595-18.885c-25.14-25.14-25.14-66.047,0-91.189l13.506-11.92L82.59,247.816l-0.838-0.787 C52.068,217.345,52.068,169.046,81.752,139.362z"></path> <g> <path style="fill:#d97706;" d="M441.288,128.325c-17.327-17.329-40.364-26.871-64.873-26.871c-8.62,0-15.61,6.989-15.61,15.61 s6.99,15.61,15.61,15.61c16.167,0,31.367,6.295,42.796,17.727c11.409,11.408,17.692,26.606,17.692,42.796 s-6.283,31.387-17.724,42.827l-45.064,39.612c-3.372,2.963-5.304,7.235-5.304,11.725c0,4.489,1.933,8.762,5.304,11.726 l12.486,10.974l0.457,0.428c9.104,9.191,14.115,21.393,14.115,34.386c0,13.073-5.073,25.346-14.285,34.557 c-9.229,9.23-21.501,14.313-34.556,14.313c-13.003,0-25.24-5.048-34.457-14.213c-6.111-6.079-15.997-6.052-22.076,0.062 c-6.08,6.113-6.052,15.997,0.062,22.076c15.107,15.023,35.161,23.296,56.471,23.296c21.393,0,41.507-8.331,56.63-23.457 c15.109-15.107,23.431-35.219,23.431-56.631c0-21.412-8.32-41.526-23.427-56.633c-0.123-0.122-0.247-0.242-0.373-0.361 l-0.542-0.507l32.097-28.21c0.262-0.231,0.517-0.47,0.763-0.718l0.375-0.376c17.305-17.304,26.835-40.344,26.835-64.872 S458.593,145.628,441.288,128.325z"></path> <path style="fill:#d97706;" d="M271.611,33.301c20.182,5.442,36.722,21.167,42.621,41.914c2.359,8.292,10.993,13.101,19.285,10.744 c8.294-2.359,13.103-10.993,10.746-19.285C333.1,27.417,296.805,0,256.001,0c-50.586,0-91.741,41.156-91.743,91.743v14.253 c-9.151-3-18.798-4.544-28.671-4.544c-24.508,0-47.546,9.542-64.873,26.871c-17.305,17.304-26.835,40.342-26.835,64.872 s9.53,47.567,26.835,64.873c0.116,0.116,0.233,0.228,0.353,0.34l0.838,0.787c0.125,0.117,0.251,0.233,0.381,0.347l31.677,27.842 l-0.217,0.192c-0.244,0.215-0.481,0.437-0.709,0.667c-0.963,0.963-1.897,1.948-2.805,2.952c-0.18,0.2-0.347,0.407-0.524,0.607 c-0.726,0.818-1.442,1.641-2.131,2.484c-0.105,0.128-0.2,0.259-0.303,0.387c-0.752,0.932-1.486,1.873-2.192,2.833 c-0.008,0.009-0.014,0.02-0.022,0.03c-10.026,13.637-15.449,30.063-15.449,47.339c0,17.286,5.429,33.721,15.466,47.362l0.002,0.002 c0.713,0.969,1.455,1.92,2.213,2.86c0.097,0.12,0.186,0.243,0.283,0.362c0.699,0.855,1.425,1.691,2.162,2.519 c0.167,0.189,0.323,0.384,0.493,0.571c0.909,1.004,1.844,1.989,2.807,2.953c15.124,15.126,35.238,23.457,56.631,23.457 c21.264,0,41.279-8.237,56.375-23.201l46.58-44.802l4.198-4.037l0,0l0.002-0.002c1.962-1.887,3.32-4.163,4.077-6.591 c0.014-0.045,0.023-0.092,0.036-0.137c0.133-0.442,0.251-0.887,0.345-1.336c0.031-0.153,0.048-0.309,0.076-0.464 c0.061-0.347,0.122-0.693,0.159-1.043c0.022-0.197,0.027-0.396,0.041-0.595c0.022-0.314,0.045-0.628,0.048-0.943 c0-0.047,0.008-0.094,0.008-0.14V33.301H271.611z M125.113,379.428c-0.585-0.585-1.154-1.183-1.703-1.79 c-0.133-0.147-0.254-0.298-0.386-0.446c-0.415-0.471-0.829-0.943-1.224-1.425c-0.094-0.114-0.178-0.233-0.27-0.347 c-0.423-0.528-0.841-1.058-1.239-1.6c-0.037-0.05-0.072-0.103-0.109-0.155c-4.752-6.508-7.697-13.933-8.829-21.579 c-0.347-2.366-0.524-4.777-0.524-7.215c0-1.586,0.076-3.158,0.225-4.716c0.022-0.228,0.053-0.454,0.078-0.682 c0.058-0.528,0.117-1.054,0.19-1.578c0.064-0.445,0.142-0.888,0.217-1.333c0.052-0.301,0.097-0.603,0.155-0.902 c0.116-0.612,0.248-1.219,0.389-1.828c0.03-0.131,0.056-0.265,0.087-0.396c0.173-0.727,0.364-1.45,0.571-2.171 c0.005-0.014,0.008-0.028,0.011-0.042c1.086-3.759,2.632-7.412,4.636-10.869c0.002-0.003,0.003-0.006,0.005-0.008 c0.375-0.645,0.766-1.282,1.172-1.912c0.034-0.055,0.067-0.111,0.103-0.164c0.368-0.568,0.757-1.127,1.152-1.683 c0.08-0.111,0.153-0.226,0.234-0.336c0.362-0.5,0.741-0.99,1.124-1.478c0.122-0.156,0.237-0.315,0.361-0.47 c0.359-0.446,0.737-0.884,1.113-1.321c0.159-0.184,0.309-0.373,0.471-0.554c0.426-0.479,0.869-0.946,1.317-1.411 c0.12-0.125,0.233-0.254,0.354-0.378l13.114-11.575c3.361-2.967,5.286-7.237,5.281-11.72c-0.005-4.485-1.937-8.749-5.304-11.709 l-44.794-39.37l-0.465-0.437c-11.303-11.391-17.527-26.52-17.527-42.631c0-16.189,6.283-31.387,17.692-42.796 c11.43-11.431,26.629-17.727,42.796-17.727c12.763,0,24.928,3.89,35.175,11.25c4.759,3.415,11.025,3.881,16.23,1.208 c5.209-2.672,8.486-8.034,8.486-13.888V91.743c0-0.968,0.028-1.931,0.073-2.888c0.014-0.308,0.039-0.612,0.059-0.916 c0.041-0.652,0.087-1.302,0.148-1.948c0.033-0.353,0.073-0.702,0.112-1.054c0.067-0.604,0.144-1.205,0.229-1.803 c0.05-0.351,0.101-0.701,0.158-1.049c0.1-0.618,0.212-1.233,0.331-1.845c0.059-0.311,0.116-0.621,0.18-0.93 c0.165-0.788,0.348-1.572,0.543-2.349c0.03-0.12,0.055-0.244,0.086-0.364c0.231-0.894,0.485-1.781,0.757-2.658 c0.083-0.268,0.175-0.532,0.261-0.798c0.198-0.612,0.401-1.221,0.618-1.825c0.116-0.318,0.236-0.635,0.356-0.952 c0.209-0.551,0.425-1.097,0.648-1.641c0.131-0.318,0.265-0.637,0.401-0.954c0.239-0.551,0.489-1.097,0.743-1.639 c0.134-0.286,0.265-0.574,0.404-0.859c0.315-0.646,0.645-1.283,0.983-1.915c0.091-0.169,0.173-0.34,0.265-0.509 c0.432-0.795,0.885-1.577,1.352-2.348c0.126-0.209,0.261-0.412,0.39-0.618c0.35-0.562,0.704-1.121,1.072-1.67 c0.181-0.27,0.368-0.537,0.553-0.804c0.334-0.482,0.671-0.96,1.018-1.431c0.201-0.275,0.406-0.546,0.612-0.818 c0.356-0.467,0.72-0.927,1.088-1.383c0.203-0.251,0.403-0.503,0.609-0.751c0.431-0.517,0.874-1.024,1.322-1.525 c0.151-0.17,0.298-0.343,0.451-0.512c0.606-0.665,1.227-1.316,1.862-1.953c0.142-0.144,0.292-0.279,0.436-0.421 c0.498-0.489,1.001-0.972,1.516-1.445c0.233-0.214,0.471-0.421,0.707-0.632c0.442-0.393,0.887-0.78,1.339-1.161 c0.259-0.217,0.52-0.431,0.782-0.645c0.454-0.368,0.915-0.731,1.38-1.085c0.259-0.198,0.517-0.396,0.779-0.59 c0.52-0.384,1.049-0.757,1.581-1.125c0.212-0.147,0.42-0.298,0.634-0.442c0.749-0.504,1.509-0.993,2.281-1.464 c0.122-0.075,0.248-0.142,0.37-0.215c0.652-0.392,1.313-0.773,1.982-1.141c0.268-0.147,0.54-0.287,0.81-0.429 c0.537-0.284,1.076-0.564,1.622-0.832c0.304-0.15,0.61-0.295,0.916-0.439c0.534-0.251,1.071-0.495,1.613-0.731 c0.306-0.133,0.61-0.267,0.918-0.395c0.59-0.245,1.186-0.478,1.784-0.706c0.261-0.098,0.518-0.203,0.78-0.298 c0.865-0.314,1.736-0.612,2.618-0.888c0.039-0.012,0.08-0.022,0.119-0.034c0.746-0.231,1.502-0.44,2.259-0.643v301.754 l-21.056,20.252l-25.024,24.067c-0.061,0.061-0.123,0.122-0.186,0.183c-9.216,9.166-21.454,14.214-34.456,14.214 C146.616,393.742,134.343,388.658,125.113,379.428z"></path> <path style="fill:#d97706;" d="M256.001,512c-8.62,0-15.61-6.989-15.61-15.61v-154.72c0-8.621,6.99-15.61,15.61-15.61 c8.62,0,15.61,6.989,15.61,15.61v154.72C271.611,505.011,264.622,512,256.001,512z"></path> </g> </svg></span>
+        <span class="brand-inline">
+          <span class="brand-nome">Jardim Haiku</span>
+          <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+        </span>
+      </h1>
+      <p id="contagem" aria-live="polite"></p>
+      <button type="button" class="btn btn-primary btn-header-novo" id="btn-nova-header">+<span class="btn-label"> Novo haiku</span></button>
+      <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions" aria-label="Menu">☰</button>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" id="btn-exportar">💾 Exportar backup</button>
+        <button type="button" class="btn" id="btn-importar-json">📂 Importar JSON</button>
+        <button type="button" class="btn" id="btn-ajuda">📖 Ajuda</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="view-tabs" role="tablist">
+      <button type="button" class="view-tab ativo" data-view="jardim" role="tab" aria-selected="true">🌿 Jardim</button>
+      <button type="button" class="view-tab" data-view="lista" role="tab" aria-selected="false">📋 Lista</button>
+    </div>
+
+    <div class="jardim-view ativo" id="view-jardim">
+      <div class="estacao-bar">
+        <label>Estação do jardim:</label>
+        <div class="chips" id="chips-estacao" role="tablist"></div>
+      </div>
+      <div id="jardim-wrap">
+        <div id="jardim" aria-label="Jardim de haikus — clique em um elemento para copiar"></div>
+      </div>
+    </div>
+
+    <div class="lista-view" id="view-lista">
+      <div class="toolbar">
+        <input type="search" class="busca" id="busca" placeholder="Buscar microtextos…" aria-label="Buscar">
+        <div class="chips" id="chips-filtro-tipo"></div>
+      </div>
+      <div class="grid" id="lista" role="list"></div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="input-import-json" accept="application/json,.json">
+
+  <div class="modal-overlay" id="modal-edit" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-title">Novo haiku</h2>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-fechar-modal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id" value="">
+        <div class="form-group">
+          <label for="edit-texto">Microtexto *</label>
+          <textarea id="edit-texto" rows="3" maxlength="100" required placeholder="Breve como um haiku…"></textarea>
+          <p class="form-hint">Máximo 100 caracteres. <span id="contador-chars">0/100</span></p>
+        </div>
+        <div class="form-group">
+          <label for="edit-tipo">Elemento</label>
+          <select id="edit-tipo">
+            <option value="flor">🌸 Flor</option>
+            <option value="pedra">🪨 Pedra</option>
+            <option value="arvore">🌳 Árvore</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="edit-estacao">Estação</label>
+          <select id="edit-estacao">
+            <option value="primavera">Primavera</option>
+            <option value="verao">Verão</option>
+            <option value="outono">Outono</option>
+            <option value="inverno">Inverno</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="btn-cancelar">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-salvar">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog" aria-labelledby="help-title" aria-modal="true">
+      <div class="help-header">
+        <h2 id="help-title">📖 Ajuda — Jardim Haiku</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-ajuda" aria-label="Fechar">✕</button>
+      </div>
+      <div class="help-body">
+        <div class="help-topic open">
+          <button type="button" class="help-topic-toggle">Como funciona</button>
+          <div class="help-topic-content">
+            <p>Guarde microtextos curtos e veja-os como elementos num jardim zen.</p>
+            <ul>
+              <li><strong>Clique</strong> num emoji no jardim para copiar o texto</li>
+              <li><strong>Estação</strong> — muda a paleta visual do jardim</li>
+              <li>Elementos: flor 🌸, pedra 🪨 ou árvore 🌳</li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Privacidade</button>
+          <div class="help-topic-content">
+            <p>Tudo fica no <strong>localStorage</strong>. Nada é enviado à rede.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+      function migrateStorageKey(newKey, oldKeys) {
+        if (localStorage.getItem(newKey) != null) return;
+        for (var i = 0; i < oldKeys.length; i++) {
+          var legacy = localStorage.getItem(oldKeys[i]);
+          if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+        }
+      }
+(function () {
+      'use strict';
+
+      var STORAGE = 'maletadigital-jardim-haiku-data';
+      migrateStorageKey('maletadigital-jardim-haiku-data', ['kitlocal-jardim-haiku-data']);
+      var MAX_TEXTO = 100;
+      var TIPOS = { flor: '🌸', pedra: '🪨', arvore: '🌳' };
+      var ESTACOES = ['primavera', 'verao', 'outono', 'inverno'];
+      var ESTACAO_LABEL = { primavera: 'Primavera', verao: 'Verão', outono: 'Outono', inverno: 'Inverno' };
+
+      var items = [];
+      var estacaoAtual = 'primavera';
+      var filtroBusca = '';
+      var filtroTipo = 'todos';
+      var viewAtual = 'jardim';
+      var toastTimer = null;
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function gerarId() {
+        if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
+        return 'jh_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function agoraIso() { return new Date().toISOString(); }
+
+      function toast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000);
+      }
+
+      function copiarTexto(texto) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(texto).then(function () { toast('Texto copiado!'); }).catch(fallbackCopiar);
+        }
+        return fallbackCopiar(texto);
+      }
+
+      function fallbackCopiar(texto) {
+        var ta = document.createElement('textarea');
+        ta.value = texto;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); toast('Texto copiado!'); }
+        catch (e) { toast('Não foi possível copiar.'); }
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      }
+
+      function closeMenu() {
+        document.getElementById('header-actions').classList.remove('is-open');
+        document.getElementById('btn-header-menu').setAttribute('aria-expanded', 'false');
+      }
+
+      function openOverlay(id) {
+        var el = document.getElementById(id);
+        el.classList.add('open');
+        el.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeOverlay(id) {
+        var el = document.getElementById(id);
+        el.classList.remove('open');
+        el.setAttribute('aria-hidden', 'true');
+      }
+
+      function porId(id) { return items.find(function (x) { return x.id === id; }); }
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE, JSON.stringify({
+            items: items,
+            estacaoAtual: estacaoAtual,
+            versao: 1
+          }));
+        } catch (e) { /* quota */ }
+      }
+
+      function load() {
+        try {
+          var raw = localStorage.getItem(STORAGE);
+          if (!raw) return;
+          var data = JSON.parse(raw);
+          if (data.items) items = data.items;
+          if (data.estacaoAtual && ESTACOES.indexOf(data.estacaoAtual) >= 0) estacaoAtual = data.estacaoAtual;
+        } catch (e) { items = []; }
+        aplicarEstacao(estacaoAtual);
+      }
+
+      function aplicarEstacao(est) {
+        estacaoAtual = est;
+        document.body.className = 'estacao-' + est;
+        save();
+        renderChipsEstacao();
+        renderJardim();
+      }
+
+      function emojiTipo(tipo) { return TIPOS[tipo] || TIPOS.flor; }
+
+      function hashPos(id, max) {
+        var h = 0;
+        for (var i = 0; i < id.length; i++) {
+          h = ((h << 5) - h) + id.charCodeAt(i);
+          h |= 0;
+        }
+        return Math.abs(h) % max;
+      }
+
+      function itemsJardim() {
+        return items.filter(function (x) { return x.estacao === estacaoAtual; });
+      }
+
+      function renderChipsEstacao() {
+        document.getElementById('chips-estacao').innerHTML = ESTACOES.map(function (e) {
+          return '<button type="button" class="chip' + (estacaoAtual === e ? ' ativo' : '') + '" data-est="' + e + '">' +
+            escapeHtml(ESTACAO_LABEL[e]) + '</button>';
+        }).join('');
+        document.querySelectorAll('#chips-estacao .chip').forEach(function (ch) {
+          ch.onclick = function () { aplicarEstacao(ch.dataset.est); };
+        });
+      }
+
+      function renderChipsFiltro() {
+        var tipos = ['todos', 'flor', 'pedra', 'arvore'];
+        var labels = { todos: 'Todos', flor: '🌸 Flor', pedra: '🪨 Pedra', arvore: '🌳 Árvore' };
+        document.getElementById('chips-filtro-tipo').innerHTML = tipos.map(function (t) {
+          return '<button type="button" class="chip' + (filtroTipo === t ? ' ativo' : '') + '" data-tipo="' + t + '">' + labels[t] + '</button>';
+        }).join('');
+        document.querySelectorAll('#chips-filtro-tipo .chip').forEach(function (ch) {
+          ch.onclick = function () { filtroTipo = ch.dataset.tipo; renderLista(); renderChipsFiltro(); };
+        });
+      }
+
+      function renderJardim() {
+        var jardim = document.getElementById('jardim');
+        var vis = itemsJardim();
+        if (!vis.length) {
+          jardim.innerHTML = '<div class="jardim-vazio"><div class="icon">🌸</div><p>Nenhum microtexto nesta estação.<br>Adicione um haiku ou mude a estação.</p></div>';
+          return;
+        }
+        var slots = 24;
+        var html = '';
+        vis.forEach(function (item, idx) {
+          var pos = hashPos(item.id, slots);
+          var gridCol = (pos % 6) + 1;
+          var gridRow = Math.floor(pos / 6) + 1;
+          html += '<button type="button" class="jardim-elemento" style="grid-column:' + gridCol + ';grid-row:' + gridRow + '" ' +
+            'data-id="' + escapeHtml(item.id) + '" title="' + escapeHtml(item.texto) + '" aria-label="' + escapeHtml(item.texto) + '">' +
+            emojiTipo(item.tipo) + '</button>';
+        });
+        jardim.innerHTML = html;
+        jardim.querySelectorAll('.jardim-elemento').forEach(function (btn) {
+          btn.onclick = function () {
+            var x = porId(btn.dataset.id);
+            if (x) copiarTexto(x.texto);
+          };
+        });
+      }
+
+      function filtrados() {
+        return items.filter(function (x) {
+          if (filtroTipo !== 'todos' && x.tipo !== filtroTipo) return false;
+          if (filtroBusca) {
+            var q = filtroBusca.toLowerCase();
+            if (x.texto.toLowerCase().indexOf(q) < 0) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderLista() {
+        var vis = filtrados();
+        document.getElementById('contagem').innerHTML =
+          '<strong>' + items.length + '</strong> haiku' + (items.length !== 1 ? 's' : '') +
+          ' · ' + escapeHtml(ESTACAO_LABEL[estacaoAtual]);
+
+        var el = document.getElementById('lista');
+        if (!items.length) {
+          el.innerHTML = '<div class="empty-state" role="listitem"><div class="icon">🌸</div><p>Plante seu primeiro microtexto no jardim.</p><button type="button" class="btn btn-primary" style="margin-top:12px" id="btn-empty-nova">+ Novo haiku</button></div>';
+          var b = document.getElementById('btn-empty-nova');
+          if (b) b.onclick = function () { abrirEdit(null); };
+          return;
+        }
+        if (!vis.length) {
+          el.innerHTML = '<div class="empty-state" role="listitem"><p>Nenhum resultado.</p></div>';
+          return;
+        }
+        el.innerHTML = vis.map(function (x) {
+          return '<article class="card" role="listitem">' +
+            '<span class="badge">' + emojiTipo(x.tipo) + ' ' + escapeHtml(ESTACAO_LABEL[x.estacao] || x.estacao) + '</span>' +
+            '<p class="card-texto">' + escapeHtml(x.texto) + '</p>' +
+            '<div class="card-acoes">' +
+              '<button type="button" class="btn btn-sm btn-accent" data-a="copy" data-id="' + escapeHtml(x.id) + '">Copiar</button>' +
+              '<button type="button" class="btn btn-sm btn-ghost" data-a="edit" data-id="' + escapeHtml(x.id) + '">Editar</button>' +
+              '<button type="button" class="btn btn-sm btn-ghost" data-a="del" data-id="' + escapeHtml(x.id) + '">Excluir</button>' +
+            '</div></article>';
+        }).join('');
+        el.querySelectorAll('[data-a]').forEach(function (btn) {
+          btn.onclick = function () {
+            var x = porId(btn.dataset.id);
+            if (!x) return;
+            if (btn.dataset.a === 'copy') copiarTexto(x.texto);
+            else if (btn.dataset.a === 'edit') abrirEdit(x);
+            else if (btn.dataset.a === 'del' && confirm('Excluir este haiku?')) {
+              items = items.filter(function (i) { return i.id !== x.id; });
+              save();
+              render();
+              toast('Haiku excluído');
+            }
+          };
+        });
+      }
+
+      function render() {
+        renderChipsEstacao();
+        renderChipsFiltro();
+        renderJardim();
+        renderLista();
+      }
+
+      function abrirEdit(x) {
+        document.getElementById('modal-title').textContent = x ? 'Editar haiku' : 'Novo haiku';
+        document.getElementById('edit-id').value = x ? x.id : '';
+        document.getElementById('edit-texto').value = x ? x.texto : '';
+        document.getElementById('edit-tipo').value = x ? x.tipo : 'flor';
+        document.getElementById('edit-estacao').value = x ? x.estacao : estacaoAtual;
+        atualizarContador();
+        openOverlay('modal-edit');
+      }
+
+      function atualizarContador() {
+        var len = document.getElementById('edit-texto').value.length;
+        document.getElementById('contador-chars').textContent = len + '/' + MAX_TEXTO;
+      }
+
+      function salvarEdit() {
+        var texto = document.getElementById('edit-texto').value.trim();
+        if (!texto) { alert('Digite o microtexto.'); return; }
+        var id = document.getElementById('edit-id').value;
+        var o = {
+          texto: texto.slice(0, MAX_TEXTO),
+          tipo: document.getElementById('edit-tipo').value,
+          estacao: document.getElementById('edit-estacao').value,
+          atualizadoEm: agoraIso()
+        };
+        if (id) {
+          var x = porId(id);
+          if (x) Object.assign(x, o);
+        } else {
+          o.id = gerarId();
+          o.criadoEm = agoraIso();
+          items.unshift(o);
+        }
+        save();
+        closeOverlay('modal-edit');
+        render();
+        toast('Haiku salvo');
+      }
+
+      function exportarJson() {
+        var blob = new Blob([JSON.stringify({ items: items, estacaoAtual: estacaoAtual, versao: 1, exportadoEm: agoraIso() }, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'jardim_haiku_maleta_digital_backup.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        toast('Backup exportado');
+      }
+
+      function importarJson(file) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(reader.result);
+            var lista = Array.isArray(data) ? data : (data.items || []);
+            if (!Array.isArray(lista)) throw new Error('formato');
+            var novas = 0, atualizadas = 0;
+            lista.forEach(function (item) {
+              var texto = String(item.texto || '').trim();
+              if (!texto) return;
+              var existente = item.id && porId(item.id);
+              if (existente) {
+                existente.texto = texto.slice(0, MAX_TEXTO);
+                existente.tipo = item.tipo || existente.tipo;
+                existente.estacao = item.estacao || existente.estacao;
+                existente.atualizadoEm = agoraIso();
+                atualizadas++;
+              } else {
+                items.push({
+                  id: item.id || gerarId(),
+                  texto: texto.slice(0, MAX_TEXTO),
+                  tipo: item.tipo || 'flor',
+                  estacao: item.estacao || 'primavera',
+                  criadoEm: item.criadoEm || agoraIso(),
+                  atualizadoEm: item.atualizadoEm || agoraIso()
+                });
+                novas++;
+              }
+            });
+            if (data.estacaoAtual) aplicarEstacao(data.estacaoAtual);
+            save();
+            render();
+            toast('Importado: ' + novas + ' novo(s), ' + atualizadas + ' atualizado(s)');
+          } catch (e) { alert('Arquivo JSON inválido.'); }
+        };
+        reader.readAsText(file);
+      }
+
+      document.querySelectorAll('.view-tab').forEach(function (tab) {
+        tab.onclick = function () {
+          viewAtual = tab.dataset.view;
+          document.querySelectorAll('.view-tab').forEach(function (t) {
+            var ativo = t.dataset.view === viewAtual;
+            t.classList.toggle('ativo', ativo);
+            t.setAttribute('aria-selected', ativo);
+          });
+          document.getElementById('view-jardim').classList.toggle('ativo', viewAtual === 'jardim');
+          document.getElementById('view-lista').classList.toggle('ativo', viewAtual === 'lista');
+        };
+      });
+
+      document.getElementById('btn-header-menu').onclick = function (e) {
+        e.stopPropagation();
+        var p = document.getElementById('header-actions');
+        var o = !p.classList.contains('is-open');
+        p.classList.toggle('is-open', o);
+        this.setAttribute('aria-expanded', o);
+      };
+      document.addEventListener('click', closeMenu);
+      document.getElementById('header-actions').addEventListener('click', function (e) { e.stopPropagation(); });
+
+      document.getElementById('btn-nova-header').onclick = function () { abrirEdit(null); closeMenu(); };
+      document.getElementById('btn-salvar').onclick = salvarEdit;
+      document.getElementById('btn-cancelar').onclick = function () { closeOverlay('modal-edit'); };
+      document.getElementById('btn-fechar-modal').onclick = function () { closeOverlay('modal-edit'); };
+      document.getElementById('edit-texto').oninput = atualizarContador;
+      document.getElementById('busca').oninput = function () { filtroBusca = this.value.trim(); renderLista(); };
+
+      document.getElementById('btn-exportar').onclick = function () { exportarJson(); closeMenu(); };
+      document.getElementById('btn-importar-json').onclick = function () { document.getElementById('input-import-json').click(); closeMenu(); };
+      document.getElementById('input-import-json').onchange = function () {
+        if (this.files && this.files[0]) importarJson(this.files[0]);
+        this.value = '';
+      };
+
+      document.getElementById('btn-ajuda').onclick = function () { openOverlay('help-overlay'); closeMenu(); };
+      document.getElementById('btn-fechar-ajuda').onclick = function () { closeOverlay('help-overlay'); };
+      document.getElementById('help-overlay').onclick = function (e) { if (e.target.id === 'help-overlay') closeOverlay('help-overlay'); };
+      document.querySelectorAll('.help-topic-toggle').forEach(function (btn) {
+        btn.onclick = function () { btn.closest('.help-topic').classList.toggle('open'); };
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeMenu();
+          closeOverlay('modal-edit');
+          closeOverlay('help-overlay');
+        }
+      });
+
+      load();
+      render();
+    })();
+  </script>
+
+<script>
+(function () {
+  var btn = document.getElementById('btn-voltar');
+  if (!btn) return;
+  if (window.history.length <= 1) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    history.back();
+  });
+})();
+</script>
+</body>
+</html>

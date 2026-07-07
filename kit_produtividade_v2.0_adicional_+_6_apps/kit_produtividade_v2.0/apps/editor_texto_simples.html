@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%3E%3Cg%20fill%3D%22%230d9488%22%3E%3Cpath%20d%3D%22M5.002%2010L12%203l2%202-7%207H5z%22%20fill-rule%3D%22evenodd%22%2F%3E%3Cpath%20d%3D%22M1.094%200C.525%200%200%20.503%200%201.063v13.874C0%2015.498.525%2016%201.094%2016h10.812c.558%200%201.074-.485%201.094-1.031V8l-2%202v4H2V2h5l2%202%201.531-1.531L8.344.344A1.12%201.12%200%20007.563%200z%22%2F%3E%3Cpath%20d%3D%22M14.19%201.011a.513.513%200%2000-.364.152l-1.162%201.16%202.004%202.005%201.163-1.162a.514.514%200%20000-.728l-1.277-1.275a.514.514%200%2000-.364-.152z%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Editor Texto — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488;
+      --cor-accent: #d97706;
+      --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff;
+      --cor-texto: #1c1917;
+      --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4;
+      --cor-primaria-suave: rgba(13, 148, 136, 0.14);
+      --sombra-card: 0 1px 3px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.04);
+      --raio: 12px;
+      --transicao: 150ms ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--cor-superficie);
+      border-bottom: 1px solid var(--cor-borda);
+      padding: 6px 12px;
+    }
+
+    .header::before {
+      content: '';
+      display: block;
+      height: 3px;
+      margin: -6px -12px 6px;
+      background: linear-gradient(90deg, var(--cor-primaria), #14b8a6);
+    }
+
+    .header-bar {
+      display: flex; align-items: center; gap: 8px;
+      position: relative; min-height: 32px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0;
+      font-weight: inherit;
+    }
+
+    .brand-inline {
+      display: flex; align-items: center; gap: 6px;
+      flex-wrap: wrap; min-width: 0;
+    }
+
+    .brand-logo { font-size: 1.125rem; line-height: 1; flex-shrink: 0; }
+    .brand-logo svg, .brand-logo .app-icone-svg-inner { width: 1.75rem; height: 1.75rem; display: block; }
+
+    .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+    a.brand-maleta-digital {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.brand-maleta-digital:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+.brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+
+.brand-nome { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+
+    .brand-word.brand-maleta { color: var(--cor-accent); font-weight: 700; }
+    .brand-word.brand-digital { color: var(--cor-primaria); font-weight: 800; }
+
+    .header-tools {
+      flex: 1; display: flex; align-items: center; gap: 6px;
+      min-width: 0; margin-left: auto; justify-content: flex-end;
+    }
+
+    .btn-header-action {
+      height: 28px; padding: 0 10px; font-size: 0.75rem;
+      flex-shrink: 0; line-height: 1;
+    }
+
+    .header-menu-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; padding: 0;
+      border: 1px solid var(--cor-borda); border-radius: 6px;
+      background: var(--cor-superficie); cursor: pointer;
+      font-family: inherit; font-size: 0.875rem; flex-shrink: 0;
+    }
+
+    .header-menu-btn:hover { background: var(--cor-fundo); }
+
+    .header-menu-btn:focus-visible {
+      outline: 2px solid var(--cor-primaria); outline-offset: 2px;
+    }
+
+    .header-menu-btn[aria-expanded="true"] {
+      background: var(--cor-fundo); border-color: var(--cor-primaria);
+      color: var(--cor-primaria);
+    }
+
+    .header-actions {
+      display: none; position: absolute; top: calc(100% + 4px); right: 0;
+      flex-direction: column; gap: 4px; min-width: 200px;
+      padding: 6px; background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda); border-radius: var(--raio);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 120;
+    }
+
+    .header-actions.is-open { display: flex; }
+
+    .header-actions .btn {
+      width: 100%; justify-content: flex-start;
+      font-size: 0.8125rem; padding: 7px 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      background: var(--cor-superficie);
+      color: var(--cor-texto);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--transicao), filter var(--transicao);
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn:hover:not(:disabled):not(.btn-primary):not(.btn-accent) { background: var(--cor-fundo); }
+    .btn:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .btn-primary { background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-accent { background: var(--cor-accent); color: #fff; border-color: var(--cor-accent); }
+    .btn-accent:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--cor-texto-suave); }
+    .btn-ghost:hover:not(:disabled) { background: var(--cor-fundo); border-color: var(--cor-borda); color: var(--cor-texto); }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .panel {
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra-card);
+      margin-bottom: 12px;
+    }
+
+    .doc-titulo-wrap {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .doc-titulo-wrap label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--cor-texto-suave);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    #doc-titulo {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      background: var(--cor-fundo);
+    }
+
+    #doc-titulo:focus {
+      outline: none;
+      border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px var(--cor-primaria-suave);
+      background: var(--cor-superficie);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--cor-borda);
+      background: var(--cor-fundo);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toolbar-group-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--cor-texto-suave);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-right: 2px;
+    }
+
+    .toolbar-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--cor-borda);
+      flex-shrink: 0;
+    }
+
+    .export-select {
+      padding: 7px 10px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-family: inherit;
+      background: var(--cor-superficie);
+    }
+
+    #stats-bar {
+      padding: 8px 16px;
+      font-size: 0.8125rem;
+      color: var(--cor-texto-suave);
+      border-bottom: 1px solid var(--cor-borda);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+
+    #stats-bar strong { color: var(--cor-texto); font-weight: 600; }
+
+    .editor-wrap { padding: 0; }
+
+    #editor-texto {
+      display: block;
+      width: 100%;
+      min-height: 60vh;
+      padding: 16px;
+      border: none;
+      resize: vertical;
+      font-size: 1rem;
+      line-height: 1.6;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--cor-superficie);
+      color: var(--cor-texto);
+    }
+
+    #editor-texto.fonte-mono {
+      font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+      font-size: 0.9375rem;
+    }
+
+    #editor-texto:focus {
+      outline: none;
+      box-shadow: inset 0 0 0 2px var(--cor-primaria-suave);
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 16px;
+      font-size: 0.75rem;
+      color: var(--cor-texto-suave);
+      border-top: 1px solid var(--cor-borda);
+      background: var(--cor-fundo);
+    }
+
+    #autosave-status[data-state="saved"] { color: var(--cor-primaria); }
+    #autosave-status[data-state="dirty"] { color: var(--cor-accent); }
+    #autosave-status[data-state="saving"] { color: var(--cor-texto-suave); }
+
+    .privacy-note {
+      font-size: 0.75rem;
+      color: var(--cor-texto-suave);
+      text-align: center;
+      padding: 8px 16px 16px;
+    }
+
+    /* Drawer prefs */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transicao), visibility var(--transicao);
+    }
+
+    .drawer-overlay.open { opacity: 1; visibility: visible; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(400px, 100vw);
+      height: 100vh;
+      background: var(--cor-superficie);
+      z-index: 201;
+      transform: translateX(100%);
+      transition: transform 250ms ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .drawer-overlay.open .drawer { transform: translateX(0); }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .drawer-header h2 { font-size: 1.125rem; }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .drawer-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--cor-borda);
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .form-hint {
+      font-size: 0.75rem;
+      color: var(--cor-texto-suave);
+      margin-top: 4px;
+      margin-left: 24px;
+    }
+
+    .prefs-note {
+      font-size: 0.8rem;
+      color: var(--cor-texto-suave);
+      background: var(--cor-fundo);
+      border-radius: 8px;
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+
+    /* Help */
+    .help-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transicao), visibility var(--transicao);
+    }
+
+    .help-overlay.open { opacity: 1; visibility: visible; }
+
+    .help-modal {
+      background: var(--cor-superficie);
+      border-radius: var(--raio);
+      width: min(560px, 100%);
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    .help-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .help-body {
+      overflow-y: auto;
+      padding: 8px 16px 16px;
+    }
+
+    .help-topic { border-bottom: 1px solid var(--cor-borda); }
+
+    .help-topic-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 0;
+      border: none;
+      background: none;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--cor-texto);
+    }
+
+    .help-topic-chevron { margin-left: auto; font-size: 0.7rem; transition: transform var(--transicao); }
+    .help-topic.open .help-topic-chevron { transform: rotate(180deg); }
+
+    .help-topic-content {
+      display: none;
+      padding-bottom: 12px;
+      font-size: 0.875rem;
+      color: var(--cor-texto-suave);
+      line-height: 1.55;
+    }
+
+    .help-topic.open .help-topic-content { display: block; }
+
+    .help-topic-content ul { margin: 8px 0 8px 18px; }
+    .help-topic-content p { margin-bottom: 8px; }
+    .help-topic-content kbd {
+      padding: 1px 5px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 4px;
+      font-size: 0.8em;
+      background: var(--cor-fundo);
+    }
+
+    @media (max-width: 767px) {
+      .brand-maleta-digital { display: none; }
+      .btn-header-action .btn-label { display: none; }
+.toolbar-divider { display: none; }
+      .help-overlay { align-items: flex-end; padding: 0; }
+      .help-modal { max-height: 92vh; border-radius: var(--raio) var(--raio) 0 0; width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .toolbar-group-label { display: none; }
+    }
+  
+    .btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--cor-borda, #e7e5e4);
+      border-radius: 6px;
+      background: var(--cor-superficie, #fff);
+      color: var(--cor-texto, #1c1917);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-voltar[hidden] { display: none !important; }
+
+    .btn-voltar:hover { background: var(--cor-fundo, #f7f5f2); }
+
+    .btn-voltar:focus-visible {
+      outline: 2px solid var(--cor-primaria, #0d9488);
+      outline-offset: 2px;
+    }
+
+    .header-bar .btn-voltar { margin-right: 4px; }
+
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-bar">
+      <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+      <h1 class="header-brand">
+        <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none"><g fill="#0d9488"><path d="M5.002 10L12 3l2 2-7 7H5z" fill-rule="evenodd"/><path d="M1.094 0C.525 0 0 .503 0 1.063v13.874C0 15.498.525 16 1.094 16h10.812c.558 0 1.074-.485 1.094-1.031V8l-2 2v4H2V2h5l2 2 1.531-1.531L8.344.344A1.12 1.12 0 007.563 0z"/><path d="M14.19 1.011a.513.513 0 00-.364.152l-1.162 1.16 2.004 2.005 1.163-1.162a.514.514 0 000-.728l-1.277-1.275a.514.514 0 00-.364-.152z" fill-rule="evenodd"/></g></svg></span>
+        <span class="brand-inline">
+          <span class="brand-nome">Editor Texto</span>
+          <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+        </span>
+      </h1>
+      <div class="header-tools">
+        <button type="button" class="btn btn-header-action btn-accent" id="btn-copiar-header"><span aria-hidden="true">📋</span> Copiar texto</button>
+      </div>
+      <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions" aria-label="Menu">☰</button>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" id="btn-prefs"><span aria-hidden="true">⚙️</span> Preferências</button>
+        <button type="button" class="btn" id="btn-ajuda"><span aria-hidden="true">📖</span> Ajuda</button>
+        <button type="button" class="btn" id="btn-novo-header"><span aria-hidden="true">📄</span> Novo documento</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-label="Editor de documento">
+      <div class="doc-titulo-wrap">
+        <label for="doc-titulo">Nome do documento</label>
+        <input type="text" id="doc-titulo" value="documento" maxlength="120" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="toolbar" id="export-bar" role="toolbar" aria-label="Ações do editor">
+        <div class="toolbar-group">
+          <span class="toolbar-group-label">Exportar</span>
+          <select class="export-select" id="export-formato" aria-label="Formato de exportação">
+            <option value="doc">DOC</option>
+            <option value="html">HTML</option>
+            <option value="txt">TXT</option>
+            <option value="md">MD</option>
+            <option value="rtf">RTF</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="btn-exportar" aria-label="Exportar documento">Exportar</button>
+        </div>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-accent" id="btn-copiar" aria-label="Copiar texto para a área de transferência">Copiar texto</button>
+          <button type="button" class="btn" id="btn-novo">Novo documento</button>
+          <button type="button" class="btn btn-ghost" id="btn-limpar">Limpar</button>
+        </div>
+      </div>
+
+      <div id="stats-bar" aria-live="polite" aria-atomic="true">
+        <span><strong id="stat-palavras">0</strong> palavras</span>
+        <span><strong id="stat-chars">0</strong> caracteres</span>
+        <span><strong id="stat-chars-ns">0</strong> sem espaços</span>
+        <span><strong id="stat-linhas">0</strong> linhas</span>
+      </div>
+
+      <div class="editor-wrap">
+        <label for="editor-texto" class="hidden">Conteúdo do documento</label>
+        <textarea
+          id="editor-texto"
+          placeholder="Comece a escrever ou cole seu texto…"
+          spellcheck="true"
+          autocomplete="off"
+          aria-describedby="stats-bar autosave-status"
+        ></textarea>
+      </div>
+
+      <div class="status-bar">
+        <span id="autosave-status" data-state="saved" aria-live="polite">Salvo localmente</span>
+        <span>Ctrl+S exportar · Ctrl+Shift+C copiar · Ctrl+N novo</span>
+      </div>
+    </section>
+
+    <p class="privacy-note">Seu texto fica só neste navegador. Nada é enviado à internet.</p>
+  </main>
+
+  <div class="drawer-overlay" id="prefs-overlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-labelledby="prefs-title" aria-modal="true">
+      <div class="drawer-header">
+        <h2 id="prefs-title"><span aria-hidden="true">⚙️</span> Preferências</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-prefs" aria-label="Fechar preferências">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="form-group">
+          <label for="pref-autosave">
+            <input type="checkbox" id="pref-autosave" checked>
+            Autosave local
+          </label>
+          <p class="form-hint">Salva automaticamente enquanto você digita (debounce 800 ms).</p>
+        </div>
+        <div class="form-group">
+          <label for="pref-mono">
+            <input type="checkbox" id="pref-mono">
+            Fonte monoespaçada no editor
+          </label>
+        </div>
+        <div class="form-group">
+          <label for="pref-bom">
+            <input type="checkbox" id="pref-bom">
+            BOM UTF-8 ao exportar TXT
+          </label>
+          <p class="form-hint">Útil para compatibilidade com Excel antigo no Windows.</p>
+        </div>
+        <div class="form-group">
+          <label for="pref-formato">Formato padrão (Ctrl+S)</label>
+          <select class="export-select" id="pref-formato" style="width:100%;margin-top:6px;">
+            <option value="doc">DOC</option>
+            <option value="html">HTML</option>
+            <option value="txt">TXT</option>
+            <option value="md">MD</option>
+            <option value="rtf">RTF</option>
+          </select>
+        </div>
+        <div class="prefs-note">
+          Preferências e documento ficam no <strong>localStorage</strong> deste navegador. Limpar dados do site apaga tudo.
+        </div>
+      </div>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-primary" id="btn-salvar-prefs">Salvar preferências</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog" aria-labelledby="help-title" aria-modal="true">
+      <div class="help-header">
+        <h2 id="help-title"><span aria-hidden="true">📖</span> Ajuda — Editor Texto</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-ajuda" aria-label="Fechar ajuda">✕</button>
+      </div>
+      <div class="help-body">
+        <div class="help-topic open">
+          <button type="button" class="help-topic-toggle" aria-expanded="true">
+            Formatos de exportação (MVP)
+            <span class="help-topic-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="help-topic-content">
+            <p>Este editor exporta de forma <strong>honesta</strong> — sem prometer recursos que não existem:</p>
+            <ul>
+              <li><strong>TXT</strong> — texto puro UTF-8 (opcional BOM nas preferências).</li>
+              <li><strong>MD</strong> — mesmo conteúdo, extensão .md (markdown bruto, sem preview).</li>
+              <li><strong>HTML</strong> — página mínima com parágrafos escapados.</li>
+              <li><strong>RTF</strong> — RTF 1.5 gerado no navegador, sem biblioteca externa.</li>
+              <li><strong>DOC</strong> — HTML compatível com Word (<code>application/msword</code>), extensão .doc.</li>
+            </ul>
+            <p><strong>DOC ≠ DOCX.</strong> O arquivo .doc abre no Word, mas não é o formato moderno .docx. PDF, ODT e editor formatado não fazem parte deste MVP.</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle" aria-expanded="false">
+            Privacidade
+            <span class="help-topic-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="help-topic-content">
+            <p>Tudo roda offline via <code>file://</code>. Seu texto é salvo apenas no <strong>localStorage</strong> deste navegador. Nenhum dado é enviado à rede.</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle" aria-expanded="false">
+            Atalhos de teclado
+            <span class="help-topic-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="help-topic-content">
+            <ul>
+              <li><kbd>Ctrl</kbd>+<kbd>S</kbd> — exportar no último formato escolhido</li>
+              <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> — copiar texto</li>
+              <li><kbd>Ctrl</kbd>+<kbd>N</kbd> — novo documento</li>
+              <li><kbd>Esc</kbd> — fechar preferências ou ajuda</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+      function migrateStorageKey(newKey, oldKeys) {
+        if (localStorage.getItem(newKey) != null) return;
+        for (var i = 0; i < oldKeys.length; i++) {
+          var legacy = localStorage.getItem(oldKeys[i]);
+          if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+        }
+      }
+(function () {
+      'use strict';
+
+      var STORAGE_DOC = 'maletadigital-editor-texto-doc';
+      migrateStorageKey('maletadigital-editor-texto-doc', ['kitlocal-editor-texto-kit-local-doc']);
+      var STORAGE_PREFS = 'maletadigital-editor-texto-prefs';
+      migrateStorageKey('maletadigital-editor-texto-prefs', ['kitlocal-editor-texto-kit-local-prefs']);
+      var AUTOSAVE_MS = 800;
+
+      var elTitulo = document.getElementById('doc-titulo');
+      var elEditor = document.getElementById('editor-texto');
+      var elAutosave = document.getElementById('autosave-status');
+      var elFormato = document.getElementById('export-formato');
+      var statPalavras = document.getElementById('stat-palavras');
+      var statChars = document.getElementById('stat-chars');
+      var statCharsNs = document.getElementById('stat-chars-ns');
+      var statLinhas = document.getElementById('stat-linhas');
+
+      var prefs = {
+        ultimoFormato: 'doc',
+        autosaveEnabled: true,
+        fonteMonospace: false,
+        txtBom: false
+      };
+
+      var dirty = false;
+      var autosaveTimer = null;
+      var lastSavedSnapshot = '';
+      var restoredOnLoad = false;
+
+      var FORMATOS = {
+        txt: { ext: '.txt', mime: 'text/plain;charset=utf-8' },
+        md: { ext: '.md', mime: 'text/markdown;charset=utf-8' },
+        html: { ext: '.html', mime: 'text/html;charset=utf-8' },
+        rtf: { ext: '.rtf', mime: 'application/rtf' },
+        doc: { ext: '.doc', mime: 'application/msword' }
+      };
+
+      function slugifyNome(s) {
+        var slug = String(s || 'documento')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[\\/:*?"<>|]/g, '')
+          .replace(/\s+/g, '-')
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '')
+          .toLowerCase();
+        if (!slug) slug = 'documento';
+        return slug.slice(0, 80);
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function escapeRtf(s) {
+        return String(s)
+          .replace(/\\/g, '\\\\')
+          .replace(/{/g, '\\{')
+          .replace(/}/g, '\\}')
+          .replace(/\r\n/g, '\n')
+          .replace(/\r/g, '\n')
+          .replace(/\n/g, '\\par\n');
+      }
+
+      function getMeta() {
+        return { titulo: elTitulo.value.trim() || 'documento' };
+      }
+
+      function toTxt(texto, opts) {
+        opts = opts || {};
+        var content = String(texto);
+        if (opts.bom) {
+          return new Blob(['\ufeff', content], { type: 'text/plain;charset=utf-8' });
+        }
+        return new Blob([content], { type: 'text/plain;charset=utf-8' });
+      }
+
+      function toMd(texto) {
+        return new Blob([String(texto)], { type: 'text/markdown;charset=utf-8' });
+      }
+
+      function textoParaParagrafosHtml(texto) {
+        var normalizado = String(texto).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        var blocos = normalizado.split(/\n\n+/);
+        if (blocos.length === 1 && blocos[0].indexOf('\n') !== -1) {
+          return blocos[0].split('\n').map(function (linha) {
+            return linha.trim() === '' ? '<p>&nbsp;</p>' : '<p>' + escapeHtml(linha) + '</p>';
+          }).join('\n');
+        }
+        return blocos.map(function (bloco) {
+          if (bloco.trim() === '') return '<p>&nbsp;</p>';
+          return '<p>' + escapeHtml(bloco).replace(/\n/g, '<br>') + '</p>';
+        }).join('\n');
+      }
+
+      function toHtml(texto, meta) {
+        var body = textoParaParagrafosHtml(texto);
+        var html =
+          '<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n' +
+          '  <meta charset="utf-8">\n' +
+          '  <title>' + escapeHtml(meta.titulo) + '</title>\n' +
+          '  <meta name="generator" content="Editor Texto Maleta Digital">\n' +
+          '</head>\n<body>\n' + body + '\n</body>\n</html>';
+        return new Blob([html], { type: 'text/html;charset=utf-8' });
+      }
+
+      function toRtf(texto) {
+        var linhas = String(texto).replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+        var corpo = linhas.map(function (linha) {
+          return escapeRtf(linha) + '\\par';
+        }).join('\n');
+        var rtf =
+          '{\\rtf1\\ansi\\deff0\n' +
+          '{\\fonttbl{\\f0\\fswiss Arial;}}\n' +
+          '\\f0\\fs24\n' +
+          corpo + '\n}';
+        return new Blob([rtf], { type: 'application/rtf' });
+      }
+
+      function toDocHtml(texto, meta) {
+        var body = textoParaParagrafosHtml(texto);
+        var html =
+          '<html xmlns:o="urn:schemas-microsoft-com:office:office"\n' +
+          'xmlns:w="urn:schemas-microsoft-com:office:word"\n' +
+          'xmlns="http://www.w3.org/TR/REC-html40">\n<head>\n' +
+          '<meta charset="utf-8">\n' +
+          '<title>' + escapeHtml(meta.titulo) + '</title>\n' +
+          '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->\n' +
+          '</head>\n<body>\n' + body + '\n</body>\n</html>';
+        return new Blob([html], { type: 'application/msword' });
+      }
+
+      function downloadBlob(blob, filename) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }
+
+      function exportarDocumento(texto, formato, meta) {
+        var info = FORMATOS[formato];
+        if (!info) return;
+        var blob;
+        switch (formato) {
+          case 'txt':
+            blob = toTxt(texto, { bom: prefs.txtBom });
+            break;
+          case 'md':
+            blob = toMd(texto);
+            break;
+          case 'html':
+            blob = toHtml(texto, meta);
+            break;
+          case 'rtf':
+            blob = toRtf(texto);
+            break;
+          case 'doc':
+            blob = toDocHtml(texto, meta);
+            break;
+          default:
+            return;
+        }
+        var nome = slugifyNome(meta.titulo) + info.ext;
+        downloadBlob(blob, nome);
+        prefs.ultimoFormato = formato;
+        elFormato.value = formato;
+        savePrefs();
+      }
+
+      function contarPalavras(texto) {
+        var t = String(texto).trim();
+        if (!t) return 0;
+        return t.split(/\s+/).filter(Boolean).length;
+      }
+
+      function contarCaracteres(texto, comEspaco) {
+        if (comEspaco) return String(texto).length;
+        return String(texto).replace(/\s/g, '').length;
+      }
+
+      function contarLinhas(texto) {
+        if (!String(texto).length) return 0;
+        return String(texto).replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').length;
+      }
+
+      function updateStats() {
+        var t = elEditor.value;
+        statPalavras.textContent = contarPalavras(t);
+        statChars.textContent = contarCaracteres(t, true);
+        statCharsNs.textContent = contarCaracteres(t, false);
+        statLinhas.textContent = contarLinhas(t);
+      }
+
+      function getSnapshot() {
+        return JSON.stringify({ titulo: elTitulo.value, conteudo: elEditor.value });
+      }
+
+      function setAutosaveStatus(state, msg) {
+        elAutosave.dataset.state = state;
+        elAutosave.textContent = msg || (
+          state === 'saved' ? 'Salvo localmente' :
+          state === 'dirty' ? 'Alterações não salvas' :
+          state === 'saving' ? 'Salvando…' : ''
+        );
+      }
+
+      function saveDocNow() {
+        if (!prefs.autosaveEnabled) return;
+        try {
+          var payload = {
+            titulo: elTitulo.value.trim() || 'documento',
+            conteudo: elEditor.value,
+            updatedAt: new Date().toISOString()
+          };
+          localStorage.setItem(STORAGE_DOC, JSON.stringify(payload));
+          lastSavedSnapshot = getSnapshot();
+          dirty = false;
+          setAutosaveStatus('saved', 'Salvo localmente');
+        } catch (e) {
+          setAutosaveStatus('dirty', 'Não foi possível salvar (quota?)');
+        }
+      }
+
+      function scheduleAutosave() {
+        if (!prefs.autosaveEnabled) {
+          dirty = true;
+          setAutosaveStatus('dirty', 'Autosave desligado');
+          return;
+        }
+        dirty = true;
+        setAutosaveStatus('saving', 'Salvando…');
+        clearTimeout(autosaveTimer);
+        autosaveTimer = setTimeout(saveDocNow, AUTOSAVE_MS);
+      }
+
+      function loadPrefs() {
+        try {
+          var raw = localStorage.getItem(STORAGE_PREFS);
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (p.ultimoFormato) prefs.ultimoFormato = p.ultimoFormato;
+            if (typeof p.autosaveEnabled === 'boolean') prefs.autosaveEnabled = p.autosaveEnabled;
+            if (typeof p.fonteMonospace === 'boolean') prefs.fonteMonospace = p.fonteMonospace;
+            if (typeof p.txtBom === 'boolean') prefs.txtBom = p.txtBom;
+          }
+        } catch (e) { /* ignore */ }
+        applyPrefsToUI();
+      }
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
+        } catch (e) { /* ignore */ }
+      }
+
+      function applyPrefsToUI() {
+        elFormato.value = prefs.ultimoFormato;
+        document.getElementById('pref-autosave').checked = prefs.autosaveEnabled;
+        document.getElementById('pref-mono').checked = prefs.fonteMonospace;
+        document.getElementById('pref-bom').checked = prefs.txtBom;
+        document.getElementById('pref-formato').value = prefs.ultimoFormato;
+        elEditor.classList.toggle('fonte-mono', prefs.fonteMonospace);
+      }
+
+      function readPrefsFromUI() {
+        prefs.autosaveEnabled = document.getElementById('pref-autosave').checked;
+        prefs.fonteMonospace = document.getElementById('pref-mono').checked;
+        prefs.txtBom = document.getElementById('pref-bom').checked;
+        prefs.ultimoFormato = document.getElementById('pref-formato').value;
+        applyPrefsToUI();
+        savePrefs();
+      }
+
+      function tryRestoreDoc() {
+        try {
+          var raw = localStorage.getItem(STORAGE_DOC);
+          if (!raw) return;
+          var doc = JSON.parse(raw);
+          if (!doc || typeof doc.conteudo !== 'string') return;
+          if (elEditor.value.trim().length > 0) return;
+          if (!confirm('Restaurar o documento salvo localmente?')) return;
+          elTitulo.value = doc.titulo || 'documento';
+          elEditor.value = doc.conteudo;
+          lastSavedSnapshot = getSnapshot();
+          dirty = false;
+          restoredOnLoad = true;
+          setAutosaveStatus('saved', 'Documento restaurado');
+          updateStats();
+        } catch (e) { /* ignore */ }
+      }
+
+      function isDirty() {
+        return dirty || getSnapshot() !== lastSavedSnapshot;
+      }
+
+      function novoDocumento() {
+        if (isDirty() && !confirm('Descartar alterações e criar um novo documento?')) return;
+        elTitulo.value = 'documento';
+        elEditor.value = '';
+        dirty = false;
+        lastSavedSnapshot = getSnapshot();
+        saveDocNow();
+        updateStats();
+        elEditor.focus();
+      }
+
+      function limparEditor() {
+        if (elEditor.value && !confirm('Limpar todo o texto?')) return;
+        elEditor.value = '';
+        scheduleAutosave();
+        updateStats();
+        elEditor.focus();
+      }
+
+      function copiarTexto() {
+        var t = elEditor.value;
+        if (!t) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(t).then(function () {
+            setAutosaveStatus('saved', 'Texto copiado');
+            setTimeout(function () { setAutosaveStatus('saved'); }, 2000);
+          }).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+        function fallbackCopy() {
+          elEditor.focus();
+          elEditor.select();
+          try {
+            document.execCommand('copy');
+            setAutosaveStatus('saved', 'Texto copiado');
+          } catch (e) {
+            setAutosaveStatus('dirty', 'Não foi possível copiar');
+          }
+        }
+      }
+
+      function openPrefs() {
+        document.getElementById('prefs-overlay').classList.add('open');
+        document.getElementById('prefs-overlay').setAttribute('aria-hidden', 'false');
+      }
+
+      function closePrefs() {
+        document.getElementById('prefs-overlay').classList.remove('open');
+        document.getElementById('prefs-overlay').setAttribute('aria-hidden', 'true');
+      }
+
+      function openHelp() {
+        document.getElementById('help-overlay').classList.add('open');
+        document.getElementById('help-overlay').setAttribute('aria-hidden', 'false');
+      }
+
+      function closeHelp() {
+        document.getElementById('help-overlay').classList.remove('open');
+        document.getElementById('help-overlay').setAttribute('aria-hidden', 'true');
+      }
+
+      function closeHeaderMenu() {
+        document.getElementById('header-actions').classList.remove('is-open');
+        document.getElementById('btn-header-menu').setAttribute('aria-expanded', 'false');
+      }
+
+      document.getElementById('btn-exportar').addEventListener('click', function () {
+        var formato = elFormato.value;
+        exportarDocumento(elEditor.value, formato, getMeta());
+        setAutosaveStatus('saved', 'Exportado como ' + formato.toUpperCase());
+        setTimeout(function () { setAutosaveStatus('saved'); }, 2500);
+      });
+
+      elFormato.addEventListener('change', function () {
+        prefs.ultimoFormato = elFormato.value;
+        savePrefs();
+      });
+
+      document.getElementById('btn-copiar').addEventListener('click', copiarTexto);
+      document.getElementById('btn-copiar-header').addEventListener('click', function () { copiarTexto(); closeHeaderMenu(); });
+      document.getElementById('btn-novo').addEventListener('click', novoDocumento);
+      document.getElementById('btn-novo-header').addEventListener('click', function () { novoDocumento(); closeHeaderMenu(); });
+      document.getElementById('btn-limpar').addEventListener('click', limparEditor);
+
+      elEditor.addEventListener('input', function () {
+        scheduleAutosave();
+        updateStats();
+      });
+
+      elTitulo.addEventListener('input', scheduleAutosave);
+
+      document.getElementById('btn-prefs').addEventListener('click', function () { openPrefs(); closeHeaderMenu(); });
+      document.getElementById('btn-fechar-prefs').addEventListener('click', closePrefs);
+      document.getElementById('btn-salvar-prefs').addEventListener('click', function () { readPrefsFromUI(); closePrefs(); });
+      document.getElementById('prefs-overlay').addEventListener('click', function (e) {
+        if (e.target.id === 'prefs-overlay') closePrefs();
+      });
+
+      document.getElementById('btn-ajuda').addEventListener('click', function () { openHelp(); closeHeaderMenu(); });
+      document.getElementById('btn-fechar-ajuda').addEventListener('click', closeHelp);
+      document.getElementById('help-overlay').addEventListener('click', function (e) {
+        if (e.target.id === 'help-overlay') closeHelp();
+      });
+
+      document.querySelectorAll('.help-topic-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var topic = btn.closest('.help-topic');
+          var open = topic.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open);
+        });
+      });
+
+      document.getElementById('btn-header-menu').addEventListener('click', function (e) {
+        e.stopPropagation();
+        var panel = document.getElementById('header-actions');
+        var open = !panel.classList.contains('is-open');
+        panel.classList.toggle('is-open', open);
+        this.setAttribute('aria-expanded', open);
+      });
+
+      document.addEventListener('click', function (e) {
+        var panel = document.getElementById('header-actions');
+        var menuBtn = document.getElementById('btn-header-menu');
+        if (panel.classList.contains('is-open') && !panel.contains(e.target) && !menuBtn.contains(e.target)) {
+          closeHeaderMenu();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        var tag = document.activeElement && document.activeElement.tagName;
+        var inField = /INPUT|TEXTAREA|SELECT/i.test(tag);
+
+        if (e.key === 'Escape') {
+          if (document.getElementById('prefs-overlay').classList.contains('open')) closePrefs();
+          else if (document.getElementById('help-overlay').classList.contains('open')) closeHelp();
+          return;
+        }
+
+        if (e.ctrlKey && e.key === 's') {
+          e.preventDefault();
+          exportarDocumento(elEditor.value, prefs.ultimoFormato, getMeta());
+          return;
+        }
+
+        if (e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c')) {
+          e.preventDefault();
+          copiarTexto();
+          return;
+        }
+
+        if (e.ctrlKey && (e.key === 'n' || e.key === 'N') && !inField) {
+          e.preventDefault();
+          novoDocumento();
+        }
+      });
+
+      loadPrefs();
+      tryRestoreDoc();
+      updateStats();
+      lastSavedSnapshot = getSnapshot();
+      if (!restoredOnLoad) setAutosaveStatus('saved');
+    })();
+  </script>
+
+  <script>
+  (function () {
+    var btn = document.getElementById('btn-voltar');
+    if (!btn) return;
+    if (window.history.length <= 1) return;
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      history.back();
+    });
+  })();
+  </script>
+</body>
+</html>

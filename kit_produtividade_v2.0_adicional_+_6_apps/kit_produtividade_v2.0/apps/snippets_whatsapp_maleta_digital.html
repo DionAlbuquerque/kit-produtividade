@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%201024%201024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22%230d9488%22%3E%20%3Cpath%20fill%3D%22%23d97706%22%20d%3D%22M450%20510V336H232v552h432V550H490c-22.1%200-40-17.9-40-40z%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M832%20112H724V72c0-4.4-3.6-8-8-8h-56c-4.4%200-8%203.6-8%208v40H500V72c0-4.4-3.6-8-8-8h-56c-4.4%200-8%203.6-8%208v40H320c-17.7%200-32%2014.3-32%2032v120h-96c-17.7%200-32%2014.3-32%2032v632c0%2017.7%2014.3%2032%2032%2032h512c17.7%200%2032-14.3%2032-32v-96h96c17.7%200%2032-14.3%2032-32V144c0-17.7-14.3-32-32-32zM664%20888H232V336h218v174c0%2022.1%2017.9%2040%2040%2040h174v338zm0-402H514V336h.2L664%20485.8v.2zm128%20274h-56V456L544%20264H360v-80h68v32c0%204.4%203.6%208%208%208h56c4.4%200%208-3.6%208-8v-32h152v32c0%204.4%203.6%208%208%208h56c4.4%200%208-3.6%208-8v-32h68v576z%22%3E%3C%2Fpath%3E%20%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Snippets WhatsApp — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488; --cor-accent: #d97706; --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff; --cor-texto: #1c1917; --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4; --cor-primaria-suave: rgba(13,148,136,0.14);
+      --cor-accent-suave: rgba(217,119,6,0.14); --cor-erro: #dc2626;
+      --sombra-card: 0 1px 3px rgba(28,25,23,0.06); --raio: 12px; --transicao: 150ms ease;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--cor-fundo);color:var(--cor-texto);line-height:1.5;min-height:100vh}
+    .header{position:sticky;top:0;z-index:100;background:var(--cor-superficie);border-bottom:1px solid var(--cor-borda);padding:6px 12px}
+    .header::before{content:'';display:block;height:3px;margin:-6px -12px 6px;background:linear-gradient(90deg,var(--cor-primaria),#14b8a6)}
+    .header-bar{display:flex;align-items:center;gap:8px;position:relative;min-height:32px}
+    .header-brand{display:flex;align-items:center;gap:8px;margin:0;min-width:0;flex-shrink:0}
+    .brand-logo{font-size:1.125rem;line-height:1;flex-shrink:0}
+    .brand-logo svg, .brand-logo .app-icone-svg-inner { width: 1.75rem; height: 1.75rem; display: block; }
+    .brand-inline{display:flex;align-items: center; gap: 6px;flex-wrap:wrap;min-width:0}
+    .brand-nome{font-size:1rem;font-weight:700;letter-spacing:-0.02em;white-space:nowrap}
+            .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+    a.brand-maleta-digital {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.brand-maleta-digital:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+.brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+
+.brand-word.brand-maleta{color:var(--cor-accent);font-weight:700}
+    .brand-word.brand-digital{color:var(--cor-primaria);font-weight:800}
+    #contagem{font-size:.6875rem;color:var(--cor-texto-suave);white-space:nowrap;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+    #contagem strong{color:var(--cor-texto);font-weight:600}
+    .btn-header-novo{height:28px;padding:0 10px;font-size:.75rem;flex-shrink:0;line-height:1}
+    .header-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--cor-borda);border-radius:6px;background:var(--cor-superficie);cursor:pointer;font-family:inherit;font-size:.875rem;flex-shrink:0}
+    .header-actions{display:none;position:absolute;top:calc(100% + 4px);right:0;flex-direction:column;gap:4px;min-width:200px;padding:6px;background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:120}
+    .header-actions.is-open{display:flex}
+    .header-actions .btn{width:100%;justify-content:flex-start;font-size:.8125rem;padding:7px 10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border:1px solid var(--cor-borda);border-radius:8px;background:var(--cor-superficie);font-size:.875rem;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background var(--transicao),filter var(--transicao)}
+    .btn:hover:not(:disabled):not(.btn-primary):not(.btn-accent){background:var(--cor-fundo)}
+    .btn:focus-visible{outline:2px solid var(--cor-primaria);outline-offset:2px}
+    .btn-sm{padding:5px 10px;font-size:.8rem}
+    .btn-primary{background:var(--cor-primaria);color:#fff;border-color:var(--cor-primaria)}
+    .btn-primary:hover:not(:disabled){filter:brightness(1.08)}
+    .btn-accent{background:var(--cor-accent);color:#fff;border-color:var(--cor-accent)}
+    .btn-accent:hover:not(:disabled){filter:brightness(1.08)}
+    .btn-ghost{background:transparent;border-color:transparent;color:var(--cor-texto-suave)}
+    .btn-ghost:hover{background:var(--cor-fundo);color:var(--cor-texto)}
+    .btn-fav.ativo{color:var(--cor-accent)}
+    main{max-width:1100px;margin:0 auto;padding:12px 16px 24px}
+    .hero{background:linear-gradient(135deg,var(--cor-primaria-suave),var(--cor-accent-suave));border:1px solid var(--cor-borda);border-radius:var(--raio);padding:20px;margin-bottom:16px;box-shadow:var(--sombra-card)}
+    .hero-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--cor-primaria);margin-bottom:10px}
+    .hero-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .toolbar{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:12px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sombra-card)}
+    .toolbar-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+    .busca{flex:1;min-width:140px;padding:9px 12px;border:1px solid var(--cor-borda);border-radius:8px;font-size:.875rem;font-family:inherit}
+    .busca:focus{outline:none;border-color:var(--cor-primaria);box-shadow:0 0 0 3px var(--cor-primaria-suave)}
+    .chips{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0;width:100%}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{flex-shrink:0;padding:6px 12px;border-radius:999px;border:1px solid var(--cor-borda);background:var(--cor-superficie);font-size:.8125rem;cursor:pointer;font-family:inherit}
+    .chip.ativo{background:var(--cor-primaria);color:#fff;border-color:var(--cor-primaria)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+    .card{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:14px 16px;box-shadow:var(--sombra-card);display:flex;flex-direction:column;gap:8px}
+    .card.fav{border-left:3px solid var(--cor-accent)}
+    .badge{display:inline-block;font-size:.6875rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--cor-fundo);color:var(--cor-texto-suave);border:1px solid var(--cor-borda);width:fit-content}
+    .card-acoes{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+    .empty-state{grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--cor-superficie);border:1px dashed var(--cor-borda);border-radius:var(--raio);color:var(--cor-texto-suave)}
+    .empty-state .icon{font-size:2.5rem;margin-bottom:10px}
+    .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity var(--transicao),visibility var(--transicao)}
+    .modal-overlay.open{opacity:1;visibility:visible}
+    .modal{background:var(--cor-superficie);border-radius:var(--raio);width:min(480px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.15)}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--cor-borda)}
+    .modal-header h2{font-size:1.125rem}
+    .modal-body{padding:16px}
+    .form-group{margin-bottom:14px}
+    .form-group label{display:block;font-size:.8125rem;font-weight:600;margin-bottom:6px}
+    .form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 12px;border:1px solid var(--cor-borda);border-radius:8px;font-size:.9375rem;font-family:inherit}
+    .form-group textarea{min-height:90px;resize:vertical}
+    .form-hint{font-size:.75rem;color:var(--cor-texto-suave);margin-top:4px}
+    .form-actions{display:flex;gap:8px;justify-content:flex-end;padding:0 16px 16px}
+    .drawer-overlay,.help-overlay{position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.4);opacity:0;visibility:hidden;transition:opacity var(--transicao),visibility var(--transicao)}
+    .drawer-overlay.open,.help-overlay.open{opacity:1;visibility:visible}
+    .drawer{position:fixed;top:0;right:0;width:min(400px,100vw);height:100vh;background:var(--cor-superficie);z-index:251;transform:translateX(100%);transition:transform 250ms ease;display:flex;flex-direction:column}
+    .drawer-overlay.open .drawer{transform:translateX(0)}
+    .drawer-header,.help-header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--cor-borda)}
+    .drawer-body,.help-body{flex:1;overflow-y:auto;padding:16px}
+    .drawer-footer{padding:12px 16px;border-top:1px solid var(--cor-borda)}
+    .help-overlay{display:flex;align-items:center;padding:16px;z-index:300}
+    .help-modal{background:var(--cor-superficie);border-radius:var(--raio);width:min(520px,100%);max-height:85vh;display:flex;flex-direction:column;margin:auto}
+    .help-topic{border-bottom:1px solid var(--cor-borda)}
+    .help-topic-toggle{width:100%;padding:12px 0;border:none;background:none;font-weight:600;text-align:left;cursor:pointer;font-family:inherit}
+    .help-topic-content{display:none;padding-bottom:12px;font-size:.875rem;color:var(--cor-texto-suave);line-height:1.55}
+    .help-topic.open .help-topic-content{display:block}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);z-index:400;background:var(--cor-texto);color:#fff;padding:10px 18px;border-radius:999px;font-size:.875rem;opacity:0;visibility:hidden;transition:all 280ms ease}
+    .toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+    #input-import-json{display:none}
+    @media(max-width:767px){.header{padding:5px 10px}.header::before{margin:-5px -10px 5px}.brand-maleta-digital,#contagem{display:none}.btn-header-novo span.btn-label{display:none}.grid{grid-template-columns:1fr}}
+    @media(max-width:480px){.brand-nome{display:none}}
+
+    .chat-preview{background:#e5ddd5;border-radius:12px;padding:16px;margin-bottom:16px;max-width:400px}
+    .bubble{background:#fff;border-radius:8px 8px 8px 2px;padding:10px 12px;font-size:.9375rem;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-wrap;word-break:break-word}
+    .bubble strong{font-weight:700}
+    .vars-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+    .vars-row input{flex:1;min-width:100px;padding:8px;border:1px solid var(--cor-borda);border-radius:8px;font-size:.8125rem}
+    .placeholder-hint{font-size:.75rem;color:var(--cor-texto-suave)}
+    
+    .btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--cor-borda, #e7e5e4);
+      border-radius: 6px;
+      background: var(--cor-superficie, #fff);
+      color: var(--cor-texto, #1c1917);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-voltar[hidden] { display: none !important; }
+
+    .btn-voltar:hover { background: var(--cor-fundo, #f7f5f2); }
+
+    .btn-voltar:focus-visible {
+      outline: 2px solid var(--cor-primaria, #0d9488);
+      outline-offset: 2px;
+    }
+
+    .header-top .btn-voltar { margin-right: 4px; }
+
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-bar">
+      <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+      <h1 class="header-brand">
+        <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="#0d9488"> <path fill="#d97706" d="M450 510V336H232v552h432V550H490c-22.1 0-40-17.9-40-40z"></path> <path d="M832 112H724V72c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v40H500V72c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v40H320c-17.7 0-32 14.3-32 32v120h-96c-17.7 0-32 14.3-32 32v632c0 17.7 14.3 32 32 32h512c17.7 0 32-14.3 32-32v-96h96c17.7 0 32-14.3 32-32V144c0-17.7-14.3-32-32-32zM664 888H232V336h218v174c0 22.1 17.9 40 40 40h174v338zm0-402H514V336h.2L664 485.8v.2zm128 274h-56V456L544 264H360v-80h68v32c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-32h152v32c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-32h68v576z"></path> </svg></span>
+        <span class="brand-inline">
+          <span class="brand-nome">Snippets WhatsApp</span>
+          <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+        </span>
+      </h1>
+      <p id="contagem" aria-live="polite"></p>
+      <button type="button" class="btn btn-primary btn-header-novo" id="btn-nova-header">+<span class="btn-label"> Novo snippet</span></button>
+      <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions" aria-label="Menu">☰</button>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" id="btn-exportar">💾 Exportar backup</button>
+        <button type="button" class="btn" id="btn-importar-json">📂 Importar JSON</button>
+        <button type="button" class="btn" id="btn-prefs">⚙️ Preferências</button>
+        <button type="button" class="btn" id="btn-ajuda">📖 Ajuda</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero"><p class="hero-label">💬 Preview WhatsApp</p><div class="vars-row" id="vars-globais"></div><div class="chat-preview"><div class="bubble" id="preview-bubble">Selecione ou crie um snippet.</div></div><div class="hero-acoes"><button class="btn btn-accent" id="btn-copiar-preview">Copiar com formatação</button><button class="btn" id="btn-copiar-plano">Copiar texto puro</button></div></section>
+    <div class="toolbar"><div class="toolbar-row"><input class="busca" id="busca" placeholder="Buscar snippets…"><div class="chips" id="chips-cat"></div></div></div>
+    <div class="grid" id="lista"></div>
+    </main>
+  <div class="toast" id="toast" role="status"></div>
+  <input type="file" id="input-import-json" accept="application/json,.json">
+  <div class="modal-overlay" id="modal-edit" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header"><h2 id="modal-title">Novo</h2><button type="button" class="btn btn-sm btn-ghost" id="btn-fechar-modal">✕</button></div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="form-actions"><button type="button" class="btn" id="btn-cancelar">Cancelar</button><button type="button" class="btn btn-primary" id="btn-salvar">Salvar</button></div>
+    </div>
+  </div>
+  <div class="drawer-overlay" id="prefs-overlay" aria-hidden="true">
+    <aside class="drawer" role="dialog">
+      <div class="drawer-header"><h2>⚙️ Preferências</h2><button type="button" class="btn btn-sm" id="btn-fechar-prefs">✕</button></div>
+      <div class="drawer-body" id="prefs-body"></div>
+      <div class="drawer-footer"><button type="button" class="btn btn-primary" id="btn-salvar-prefs">Salvar</button></div>
+    </aside>
+  </div>
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog">
+      <div class="help-header"><h2>📖 Ajuda — Snippets WhatsApp</h2><button type="button" class="btn btn-sm" id="btn-fechar-ajuda">✕</button></div>
+      <div class="help-body" id="help-body"></div>
+    </div>
+  </div>
+  <script>
+    (function(){'use strict';
+      function migrateStorageKey(newKey, oldKeys) {
+        if (localStorage.getItem(newKey) != null) return;
+        for (var i = 0; i < oldKeys.length; i++) {
+          var legacy = localStorage.getItem(oldKeys[i]);
+          if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+        }
+      }
+      var STORAGE='maletadigital-snippets-whatsapp-data';
+      migrateStorageKey(STORAGE, ['kitlocal-snippets-whatsapp-data']);
+
+      function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+      function gerarId(){if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();return 'id_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)}
+      function agoraIso(){return new Date().toISOString()}
+      function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');if(window._toastT)clearTimeout(window._toastT);window._toastT=setTimeout(function(){el.classList.remove('show')},2000)}
+      function copiarTexto(texto){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(texto).then(function(){toast('Copiado!')}).catch(fallbackCopiar);return fallbackCopiar(texto)}
+      function fallbackCopiar(texto){var ta=document.createElement('textarea');ta.value=texto;ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copiado!')}catch(e){toast('Não foi possível copiar.')}document.body.removeChild(ta);return Promise.resolve()}
+      function closeMenu(){document.getElementById('header-actions').classList.remove('is-open');document.getElementById('btn-header-menu').setAttribute('aria-expanded','false')}
+      function openOverlay(id){var el=document.getElementById(id);el.classList.add('open');el.setAttribute('aria-hidden','false')}
+      function closeOverlay(id){var el=document.getElementById(id);el.classList.remove('open');el.setAttribute('aria-hidden','true')}
+      function bindMenu(){document.getElementById('btn-header-menu').onclick=function(e){e.stopPropagation();var p=document.getElementById('header-actions');var o=!p.classList.contains('is-open');p.classList.toggle('is-open',o);this.setAttribute('aria-expanded',o)};document.addEventListener('click',closeMenu);document.getElementById('header-actions').addEventListener('click',function(e){e.stopPropagation()})}
+      function bindHelp(helpHtml){document.getElementById('help-body').innerHTML=helpHtml;document.querySelectorAll('.help-topic-toggle').forEach(function(btn){btn.onclick=function(){btn.closest('.help-topic').classList.toggle('open')}});document.getElementById('btn-ajuda').onclick=function(){openOverlay('help-overlay');closeMenu()};document.getElementById('btn-fechar-ajuda').onclick=function(){closeOverlay('help-overlay')};document.getElementById('help-overlay').onclick=function(e){if(e.target.id==='help-overlay')closeOverlay('help-overlay')}}
+      function bindExportImport(exportFn,importFn){document.getElementById('btn-exportar').onclick=function(){exportFn();closeMenu()};document.getElementById('btn-importar-json').onclick=function(){document.getElementById('input-import-json').click();closeMenu()};document.getElementById('input-import-json').onchange=function(){if(this.files&&this.files[0])importFn(this.files[0]);this.value=''}}
+      function bindEscape(closers){document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();closers.forEach(function(fn){fn()})}})}
+
+      
+      var items=[],filtro='',catFiltro='Todas',previewId=null;
+      var CATS=['Boas-vindas','Objeção','Follow-up','Fechamento','Geral'];
+      var VARS=['nome','produto','valor'];
+      var varVals={nome:'',produto:'',valor:''};
+      function save(){try{localStorage.setItem(STORAGE,JSON.stringify({items:items,varVals:varVals}))}catch(e){}}
+      function load(){try{var d=JSON.parse(localStorage.getItem(STORAGE)||'{}');if(d.items)items=d.items;if(d.varVals)varVals=d.varVals}catch(e){}}
+      function aplicarVars(t){VARS.forEach(function(v){t=t.replace(new RegExp('\\{'+v+'\\}','gi'),varVals[v]||'{'+v+'}')});return t}
+      function toWhatsApp(t){return t.replace(/\*([^*]+)\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')}
+      function porId(id){return items.find(function(x){return x.id===id})}
+      function renderVars(){document.getElementById('vars-globais').innerHTML=VARS.map(function(v){return '<input placeholder="{'+v+'}" data-v="'+v+'" value="'+escapeHtml(varVals[v]||'')+'">' }).join('');document.getElementById('vars-globais').querySelectorAll('input').forEach(function(inp){inp.oninput=function(){varVals[inp.dataset.v]=inp.value;save();updatePreview()}})}
+      function updatePreview(){var s=previewId?porId(previewId):items[0];var t=s?aplicarVars(s.texto):'Crie um snippet.';document.getElementById('preview-bubble').innerHTML=toWhatsApp(escapeHtml(t).replace(/&lt;strong&gt;/g,'<strong>').replace(/&lt;\/strong&gt;/g,'</strong>').replace(/&lt;br&gt;/g,'<br>'))}
+      function filtrados(){return items.filter(function(x){if(catFiltro!=='Todas'&&x.categoria!==catFiltro)return false;if(filtro&&x.texto.toLowerCase().indexOf(filtro.toLowerCase())<0)return false;return true})}
+      function render(){var cats=['Todas'].concat(CATS);document.getElementById('chips-cat').innerHTML=cats.map(function(c){return '<button class="chip'+(catFiltro===c?' ativo':'')+'" data-c="'+c+'">'+c+'</button>'}).join('');document.getElementById('chips-cat').querySelectorAll('.chip').forEach(function(ch){ch.onclick=function(){catFiltro=ch.dataset.c;renderLista()}});
+        renderVars();renderLista();document.getElementById('contagem').innerHTML='<strong>'+items.length+'</strong> snippet'+(items.length!==1?'s':'')}
+      function renderLista(){var vis=filtrados();var el=document.getElementById('lista');if(!vis.length){el.innerHTML='<div class="empty-state"><div class="icon">💬</div><p>Nenhum snippet.</p></div>';return}
+        el.innerHTML=vis.map(function(x){return '<article class="card'+(previewId===x.id?' fav':'')+'"><span class="badge">'+escapeHtml(x.categoria)+'</span><p style="white-space:pre-wrap;font-size:.875rem">'+escapeHtml(x.texto.slice(0,120))+(x.texto.length>120?'…':'')+'</p><div class="card-acoes"><button class="btn btn-sm btn-accent" data-a="prev" data-id="'+x.id+'">Preview</button><button class="btn btn-sm" data-a="copy" data-id="'+x.id+'">Copiar</button><button class="btn btn-sm btn-ghost" data-a="edit" data-id="'+x.id+'">Editar</button><button class="btn btn-sm btn-ghost" data-a="del" data-id="'+x.id+'">Excluir</button></div></article>'}).join('');
+        el.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){var x=porId(b.dataset.id);if(b.dataset.a==='prev'){previewId=x.id;updatePreview();renderLista()}else if(b.dataset.a==='copy')copiarTexto(aplicarVars(x.texto));else if(b.dataset.a==='edit')abrirEdit(x);else if(b.dataset.a==='del'&&confirm('Excluir?')){items=items.filter(function(i){return i.id!==x.id});save();render()}}})}
+      function abrirEdit(x){document.getElementById('modal-title').textContent=x?'Editar':'Novo snippet';document.getElementById('modal-body').innerHTML='<input type="hidden" id="eid" value="'+(x?x.id:'')+'"><div class="form-group"><label>Texto (*negrito*)</label><textarea id="etexto" rows="6">'+(x?escapeHtml(x.texto):'Olá {nome}! Tudo bem?')+'</textarea><p class="placeholder-hint">Placeholders: {nome}, {produto}, {valor}</p></div><div class="form-group"><label>Categoria</label><select id="ecat">'+CATS.map(function(c){return '<option'+(x&&x.categoria===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select></div>';openOverlay('modal-edit')}
+      function salvarEdit(){var t=document.getElementById('etexto').value.trim();if(!t)return;var id=document.getElementById('eid').value,o={texto:t,categoria:document.getElementById('ecat').value,criadoEm:agoraIso()};if(id){Object.assign(porId(id),o)}else{o.id=gerarId();items.unshift(o)}save();closeOverlay('modal-edit');render()}
+      document.getElementById('btn-copiar-preview').onclick=function(){var s=previewId?porId(previewId):items[0];if(s)copiarTexto(aplicarVars(s.texto))};
+      document.getElementById('btn-copiar-plano').onclick=function(){var s=previewId?porId(previewId):items[0];if(s)copiarTexto(aplicarVars(s.texto).replace(/\*/g,''))};
+      document.getElementById('btn-nova-header').onclick=function(){abrirEdit(null);closeMenu()};
+      document.getElementById('btn-salvar').onclick=salvarEdit;document.getElementById('btn-cancelar').onclick=function(){closeOverlay('modal-edit')};document.getElementById('btn-fechar-modal').onclick=function(){closeOverlay('modal-edit')};
+      document.getElementById('busca').oninput=function(){filtro=this.value.trim();renderLista()};
+      document.getElementById('prefs-body').innerHTML='<p class="form-hint">Variáveis são salvas localmente.</p>';
+      document.getElementById('btn-prefs').onclick=function(){openOverlay('prefs-overlay');closeMenu()};
+      document.getElementById('btn-salvar-prefs').onclick=function(){closeOverlay('prefs-overlay')};
+      document.getElementById('btn-fechar-prefs').onclick=function(){closeOverlay('prefs-overlay')};
+      bindMenu();bindHelp('<div class="help-topic open"><button type="button" class="help-topic-toggle">Placeholders</button><div class="help-topic-content"><p>Use <code>{nome}</code>, <code>{produto}</code>, <code>{valor}</code> no texto. Preencha os campos acima do preview antes de copiar.</p></div></div>');bindExportImport(function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({items:items,varVals:varVals})]));a.download='snippets-whatsapp.json';a.click()},function(f){var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(d.items)d.items.forEach(function(i){if(!items.find(function(x){return x.id===i.id}))items.push(i)});if(d.varVals)varVals=d.varVals;save();render();toast('OK')}catch(e){toast('Erro')}};r.readAsText(f)});
+      bindEscape([function(){closeOverlay('modal-edit');closeOverlay('prefs-overlay');closeOverlay('help-overlay')}]);
+      if(!items.length){items=[{id:gerarId(),texto:'Olá *{nome}*! Vi seu interesse no *{produto}*. Posso te passar mais detalhes?',categoria:'Boas-vindas',criadoEm:agoraIso()}]}
+      load();render();
+    
+    })();
+  </script>
+
+<script>
+(function () {
+  var btn = document.getElementById('btn-voltar');
+  if (!btn) return;
+  if (window.history.length <= 1) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    history.back();
+  });
+})();
+</script>
+</body>
+</html>

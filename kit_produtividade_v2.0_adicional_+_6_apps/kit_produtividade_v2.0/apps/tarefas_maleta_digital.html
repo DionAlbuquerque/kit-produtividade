@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%22-0.5%200%2021%2021%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20opacity%3D%220.4%22%20d%3D%22M14.19%200.970215H5.81C2.17%200.970215%200%203.14022%200%206.78022V15.1602C0%2018.8002%202.17%2020.9702%205.81%2020.9702H14.19C17.83%2020.9702%2020%2018.8002%2020%2015.1602V6.78022C20%203.14022%2017.83%200.970215%2014.19%200.970215Z%22%20fill%3D%22%23d97706%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M16.3105%207.84033C16.3105%208.25033%2015.9805%208.59033%2015.5605%208.59033H10.3105C9.90055%208.59033%209.56055%208.25033%209.56055%207.84033C9.56055%207.43033%209.90055%207.09033%2010.3105%207.09033H15.5605C15.9805%207.09033%2016.3105%207.43033%2016.3105%207.84033Z%22%20fill%3D%22%23d97706%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M7.97055%206.87027L5.72055%209.12027C5.57055%209.27027%205.38055%209.34027%205.19055%209.34027C5.00055%209.34027%204.80055%209.27027%204.66055%209.12027L3.91055%208.37027C3.61055%208.08027%203.61055%207.60027%203.91055%207.31027C4.20055%207.02027%204.67055%207.02027%204.97055%207.31027L5.19055%207.53027L6.91055%205.81027C7.20055%205.52027%207.67055%205.52027%207.97055%205.81027C8.26055%206.10027%208.26055%206.58027%207.97055%206.87027Z%22%20fill%3D%22%23d97706%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M16.3105%2014.8403C16.3105%2015.2503%2015.9805%2015.5903%2015.5605%2015.5903H10.3105C9.90055%2015.5903%209.56055%2015.2503%209.56055%2014.8403C9.56055%2014.4303%209.90055%2014.0903%2010.3105%2014.0903H15.5605C15.9805%2014.0903%2016.3105%2014.4303%2016.3105%2014.8403Z%22%20fill%3D%22%23d97706%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M7.97055%2013.8703L5.72055%2016.1203C5.57055%2016.2703%205.38055%2016.3403%205.19055%2016.3403C5.00055%2016.3403%204.80055%2016.2703%204.66055%2016.1203L3.91055%2015.3703C3.61055%2015.0803%203.61055%2014.6003%203.91055%2014.3103C4.20055%2014.0203%204.67055%2014.0203%204.97055%2014.3103L5.19055%2014.5303L6.91055%2012.8103C7.20055%2012.5203%207.67055%2012.5203%207.97055%2012.8103C8.26055%2013.1003%208.26055%2013.5803%207.97055%2013.8703Z%22%20fill%3D%22%23d97706%22%3E%3C%2Fpath%3E%20%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Tarefas — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488;
+      --cor-accent: #d97706;
+      --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff;
+      --cor-texto: #1c1917;
+      --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4;
+      --cor-primaria-suave: rgba(13, 148, 136, 0.14);
+      --cor-accent-suave: rgba(217, 119, 6, 0.14);
+      --cor-erro: #dc2626;
+      --cor-erro-suave: #fef2f2;
+      --sombra-card: 0 1px 3px rgba(28, 25, 23, 0.06);
+      --raio: 8px;
+      --transicao: 150ms ease;
+    }
+
+    html { font-size: 100%; }
+    html.fonte-grande { font-size: 112.5%; }
+    html.fonte-muito-grande { font-size: 125%; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.5;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .header {
+      position: sticky; top: 0; z-index: 500; flex-shrink: 0;
+      background: var(--cor-superficie);
+      border-bottom: 1px solid var(--cor-borda);
+      padding: 6px max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
+    }
+
+    .header::before {
+      content: ''; display: block; height: 3px;
+      margin: -6px -12px 6px;
+      background: linear-gradient(90deg, var(--cor-primaria), #14b8a6);
+    }
+
+    .header-bar {
+      display: flex; align-items: center; gap: 8px;
+      position: relative; min-height: 32px;
+    }
+
+    .header-brand {
+      display: flex; align-items: center; gap: 8px;
+      margin: 0; min-width: 0; flex-shrink: 0;
+    }
+
+    .brand-logo { font-size: 1.125rem; line-height: 1; flex-shrink: 0; }
+    .brand-logo svg, .brand-logo .app-icone-svg-inner { width: 1.75rem; height: 1.75rem; display: block; }
+
+    .brand-inline {
+      display: flex; align-items: center; gap: 6px;
+      flex-wrap: wrap; min-width: 0;
+    }
+
+    .brand-nome {
+      font-size: 1rem; font-weight: 700;
+      letter-spacing: -0.02em; white-space: nowrap;
+    }
+
+    .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1; transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+
+    a.brand-maleta-digital {
+      text-decoration: none; color: inherit; cursor: pointer;
+    }
+
+    a.brand-maleta-digital:hover { background: rgba(13, 148, 136, 0.2); }
+
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria); outline-offset: 2px;
+    }
+
+    .brand-word.brand-maleta { color: var(--cor-accent); font-weight: 700; }
+    .brand-word.brand-digital { color: var(--cor-primaria); font-weight: 800; }
+
+    #contagem {
+      font-size: 0.6875rem; color: var(--cor-texto-suave);
+      white-space: nowrap; flex-shrink: 0;
+      max-width: 100px; overflow: hidden; text-overflow: ellipsis;
+    }
+    #contagem strong { color: var(--cor-texto); font-weight: 600; }
+
+    .header-tools {
+      flex: 1; display: flex; align-items: center; gap: 6px;
+      min-width: 0; margin-left: 4px; overflow: visible;
+    }
+
+    .busca-input {
+      height: 28px; padding: 0 8px;
+      border: 1px solid var(--cor-borda); border-radius: 6px;
+      font-size: 0.75rem; font-family: inherit; background: var(--cor-fundo);
+    }
+    .busca-input:focus {
+      outline: none; border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 2px var(--cor-primaria-suave); background: var(--cor-superficie);
+    }
+
+    .filtro-status {
+      display: flex; align-items: center; gap: 3px;
+      flex: 0 0 auto; overflow-x: auto; overflow-y: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-padding-inline-end: 8px;
+    }
+    .filtro-status::-webkit-scrollbar { display: none; }
+
+    .chip-filtro {
+      height: 24px; padding: 0 8px; border-radius: 999px;
+      border: 1px solid var(--cor-borda); background: var(--cor-superficie);
+      font-size: 0.6875rem; font-weight: 500; font-family: inherit;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: background var(--transicao), border-color var(--transicao), color var(--transicao);
+    }
+    .chip-filtro:hover { background: var(--cor-fundo); }
+    .chip-filtro:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 1px; }
+    .chip-filtro.ativo {
+      background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria);
+    }
+
+    .btn-header-novo {
+      height: 28px; padding: 0 10px; font-size: 0.75rem;
+      flex-shrink: 0; line-height: 1;
+    }
+    .btn-header-novo .btn-label { white-space: nowrap; }
+
+    .header-menu-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; padding: 0;
+      border: 1px solid var(--cor-borda); border-radius: 6px;
+      background: var(--cor-superficie); cursor: pointer;
+      font-family: inherit; font-size: 0.875rem; flex-shrink: 0;
+    }
+    .header-menu-btn:hover { background: var(--cor-fundo); }
+    .header-menu-btn:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .header-menu-btn[aria-expanded="true"] {
+      background: var(--cor-fundo); border-color: var(--cor-primaria); color: var(--cor-primaria);
+    }
+
+    .header-actions {
+      display: none; position: absolute; top: calc(100% + 4px); right: 0;
+      flex-direction: column; gap: 4px;
+      min-width: min(220px, calc(100vw - 20px));
+      max-width: calc(100vw - 20px);
+      max-height: min(70vh, calc(100dvh - 80px));
+      overflow-y: auto;
+      padding: 6px; background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda); border-radius: var(--raio);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 120;
+    }
+    .header-actions.is-open { display: flex; }
+    .header-actions .btn { width: 100%; justify-content: flex-start; font-size: 0.8125rem; padding: 7px 10px; }
+    .header-actions .btn.ativo-fonte {
+      background: var(--cor-primaria-suave); border-color: var(--cor-primaria); color: #0f766e; font-weight: 600;
+    }
+    .menu-separador {
+      height: 1px; background: var(--cor-borda); margin: 2px 0;
+    }
+    .menu-rotulo {
+      padding: 4px 10px 2px; font-size: 0.625rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--cor-texto-suave);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border: 1px solid var(--cor-borda); border-radius: var(--raio);
+      background: var(--cor-superficie); font-size: 0.875rem; font-weight: 500;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+      transition: background var(--transicao), filter var(--transicao);
+    }
+    .btn:hover:not(:disabled):not(.btn-primary):not(.btn-accent) { background: var(--cor-fundo); }
+    .btn:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sm { padding: 4px 8px; font-size: 0.75rem; min-width: 28px; min-height: 28px; }
+    .btn-primary { background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-accent { background: var(--cor-accent); color: #fff; border-color: var(--cor-accent); }
+    .btn-accent:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--cor-texto-suave); }
+    .btn-ghost:hover { background: rgba(0,0,0,0.06); color: var(--cor-texto); }
+    .btn-danger { color: var(--cor-erro); border-color: #fecaca; }
+    .btn-danger:hover { background: var(--cor-erro-suave); }
+
+    .btn-voltar {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; height: 28px; padding: 0 10px;
+      border: 1px solid var(--cor-borda); border-radius: 6px;
+      background: var(--cor-superficie); color: var(--cor-texto);
+      font-size: 0.75rem; font-weight: 500; font-family: inherit;
+      cursor: pointer; line-height: 1; white-space: nowrap;
+    }
+    .btn-voltar[hidden] { display: none !important; }
+    .btn-voltar:hover { background: var(--cor-fundo); }
+    .btn-voltar:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .header-bar .btn-voltar { margin-right: 4px; }
+
+    main {
+      max-width: 800px; margin: 0 auto;
+      padding: 12px max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+
+    .quick-add {
+      display: flex; flex-direction: column; gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .quick-add-cabecalho {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; min-height: 24px;
+    }
+
+    .quick-add-label {
+      font-size: 0.6875rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--cor-texto-suave);
+    }
+
+    .quick-add-ferramentas {
+      display: flex; align-items: center; gap: 4px;
+      margin-left: auto; flex-shrink: 0;
+    }
+
+    .quick-contador {
+      font-size: 0.625rem; font-weight: 600;
+      color: var(--cor-texto-suave); padding: 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .quick-contador.quase-limite { color: var(--cor-erro); }
+
+    .quick-add-row {
+      display: flex; align-items: stretch; gap: 6px;
+      min-width: 0;
+    }
+
+    .quick-add-campo {
+      flex: 1; min-width: 0; min-height: 34px;
+      padding: 6px 10px; line-height: 1.35;
+      border: 1px solid var(--cor-borda); border-radius: 6px;
+      font-size: 0.875rem; font-family: inherit; background: var(--cor-superficie);
+      resize: none; overflow-y: auto; overflow-x: hidden;
+      word-break: break-word; overflow-wrap: anywhere;
+      transition: max-height 200ms ease;
+    }
+    .quick-add.quick-nivel-compacto .quick-add-campo { max-height: 34px; }
+    .quick-add.quick-nivel-auto .quick-add-campo { max-height: 72px; }
+    .quick-add.quick-nivel-expandido .quick-add-campo { max-height: 200px; }
+
+    .quick-add-campo:focus {
+      outline: none; border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px var(--cor-primaria-suave);
+    }
+
+    .quick-add-submit {
+      flex-shrink: 0; height: 34px; padding: 0 14px;
+      align-self: flex-end;
+    }
+    .quick-add-submit-top { display: none; }
+    .quick-add-submit-top .quick-add-submit-icon {
+      display: inline; font-size: 1.25rem; line-height: 1; font-weight: 400;
+    }
+    .quick-add-submit-inline .quick-add-submit-icon { display: none; }
+
+    @media (min-width: 768px) {
+      .quick-add-label { font-size: 0.625rem; }
+    }
+
+    .busca-wrap {
+      position: relative; flex: 1; min-width: 64px; max-width: 200px;
+      display: flex; align-items: center;
+    }
+    .busca-wrap .busca-input { max-width: none; width: 100%; padding-right: 26px; }
+    .busca-limpar {
+      position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+      width: 22px; height: 22px; padding: 0;
+      border: none; border-radius: 4px;
+      background: transparent; color: var(--cor-texto-suave);
+      font-size: 1rem; line-height: 1; cursor: pointer; font-family: inherit;
+    }
+    .busca-limpar:hover { background: var(--cor-fundo); color: var(--cor-texto); }
+    .busca-limpar:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 1px; }
+    .busca-limpar[hidden] { display: none !important; }
+
+    .secao { margin-bottom: 12px; }
+
+    .secao-titulo {
+      font-size: 0.6875rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--cor-texto-suave);
+      margin-bottom: 4px; display: flex; align-items: center; gap: 6px;
+    }
+
+    .secao-count {
+      font-weight: 500; background: var(--cor-fundo);
+      padding: 1px 6px; border-radius: 999px; font-size: 0.6875rem;
+    }
+
+    .lista-tarefas { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+
+    .tarefa-card {
+      display: flex; align-items: center; gap: 6px;
+      padding: 4px 6px 4px 4px; background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda); border-radius: 6px;
+      box-shadow: none;
+      border-left-width: 2px; border-left-color: var(--cor-primaria);
+      transition: opacity var(--transicao), box-shadow var(--transicao);
+      min-height: 30px;
+    }
+
+    .tarefa-card:hover, .tarefa-card:focus-within {
+      box-shadow: var(--sombra-card);
+    }
+
+    .tarefa-card.com-notas,
+    .tarefa-card.com-notas-longas {
+      align-items: flex-start;
+      padding-top: 5px;
+      padding-bottom: 5px;
+    }
+
+    .tarefa-card.prioridade-alta { border-left-color: var(--cor-accent); background: #fffbeb; }
+    .tarefa-card.prioridade-baixa { border-left-color: #a8a29e; }
+    .tarefa-card.concluida { opacity: 0.58; }
+    .tarefa-card.atrasada { border-left-color: var(--cor-erro); background: var(--cor-erro-suave); }
+    .tarefa-card.destaque {
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35), var(--sombra-card);
+      background: linear-gradient(135deg, #fffbeb 0%, var(--cor-superficie) 55%);
+    }
+    .tarefa-card.destaque.concluida { background: var(--cor-superficie); }
+
+    .tarefa-corpo { flex: 1; min-width: 0; }
+
+    .tarefa-linha-principal {
+      display: flex; align-items: center; gap: 4px 6px;
+      flex-wrap: wrap; min-width: 0;
+    }
+
+    .tarefa-linha-titulo {
+      display: flex; align-items: center; gap: 5px;
+      flex: 1 1 8rem; min-width: 0;
+    }
+
+    .tarefa-check {
+      flex-shrink: 0; width: 15px; height: 15px; cursor: pointer;
+      accent-color: var(--cor-primaria); margin: 0;
+    }
+
+    .tarefa-card.com-notas .tarefa-linha-titulo,
+    .tarefa-card.com-notas-longas .tarefa-linha-titulo { align-items: flex-start; }
+
+    .tarefa-card.com-notas .tarefa-check,
+    .tarefa-card.com-notas-longas .tarefa-check { margin-top: 2px; }
+
+    .tarefa-titulo {
+      font-size: 0.8125rem; font-weight: 500; line-height: 1.25;
+      word-break: break-word; cursor: pointer;
+      flex: 1; min-width: 0;
+    }
+    .tarefa-card.concluida .tarefa-titulo {
+      text-decoration: line-through; color: var(--cor-texto-suave);
+    }
+
+    .tarefa-notas {
+      font-size: 0.75rem; color: var(--cor-texto-suave);
+      margin-top: 2px; line-height: 1.35; word-break: break-word;
+    }
+    .tarefa-card.com-notas-longas .tarefa-notas {
+      display: -webkit-box; -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2; overflow: hidden;
+    }
+    .tarefa-card.com-notas-longas:hover .tarefa-notas,
+    .tarefa-card.com-notas-longas:focus-within .tarefa-notas,
+    .tarefa-card.com-notas-longas.expandida .tarefa-notas {
+      display: block; -webkit-line-clamp: unset;
+    }
+    .tarefa-card.concluida .tarefa-notas { opacity: 0.85; }
+
+    .tarefa-meta {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px;
+      margin-top: 0; flex-shrink: 0;
+    }
+
+    .tarefa-card.com-notas .tarefa-linha-principal,
+    .tarefa-card.com-notas-longas .tarefa-linha-principal {
+      align-items: flex-start;
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 2px;
+      padding: 0 5px; border-radius: 999px; font-weight: 600;
+      font-size: 0.5625rem; line-height: 1.6;
+    }
+    .badge-hoje { background: var(--cor-primaria-suave); color: #0f766e; }
+    .badge-atrasado { background: #fecaca; color: #991b1b; }
+    .badge-prazo { background: var(--cor-fundo); color: var(--cor-texto-suave); }
+    .badge-sem-prazo { background: var(--cor-fundo); color: var(--cor-texto-suave); border: 1px dashed var(--cor-borda); }
+    .badge-prioridade-alta { background: var(--cor-accent-suave); color: #b45309; }
+    .badge-destaque { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+
+    .tarefa-acoes {
+      display: flex; flex-direction: row; align-items: center; gap: 0;
+      flex-shrink: 0; opacity: 0.45;
+      transition: opacity var(--transicao);
+    }
+    .tarefa-card:hover .tarefa-acoes,
+    .tarefa-card:focus-within .tarefa-acoes { opacity: 1; }
+
+    .tarefa-arrastar {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; min-height: 24px; padding: 0;
+      border: none; border-radius: 4px;
+      background: transparent; cursor: grab;
+      font-size: 0.875rem; line-height: 1; font-family: inherit;
+      color: var(--cor-texto-suave); flex-shrink: 0;
+      touch-action: none; user-select: none;
+      opacity: 0.4; transition: opacity var(--transicao), color var(--transicao), background var(--transicao);
+    }
+    .tarefa-card:hover .tarefa-arrastar,
+    .tarefa-card:focus-within .tarefa-arrastar { opacity: 1; }
+    .tarefa-arrastar:hover { background: var(--cor-fundo); color: var(--cor-texto); }
+    .tarefa-arrastar:active { cursor: grabbing; }
+    .tarefa-arrastar:focus-visible {
+      outline: 2px solid var(--cor-primaria); outline-offset: 1px; opacity: 1;
+    }
+
+    .tarefa-card.arrastando { opacity: 0.45; }
+    .tarefa-card.drag-over-top { box-shadow: inset 0 2px 0 var(--cor-primaria); }
+    .tarefa-card.drag-over-bottom { box-shadow: inset 0 -2px 0 var(--cor-primaria); }
+    .lista-tarefas.drag-ativa .tarefa-card:not(.arrastando) { transition: box-shadow var(--transicao); }
+
+    .btn-destaque, .btn-card-mini {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 20px; padding: 0;
+      border: none; border-radius: 4px;
+      background: transparent; cursor: pointer;
+      font-size: 0.6875rem; line-height: 1; font-family: inherit;
+      color: var(--cor-texto-suave);
+      transition: background var(--transicao), color var(--transicao);
+    }
+    .btn-destaque:focus-visible, .btn-card-mini:focus-visible {
+      outline: 2px solid var(--cor-primaria); outline-offset: 1px;
+    }
+    .btn-destaque { font-size: 0.75rem; }
+    .btn-destaque:hover { background: #fffbeb; }
+    .btn-destaque.ativo { color: #d97706; }
+    .btn-card-mini:hover { background: var(--cor-fundo); color: var(--cor-texto); }
+    .btn-card-mini.btn-excluir:hover { color: var(--cor-erro); }
+
+    .btn-mover { display: none; }
+
+    @media (hover: none) {
+      .tarefa-arrastar { display: none; }
+      .btn-mover { display: inline-flex; }
+      .tarefa-acoes { opacity: 1; }
+    }
+
+    .empty-state {
+      text-align: center; padding: 48px 20px;
+      background: var(--cor-superficie); border: 1px dashed var(--cor-borda);
+      border-radius: var(--raio); color: var(--cor-texto-suave);
+    }
+    .empty-state .icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .empty-state p { max-width: 360px; margin: 0 auto; font-size: 0.9375rem; line-height: 1.55; }
+
+    #confirm-overlay { z-index: 750; }
+
+    .modal-overlay, .drawer-overlay, .help-overlay {
+      position: fixed; inset: 0; z-index: 700;
+      background: rgba(0,0,0,0.4); opacity: 0; visibility: hidden;
+      transition: opacity var(--transicao), visibility var(--transicao);
+    }
+    .modal-overlay.open, .drawer-overlay.open, .help-overlay.open { opacity: 1; visibility: visible; }
+
+    .modal-overlay {
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+
+    .modal {
+      background: var(--cor-superficie); border-radius: var(--raio);
+      width: min(440px, 100%); max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+
+    .modal-header, .drawer-header, .help-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px; border-bottom: 1px solid var(--cor-borda);
+    }
+    .modal-header h2, .drawer-header h2, .help-header h2 { font-size: 1.125rem; }
+
+    .modal-body, .drawer-body, .help-body { padding: 16px; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block; font-size: 0.8125rem; font-weight: 600;
+      margin-bottom: 6px; color: var(--cor-texto);
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 10px 12px;
+      border: 1px solid var(--cor-borda); border-radius: 8px;
+      font-size: 0.9375rem; font-family: inherit;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none; border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px var(--cor-primaria-suave);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-hint { font-size: 0.75rem; color: var(--cor-texto-suave); margin-top: 4px; }
+    .form-hint-acoes { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .form-hint-acoes .btn { padding: 2px 6px; margin-top: 0; }
+
+    .modal-confirm .modal-body { padding-bottom: 8px; }
+    .modal-confirm .modal-body p { font-size: 0.9375rem; line-height: 1.5; }
+    .form-actions {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end;
+      padding: 0 16px 16px;
+    }
+    .form-actions .btn-danger { margin-right: auto; }
+
+    .drawer {
+      position: fixed; top: 0; right: 0; width: min(400px, 100vw); height: 100vh;
+      background: var(--cor-superficie); z-index: 701;
+      transform: translateX(100%); transition: transform 250ms ease;
+      display: flex; flex-direction: column;
+    }
+    .drawer-overlay.open .drawer { transform: translateX(0); }
+    .drawer-body { flex: 1; overflow-y: auto; }
+    .drawer-footer { padding: 12px 16px; border-top: 1px solid var(--cor-borda); }
+
+    .help-overlay { display: flex; align-items: center; padding: 16px; z-index: 800; }
+    .help-modal {
+      background: var(--cor-superficie); border-radius: var(--raio);
+      width: min(520px, 100%); max-height: 85vh;
+      display: flex; flex-direction: column; margin: auto;
+    }
+    .help-body { flex: 1; overflow-y: auto; }
+    .help-topic { border-bottom: 1px solid var(--cor-borda); }
+    .help-topic-toggle {
+      width: 100%; padding: 12px 0; border: none; background: none;
+      font-weight: 600; text-align: left; cursor: pointer; font-family: inherit;
+    }
+    .help-topic-content {
+      display: none; padding-bottom: 12px;
+      font-size: 0.875rem; color: var(--cor-texto-suave); line-height: 1.55;
+    }
+    .help-topic.open .help-topic-content { display: block; }
+    .help-topic-content ul { margin: 8px 0 8px 18px; }
+
+    .toast {
+      position: fixed; bottom: max(20px, env(safe-area-inset-bottom));
+      left: 50%; width: min(420px, calc(100vw - 32px));
+      transform: translateX(-50%) translateY(120%);
+      z-index: 900; padding: 10px 16px;
+      background: var(--cor-texto); color: #fff;
+      border-radius: var(--raio); font-size: 0.875rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      text-align: center;
+      opacity: 0; visibility: hidden;
+      transition: transform 280ms ease, opacity 280ms ease, visibility 280ms ease;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1; visibility: visible;
+    }
+    .toast.com-undo {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; text-align: left;
+    }
+    .toast-msg { flex: 1; min-width: 0; }
+    .toast-undo {
+      flex-shrink: 0; padding: 4px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 6px;
+      background: transparent; color: #fff;
+      font-size: 0.8125rem; font-weight: 600; font-family: inherit;
+      cursor: pointer; white-space: nowrap;
+    }
+    .toast-undo:hover { background: rgba(255, 255, 255, 0.12); }
+    .toast-undo:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    #input-import { display: none; }
+
+    @media (max-width: 767px) {
+      .header { padding-top: 5px; padding-bottom: 5px; }
+      .header::before { margin: -5px -10px 5px; }
+      .header-bar {
+        flex-wrap: wrap; align-items: center; gap: 6px;
+      }
+      .header-brand {
+        order: 1; flex: 1 1 auto; min-width: 0;
+      }
+      .btn-header-novo {
+        order: 2; flex-shrink: 0;
+        width: 36px; height: 36px; min-width: 36px; padding: 0;
+        font-size: 1.125rem; line-height: 1;
+      }
+      .btn-header-novo .btn-label { display: none; }
+      .header-menu-btn { order: 3; margin-left: 0; flex-shrink: 0; }
+      #contagem { display: none; }
+      .header-tools {
+        order: 4; flex: 1 1 100%; width: 100%;
+        margin-left: 0; gap: 6px; flex-wrap: nowrap;
+        align-items: center;
+      }
+      .busca-wrap {
+        flex: 1 1 auto; min-width: 0; max-width: none; width: auto;
+      }
+      .busca-input {
+        height: 32px; font-size: 16px; width: 100%;
+      }
+      .filtro-status {
+        flex: 0 1 auto; min-width: 0; max-width: 52%;
+        padding-bottom: 0;
+      }
+      .brand-maleta-digital { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-actions { flex-direction: column-reverse; }
+      .form-actions > span { display: none; }
+      .form-actions .btn-danger { margin-right: 0; width: 100%; }
+      .form-actions .btn, .form-actions .btn-primary { width: 100%; min-height: 40px; }
+      .modal-overlay { align-items: flex-end; padding: 0; }
+      .modal {
+        width: 100%; max-height: 92dvh;
+        border-radius: var(--raio) var(--raio) 0 0;
+      }
+      .drawer-overlay { padding: 0; }
+      .drawer { width: 100vw; max-width: 100vw; }
+      .help-overlay { align-items: flex-end; padding: 0; }
+      .help-modal { width: 100%; max-height: 92dvh; border-radius: var(--raio) var(--raio) 0 0; }
+      .quick-add {
+        gap: 8px; padding: 10px 12px;
+        background: var(--cor-superficie);
+        border: 1px solid var(--cor-borda);
+        border-radius: 10px;
+        box-shadow: var(--sombra-card);
+      }
+      .quick-add.quick-nivel-compacto .quick-add-campo { max-height: 44px; min-height: 44px; }
+      .quick-add.quick-nivel-auto .quick-add-campo { max-height: 140px; }
+      .quick-add.quick-nivel-expandido .quick-add-campo { max-height: min(280px, 40vh); }
+      .quick-add-submit-top {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 40px; height: 40px; min-width: 40px; padding: 0;
+        border-radius: 8px;
+      }
+      .quick-add-submit-inline { display: none !important; }
+      .quick-add-row { gap: 0; }
+      .quick-add-campo {
+        width: 100%; min-height: 44px;
+        padding: 10px 12px; font-size: 16px; border-radius: 8px;
+        overflow-y: auto; overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+      }
+      .tarefa-titulo { font-size: 0.875rem; }
+      .btn-destaque, .btn-card-mini {
+        width: 32px; height: 32px; font-size: 0.8125rem;
+      }
+      .tarefa-arrastar {
+        width: 28px; min-height: 32px; font-size: 1rem; opacity: 1;
+      }
+      .tarefa-check { width: 18px; height: 18px; }
+      .tarefa-acoes { opacity: 1; }
+    }
+
+    @media (max-width: 480px) {
+      .brand-nome { display: none; }
+      .header-tools { flex-wrap: wrap; }
+      .busca-wrap { flex: 1 1 100%; }
+      .filtro-status { flex: 1 1 100%; max-width: none; }
+      .chip-filtro { padding: 0 6px; font-size: 0.625rem; height: 28px; }
+      .chip-filtro .chip-label { display: none; }
+      .header-bar .btn-voltar {
+        padding: 0 8px; font-size: 0.6875rem;
+      }
+      .tarefa-linha-principal {
+        flex-direction: column; align-items: stretch; gap: 3px;
+      }
+      .tarefa-linha-titulo { flex: 1 1 auto; }
+      .tarefa-meta { width: 100%; }
+      .secao-titulo { font-size: 0.625rem; }
+    }
+
+    @media (max-width: 360px) {
+      .tarefa-card {
+        flex-wrap: wrap; align-items: flex-start;
+        padding: 6px 6px 4px 4px;
+      }
+      .tarefa-corpo {
+        flex: 1 1 calc(100% - 36px); min-width: 0;
+      }
+      .tarefa-acoes {
+        flex: 1 1 100%; justify-content: flex-end;
+        padding-top: 4px; margin-top: 2px;
+        border-top: 1px solid var(--cor-borda);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" title="Lista de tarefas com prioridade, prazo e salvamento offline.">
+    <div class="header-bar">
+      <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+      <h1 class="header-brand">
+        <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" viewBox="-0.5 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg"> <path opacity="0.4" d="M14.19 0.970215H5.81C2.17 0.970215 0 3.14022 0 6.78022V15.1602C0 18.8002 2.17 20.9702 5.81 20.9702H14.19C17.83 20.9702 20 18.8002 20 15.1602V6.78022C20 3.14022 17.83 0.970215 14.19 0.970215Z" fill="#d97706"></path> <path d="M16.3105 7.84033C16.3105 8.25033 15.9805 8.59033 15.5605 8.59033H10.3105C9.90055 8.59033 9.56055 8.25033 9.56055 7.84033C9.56055 7.43033 9.90055 7.09033 10.3105 7.09033H15.5605C15.9805 7.09033 16.3105 7.43033 16.3105 7.84033Z" fill="#d97706"></path> <path d="M7.97055 6.87027L5.72055 9.12027C5.57055 9.27027 5.38055 9.34027 5.19055 9.34027C5.00055 9.34027 4.80055 9.27027 4.66055 9.12027L3.91055 8.37027C3.61055 8.08027 3.61055 7.60027 3.91055 7.31027C4.20055 7.02027 4.67055 7.02027 4.97055 7.31027L5.19055 7.53027L6.91055 5.81027C7.20055 5.52027 7.67055 5.52027 7.97055 5.81027C8.26055 6.10027 8.26055 6.58027 7.97055 6.87027Z" fill="#d97706"></path> <path d="M16.3105 14.8403C16.3105 15.2503 15.9805 15.5903 15.5605 15.5903H10.3105C9.90055 15.5903 9.56055 15.2503 9.56055 14.8403C9.56055 14.4303 9.90055 14.0903 10.3105 14.0903H15.5605C15.9805 14.0903 16.3105 14.4303 16.3105 14.8403Z" fill="#d97706"></path> <path d="M7.97055 13.8703L5.72055 16.1203C5.57055 16.2703 5.38055 16.3403 5.19055 16.3403C5.00055 16.3403 4.80055 16.2703 4.66055 16.1203L3.91055 15.3703C3.61055 15.0803 3.61055 14.6003 3.91055 14.3103C4.20055 14.0203 4.67055 14.0203 4.97055 14.3103L5.19055 14.5303L6.91055 12.8103C7.20055 12.5203 7.67055 12.5203 7.97055 12.8103C8.26055 13.1003 8.26055 13.5803 7.97055 13.8703Z" fill="#d97706"></path> </svg></span>
+        <span class="brand-inline">
+          <span class="brand-nome">Tarefas</span>
+          <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+        </span>
+      </h1>
+      <div class="header-tools" role="toolbar" aria-label="Ferramentas da lista">
+        <div class="busca-wrap">
+          <input type="search" class="busca-input" id="busca" placeholder="Buscar tarefas…" aria-label="Buscar tarefas" enterkeyhint="search">
+          <button type="button" class="busca-limpar" id="btn-limpar-busca" hidden aria-label="Limpar busca">×</button>
+        </div>
+        <div class="filtro-status" id="filtro-status" aria-label="Filtrar tarefas">
+          <button type="button" class="chip-filtro ativo" data-filtro="todas" aria-pressed="true">Todas</button>
+          <button type="button" class="chip-filtro" data-filtro="pendentes" aria-pressed="false">Pendentes</button>
+          <button type="button" class="chip-filtro" data-filtro="concluidas" aria-pressed="false">Concluídas</button>
+          <button type="button" class="chip-filtro" data-filtro="atrasadas" aria-pressed="false">Atrasadas</button>
+          <button type="button" class="chip-filtro" data-filtro="destaques" aria-pressed="false">⭐<span class="chip-label"> Destaques</span></button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary btn-header-novo" id="btn-novo" aria-label="Nova tarefa">+<span class="btn-label"> Tarefa</span></button>
+      <p id="contagem" aria-live="polite" aria-atomic="true"></p>
+      <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions" aria-label="Menu">☰</button>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" id="btn-limpar-concluidas">🗑️ Limpar concluídas</button>
+        <button type="button" class="btn" id="btn-exportar">💾 Exportar JSON</button>
+        <button type="button" class="btn" id="btn-importar">📂 Importar JSON</button>
+        <p class="menu-rotulo" role="presentation">Tamanho da fonte</p>
+        <button type="button" class="btn btn-fonte-opcao" id="btn-fonte-normal" data-fonte="normal">🔤 Fonte normal</button>
+        <button type="button" class="btn btn-fonte-opcao ativo-fonte" id="btn-fonte-grande" data-fonte="grande">🔤 Fonte grande</button>
+        <button type="button" class="btn btn-fonte-opcao" id="btn-fonte-muito-grande" data-fonte="muito-grande">🔤 Fonte muito grande</button>
+        <div class="menu-separador" role="presentation"></div>
+        <button type="button" class="btn" id="btn-prefs">⚙️ Preferências</button>
+        <button type="button" class="btn" id="btn-ajuda">📖 Ajuda</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <form class="quick-add quick-nivel-auto" id="form-quick-add" aria-label="Adicionar tarefa rápida">
+      <div class="quick-add-cabecalho">
+        <label class="quick-add-label" for="quick-titulo">Nova tarefa</label>
+        <div class="quick-add-ferramentas">
+          <span class="quick-contador" id="quick-contador" hidden aria-live="polite">0/300</span>
+          <button type="submit" class="btn btn-primary quick-add-submit quick-add-submit-top" aria-label="Adicionar tarefa">
+            <span class="quick-add-submit-icon" aria-hidden="true">+</span>
+          </button>
+        </div>
+      </div>
+      <div class="quick-add-row">
+        <textarea id="quick-titulo" class="quick-add-campo" rows="1" placeholder="O que precisa fazer?" maxlength="300" autocomplete="off" enterkeyhint="done"></textarea>
+        <button type="submit" class="btn btn-primary quick-add-submit quick-add-submit-inline" aria-label="Adicionar tarefa">
+          <span class="quick-add-submit-text">Adicionar</span>
+        </button>
+      </div>
+    </form>
+    <div id="lista-container" aria-live="polite"></div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="input-import" accept="application/json,.json">
+
+  <div class="modal-overlay" id="confirm-overlay" aria-hidden="true">
+    <div class="modal modal-confirm" role="alertdialog" aria-labelledby="confirm-titulo" aria-describedby="confirm-mensagem" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="confirm-titulo">Confirmar</h2>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-mensagem"></p>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="btn-confirm-cancelar">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-ok">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-title">Nova tarefa</h2>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-fechar-modal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id" value="">
+        <div class="form-group">
+          <label for="tarefa-titulo">Título *</label>
+          <input type="text" id="tarefa-titulo" placeholder="Ex.: Enviar proposta ao cliente" maxlength="300" required>
+        </div>
+        <div class="form-group">
+          <label for="tarefa-notas">Notas (opcional)</label>
+          <textarea id="tarefa-notas" rows="3" placeholder="Detalhes, links ou contexto…" maxlength="2000"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tarefa-prazo">Prazo</label>
+            <input type="date" id="tarefa-prazo">
+            <p class="form-hint form-hint-acoes">
+              <button type="button" class="btn btn-sm btn-ghost" id="btn-hoje">Hoje</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="btn-sem-prazo">Sem prazo</button>
+            </p>
+          </div>
+          <div class="form-group">
+            <label for="tarefa-prioridade">Prioridade</label>
+            <select id="tarefa-prioridade">
+              <option value="alta">Alta</option>
+              <option value="normal" selected>Normal</option>
+              <option value="baixa">Baixa</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" id="tarefa-destaque"> Marcar em destaque ⭐</label>
+          <p class="form-hint">Destaques ficam sempre no topo do grupo. No desktop, arraste pelo ⠿; no celular, use ↑ ↓ no card.</p>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-danger" id="btn-excluir-modal" hidden>Excluir</button>
+        <span style="flex:1"></span>
+        <button type="button" class="btn" id="btn-cancelar-modal">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-salvar-tarefa">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-overlay" id="prefs-overlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-labelledby="prefs-title" aria-modal="true">
+      <div class="drawer-header">
+        <h2 id="prefs-title">⚙️ Preferências</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-prefs" aria-label="Fechar">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="form-group">
+          <label><input type="checkbox" id="pref-mostrar-concluidas" checked> Mostrar tarefas concluídas na lista</label>
+        </div>
+        <div class="form-group">
+          <label for="pref-prioridade-padrao">Prioridade padrão ao criar</label>
+          <select id="pref-prioridade-padrao">
+            <option value="alta">Alta</option>
+            <option value="normal" selected>Normal</option>
+            <option value="baixa">Baixa</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" id="pref-confirmar-excluir" checked> Confirmar antes de excluir</label>
+        </div>
+        <div class="form-group">
+          <label for="pref-tamanho-fonte">Tamanho da fonte (acessibilidade)</label>
+          <select id="pref-tamanho-fonte">
+            <option value="normal">Normal</option>
+            <option value="grande" selected>Grande (+12%)</option>
+            <option value="muito-grande">Muito grande (+25%)</option>
+          </select>
+          <p class="form-hint">Aumenta o texto da lista para facilitar a leitura. Também disponível no menu ☰.</p>
+        </div>
+        <div class="form-group">
+          <label for="pref-nivel-quick-add">Área do campo “Nova tarefa”</label>
+          <select id="pref-nivel-quick-add">
+            <option value="0">Compacta (1 linha)</option>
+            <option value="1" selected>Automática</option>
+            <option value="2">Expandida</option>
+          </select>
+          <p class="form-hint">Define a altura máxima do campo de adição rápida.</p>
+        </div>
+      </div>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-primary" id="btn-salvar-prefs">Salvar</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog" aria-labelledby="help-title" aria-modal="true">
+      <div class="help-header">
+        <h2 id="help-title">📖 Ajuda — Tarefas</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-ajuda" aria-label="Fechar">✕</button>
+      </div>
+      <div class="help-body">
+        <div class="help-topic open">
+          <button type="button" class="help-topic-toggle">Como funciona</button>
+          <div class="help-topic-content">
+            <p>Organize afazeres com título, notas, prioridade e prazo opcional. Tudo fica salvo no navegador (offline).</p>
+            <ul>
+              <li><strong>Adição rápida</strong> — digite e pressione <kbd>Enter</kbd> (<kbd>Shift+Enter</kbd> quebra linha)</li>
+              <li><strong>Edição</strong> — clique no título ou use ✏️ no card</li>
+              <li><strong>Concluir</strong> — marque o checkbox (desfazer no toast)</li>
+              <li><strong>Atalho</strong> — <kbd>Ctrl+N</kbd> ou <kbd>⌘N</kbd> abre nova tarefa completa</li>
+              <li><strong>Destaque</strong> — clique em ⭐ no card ou marque no formulário</li>
+              <li><strong>Ordem</strong> — arraste pelo ⠿ (desktop) ou ↑ ↓ (celular)</li>
+              <li><strong>Fonte</strong> — padrão grande; altere no menu ☰ ou Preferências</li>
+              <li><strong>Campo Nova tarefa</strong> — ajuste a área em Preferências</li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Acessibilidade e ordem</button>
+          <div class="help-topic-content">
+            <p>A fonte já inicia em <strong>grande</strong> para facilitar a leitura. No menu ☰ ou em Preferências, escolha normal ou muito grande se preferir.</p>
+            <p>Em <strong>Preferências</strong>, escolha a área do campo <strong>Nova tarefa</strong> (compacta, automática ou expandida) — útil para textos longos.</p>
+            <p>Para reordenar: no desktop, arraste o ícone <strong>⠿</strong>; no celular, use os botões <strong>↑</strong> e <strong>↓</strong> no card. Destaques ficam sempre no topo do grupo.</p>
+            <p>Notas longas podem ser expandidas com clique ou teclado (<kbd>Enter</kbd> / <kbd>Espaço</kbd>).</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Filtros e busca</button>
+          <div class="help-topic-content">
+            <p>Use a busca para encontrar por título ou notas. Pressione <kbd>/</kbd> para focar a busca. Os chips filtram por status: pendentes, concluídas, atrasadas ou apenas destaques.</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Backup</button>
+          <div class="help-topic-content">
+            <p>Exporte um arquivo JSON para backup ou transferência. Importar substitui a lista atual — faça backup antes se necessário.</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Tarefas vs outros apps</button>
+          <div class="help-topic-content">
+            <p><strong>Tarefas</strong> — lista com checkbox e prazos. <strong>Lembretes</strong> — avisos com data/hora. <strong>Quadro Kanban</strong> — colunas e arrastar cards. <strong>Post-it</strong> — mural livre.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function migrateStorageKey(newKey, oldKeys) {
+      if (localStorage.getItem(newKey) != null) return;
+      for (var i = 0; i < oldKeys.length; i++) {
+        var legacy = localStorage.getItem(oldKeys[i]);
+        if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+      }
+    }
+
+    (function () {
+      'use strict';
+
+      var STORAGE_DATA = 'maletadigital-tarefas-data';
+      var STORAGE_PREFS = 'maletadigital-tarefas-prefs';
+      migrateStorageKey(STORAGE_DATA, ['kitlocal-tarefas-data']);
+      migrateStorageKey(STORAGE_PREFS, ['kitlocal-tarefas-prefs']);
+
+      var tarefas = [];
+      var prefs = { mostrarConcluidas: true, prioridadePadrao: 'normal', confirmarExcluir: true, tamanhoFonte: 'grande', nivelQuickAdd: 1 };
+      var QUICK_NIVELS = ['compacto', 'auto', 'expandido'];
+      var quickAddNivel = 1;
+      var filtroAtivo = 'todas';
+      var buscaAtiva = '';
+      var toastTimer = null;
+      var buscaDebounceTimer = null;
+      var dragId = null;
+      var dragGrupo = null;
+      var confirmResolve = null;
+      var focusTrap = { el: null, restore: null, handler: null };
+      var IMPORT_MAX_BYTES = 2 * 1024 * 1024;
+
+      function uid() {
+        return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      }
+
+      function hojeStr() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function amanhaStr() {
+        var d = new Date();
+        d.setDate(d.getDate() + 1);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function fimSemanaStr() {
+        var d = new Date();
+        var dia = d.getDay();
+        var diff = dia === 0 ? 0 : 7 - dia;
+        d.setDate(d.getDate() + diff);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function formatarData(iso) {
+        if (!iso) return '';
+        var p = iso.split('-');
+        return p[2] + '/' + p[1] + '/' + p[0];
+      }
+
+      function esc(s) {
+        if (!s) return '';
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function validarPrazoISO(s) {
+        if (!s || typeof s !== 'string') return null;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+        return s;
+      }
+
+      function getFocusable(root) {
+        return Array.prototype.slice.call(root.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(function (el) {
+          return el.offsetParent !== null || el.getClientRects().length > 0;
+        });
+      }
+
+      function desativarFocusTrap() {
+        if (focusTrap.handler) document.removeEventListener('keydown', focusTrap.handler);
+        if (focusTrap.restore && focusTrap.restore.focus) {
+          try { focusTrap.restore.focus(); } catch (e) { /* ignore */ }
+        }
+        focusTrap = { el: null, restore: null, handler: null };
+      }
+
+      function ativarFocusTrap(container) {
+        desativarFocusTrap();
+        if (!container) return;
+        focusTrap.el = container;
+        focusTrap.restore = document.activeElement;
+        var items = getFocusable(container);
+        if (items.length) items[0].focus();
+        focusTrap.handler = function (e) {
+          if (e.key !== 'Tab' || !focusTrap.el) return;
+          var nodes = getFocusable(focusTrap.el);
+          if (!nodes.length) return;
+          var first = nodes[0];
+          var last = nodes[nodes.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        };
+        document.addEventListener('keydown', focusTrap.handler);
+      }
+
+      function confirmarDialog(mensagem, opts) {
+        opts = opts || {};
+        return new Promise(function (resolve) {
+          confirmResolve = resolve;
+          document.getElementById('confirm-titulo').textContent = opts.titulo || 'Confirmar';
+          document.getElementById('confirm-mensagem').textContent = mensagem;
+          var okBtn = document.getElementById('btn-confirm-ok');
+          okBtn.textContent = opts.okLabel || 'Confirmar';
+          okBtn.className = 'btn ' + (opts.danger ? 'btn-danger' : 'btn-primary');
+          var overlay = document.getElementById('confirm-overlay');
+          overlay.classList.add('open');
+          overlay.setAttribute('aria-hidden', 'false');
+          ativarFocusTrap(overlay.querySelector('.modal'));
+          setTimeout(function () { okBtn.focus(); }, 30);
+        });
+      }
+
+      function fecharConfirm(resultado) {
+        var overlay = document.getElementById('confirm-overlay');
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        desativarFocusTrap();
+        if (confirmResolve) {
+          confirmResolve(!!resultado);
+          confirmResolve = null;
+        }
+      }
+
+      function toast(msg, undoFn) {
+        var el = document.getElementById('toast');
+        el.classList.remove('com-undo');
+        el.textContent = '';
+        clearTimeout(toastTimer);
+        if (undoFn) {
+          el.classList.add('com-undo');
+          var span = document.createElement('span');
+          span.className = 'toast-msg';
+          span.textContent = msg;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'toast-undo';
+          btn.textContent = 'Desfazer';
+          btn.addEventListener('click', function () {
+            clearTimeout(toastTimer);
+            el.classList.remove('show', 'com-undo');
+            el.textContent = '';
+            undoFn();
+          });
+          el.appendChild(span);
+          el.appendChild(btn);
+          toastTimer = setTimeout(function () {
+            el.classList.remove('show', 'com-undo');
+            el.textContent = '';
+          }, 7000);
+        } else {
+          el.textContent = msg;
+          toastTimer = setTimeout(function () {
+            el.classList.remove('show');
+            el.textContent = '';
+          }, 2600);
+        }
+        el.classList.add('show');
+      }
+
+      function sincronizarFiltrosChips() {
+        document.querySelectorAll('#filtro-status .chip-filtro').forEach(function (c) {
+          var ativo = c.getAttribute('data-filtro') === filtroAtivo;
+          c.classList.toggle('ativo', ativo);
+          c.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+        });
+      }
+
+      function carregar() {
+        try {
+          var raw = localStorage.getItem(STORAGE_DATA);
+          tarefas = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(tarefas)) tarefas = [];
+        } catch (e) {
+          tarefas = [];
+        }
+        tarefas.forEach(function (t) {
+          t.destaque = !!t.destaque;
+          if (t.ordem == null) t.ordem = null;
+        });
+        normalizarOrdens();
+        try {
+          var pr = localStorage.getItem(STORAGE_PREFS);
+          if (pr) Object.assign(prefs, JSON.parse(pr));
+        } catch (e2) { /* ignore */ }
+        aplicarTamanhoFonte(prefs.tamanhoFonte || 'grande', true);
+        quickAddNivel = Math.min(2, Math.max(0, parseInt(prefs.nivelQuickAdd, 10) || 1));
+        aplicarNivelQuickAdd(true);
+        sincronizarFiltrosChips();
+      }
+
+      function aplicarTamanhoFonte(tamanho, silencioso) {
+        var t = tamanho || 'grande';
+        if (t !== 'normal' && t !== 'grande' && t !== 'muito-grande') t = 'grande';
+        prefs.tamanhoFonte = t;
+        var html = document.documentElement;
+        html.classList.remove('fonte-grande', 'fonte-muito-grande');
+        if (t === 'grande') html.classList.add('fonte-grande');
+        if (t === 'muito-grande') html.classList.add('fonte-muito-grande');
+        document.querySelectorAll('.btn-fonte-opcao').forEach(function (btn) {
+          btn.classList.toggle('ativo-fonte', btn.getAttribute('data-fonte') === t);
+        });
+        var sel = document.getElementById('pref-tamanho-fonte');
+        if (sel) sel.value = t;
+        if (!silencioso) {
+          salvarPrefs();
+          var rotulos = { normal: 'normal', grande: 'grande', 'muito-grande': 'muito grande' };
+          toast('Fonte ' + rotulos[t] + '.');
+        }
+      }
+
+      function itensDoGrupo(grupo) {
+        return tarefas.filter(function (t) { return agrupar(t) === grupo; });
+      }
+
+      function normalizarOrdens() {
+        var grupos = ['atrasadas', 'hoje', 'semana', 'depois', 'sem-prazo', 'concluidas'];
+        grupos.forEach(function (g) {
+          var items = itensDoGrupo(g);
+          if (!items.length) return;
+          if (items.every(function (t) { return t.ordem != null; })) return;
+          items.sort(function (a, b) {
+            if (!!b.destaque !== !!a.destaque) return b.destaque ? 1 : -1;
+            return (b.criadaEm || '').localeCompare(a.criadaEm || '');
+          });
+          items.forEach(function (t, i) { t.ordem = i * 10; });
+        });
+      }
+
+      function proximaOrdemNoGrupo(t, somenteDestaque) {
+        var items = itensDoGrupo(agrupar(t));
+        if (somenteDestaque) {
+          items = items.filter(function (x) { return x.destaque && x.id !== t.id; });
+        }
+        if (!items.length) return 0;
+        var min = items.reduce(function (m, x) {
+          return x.ordem != null && x.ordem < m ? x.ordem : m;
+        }, Infinity);
+        return min === Infinity ? 0 : min - 10;
+      }
+
+      function salvar() {
+        try {
+          localStorage.setItem(STORAGE_DATA, JSON.stringify(tarefas));
+        } catch (e) {
+          toast('Não foi possível salvar — espaço do navegador pode estar cheio.');
+        }
+      }
+
+      function salvarPrefs() {
+        try {
+          localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
+        } catch (e) {
+          toast('Não foi possível salvar preferências.');
+        }
+      }
+
+      function isAtrasada(t) {
+        return !t.concluida && t.prazo && t.prazo < hojeStr();
+      }
+
+      function passaFiltro(t) {
+        if (buscaAtiva) {
+          var q = buscaAtiva.toLowerCase();
+          var texto = ((t.titulo || '') + ' ' + (t.notas || '')).toLowerCase();
+          if (texto.indexOf(q) === -1) return false;
+        }
+        if (filtroAtivo === 'pendentes') return !t.concluida;
+        if (filtroAtivo === 'concluidas') return t.concluida;
+        if (filtroAtivo === 'atrasadas') return isAtrasada(t);
+        if (filtroAtivo === 'destaques') return !!t.destaque;
+        if (!prefs.mostrarConcluidas && t.concluida) return false;
+        return true;
+      }
+
+      function agrupar(t) {
+        if (t.concluida) return 'concluidas';
+        if (!t.prazo) return 'sem-prazo';
+        var h = hojeStr();
+        var a = amanhaStr();
+        var f = fimSemanaStr();
+        if (t.prazo < h) return 'atrasadas';
+        if (t.prazo === h) return 'hoje';
+        if (t.prazo <= f) return 'semana';
+        return 'depois';
+      }
+
+      function ordenarGrupo(items) {
+        return items.slice().sort(function (a, b) {
+          if (!!b.destaque !== !!a.destaque) return b.destaque ? 1 : -1;
+          var ordA = a.ordem != null ? a.ordem : 999999;
+          var ordB = b.ordem != null ? b.ordem : 999999;
+          if (ordA !== ordB) return ordA - ordB;
+          var pa = { alta: 0, normal: 1, baixa: 2 };
+          var paA = pa[a.prioridade] != null ? pa[a.prioridade] : 1;
+          var paB = pa[b.prioridade] != null ? pa[b.prioridade] : 1;
+          if (paA !== paB) return paA - paB;
+          if (a.prazo && b.prazo && a.prazo !== b.prazo) return a.prazo < b.prazo ? -1 : 1;
+          if (a.prazo && !b.prazo) return -1;
+          if (!a.prazo && b.prazo) return 1;
+          return (b.criadaEm || '').localeCompare(a.criadaEm || '');
+        });
+      }
+
+      function badgesTarefa(t) {
+        var html = '';
+        if (t.destaque) {
+          html += '<span class="badge badge-destaque">⭐ Destaque</span>';
+        }
+        if (t.prioridade === 'alta' && !t.concluida) {
+          html += '<span class="badge badge-prioridade-alta">Alta</span>';
+        }
+        if (!t.prazo) {
+          html += '<span class="badge badge-sem-prazo">Sem prazo</span>';
+        } else if (isAtrasada(t)) {
+          html += '<span class="badge badge-atrasado">Atrasada · ' + esc(formatarData(t.prazo)) + '</span>';
+        } else if (t.prazo === hojeStr()) {
+          html += '<span class="badge badge-hoje">Hoje</span>';
+        } else {
+          html += '<span class="badge badge-prazo">📅 ' + esc(formatarData(t.prazo)) + '</span>';
+        }
+        return html;
+      }
+
+      function renderCard(t) {
+        var classes = 'tarefa-card';
+        if (t.concluida) classes += ' concluida';
+        if (t.destaque) classes += ' destaque';
+        if (t.prioridade === 'alta' && !t.concluida) classes += ' prioridade-alta';
+        if (t.prioridade === 'baixa' && !t.concluida) classes += ' prioridade-baixa';
+        if (isAtrasada(t)) classes += ' atrasada';
+        if (t.notas) {
+          classes += t.notas.length > 72 ? ' com-notas-longas' : ' com-notas';
+        }
+
+        return '<li class="' + classes + '" data-id="' + esc(t.id) + '">' +
+          '<button type="button" class="tarefa-arrastar" draggable="true" aria-label="Arrastar para reordenar" title="Arrastar para reordenar">⠿</button>' +
+          '<div class="tarefa-corpo">' +
+          '<div class="tarefa-linha-principal">' +
+          '<div class="tarefa-linha-titulo">' +
+          '<input type="checkbox" class="tarefa-check" aria-label="Marcar como concluída"' +
+          (t.concluida ? ' checked' : '') + '>' +
+          '<div class="tarefa-titulo" tabindex="0" role="button">' + esc(t.titulo) + '</div>' +
+          '</div>' +
+          '<div class="tarefa-meta">' + badgesTarefa(t) + '</div>' +
+          '</div>' +
+          (t.notas ? '<p class="tarefa-notas" tabindex="0" role="button" title="Clique para expandir">' + esc(t.notas) + '</p>' : '') +
+          '</div>' +
+          '<div class="tarefa-acoes">' +
+          '<button type="button" class="btn-card-mini btn-mover btn-subir" aria-label="Mover para cima">↑</button>' +
+          '<button type="button" class="btn-card-mini btn-mover btn-descer" aria-label="Mover para baixo">↓</button>' +
+          '<button type="button" class="btn-destaque' + (t.destaque ? ' ativo' : '') + '" aria-label="' +
+          (t.destaque ? 'Remover destaque' : 'Marcar em destaque') + '" aria-pressed="' +
+          (t.destaque ? 'true' : 'false') + '">' + (t.destaque ? '⭐' : '☆') + '</button>' +
+          '<button type="button" class="btn-card-mini btn-editar" aria-label="Editar tarefa">✏️</button>' +
+          '<button type="button" class="btn-card-mini btn-excluir" aria-label="Excluir tarefa">🗑️</button>' +
+          '</div></li>';
+      }
+
+      function atualizarContagem() {
+        var total = tarefas.length;
+        var pendentes = tarefas.filter(function (t) { return !t.concluida; }).length;
+        var concluidas = total - pendentes;
+        document.getElementById('contagem').innerHTML =
+          '<strong>' + pendentes + '</strong> abertas · <strong>' + concluidas + '</strong> feitas';
+      }
+
+      function renderizar() {
+        var scrollY = window.scrollY;
+        var container = document.getElementById('lista-container');
+        var visiveis = tarefas.filter(passaFiltro);
+
+        atualizarContagem();
+
+        if (!visiveis.length) {
+          var msg = buscaAtiva
+            ? 'Nenhuma tarefa encontrada para “' + esc(buscaAtiva) + '”.'
+            : filtroAtivo === 'concluidas'
+              ? 'Nenhuma tarefa concluída ainda.'
+              : filtroAtivo === 'atrasadas'
+                ? 'Nenhuma tarefa atrasada. Ótimo!'
+                : filtroAtivo === 'destaques'
+                  ? 'Nenhuma tarefa em destaque. Clique em ☆ em um card para marcar.'
+                  : 'Sua lista está vazia. Digite acima, clique em <strong>+ Tarefa</strong> ou use <kbd>Ctrl+N</kbd> / <kbd>⌘N</kbd>.';
+          container.innerHTML = '<div class="empty-state"><div class="icon" aria-hidden="true">✅</div><p>' + msg + '</p></div>';
+          window.scrollTo(0, scrollY);
+          return;
+        }
+
+        var grupos = {
+          atrasadas: [], hoje: [], semana: [], depois: [],
+          'sem-prazo': [], concluidas: []
+        };
+        visiveis.forEach(function (t) { grupos[agrupar(t)].push(t); });
+
+        var ordem = ['atrasadas', 'hoje', 'semana', 'depois', 'sem-prazo', 'concluidas'];
+        var titulos = {
+          atrasadas: '⚠️ Atrasadas',
+          hoje: '📌 Hoje',
+          semana: '📅 Esta semana',
+          depois: '🗓️ Depois',
+          'sem-prazo': '📝 Sem prazo',
+          concluidas: '✔️ Concluídas'
+        };
+
+        var html = '';
+        ordem.forEach(function (g) {
+          var items = ordenarGrupo(grupos[g]);
+          if (!items.length) return;
+          html += '<section class="secao" aria-labelledby="sec-' + g + '">' +
+            '<h2 class="secao-titulo" id="sec-' + g + '">' + titulos[g] +
+            ' <span class="secao-count">' + items.length + '</span></h2>' +
+            '<ul class="lista-tarefas" data-grupo="' + g + '">' + items.map(function (t) {
+              return renderCard(t);
+            }).join('') + '</ul></section>';
+        });
+        container.innerHTML = html;
+        window.scrollTo(0, scrollY);
+      }
+
+      function moverTarefa(id, delta) {
+        var t = tarefas.find(function (x) { return x.id === id; });
+        if (!t) return;
+        var g = agrupar(t);
+        var items = ordenarGrupo(itensDoGrupo(g));
+        var idx = items.findIndex(function (x) { return x.id === id; });
+        var novoIdx = idx + delta;
+        if (idx < 0 || novoIdx < 0 || novoIdx >= items.length) return;
+        var outro = items[novoIdx];
+        if (!!t.destaque !== !!outro.destaque) return;
+        var ordemT = t.ordem;
+        t.ordem = outro.ordem;
+        outro.ordem = ordemT;
+        salvar();
+        renderizar();
+      }
+
+      function limparIndicadoresDrag() {
+        document.querySelectorAll('.tarefa-card').forEach(function (c) {
+          c.classList.remove('arrastando', 'drag-over-top', 'drag-over-bottom');
+        });
+        document.querySelectorAll('.lista-tarefas').forEach(function (l) {
+          l.classList.remove('drag-ativa');
+        });
+        dragId = null;
+        dragGrupo = null;
+      }
+
+      function reordenarPorDrag(origemId, destinoId, inserirAntes) {
+        if (!origemId || !destinoId || origemId === destinoId) return;
+        var origem = tarefas.find(function (x) { return x.id === origemId; });
+        var destino = tarefas.find(function (x) { return x.id === destinoId; });
+        if (!origem || !destino) return;
+        if (agrupar(origem) !== agrupar(destino)) return;
+        if (!!origem.destaque !== !!destino.destaque) return;
+
+        var g = agrupar(origem);
+        var items = ordenarGrupo(itensDoGrupo(g).slice());
+        var fromIdx = items.findIndex(function (x) { return x.id === origemId; });
+        var toIdx = items.findIndex(function (x) { return x.id === destinoId; });
+        if (fromIdx < 0 || toIdx < 0) return;
+
+        items.splice(fromIdx, 1);
+        var insertAt = items.findIndex(function (x) { return x.id === destinoId; });
+        if (insertAt < 0) insertAt = items.length;
+        if (!inserirAntes) insertAt += 1;
+        items.splice(insertAt, 0, origem);
+        items.forEach(function (x, i) { x.ordem = i * 10; });
+        salvar();
+        renderizar();
+      }
+
+      function criarTarefa(titulo, extras) {
+        var t = {
+          id: uid(),
+          titulo: titulo.trim(),
+          notas: '',
+          prioridade: prefs.prioridadePadrao || 'normal',
+          prazo: null,
+          destaque: false,
+          ordem: null,
+          concluida: false,
+          criadaEm: new Date().toISOString()
+        };
+        if (extras) Object.assign(t, extras);
+        if (!t.titulo) return null;
+        if (t.ordem == null) t.ordem = proximaOrdemNoGrupo(t, t.destaque);
+        tarefas.unshift(t);
+        salvar();
+        renderizar();
+        return t;
+      }
+
+      function abrirModal(editar) {
+        var overlay = document.getElementById('modal-overlay');
+        var tituloEl = document.getElementById('modal-title');
+        var btnExcluir = document.getElementById('btn-excluir-modal');
+        document.getElementById('edit-id').value = editar ? editar.id : '';
+        document.getElementById('tarefa-titulo').value = editar ? editar.titulo : '';
+        document.getElementById('tarefa-notas').value = editar ? (editar.notas || '') : '';
+        document.getElementById('tarefa-prazo').value = editar && editar.prazo ? editar.prazo : '';
+        document.getElementById('tarefa-prioridade').value = editar ? (editar.prioridade || 'normal') : (prefs.prioridadePadrao || 'normal');
+        document.getElementById('tarefa-destaque').checked = editar ? !!editar.destaque : false;
+        tituloEl.textContent = editar ? 'Editar tarefa' : 'Nova tarefa';
+        btnExcluir.hidden = !editar;
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        ativarFocusTrap(overlay.querySelector('.modal'));
+        document.getElementById('tarefa-titulo').focus();
+      }
+
+      function fecharModal() {
+        var overlay = document.getElementById('modal-overlay');
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        desativarFocusTrap();
+      }
+
+      function salvarModal() {
+        var titulo = document.getElementById('tarefa-titulo').value.trim();
+        if (!titulo) {
+          toast('Informe um título para a tarefa.');
+          document.getElementById('tarefa-titulo').focus();
+          return;
+        }
+        var id = document.getElementById('edit-id').value;
+        var dados = {
+          titulo: titulo,
+          notas: document.getElementById('tarefa-notas').value.trim(),
+          prioridade: document.getElementById('tarefa-prioridade').value,
+          prazo: validarPrazoISO(document.getElementById('tarefa-prazo').value),
+          destaque: document.getElementById('tarefa-destaque').checked
+        };
+        if (id) {
+          var t = tarefas.find(function (x) { return x.id === id; });
+          if (t) {
+            var eraDestaque = !!t.destaque;
+            var grupoAntes = agrupar(t);
+            Object.assign(t, dados);
+            if (dados.destaque && !eraDestaque) {
+              t.ordem = proximaOrdemNoGrupo(t, true);
+            } else if (agrupar(t) !== grupoAntes) {
+              t.ordem = proximaOrdemNoGrupo(t);
+            }
+          }
+          toast('Tarefa atualizada.');
+        } else {
+          criarTarefa(titulo, dados);
+          toast('Tarefa adicionada.');
+        }
+        salvar();
+        renderizar();
+        fecharModal();
+      }
+
+      function executarExclusao(id, silencioso) {
+        var idx = tarefas.findIndex(function (x) { return x.id === id; });
+        if (idx < 0) return;
+        var copia = JSON.parse(JSON.stringify(tarefas[idx]));
+        tarefas = tarefas.filter(function (x) { return x.id !== id; });
+        salvar();
+        renderizar();
+        if (!silencioso) {
+          toast('Tarefa excluída.', function () {
+            tarefas.splice(Math.min(idx, tarefas.length), 0, copia);
+            salvar();
+            renderizar();
+            toast('Exclusão desfeita.');
+          });
+        }
+      }
+
+      function excluirTarefa(id, silencioso, onDone) {
+        var t = tarefas.find(function (x) { return x.id === id; });
+        if (!t) return;
+        if (!silencioso && prefs.confirmarExcluir) {
+          confirmarDialog('Excluir a tarefa “' + t.titulo + '”?', { titulo: 'Excluir tarefa', danger: true, okLabel: 'Excluir' }).then(function (ok) {
+            if (ok) {
+              executarExclusao(id, false);
+              if (onDone) onDone();
+            }
+          });
+          return;
+        }
+        executarExclusao(id, silencioso);
+        if (onDone) onDone();
+      }
+
+      function toggleConcluida(id, concluida) {
+        var t = tarefas.find(function (x) { return x.id === id; });
+        if (!t) return;
+        var prev = {
+          concluida: t.concluida,
+          concluidaEm: t.concluidaEm,
+          ordem: t.ordem
+        };
+        t.concluida = concluida;
+        t.concluidaEm = concluida ? new Date().toISOString() : null;
+        t.ordem = proximaOrdemNoGrupo(t);
+        salvar();
+        renderizar();
+        toast(concluida ? 'Tarefa concluída.' : 'Tarefa reaberta.', function () {
+          t.concluida = prev.concluida;
+          t.concluidaEm = prev.concluidaEm;
+          t.ordem = prev.ordem;
+          salvar();
+          renderizar();
+          toast('Alteração desfeita.');
+        });
+      }
+
+      function toggleDestaque(id) {
+        var t = tarefas.find(function (x) { return x.id === id; });
+        if (!t) return;
+        t.destaque = !t.destaque;
+        if (t.destaque) t.ordem = proximaOrdemNoGrupo(t, true);
+        salvar();
+        renderizar();
+        toast(t.destaque ? 'Tarefa em destaque — no topo do grupo.' : 'Destaque removido.');
+      }
+
+      function limparConcluidas() {
+        var backup = tarefas.filter(function (t) { return t.concluida; }).map(function (t) {
+          return JSON.parse(JSON.stringify(t));
+        });
+        var qtd = backup.length;
+        if (!qtd) { toast('Nenhuma tarefa concluída para limpar.'); return; }
+        confirmarDialog('Remover ' + qtd + ' tarefa(s) concluída(s)?', { titulo: 'Limpar concluídas', danger: true, okLabel: 'Remover' }).then(function (ok) {
+          if (!ok) return;
+          tarefas = tarefas.filter(function (t) { return !t.concluida; });
+          salvar();
+          renderizar();
+          toast(qtd + ' tarefa(s) removida(s).', function () {
+            backup.forEach(function (t) { tarefas.push(t); });
+            salvar();
+            renderizar();
+            toast('Remoção desfeita.');
+          });
+        });
+      }
+
+      function exportarJSON() {
+        var blob = new Blob([JSON.stringify({ versao: 1, tarefas: tarefas, exportadoEm: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'tarefas-maleta-digital-' + hojeStr() + '.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        toast('Backup exportado.');
+        fecharMenu();
+      }
+
+      function importarJSON(file) {
+        if (file.size > IMPORT_MAX_BYTES) {
+          toast('Arquivo muito grande (máx. 2 MB).');
+          fecharMenu();
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(reader.result);
+            var lista = Array.isArray(data) ? data : (data.tarefas || []);
+            if (!Array.isArray(lista) || !lista.length) throw new Error('vazio');
+            if (lista.length > 5000) throw new Error('limite');
+            confirmarDialog('Importar ' + lista.length + ' tarefa(s)? Isso substitui a lista atual.', {
+              titulo: 'Importar backup',
+              okLabel: 'Importar'
+            }).then(function (ok) {
+              if (!ok) return;
+              var prioridades = { alta: 1, normal: 1, baixa: 1 };
+              tarefas = lista.map(function (item) {
+                var pr = item.prioridade || 'normal';
+                if (!prioridades[pr]) pr = 'normal';
+                return {
+                  id: item.id || uid(),
+                  titulo: String(item.titulo || '').trim().slice(0, 300) || 'Sem título',
+                  notas: String(item.notas || '').slice(0, 2000),
+                  prioridade: pr,
+                  prazo: validarPrazoISO(item.prazo),
+                  destaque: !!item.destaque,
+                  ordem: item.ordem != null ? item.ordem : null,
+                  concluida: !!item.concluida,
+                  criadaEm: item.criadaEm || new Date().toISOString(),
+                  concluidaEm: item.concluidaEm || null
+                };
+              });
+              normalizarOrdens();
+              salvar();
+              renderizar();
+              toast('Importação concluída.');
+            });
+          } catch (e) {
+            toast(e && e.message === 'limite' ? 'Arquivo com tarefas demais (máx. 5000).' : 'Arquivo JSON inválido.');
+          }
+        };
+        reader.readAsText(file);
+        fecharMenu();
+      }
+
+      function fecharMenu() {
+        document.getElementById('header-actions').classList.remove('is-open');
+        document.getElementById('btn-header-menu').setAttribute('aria-expanded', 'false');
+      }
+
+      function abrirOverlay(id) {
+        var overlay = document.getElementById(id);
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        fecharMenu();
+        var painel = overlay.querySelector('.drawer, .help-modal');
+        if (painel) ativarFocusTrap(painel);
+      }
+
+      function fecharOverlay(id) {
+        var overlay = document.getElementById(id);
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        desativarFocusTrap();
+      }
+
+      function alturaMaxQuickAdd() {
+        var mobile = window.matchMedia('(max-width: 767px)').matches;
+        if (quickAddNivel === 0) return mobile ? 44 : 34;
+        if (quickAddNivel === 2) return mobile ? Math.min(280, window.innerHeight * 0.4) : 200;
+        return mobile ? 140 : 72;
+      }
+
+      function aplicarNivelQuickAdd(silencioso) {
+        var form = document.getElementById('form-quick-add');
+        if (!form) return;
+        QUICK_NIVELS.forEach(function (n) { form.classList.remove('quick-nivel-' + n); });
+        form.classList.add('quick-nivel-' + QUICK_NIVELS[quickAddNivel]);
+        var sel = document.getElementById('pref-nivel-quick-add');
+        if (sel) sel.value = String(quickAddNivel);
+        if (!silencioso) {
+          prefs.nivelQuickAdd = quickAddNivel;
+          salvarPrefs();
+        }
+        ajustarAlturaQuickAdd();
+      }
+
+      function ajustarAlturaQuickAdd() {
+        var el = document.getElementById('quick-titulo');
+        if (!el) return;
+        var limite = alturaMaxQuickAdd();
+        el.style.height = 'auto';
+        el.style.height = Math.min(el.scrollHeight, limite) + 'px';
+        atualizarContadorQuick();
+      }
+
+      function atualizarContadorQuick() {
+        var el = document.getElementById('quick-titulo');
+        var cont = document.getElementById('quick-contador');
+        if (!el || !cont) return;
+        var len = el.value.length;
+        if (!len) {
+          cont.hidden = true;
+          return;
+        }
+        cont.hidden = false;
+        cont.textContent = len + '/300';
+        cont.classList.toggle('quase-limite', len >= 270);
+      }
+
+      function resetQuickAddCampo() {
+        var el = document.getElementById('quick-titulo');
+        if (!el) return;
+        el.value = '';
+        el.style.height = '';
+        atualizarContadorQuick();
+        ajustarAlturaQuickAdd();
+      }
+
+      function atualizarLimparBusca() {
+        var busca = document.getElementById('busca');
+        var btn = document.getElementById('btn-limpar-busca');
+        if (!busca || !btn) return;
+        btn.hidden = !busca.value.trim();
+      }
+
+      function limparBusca() {
+        var busca = document.getElementById('busca');
+        if (!busca) return;
+        busca.value = '';
+        buscaAtiva = '';
+        atualizarLimparBusca();
+        renderizar();
+        busca.focus();
+      }
+
+      function bindEventos() {
+        var quickTitulo = document.getElementById('quick-titulo');
+
+        quickTitulo.addEventListener('input', ajustarAlturaQuickAdd);
+        quickTitulo.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            document.getElementById('form-quick-add').requestSubmit();
+          }
+        });
+
+        document.getElementById('form-quick-add').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var t = criarTarefa(quickTitulo.value);
+          if (t) {
+            resetQuickAddCampo();
+            toast('Tarefa adicionada.');
+          }
+        });
+
+        document.getElementById('btn-limpar-busca').addEventListener('click', limparBusca);
+
+        document.getElementById('btn-novo').addEventListener('click', function () { abrirModal(null); });
+        document.getElementById('btn-fechar-modal').addEventListener('click', fecharModal);
+        document.getElementById('btn-cancelar-modal').addEventListener('click', fecharModal);
+        document.getElementById('btn-salvar-tarefa').addEventListener('click', salvarModal);
+        document.getElementById('btn-excluir-modal').addEventListener('click', function () {
+          var id = document.getElementById('edit-id').value;
+          if (id) excluirTarefa(id, false, fecharModal);
+        });
+
+        document.getElementById('btn-confirm-cancelar').addEventListener('click', function () { fecharConfirm(false); });
+        document.getElementById('btn-confirm-ok').addEventListener('click', function () { fecharConfirm(true); });
+        document.getElementById('confirm-overlay').addEventListener('click', function (e) {
+          if (e.target === this) fecharConfirm(false);
+        });
+        document.getElementById('btn-hoje').addEventListener('click', function () {
+          document.getElementById('tarefa-prazo').value = hojeStr();
+        });
+        document.getElementById('btn-sem-prazo').addEventListener('click', function () {
+          document.getElementById('tarefa-prazo').value = '';
+        });
+
+        document.getElementById('modal-overlay').addEventListener('click', function (e) {
+          if (e.target === this) fecharModal();
+        });
+
+        document.getElementById('busca').addEventListener('input', function () {
+          var val = this.value.trim();
+          atualizarLimparBusca();
+          clearTimeout(buscaDebounceTimer);
+          buscaDebounceTimer = setTimeout(function () {
+            buscaAtiva = val;
+            renderizar();
+          }, 180);
+        });
+        document.getElementById('busca').addEventListener('search', function () {
+          if (!this.value) limparBusca();
+        });
+
+        document.getElementById('filtro-status').addEventListener('click', function (e) {
+          var btn = e.target.closest('.chip-filtro');
+          if (!btn) return;
+          filtroAtivo = btn.getAttribute('data-filtro');
+          sincronizarFiltrosChips();
+          renderizar();
+        });
+
+        document.getElementById('lista-container').addEventListener('click', function (e) {
+          var notas = e.target.closest('.tarefa-notas');
+          if (notas) {
+            var cardNotas = notas.closest('.tarefa-card');
+            if (cardNotas && cardNotas.classList.contains('com-notas-longas')) {
+              cardNotas.classList.toggle('expandida');
+            }
+            return;
+          }
+
+          var card = e.target.closest('.tarefa-card');
+          if (!card) return;
+          var id = card.getAttribute('data-id');
+
+          if (e.target.classList.contains('tarefa-check')) {
+            toggleConcluida(id, e.target.checked);
+            return;
+          }
+          if (e.target.closest('.btn-subir')) {
+            moverTarefa(id, -1);
+            return;
+          }
+          if (e.target.closest('.btn-descer')) {
+            moverTarefa(id, 1);
+            return;
+          }
+          if (e.target.closest('.btn-destaque')) {
+            toggleDestaque(id);
+            return;
+          }
+          if (e.target.closest('.btn-editar') || e.target.classList.contains('tarefa-titulo')) {
+            var t = tarefas.find(function (x) { return x.id === id; });
+            if (t) abrirModal(t);
+            return;
+          }
+          if (e.target.closest('.btn-excluir')) {
+            excluirTarefa(id);
+          }
+        });
+
+        document.getElementById('lista-container').addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          var titulo = e.target.closest('.tarefa-titulo');
+          if (titulo) {
+            e.preventDefault();
+            var cardT = titulo.closest('.tarefa-card');
+            var tEdit = tarefas.find(function (x) { return x.id === cardT.getAttribute('data-id'); });
+            if (tEdit) abrirModal(tEdit);
+            return;
+          }
+          var notasEl = e.target.closest('.tarefa-notas');
+          if (notasEl) {
+            var cardN = notasEl.closest('.tarefa-card');
+            if (cardN && cardN.classList.contains('com-notas-longas')) {
+              e.preventDefault();
+              cardN.classList.toggle('expandida');
+            }
+          }
+        });
+
+        document.getElementById('lista-container').addEventListener('dragstart', function (e) {
+          var handle = e.target.closest('.tarefa-arrastar');
+          if (!handle) return;
+          var card = handle.closest('.tarefa-card');
+          var lista = handle.closest('.lista-tarefas');
+          if (!card || !lista) return;
+          dragId = card.getAttribute('data-id');
+          dragGrupo = lista.getAttribute('data-grupo');
+          card.classList.add('arrastando');
+          lista.classList.add('drag-ativa');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', dragId);
+        });
+
+        document.getElementById('lista-container').addEventListener('dragend', function (e) {
+          if (!e.target.closest('.tarefa-arrastar')) return;
+          limparIndicadoresDrag();
+        });
+
+        document.getElementById('lista-container').addEventListener('dragover', function (e) {
+          if (!dragId) return;
+          var card = e.target.closest('.tarefa-card');
+          if (!card) return;
+          var lista = card.closest('.lista-tarefas');
+          if (!lista || lista.getAttribute('data-grupo') !== dragGrupo) return;
+          if (card.getAttribute('data-id') === dragId) return;
+          var origem = tarefas.find(function (x) { return x.id === dragId; });
+          var destino = tarefas.find(function (x) { return x.id === card.getAttribute('data-id'); });
+          if (!origem || !destino || !!origem.destaque !== !!destino.destaque) return;
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          document.querySelectorAll('.tarefa-card').forEach(function (c) {
+            c.classList.remove('drag-over-top', 'drag-over-bottom');
+          });
+          var rect = card.getBoundingClientRect();
+          var antes = e.clientY < rect.top + rect.height / 2;
+          card.classList.add(antes ? 'drag-over-top' : 'drag-over-bottom');
+          card.setAttribute('data-drop-before', antes ? '1' : '0');
+        });
+
+        document.getElementById('lista-container').addEventListener('dragleave', function (e) {
+          var card = e.target.closest('.tarefa-card');
+          if (card && !card.contains(e.relatedTarget)) {
+            card.classList.remove('drag-over-top', 'drag-over-bottom');
+          }
+        });
+
+        document.getElementById('lista-container').addEventListener('drop', function (e) {
+          e.preventDefault();
+          var card = e.target.closest('.tarefa-card');
+          if (!card || !dragId) {
+            limparIndicadoresDrag();
+            return;
+          }
+          var destinoId = card.getAttribute('data-id');
+          var antes = card.getAttribute('data-drop-before') === '1';
+          reordenarPorDrag(dragId, destinoId, antes);
+          limparIndicadoresDrag();
+        });
+
+        document.querySelectorAll('.btn-fonte-opcao').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            aplicarTamanhoFonte(this.getAttribute('data-fonte'));
+            fecharMenu();
+          });
+        });
+
+        document.getElementById('btn-header-menu').addEventListener('click', function () {
+          var panel = document.getElementById('header-actions');
+          var open = !panel.classList.contains('is-open');
+          panel.classList.toggle('is-open', open);
+          this.setAttribute('aria-expanded', open);
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest('.header-bar')) fecharMenu();
+        });
+
+        document.getElementById('btn-limpar-concluidas').addEventListener('click', limparConcluidas);
+        document.getElementById('btn-exportar').addEventListener('click', exportarJSON);
+        document.getElementById('btn-importar').addEventListener('click', function () {
+          document.getElementById('input-import').click();
+        });
+        document.getElementById('input-import').addEventListener('change', function () {
+          if (this.files && this.files[0]) importarJSON(this.files[0]);
+          this.value = '';
+        });
+        document.getElementById('btn-prefs').addEventListener('click', function () {
+          document.getElementById('pref-mostrar-concluidas').checked = prefs.mostrarConcluidas;
+          document.getElementById('pref-prioridade-padrao').value = prefs.prioridadePadrao || 'normal';
+          document.getElementById('pref-confirmar-excluir').checked = prefs.confirmarExcluir;
+          document.getElementById('pref-tamanho-fonte').value = prefs.tamanhoFonte || 'grande';
+          document.getElementById('pref-nivel-quick-add').value = String(quickAddNivel);
+          abrirOverlay('prefs-overlay');
+        });
+        document.getElementById('btn-ajuda').addEventListener('click', function () { abrirOverlay('help-overlay'); });
+
+        document.getElementById('btn-fechar-prefs').addEventListener('click', function () { fecharOverlay('prefs-overlay'); });
+        document.getElementById('prefs-overlay').addEventListener('click', function (e) {
+          if (e.target === this) fecharOverlay('prefs-overlay');
+        });
+        document.getElementById('btn-salvar-prefs').addEventListener('click', function () {
+          prefs.mostrarConcluidas = document.getElementById('pref-mostrar-concluidas').checked;
+          prefs.prioridadePadrao = document.getElementById('pref-prioridade-padrao').value;
+          prefs.confirmarExcluir = document.getElementById('pref-confirmar-excluir').checked;
+          aplicarTamanhoFonte(document.getElementById('pref-tamanho-fonte').value, true);
+          quickAddNivel = Math.min(2, Math.max(0, parseInt(document.getElementById('pref-nivel-quick-add').value, 10) || 1));
+          prefs.nivelQuickAdd = quickAddNivel;
+          aplicarNivelQuickAdd(true);
+          salvarPrefs();
+          fecharOverlay('prefs-overlay');
+          renderizar();
+          toast('Preferências salvas.');
+        });
+
+        document.getElementById('btn-fechar-ajuda').addEventListener('click', function () { fecharOverlay('help-overlay'); });
+        document.getElementById('help-overlay').addEventListener('click', function (e) {
+          if (e.target === this) fecharOverlay('help-overlay');
+        });
+
+        document.querySelectorAll('.help-topic-toggle').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var topic = this.closest('.help-topic');
+            var wasOpen = topic.classList.contains('open');
+            document.querySelectorAll('.help-topic').forEach(function (t) { t.classList.remove('open'); });
+            if (!wasOpen) topic.classList.add('open');
+          });
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
+            e.preventDefault();
+            abrirModal(null);
+          }
+          if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            var tag = (document.activeElement && document.activeElement.tagName) || '';
+            if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+              e.preventDefault();
+              document.getElementById('busca').focus();
+            }
+          }
+          if (e.key === 'Escape') {
+            var confirmAberto = document.getElementById('confirm-overlay').classList.contains('open');
+            if (confirmAberto) {
+              fecharConfirm(false);
+              return;
+            }
+            var busca = document.getElementById('busca');
+            if (document.activeElement === quickTitulo && quickTitulo.value) {
+              resetQuickAddCampo();
+              return;
+            }
+            if (busca && document.activeElement === busca && busca.value) {
+              limparBusca();
+              return;
+            }
+            fecharModal();
+            fecharOverlay('prefs-overlay');
+            fecharOverlay('help-overlay');
+            fecharMenu();
+          }
+        });
+      }
+
+      carregar();
+      bindEventos();
+      renderizar();
+      atualizarLimparBusca();
+      ajustarAlturaQuickAdd();
+      window.addEventListener('resize', ajustarAlturaQuickAdd);
+    })();
+
+    (function () {
+      var btn = document.getElementById('btn-voltar');
+      if (!btn || window.history.length <= 1) return;
+      btn.hidden = false;
+      btn.addEventListener('click', function () { history.back(); });
+    })();
+  </script>
+</body>
+</html>

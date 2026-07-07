@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20125%20125%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%2297%22%20height%3D%2297%22%20fill%3D%22white%22%3E%3C%2Frect%3E%20%3Cpath%20d%3D%22M84.9562%2057.0697C84.9479%2062.0925%2080.0308%2065.0556%2078.0903%2069.0896C78.0228%2069.2299%2077.9756%2069.3844%2077.9459%2069.5372C75.0512%2084.4047%2071.3971%2085.5993%2063.0637%2085.5856C56.0426%2085.574%2053.0691%2087.2741%2049.6129%2070.7553C49.5734%2070.5664%2049.5059%2070.3753%2049.4121%2070.2067C46.5765%2065.1082%2041.9959%2062.0385%2042.0069%2055.3723C42.0327%2039.6438%2050.6546%2030.3948%2063.0637%2030.4152C75.4728%2030.4356%2084.9821%2041.3413%2084.9562%2057.0697Z%22%20fill%3D%22url%28%23paint0_linear%29%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M46.5%2065C46.954%2065.9053%2048.8285%2068.0054%2049.2605%2069C50.8824%2072.734%2052.2351%2076.9934%2052.464%2081C52.6546%2082.1118%2053.5867%2084.4134%2055.8014%2084.9585C55.9258%2084.9892%2056.0508%2085%2056.1789%2085C59.2007%2085%2067.1332%2085%2070.7297%2085C70.9106%2085%2071.0892%2084.9778%2071.2605%2084.9195C72.572%2084.4734%2074.0498%2083.3434%2074.7942%2081C75.3062%2079.3885%2076.4418%2073.7161%2078%2069%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M48.5%2067.5C47.5%2066.5%2048.058%2066.8662%2047.4997%2066.249C44.0803%2062.4693%2042%2057.4712%2042%2051.9908C42%2042.8412%2047.7984%2035.0361%2055.9459%2032M78%2069C78.5%2068%2079.1346%2066.6748%2079.7703%2065.9449C83.0289%2062.2031%2085%2057.3255%2085%2051.9908C85%2047.5387%2083.6271%2043.4049%2081.2787%2039.9839%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M55.5%2089H71.5%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M57%2093H63.5H70M58.5%2097H68.1087%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22paint0_linear%22%20x1%3D%2271.5%22%20y1%3D%2245%22%20x2%3D%2221.5%22%20y2%3D%22111%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%20%3Cstop%20stop-color%3D%22%2334ECE1%22%20stop-opacity%3D%220%22%3E%3C%2Fstop%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%3E%3C%2Fstop%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Afirmações — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488; --cor-accent: #d97706; --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff; --cor-texto: #1c1917; --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4; --cor-primaria-suave: rgba(13,148,136,0.14);
+      --cor-accent-suave: rgba(217,119,6,0.14); --cor-erro: #dc2626;
+      --sombra-card: 0 1px 3px rgba(28,25,23,0.06); --raio: 12px; --transicao: 150ms ease;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--cor-fundo);color:var(--cor-texto);line-height:1.5;min-height:100vh}
+    .header{position:sticky;top:0;z-index:100;background:var(--cor-superficie);border-bottom:1px solid var(--cor-borda);padding:6px 12px}
+    .header::before{content:'';display:block;height:3px;margin:-6px -12px 6px;background:linear-gradient(90deg,var(--cor-primaria),#14b8a6)}
+    .header-bar{display:flex;align-items:center;gap:8px;position:relative;min-height:32px}
+    .header-brand{display:flex;align-items:center;gap:8px;margin:0;min-width:0;flex-shrink:0}
+    .brand-logo{font-size:1.125rem;line-height:1;flex-shrink:0}
+    .brand-logo svg, .brand-logo .app-icone-svg-inner { width: 1.75rem; height: 1.75rem; display: block; }
+    .brand-inline{display:flex;align-items: center; gap: 6px;flex-wrap:wrap;min-width:0}
+    .brand-nome{font-size:1rem;font-weight:700;letter-spacing:-0.02em;white-space:nowrap}
+            .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+    a.brand-maleta-digital {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.brand-maleta-digital:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+.brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+
+.brand-word.brand-maleta{color:var(--cor-accent);font-weight:700}
+    .brand-word.brand-digital{color:var(--cor-primaria);font-weight:800}
+    #contagem{font-size:.6875rem;color:var(--cor-texto-suave);white-space:nowrap;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+    #contagem strong{color:var(--cor-texto);font-weight:600}
+    .btn-header-novo{height:28px;padding:0 10px;font-size:.75rem;flex-shrink:0;line-height:1}
+    .header-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--cor-borda);border-radius:6px;background:var(--cor-superficie);cursor:pointer;font-family:inherit;font-size:.875rem;flex-shrink:0}
+    .header-actions{display:none;position:absolute;top:calc(100% + 4px);right:0;flex-direction:column;gap:4px;min-width:200px;padding:6px;background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:120}
+    .header-actions.is-open{display:flex}
+    .header-actions .btn{width:100%;justify-content:flex-start;font-size:.8125rem;padding:7px 10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border:1px solid var(--cor-borda);border-radius:8px;background:var(--cor-superficie);font-size:.875rem;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background var(--transicao),filter var(--transicao)}
+    .btn:hover:not(:disabled):not(.btn-primary):not(.btn-accent){background:var(--cor-fundo)}
+    .btn:focus-visible{outline:2px solid var(--cor-primaria);outline-offset:2px}
+    .btn-sm{padding:5px 10px;font-size:.8rem}
+    .btn-primary{background:var(--cor-primaria);color:#fff;border-color:var(--cor-primaria)}
+    .btn-primary:hover:not(:disabled){filter:brightness(1.08)}
+    .btn-accent{background:var(--cor-accent);color:#fff;border-color:var(--cor-accent)}
+    .btn-accent:hover:not(:disabled){filter:brightness(1.08)}
+    .btn-ghost{background:transparent;border-color:transparent;color:var(--cor-texto-suave)}
+    .btn-ghost:hover{background:var(--cor-fundo);color:var(--cor-texto)}
+    .btn-fav.ativo{color:var(--cor-accent)}
+    main{max-width:1100px;margin:0 auto;padding:12px 16px 24px}
+    .hero{background:linear-gradient(135deg,var(--cor-primaria-suave),var(--cor-accent-suave));border:1px solid var(--cor-borda);border-radius:var(--raio);padding:20px;margin-bottom:16px;box-shadow:var(--sombra-card)}
+    .hero-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--cor-primaria);margin-bottom:10px}
+    .hero-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .toolbar{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:12px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sombra-card)}
+    .toolbar-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+    .busca{flex:1;min-width:140px;padding:9px 12px;border:1px solid var(--cor-borda);border-radius:8px;font-size:.875rem;font-family:inherit}
+    .busca:focus{outline:none;border-color:var(--cor-primaria);box-shadow:0 0 0 3px var(--cor-primaria-suave)}
+    .chips{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0;width:100%}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{flex-shrink:0;padding:6px 12px;border-radius:999px;border:1px solid var(--cor-borda);background:var(--cor-superficie);font-size:.8125rem;cursor:pointer;font-family:inherit}
+    .chip.ativo{background:var(--cor-primaria);color:#fff;border-color:var(--cor-primaria)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+    .card{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:14px 16px;box-shadow:var(--sombra-card);display:flex;flex-direction:column;gap:8px}
+    .card.fav{border-left:3px solid var(--cor-accent)}
+    .badge{display:inline-block;font-size:.6875rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--cor-fundo);color:var(--cor-texto-suave);border:1px solid var(--cor-borda);width:fit-content}
+    .card-acoes{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+    .empty-state{grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--cor-superficie);border:1px dashed var(--cor-borda);border-radius:var(--raio);color:var(--cor-texto-suave)}
+    .empty-state .icon{font-size:2.5rem;margin-bottom:10px}
+    .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity var(--transicao),visibility var(--transicao)}
+    .modal-overlay.open{opacity:1;visibility:visible}
+    .modal{background:var(--cor-superficie);border-radius:var(--raio);width:min(480px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.15)}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--cor-borda)}
+    .modal-header h2{font-size:1.125rem}
+    .modal-body{padding:16px}
+    .form-group{margin-bottom:14px}
+    .form-group label{display:block;font-size:.8125rem;font-weight:600;margin-bottom:6px}
+    .form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 12px;border:1px solid var(--cor-borda);border-radius:8px;font-size:.9375rem;font-family:inherit}
+    .form-group textarea{min-height:90px;resize:vertical}
+    .form-hint{font-size:.75rem;color:var(--cor-texto-suave);margin-top:4px}
+    .form-actions{display:flex;gap:8px;justify-content:flex-end;padding:0 16px 16px}
+    .drawer-overlay,.help-overlay{position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.4);opacity:0;visibility:hidden;transition:opacity var(--transicao),visibility var(--transicao)}
+    .drawer-overlay.open,.help-overlay.open{opacity:1;visibility:visible}
+    .drawer{position:fixed;top:0;right:0;width:min(400px,100vw);height:100vh;background:var(--cor-superficie);z-index:251;transform:translateX(100%);transition:transform 250ms ease;display:flex;flex-direction:column}
+    .drawer-overlay.open .drawer{transform:translateX(0)}
+    .drawer-header,.help-header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--cor-borda)}
+    .drawer-body,.help-body{flex:1;overflow-y:auto;padding:16px}
+    .drawer-footer{padding:12px 16px;border-top:1px solid var(--cor-borda)}
+    .help-overlay{display:flex;align-items:center;padding:16px;z-index:300}
+    .help-modal{background:var(--cor-superficie);border-radius:var(--raio);width:min(520px,100%);max-height:85vh;display:flex;flex-direction:column;margin:auto}
+    .help-topic{border-bottom:1px solid var(--cor-borda)}
+    .help-topic-toggle{width:100%;padding:12px 0;border:none;background:none;font-weight:600;text-align:left;cursor:pointer;font-family:inherit}
+    .help-topic-content{display:none;padding-bottom:12px;font-size:.875rem;color:var(--cor-texto-suave);line-height:1.55}
+    .help-topic.open .help-topic-content{display:block}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);z-index:400;background:var(--cor-texto);color:#fff;padding:10px 18px;border-radius:999px;font-size:.875rem;opacity:0;visibility:hidden;transition:all 280ms ease}
+    .toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+    #input-import-json{display:none}
+    @media(max-width:767px){.header{padding:5px 10px}.header::before{margin:-5px -10px 5px}.brand-maleta-digital,#contagem{display:none}.btn-header-novo span.btn-label{display:none}.grid{grid-template-columns:1fr}}
+    @media(max-width:480px){.brand-nome{display:none}}
+
+    .deck-zone{perspective:800px;margin-bottom:16px}
+    .deck-card{background:linear-gradient(145deg,#fff,var(--cor-fundo));border:2px solid var(--cor-borda);border-radius:20px;padding:32px 24px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.08);transition:transform .35s ease}
+    .deck-card.flip{transform:rotateY(8deg) scale(.98)}
+    .deck-texto{font-size:clamp(1.25rem,4vw,1.75rem);font-weight:600;line-height:1.4;max-width:520px}
+    .deck-meta{font-size:.8125rem;color:var(--cor-texto-suave);margin-top:12px}
+    .deck-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+    .streak{text-align:center;font-size:.875rem;color:var(--cor-accent);font-weight:600;margin-bottom:8px}
+    .intensidade-suave{background:linear-gradient(145deg,#ecfdf5,#fff)}
+    .intensidade-forte{background:linear-gradient(145deg,#fff7ed,#fff)}
+    
+    .btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--cor-borda, #e7e5e4);
+      border-radius: 6px;
+      background: var(--cor-superficie, #fff);
+      color: var(--cor-texto, #1c1917);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-voltar[hidden] { display: none !important; }
+
+    .btn-voltar:hover { background: var(--cor-fundo, #f7f5f2); }
+
+    .btn-voltar:focus-visible {
+      outline: 2px solid var(--cor-primaria, #0d9488);
+      outline-offset: 2px;
+    }
+
+    .header-top .btn-voltar { margin-right: 4px; }
+
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-bar">
+      <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+      <h1 class="header-brand">
+        <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" viewBox="0 0 125 125" fill="none" xmlns="http://www.w3.org/2000/svg"> <rect x="14" y="14" width="97" height="97" fill="white"></rect> <path d="M84.9562 57.0697C84.9479 62.0925 80.0308 65.0556 78.0903 69.0896C78.0228 69.2299 77.9756 69.3844 77.9459 69.5372C75.0512 84.4047 71.3971 85.5993 63.0637 85.5856C56.0426 85.574 53.0691 87.2741 49.6129 70.7553C49.5734 70.5664 49.5059 70.3753 49.4121 70.2067C46.5765 65.1082 41.9959 62.0385 42.0069 55.3723C42.0327 39.6438 50.6546 30.3948 63.0637 30.4152C75.4728 30.4356 84.9821 41.3413 84.9562 57.0697Z" fill="url(#paint0_linear)"></path> <path d="M46.5 65C46.954 65.9053 48.8285 68.0054 49.2605 69C50.8824 72.734 52.2351 76.9934 52.464 81C52.6546 82.1118 53.5867 84.4134 55.8014 84.9585C55.9258 84.9892 56.0508 85 56.1789 85C59.2007 85 67.1332 85 70.7297 85C70.9106 85 71.0892 84.9778 71.2605 84.9195C72.572 84.4734 74.0498 83.3434 74.7942 81C75.3062 79.3885 76.4418 73.7161 78 69" stroke="#d97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M48.5 67.5C47.5 66.5 48.058 66.8662 47.4997 66.249C44.0803 62.4693 42 57.4712 42 51.9908C42 42.8412 47.7984 35.0361 55.9459 32M78 69C78.5 68 79.1346 66.6748 79.7703 65.9449C83.0289 62.2031 85 57.3255 85 51.9908C85 47.5387 83.6271 43.4049 81.2787 39.9839" stroke="#d97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M55.5 89H71.5" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M57 93H63.5H70M58.5 97H68.1087" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <defs> <linearGradient id="paint0_linear" x1="71.5" y1="45" x2="21.5" y2="111" gradientUnits="userSpaceOnUse"> <stop stop-color="#34ECE1" stop-opacity="0"></stop> <stop offset="1" stop-color="#0d9488"></stop> </linearGradient> </defs> </svg></span>
+        <span class="brand-inline">
+          <span class="brand-nome">Afirmações</span>
+          <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+        </span>
+      </h1>
+      <p id="contagem" aria-live="polite"></p>
+      <button type="button" class="btn btn-primary btn-header-novo" id="btn-nova-header">+<span class="btn-label"> Nova afirmação</span></button>
+      <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions" aria-label="Menu">☰</button>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" id="btn-exportar">💾 Exportar backup</button>
+        <button type="button" class="btn" id="btn-importar-json">📂 Importar JSON</button>
+        <button type="button" class="btn" id="btn-prefs">⚙️ Preferências</button>
+        <button type="button" class="btn" id="btn-ajuda">📖 Ajuda</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p class="streak" id="streak-info"></p>
+    <section class="hero deck-zone" id="deck-hero">
+      <p class="hero-label">🃏 Ritual do dia</p>
+      <div class="deck-card" id="deck-card"><p class="deck-texto" id="deck-texto">Adicione afirmações para começar.</p><p class="deck-meta" id="deck-meta"></p></div>
+      <div class="deck-nav">
+        <button type="button" class="btn" id="btn-anterior">← Anterior</button>
+        <button type="button" class="btn btn-accent" id="btn-proximo">Próxima →</button>
+        <button type="button" class="btn btn-primary" id="btn-copiar-deck">Copiar</button>
+        <button type="button" class="btn" id="btn-ritual">✨ 3 da manhã</button>
+      </div>
+    </section>
+    <div class="toolbar"><div class="toolbar-row"><input type="search" class="busca" id="busca" placeholder="Buscar…"><div class="chips" id="chips-cat"></div></div></div>
+    <div class="grid" id="lista"></div>
+    </main>
+  <div class="toast" id="toast" role="status"></div>
+  <input type="file" id="input-import-json" accept="application/json,.json">
+  <div class="modal-overlay" id="modal-edit" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header"><h2 id="modal-title">Novo</h2><button type="button" class="btn btn-sm btn-ghost" id="btn-fechar-modal">✕</button></div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="form-actions"><button type="button" class="btn" id="btn-cancelar">Cancelar</button><button type="button" class="btn btn-primary" id="btn-salvar">Salvar</button></div>
+    </div>
+  </div>
+  <div class="drawer-overlay" id="prefs-overlay" aria-hidden="true">
+    <aside class="drawer" role="dialog">
+      <div class="drawer-header"><h2>⚙️ Preferências</h2><button type="button" class="btn btn-sm" id="btn-fechar-prefs">✕</button></div>
+      <div class="drawer-body" id="prefs-body"></div>
+      <div class="drawer-footer"><button type="button" class="btn btn-primary" id="btn-salvar-prefs">Salvar</button></div>
+    </aside>
+  </div>
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog">
+      <div class="help-header"><h2>📖 Ajuda — Afirmações</h2><button type="button" class="btn btn-sm" id="btn-fechar-ajuda">✕</button></div>
+      <div class="help-body" id="help-body"></div>
+    </div>
+  </div>
+  <script>
+    (function(){'use strict';
+      function migrateStorageKey(newKey, oldKeys) {
+        if (localStorage.getItem(newKey) != null) return;
+        for (var i = 0; i < oldKeys.length; i++) {
+          var legacy = localStorage.getItem(oldKeys[i]);
+          if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+        }
+      }
+      var STORAGE='maletadigital-afirmacoes-data';
+      migrateStorageKey(STORAGE, ['kitlocal-afirmacoes-data']);
+
+      function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+      function gerarId(){if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();return 'id_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)}
+      function agoraIso(){return new Date().toISOString()}
+      function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');if(window._toastT)clearTimeout(window._toastT);window._toastT=setTimeout(function(){el.classList.remove('show')},2000)}
+      function copiarTexto(texto){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(texto).then(function(){toast('Copiado!')}).catch(fallbackCopiar);return fallbackCopiar(texto)}
+      function fallbackCopiar(texto){var ta=document.createElement('textarea');ta.value=texto;ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copiado!')}catch(e){toast('Não foi possível copiar.')}document.body.removeChild(ta);return Promise.resolve()}
+      function closeMenu(){document.getElementById('header-actions').classList.remove('is-open');document.getElementById('btn-header-menu').setAttribute('aria-expanded','false')}
+      function openOverlay(id){var el=document.getElementById(id);el.classList.add('open');el.setAttribute('aria-hidden','false')}
+      function closeOverlay(id){var el=document.getElementById(id);el.classList.remove('open');el.setAttribute('aria-hidden','true')}
+      function bindMenu(){document.getElementById('btn-header-menu').onclick=function(e){e.stopPropagation();var p=document.getElementById('header-actions');var o=!p.classList.contains('is-open');p.classList.toggle('is-open',o);this.setAttribute('aria-expanded',o)};document.addEventListener('click',closeMenu);document.getElementById('header-actions').addEventListener('click',function(e){e.stopPropagation()})}
+      function bindHelp(helpHtml){document.getElementById('help-body').innerHTML=helpHtml;document.querySelectorAll('.help-topic-toggle').forEach(function(btn){btn.onclick=function(){btn.closest('.help-topic').classList.toggle('open')}});document.getElementById('btn-ajuda').onclick=function(){openOverlay('help-overlay');closeMenu()};document.getElementById('btn-fechar-ajuda').onclick=function(){closeOverlay('help-overlay')};document.getElementById('help-overlay').onclick=function(e){if(e.target.id==='help-overlay')closeOverlay('help-overlay')}}
+      function bindExportImport(exportFn,importFn){document.getElementById('btn-exportar').onclick=function(){exportFn();closeMenu()};document.getElementById('btn-importar-json').onclick=function(){document.getElementById('input-import-json').click();closeMenu()};document.getElementById('input-import-json').onchange=function(){if(this.files&&this.files[0])importFn(this.files[0]);this.value=''}}
+      function bindEscape(closers){document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();closers.forEach(function(fn){fn()})}})}
+
+      
+      var items=[],filtro='',catFiltro='Todas',deckIdx=0,deckPool=[];
+      var CATS=['Energia','Foco','Fé','Confiança','Gratidão'];
+      var AFIRMACOES_PADRAO=[
+        {texto:'Hoje eu escolho começar com energia e leveza.',categoria:'Energia',intensidade:'suave',favorito:true},
+        {texto:'Meu corpo tem força. Minha mente tem clareza. Hoje eu avanço.',categoria:'Energia',intensidade:'forte',favorito:false},
+        {texto:'Cada passo pequeno me aproxima do que importa.',categoria:'Energia',intensidade:'suave',favorito:false},
+        {texto:'Eu protejo minha atenção. Uma coisa de cada vez.',categoria:'Foco',intensidade:'suave',favorito:true},
+        {texto:'Distrações existem — eu escolho voltar ao que é prioridade.',categoria:'Foco',intensidade:'forte',favorito:false},
+        {texto:'Hoje eu termino o que começo, mesmo que seja em partes.',categoria:'Foco',intensidade:'suave',favorito:false},
+        {texto:'Não estou sozinho(a). Posso confiar e seguir em frente.',categoria:'Fé',intensidade:'suave',favorito:true},
+        {texto:'Há propósito no meu caminho, mesmo nos dias difíceis.',categoria:'Fé',intensidade:'suave',favorito:false},
+        {texto:'Entrego a ansiedade e recebo paz para agir com sabedoria.',categoria:'Fé',intensidade:'forte',favorito:false},
+        {texto:'Eu confio na minha capacidade de aprender e melhorar.',categoria:'Confiança',intensidade:'suave',favorito:true},
+        {texto:'Minha voz importa. Minhas ideias têm valor.',categoria:'Confiança',intensidade:'forte',favorito:false},
+        {texto:'Erros são parte do caminho — não definem quem eu sou.',categoria:'Confiança',intensidade:'suave',favorito:false},
+        {texto:'Sou grato(a) pelo que tenho hoje, enquanto construo o amanhã.',categoria:'Gratidão',intensidade:'suave',favorito:true},
+        {texto:'Agradeço pelas pessoas, pelos aprendizados e pelas segundas chances.',categoria:'Gratidão',intensidade:'suave',favorito:false},
+        {texto:'Gratidão transforma o que tenho em suficiente.',categoria:'Gratidão',intensidade:'forte',favorito:false},
+        {texto:'Respiro fundo. Estou presente. Estou bem.',categoria:'Energia',intensidade:'suave',favorito:false},
+        {texto:'Eu mereço descanso, cuidado e tempo para mim.',categoria:'Confiança',intensidade:'suave',favorito:false},
+        {texto:'Hoje eu sou paciente comigo — progresso não é perfeição.',categoria:'Foco',intensidade:'suave',favorito:false}
+      ];
+      var prefs={ritualSoFav:false};
+      function save(){try{localStorage.setItem(STORAGE,JSON.stringify({items:items,prefs:prefs,ultimoRitual:localStorage.getItem(STORAGE+'-ritual')||'',streak:parseInt(localStorage.getItem(STORAGE+'-streak')||'0',10)}))}catch(e){}}
+      function load(){try{var d=JSON.parse(localStorage.getItem(STORAGE)||'{}');if(d.items)items=d.items;if(d.prefs)prefs=d.prefs}catch(e){items=[]}}
+      function seedIfEmpty(){if(items.length)return;AFIRMACOES_PADRAO.forEach(function(a){items.push({id:gerarId(),texto:a.texto,categoria:a.categoria,intensidade:a.intensidade||'suave',favorito:!!a.favorito,criadoEm:agoraIso()})});save()}
+      function porId(id){return items.find(function(x){return x.id===id})}
+      function filtrados(){return items.filter(function(x){if(catFiltro!=='Todas'&&x.categoria!==catFiltro)return false;if(filtro){var q=filtro.toLowerCase();return x.texto.toLowerCase().indexOf(q)>=0}return true})}
+      function atualizarStreak(){var hoje=new Date().toISOString().slice(0,10);var ult=localStorage.getItem(STORAGE+'-ritual')||'';var streak=parseInt(localStorage.getItem(STORAGE+'-streak')||'0',10);if(ult===hoje)document.getElementById('streak-info').textContent='🔥 Ritual de hoje feito · '+streak+' dia'+(streak!==1?'s':'')+' seguidos';else document.getElementById('streak-info').textContent=streak?'🔥 '+streak+' dia'+(streak!==1?'s':'')+' seguidos — faça o ritual hoje!':'Comece seu ritual matinal'}
+      function poolDeck(){var p=prefs.ritualSoFav?items.filter(function(x){return x.favorito}):items.slice();return p.length?p:items}
+      function renderDeck(){deckPool=poolDeck();if(!deckPool.length){document.getElementById('deck-texto').textContent='Cadastre afirmações.';document.getElementById('deck-meta').textContent='';return}if(deckIdx>=deckPool.length)deckIdx=0;var a=deckPool[deckIdx];var card=document.getElementById('deck-card');card.className='deck-card'+(a.intensidade==='forte'?' intensidade-forte':' intensidade-suave');document.getElementById('deck-texto').textContent=a.texto;document.getElementById('deck-meta').textContent=a.categoria+(a.intensidade?' · '+a.intensidade:'')}
+      function renderChips(){var cats=['Todas'].concat(CATS);document.getElementById('chips-cat').innerHTML=cats.map(function(c){return '<button type="button" class="chip'+(catFiltro===c?' ativo':'')+'" data-c="'+escapeHtml(c)+'">'+escapeHtml(c)+'</button>'}).join('');document.getElementById('chips-cat').querySelectorAll('.chip').forEach(function(ch){ch.onclick=function(){catFiltro=ch.dataset.c;render()}})}
+      function renderLista(){var vis=filtrados();document.getElementById('contagem').innerHTML='<strong>'+items.length+'</strong> afirmação'+(items.length!==1?'ões':'');
+        var el=document.getElementById('lista');if(!vis.length){el.innerHTML='<div class="empty-state"><div class="icon">🃏</div><p>Nenhuma afirmação.</p></div>';return}
+        el.innerHTML=vis.map(function(x){return '<article class="card'+(x.favorito?' fav':'')+'"><span class="badge">'+escapeHtml(x.categoria)+'</span><p>'+escapeHtml(x.texto)+'</p><div class="card-acoes"><button class="btn btn-sm btn-accent" data-a="copy" data-id="'+x.id+'">Copiar</button><button class="btn btn-sm btn-ghost btn-fav'+(x.favorito?' ativo':'')+'" data-a="fav" data-id="'+x.id+'">★</button><button class="btn btn-sm btn-ghost" data-a="edit" data-id="'+x.id+'">Editar</button><button class="btn btn-sm btn-ghost" data-a="del" data-id="'+x.id+'">Excluir</button></div></article>'}).join('');
+        el.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){var x=porId(b.dataset.id);if(!x)return;if(b.dataset.a==='copy')copiarTexto(x.texto);else if(b.dataset.a==='fav'){x.favorito=!x.favorito;save();render()}else if(b.dataset.a==='edit')abrirEdit(x);else if(b.dataset.a==='del'&&confirm('Excluir?')){items=items.filter(function(i){return i.id!==x.id});save();render()}}})}
+      function render(){renderChips();renderDeck();renderLista();atualizarStreak()}
+      function abrirEdit(x){document.getElementById('modal-title').textContent=x?'Editar':'Nova afirmação';document.getElementById('modal-body').innerHTML='<input type="hidden" id="eid" value="'+(x?x.id:'')+'"><div class="form-group"><label>Texto</label><textarea id="etexto">'+(x?escapeHtml(x.texto):'')+'</textarea></div><div class="form-group"><label>Categoria</label><select id="ecat">'+CATS.map(function(c){return '<option'+(x&&x.categoria===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select></div><div class="form-group"><label>Intensidade</label><select id="eint"><option value="suave"'+(x&&x.intensidade==='suave'?' selected':'')+'>Suave</option><option value="forte"'+(x&&x.intensidade==='forte'?' selected':'')+'>Forte</option></select></div>';openOverlay('modal-edit')}
+      function salvarEdit(){var id=document.getElementById('eid').value,t=document.getElementById('etexto').value.trim();if(!t)return alert('Digite o texto');var o={texto:t,categoria:document.getElementById('ecat').value,intensidade:document.getElementById('eint').value,favorito:false,criadoEm:agoraIso()};if(id){var x=porId(id);Object.assign(x,o)}else{o.id=gerarId();items.unshift(o)}save();closeOverlay('modal-edit');render()}
+      document.getElementById('btn-proximo').onclick=function(){var c=document.getElementById('deck-card');c.classList.add('flip');setTimeout(function(){c.classList.remove('flip');deckIdx=(deckIdx+1)%Math.max(deckPool.length,1);renderDeck()},200)};
+      document.getElementById('btn-anterior').onclick=function(){deckIdx=(deckIdx-1+deckPool.length)%Math.max(deckPool.length,1);renderDeck()};
+      document.getElementById('btn-copiar-deck').onclick=function(){if(deckPool[deckIdx])copiarTexto(deckPool[deckIdx].texto)};
+      document.getElementById('btn-ritual').onclick=function(){var p=poolDeck();if(p.length<1)return toast('Cadastre afirmações');var hoje=new Date().toISOString().slice(0,10);var ult=localStorage.getItem(STORAGE+'-ritual');var streak=parseInt(localStorage.getItem(STORAGE+'-streak')||'0',10);if(ult!==hoje){var ontem=new Date();ontem.setDate(ontem.getDate()-1);streak=(ult===ontem.toISOString().slice(0,10))?streak+1:1;localStorage.setItem(STORAGE+'-ritual',hoje);localStorage.setItem(STORAGE+'-streak',String(streak))}var n=Math.min(3,p.length);var txt=p.slice(0,n).map(function(a,i){return (i+1)+'. '+a.texto}).join('\n\n');copiarTexto('✨ Ritual da manhã\n\n'+txt);render()};
+      document.getElementById('btn-nova-header').onclick=function(){abrirEdit(null);closeMenu()};
+      document.getElementById('btn-salvar').onclick=salvarEdit;document.getElementById('btn-cancelar').onclick=function(){closeOverlay('modal-edit')};document.getElementById('btn-fechar-modal').onclick=function(){closeOverlay('modal-edit')};
+      document.getElementById('busca').oninput=function(){filtro=this.value.trim();renderLista()};
+      document.getElementById('prefs-body').innerHTML='<label><input type="checkbox" id="pf-fav"> Deck só com favoritos</label>';
+      document.getElementById('btn-prefs').onclick=function(){document.getElementById('pf-fav').checked=prefs.ritualSoFav;openOverlay('prefs-overlay');closeMenu()};
+      document.getElementById('btn-salvar-prefs').onclick=function(){prefs.ritualSoFav=document.getElementById('pf-fav').checked;save();closeOverlay('prefs-overlay');render()};
+      document.getElementById('btn-fechar-prefs').onclick=function(){closeOverlay('prefs-overlay')};
+      bindMenu();bindHelp('<div class="help-topic open"><button type="button" class="help-topic-toggle">Como funciona</button><div class="help-topic-content"><p>Deck de afirmações com ritual matinal (3 cartões). Registra sequência de dias. Use placeholders no texto se quiser personalizar depois.</p></div></div>');bindExportImport(function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({items:items,prefs:prefs,versao:1})],{type:'application/json'}));a.download='afirmacoes-backup.json';a.click()},function(f){var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(d.items)d.items.forEach(function(i){if(!porId(i.id))items.push(i)});save();render();toast('Importado')}catch(e){toast('JSON inválido')}};r.readAsText(f)});
+      bindEscape([function(){closeOverlay('modal-edit');closeOverlay('prefs-overlay');closeOverlay('help-overlay')}]);
+      load();seedIfEmpty();render();
+    
+    })();
+  </script>
+
+<script>
+(function () {
+  var btn = document.getElementById('btn-voltar');
+  if (!btn) return;
+  if (window.history.length <= 1) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    history.back();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20x%3D%2250%22%20y%3D%2254%22%20font-size%3D%2272%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%A7%B0%3C%2Ftext%3E%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Maleta Digital — Home</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488;
+      --cor-accent: #d97706;
+      --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff;
+      --sombra-card: 0 1px 3px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.04);
+      --sombra-card-hover: 0 4px 14px rgba(28, 25, 23, 0.1);
+      --cor-texto: #1c1917;
+      --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4;
+      --cor-primaria-suave: rgba(13, 148, 136, 0.14);
+      --cat-zap: #059669;
+      --cat-texto: #0891b2;
+      --cat-utilidades: #7c3aed;
+      --cat-produtividade: #059669;
+      --raio: 12px;
+      --transicao: 150ms ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--cor-superficie);
+      border-bottom: 1px solid var(--cor-borda);
+      box-shadow: 0 1px 0 var(--cor-primaria-suave);
+      padding: 6px 12px;
+      transition: transform var(--transicao), box-shadow var(--transicao);
+    }
+
+    .header.is-hidden {
+      transform: translateY(-110%);
+    }
+
+    .header.is-scrolled {
+      box-shadow: 0 1px 0 var(--cor-primaria-suave), 0 4px 12px rgba(28, 25, 23, 0.06);
+    }
+
+    .header::before {
+      content: '';
+      display: block;
+      height: 3px;
+      margin: -6px -12px 6px;
+      background: linear-gradient(90deg, var(--cor-primaria), #14b8a6);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 8px 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      min-width: 0;
+    }
+
+    .header-brand {
+      margin: 0;
+      padding: 0;
+      background: none;
+      border: none;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      line-height: 1;
+    }
+
+    .header-brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
+      width: fit-content;
+      padding: 3px 7px 3px 5px;
+      border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .header-brand-link:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    .header-brand-link:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+    .brand-logo { font-size: 1.15em; line-height: 1; flex-shrink: 0; }
+    .header-brand .brand-logo {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em; line-height: 1;
+    }
+
+    .header-brand .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .header-brand .brand-word { line-height: 1; display: inline-block; }
+
+    .brand-word.brand-maleta { color: var(--cor-accent); font-weight: 700; }
+    .brand-word.brand-digital { color: var(--cor-primaria); font-weight: 800; }
+
+    .search-wrap { position: relative; }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 12px 7px 34px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 6px;
+      font-size: 0.8125rem;
+      background: var(--cor-fundo);
+      transition: border-color var(--transicao), box-shadow var(--transicao);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px var(--cor-primaria-suave);
+      background: var(--cor-superficie);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .search-hint {
+      font-size: 0.6875rem;
+      color: var(--cor-texto-suave);
+      margin-top: 3px;
+    }
+
+    .tags-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 16px 0;
+    }
+
+    .tag-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--cor-borda);
+      background: var(--cor-superficie);
+      font-size: 0.75rem;
+      color: var(--cor-texto-suave);
+      cursor: pointer;
+      transition: all var(--transicao);
+    }
+
+    .tag-chip:hover { border-color: var(--cor-primaria); color: var(--cor-primaria); }
+
+    .tag-chip.active {
+      background: var(--cor-primaria);
+      color: #fff;
+      border-color: var(--cor-primaria);
+    }
+
+    main {
+      padding: 16px;
+      max-width: 72rem;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section { margin-bottom: 24px; }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 0;
+      border: none;
+      background: none;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--cor-texto);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .category-header:hover { color: var(--cor-primaria); }
+
+    .section-count {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--cor-texto-suave);
+      margin-left: 4px;
+    }
+
+    .section-destaques .category-body {
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio);
+      padding: 10px;
+    }
+
+    .category-chevron {
+      margin-left: auto;
+      font-size: 0.75rem;
+      transition: transform var(--transicao);
+    }
+
+    .category-header[aria-expanded="false"] .category-chevron { transform: rotate(-90deg); }
+
+    .category-body { overflow: hidden; transition: max-height var(--transicao); }
+    .category-body.collapsed { max-height: 0 !important; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .grid-mini {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 5.25rem), 1fr));
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .card-link {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      height: 100%;
+      min-width: 0;
+    }
+
+    .card-wrap {
+      position: relative;
+      height: 100%;
+      min-width: 0;
+    }
+
+    .card-star {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.625rem;
+      height: 1.625rem;
+      padding: 0;
+      border: 1px solid var(--cor-borda);
+      border-radius: 6px;
+      background: var(--cor-superficie);
+      color: var(--cor-texto-suave);
+      font-size: 0.8125rem;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.55;
+      transition: opacity var(--transicao), background var(--transicao), border-color var(--transicao), color var(--transicao);
+    }
+
+    .card-wrap:hover .card-star,
+    .card-star:focus-visible {
+      opacity: 1;
+    }
+
+    .card-star:hover {
+      background: var(--cor-fundo);
+      border-color: rgba(120, 113, 108, 0.35);
+      color: var(--cor-texto-suave);
+    }
+
+    .card-star[aria-pressed='true'] {
+      opacity: 0.92;
+      background: var(--cor-primaria-suave);
+      border-color: rgba(13, 148, 136, 0.22);
+      color: var(--cor-primaria);
+    }
+
+    .card-star:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+    .card-wrap--mini .card-star {
+      top: 4px;
+      right: 4px;
+      width: 1.375rem;
+      height: 1.375rem;
+      font-size: 0.6875rem;
+      border-radius: 5px;
+    }
+
+    .card, .card-mini {
+      background: var(--cor-superficie);
+      box-shadow: var(--sombra-card);
+      transition: transform var(--transicao), box-shadow var(--transicao);
+      border: 1px solid var(--cor-borda);
+    }
+
+    .card {
+      border-radius: var(--raio);
+      padding: 14px;
+      height: 100%;
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-left-width: 3px;
+    }
+
+    .card-cat-zap { border-left-color: var(--cat-zap); }
+    .card-cat-texto { border-left-color: var(--cat-texto); }
+    .card-cat-utilidades { border-left-color: var(--cat-utilidades); }
+    .card-cat-produtividade { border-left-color: var(--cat-produtividade); }
+
+    .card-link:hover .card,
+    .card-link:hover .card-mini {
+      transform: translateY(-2px);
+      box-shadow: var(--sombra-card-hover);
+    }
+
+    .card-mini {
+      border-radius: 10px;
+      padding: 10px 6px;
+      min-height: 4.75rem;
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+    }
+
+    .card-emoji-svg svg { width: 1.75em; height: 1.75em; display: block; }
+    .card-emoji { font-size: clamp(1.5rem, 2.5vw + 0.5rem, 2rem); line-height: 1; flex-shrink: 0; }
+    .card-mini .card-emoji { font-size: clamp(1.25rem, 2vw + 0.4rem, 1.5rem); }
+
+    .card-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-mini .card-title {
+      font-size: 0.6875rem;
+      -webkit-line-clamp: 2;
+    }
+
+    .card-desc {
+      font-size: 0.75rem;
+      color: var(--cor-texto-suave);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: auto;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--cor-texto-suave);
+    }
+
+    .empty-state .icon { font-size: 2.5rem; margin-bottom: 12px; }
+
+    @media (min-width: 480px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
+      }
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+        gap: 14px;
+      }
+
+      .grid-mini {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 5.75rem), 1fr));
+      }
+
+      main { padding: 16px 20px; }
+      .tags-bar { padding: 10px 20px 0; }
+    }
+
+    @media (min-width: 1024px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+      }
+    }
+
+    @media (max-width: 767px) {
+      .header-brand-link { font-size: 0.9375rem; }
+      }
+
+    @media (max-width: 480px) {
+      .search-hint { display: none; }
+    }
+
+    .kit-folder-setup {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(28, 25, 23, 0.55);
+      backdrop-filter: blur(4px);
+    }
+
+    .kit-folder-setup[hidden] { display: none; }
+
+    .kit-folder-setup__panel {
+      width: min(100%, 22rem);
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra-card-hover);
+      padding: 20px;
+    }
+
+    .kit-folder-setup__panel h2 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .kit-folder-setup__panel p {
+      font-size: 0.875rem;
+      color: var(--cor-texto-suave);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .kit-folder-setup__panel code {
+      font-size: 0.8125rem;
+      background: var(--cor-fundo);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .kit-folder-setup__btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 8px;
+      background: var(--cor-primaria);
+      color: #fff;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .kit-folder-setup__btn:hover { filter: brightness(1.05); }
+
+    .kit-folder-setup__hint {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      color: var(--cor-texto-suave);
+      line-height: 1.4;
+    }
+
+    .kit-folder-setup__error {
+      font-size: 0.8125rem;
+      color: var(--cor-erro, #dc2626);
+      background: var(--cor-erro-suave, #fef2f2);
+      border: 1px solid rgba(220, 38, 38, 0.2);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .kit-folder-setup__btn--ghost {
+      margin-top: 8px;
+      background: transparent;
+      color: var(--cor-texto-suave);
+      border: 1px solid var(--cor-borda);
+      font-weight: 500;
+    }
+
+    .kit-folder-setup__btn--ghost:hover {
+      filter: none;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+    }
+
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <h1 class="header-brand" id="header-nome">
+        <a class="header-brand-link" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-logo" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+      </h1>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input type="search" class="search-input" id="search-input" placeholder="Buscar ferramentas…" aria-label="Buscar ferramentas" autocomplete="off">
+    </div>
+    <p class="search-hint">Pressione <kbd>/</kbd> para focar a busca</p>
+  </header>
+
+  <div class="tags-bar" id="tags-bar" role="toolbar" aria-label="Filtrar por tags"></div>
+  <main id="main-content"></main>
+
+  <div id="kit-folder-setup" class="kit-folder-setup" role="dialog" aria-labelledby="kit-folder-title" aria-modal="true" hidden>
+    <div class="kit-folder-setup__panel">
+      <h2 id="kit-folder-title">📁 Configurar kit no celular</h2>
+      <p id="kit-folder-body">No seu celular, precisamos localizar os arquivos do kit uma vez para abrir as ferramentas offline.</p>
+      <p id="kit-folder-error" class="kit-folder-setup__error" hidden role="alert"></p>
+      <button type="button" id="kit-folder-pick" class="kit-folder-setup__btn">Selecionar pasta do kit</button>
+      <button type="button" id="kit-folder-dismiss" class="kit-folder-setup__btn kit-folder-setup__btn--ghost">Agora não</button>
+      <input type="file" id="kit-folder-input" webkitdirectory multiple hidden>
+      <p class="kit-folder-setup__hint">Dica: use o Chrome e escolha a pasta <strong>kit_produtividade_v2.0</strong> (com <code>maletadigital.html</code> e <code>apps/</code>).</p>
+    </div>
+  </div>
+
+  <script id="apps-data" type="application/json">
+{
+  "meta": {
+    "nome": "Maleta Digital",
+    "descricao": "Sua maleta de ferramentas digitais offline — abra no navegador, sem instalar nada.",
+    "logo": "🧰",
+    "tema": {
+      "corPrimaria": "#0d9488",
+      "corFundo": "#f7f5f2",
+      "corAccent": "#d97706",
+      "corTexto": "#1c1917"
+    }
+  },
+  "categorias": [
+    {
+      "id": "produtividade",
+      "nome": "Produtividade",
+      "icone": "⚡",
+      "ordem": 1
+    },
+    {
+      "id": "zap",
+      "nome": "WhatsApp",
+      "icone": "💬",
+      "ordem": 2
+    },
+    {
+      "id": "texto",
+      "nome": "Ferramentas de Texto",
+      "icone": "📝",
+      "ordem": 3
+    },
+    {
+      "id": "utilidades",
+      "nome": "Utilidades",
+      "icone": "🔧",
+      "ordem": 4
+    }
+  ],
+  "apps": [
+    {
+      "id": "editor-rico",
+      "titulo": "Editor Formatado",
+      "descricao": "Negrito, títulos, listas — exporte HTML, MD, RTF ou DOC com formatação",
+      "icone": "🖊️",
+      "categoria": "texto",
+      "tags": [
+        "texto",
+        "editor",
+        "negrito",
+        "formatacao",
+        "exportar"
+      ],
+      "url": "apps/editor_texto_rico.html",
+      "destaque": true,
+      "ordem": 1,
+      "iconeSvg": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\" stroke-width=\"2.6239999999999997\" stroke=\"#d97706\" fill=\"none\"><polyline points=\"45.56 46.83 45.56 56.26 7.94 56.26 7.94 20.6 19.9 7.74 45.56 7.74 45.56 21.29\"></polyline><polyline points=\"19.92 7.74 19.9 20.6 7.94 20.6\"></polyline><line x1=\"13.09\" y1=\"47.67\" x2=\"31.1\" y2=\"47.67\"></line><line x1=\"13.09\" y1=\"41.14\" x2=\"29.1\" y2=\"41.14\"></line><line x1=\"13.09\" y1=\"35.04\" x2=\"33.1\" y2=\"35.04\"></line><line x1=\"13.09\" y1=\"28.94\" x2=\"39.1\" y2=\"28.94\"></line><path d=\"M34.45,43.23l.15,4.3a.49.49,0,0,0,.62.46l4.13-1.11a.54.54,0,0,0,.34-.23L57.76,22.21a1.23,1.23,0,0,0-.26-1.72l-3.14-2.34a1.22,1.22,0,0,0-1.72.26L34.57,42.84A.67.67,0,0,0,34.45,43.23Z\"></path><line x1=\"50.2\" y1=\"21.7\" x2=\"55.27\" y2=\"25.57\"></line></g></svg>"
+    },
+    {
+      "id": "zap-messages",
+      "titulo": "Kit Respostas Prontas",
+      "descricao": "Mensagens rápidas e artes para WhatsApp",
+      "icone": "🦜",
+      "categoria": "zap",
+      "tags": [
+        "whatsapp",
+        "mensagens",
+        "zap",
+        "arte"
+      ],
+      "url": "apps/chat_message_maleta_digital.html",
+      "destaque": true,
+      "ordem": 1,
+      "iconeSvg": "<svg viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"#000000\"><path d=\"M885.8 383.8h-90.4c12.3 15.8 19.7 35.6 19.7 57.1v194c0 51.3-42 93.2-93.2 93.2H494.1c12.1 31 42.2 53.1 77.4 53.1h314.3c45.6 0 83-37.3 83-83V466.8c-0.1-45.7-37.4-83-83-83z\" fill=\"#d97706\"></path><path d=\"M780.7 582.4V286.3c0-74.2-60.7-134.9-134.9-134.9H198.2c-74.2 0-134.9 60.7-134.9 134.9v296.1c0 70.5 54.8 128.7 123.8 134.4 0 0-20 155.4 4.9 155.4s188.4-154.9 188.4-154.9h265.3c74.3 0 135-60.7 135-134.9z m-424.1 74.9l-17.4 16.4c-0.3 0.3-34.5 32.7-73.2 67.1-8.5 7.5-16.2 14.3-23.3 20.5 1.9-20.9 3.9-36.6 3.9-36.8l8-62.3L192 657c-38.5-3.2-68.7-36-68.7-74.6V286.3c0-19.9 7.8-38.6 22.1-52.8 14.2-14.2 33-22.1 52.8-22.1h447.6c19.9 0 38.6 7.8 52.8 22.1 14.2 14.2 22.1 33 22.1 52.8v296.1c0 19.9-7.8 38.6-22.1 52.8-14.2 14.2-33 22.1-52.8 22.1H356.6z\" fill=\"#0d9488\"></path><path d=\"M830.3 337.9c-16.2-3.3-32.1 7.1-35.4 23.3-3.3 16.2 7.1 32.1 23.3 35.4 39 8 67.3 42.7 67.3 82.5v177c0 41.6-31.1 77.5-72.3 83.4l-32.7 4.7 7.8 32.1c2 8.1 3.9 16.8 5.8 25.3-17.6-16.4-37.3-35.2-55.2-52.7l-8.7-8.6H562.5c-21.9 0-36.6-1.4-47.2-8.6-13.7-9.3-32.4-5.8-41.7 7.9-9.3 13.7-5.8 32.4 7.9 41.7 25.7 17.5 55.3 19 81 19h143.2c10 9.7 27.3 26.3 45 42.8 16.2 15.1 29.6 27.1 39.8 35.9 20 17 29.3 23.1 41.6 23.1 9.7 0 18.7-4.4 24.8-12.1 10.1-12.9 10.2-29.1 0.5-78.7-1.4-7.2-2.9-14.2-4.3-20.6 54.4-21.1 92.4-74.3 92.4-134.6v-177c0.1-68-48.4-127.4-115.2-141.2z\" fill=\"#0d9488\"></path><path d=\"M434.6 602.8c-35.9 0-71-17.1-98.8-48.1-24.6-27.5-39.3-61.6-39.3-91.4v-29.7l29.7-0.3c0.4 0 36.2-0.4 95.4-0.4 16.6 0 30 13.4 30 30s-13.4 30-30 30c-22.3 0-41.2 0.1-56.2 0.1 3.8 7.1 8.8 14.5 15.1 21.6 16 17.9 35.7 28.1 54.1 28.1s38.1-10.3 54.1-28.1c6.5-7.3 11.6-14.9 15.4-22.2-13.7-2.8-24.1-15-24-29.5 0.1-16.5 13.5-29.9 30-29.9h0.1c27.1 0.1 32.5 0.2 33.6 0.3l28.9 1.1v28.9c0 29.8-14.7 63.9-39.3 91.4-27.9 31-62.9 48.1-98.8 48.1z m107.1-109.5z\" fill=\"#49afa6\"></path></g></svg>"
+    },
+    {
+      "id": "lembretes",
+      "titulo": "Lembretes",
+      "descricao": "Lista offline com data/hora opcional e notificação local",
+      "icone": "⏰",
+      "categoria": "produtividade",
+      "tags": [
+        "lembrete",
+        "produtividade",
+        "notificacao",
+        "agenda"
+      ],
+      "url": "apps/lembretes_maleta_digital.html",
+      "destaque": true,
+      "ordem": 1,
+      "iconeSvg": "<svg viewBox=\"0 0 24 24\" xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\" xmlns:cc=\"http://creativecommons.org/ns#\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" fill=\"#000000\"> <g transform=\"translate(0 -1028.4)\"> <path d=\"m6 3a3 3 0 1 1 -6 0 3 3 0 1 1 6 0z\" transform=\"translate(9 1045.4)\" fill=\"#d97706\"></path> <path d=\"m12 0c-0.828 1.4803e-16 -1.5 0.67157-1.5 1.5 0 0.1829 0.034 0.3691 0.094 0.5312-1.3613 0.1978-2.4534 0.6879-3.2502 1.4688-0.8462 0.8288-1.2501 1.9648-1.25 3.375-0.0001 2.2393-0.4576 4.381-1.3126 6.406-0.8549 2.017-2.1065 3.687-3.7812 5.063 0 0.444 0.1651 0.831 0.5 1.156s0.7292 0.5 1.1875 0.5h3.2813 2.625 0.4687 0.5937 0.4378 0.562 4.75 5.906c0.459 0 0.853-0.175 1.188-0.5s0.5-0.712 0.5-1.156c-1.675-1.376-2.926-3.046-3.781-5.063-0.855-2.025-1.313-4.1667-1.313-6.406 0-1.4102-0.404-2.5462-1.25-3.375-0.797-0.7809-1.889-1.271-3.25-1.4688 0.06-0.1621 0.094-0.3483 0.094-0.5312 0-0.82843-0.672-1.5-1.5-1.5z\" transform=\"translate(0 1028.4)\" fill=\"#0d9488\"></path> <path d=\"m12 1045.4c-1.657 0-3 1.3-3 3 0 1.6 1.343 3 3 3v-6z\" fill=\"#45968f\"></path> <path fill=\"#d97706\" d=\"m12 1028.4c-0.828 0-1.5 0.6-1.5 1.5 0 0.1 0.034 0.3 0.094 0.5-1.3613 0.2-2.4534 0.7-3.2502 1.5-0.8462 0.8-1.2501 1.9-1.25 3.3-0.0001 2.3-0.4576 4.4-1.3126 6.4-0.8549 2.1-2.1065 3.7-3.7812 5.1 0 0.5 0.1651 0.8 0.5 1.2 0.3349 0.3 0.7292 0.5 1.1875 0.5h3.2813 2.625 0.4687 0.5937 0.4378 0.562 1.344v-20z\"></path> <path d=\"m9 1048.4c0 0.3 0.074 0.6 0.1875 1h5.6245c0.114-0.4 0.188-0.7 0.188-1h-6z\" fill=\"#45968f\"></path> </g> </svg>"
+    },
+    {
+      "id": "qr-code",
+      "titulo": "QR Code",
+      "descricao": "Gere QR Codes para links, Pix e Wi-Fi",
+      "icone": "🔲",
+      "categoria": "utilidades",
+      "tags": [
+        "qrcode",
+        "link",
+        "pix",
+        "utilidade"
+      ],
+      "url": "apps/qr_code_maleta_digital.html",
+      "destaque": true,
+      "ordem": 1,
+      "iconeSvg": "<svg fill=\"#000000\" viewBox=\"0 0 32 32\" style=\"fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\"> <g transform=\"matrix(1,0,0,1,-192,0)\"> <g transform=\"matrix(1.1,0,0,1.1,-19.5,-0.3)\"> <path d=\"M205,4.818C205,4.336 204.808,3.874 204.467,3.533C204.126,3.192 203.664,3 203.182,3L196.818,3C196.336,3 195.874,3.192 195.533,3.533C195.192,3.874 195,4.336 195,4.818L195,11.182C195,11.664 195.192,12.126 195.533,12.467C195.874,12.808 196.336,13 196.818,13L203.182,13C203.664,13 204.126,12.808 204.467,12.467C204.808,12.126 205,11.664 205,11.182L205,4.818Z\" style=\"fill:#e0f5ff;\"></path> </g> <g transform=\"matrix(1.1,0,0,1.1,-4.5,-0.3)\"> <path d=\"M205,4.818C205,4.336 204.808,3.874 204.467,3.533C204.126,3.192 203.664,3 203.182,3L196.818,3C196.336,3 195.874,3.192 195.533,3.533C195.192,3.874 195,4.336 195,4.818L195,11.182C195,11.664 195.192,12.126 195.533,12.467C195.874,12.808 196.336,13 196.818,13L203.182,13C203.664,13 204.126,12.808 204.467,12.467C204.808,12.126 205,11.664 205,11.182L205,4.818Z\" style=\"fill:#e0f5ff;\"></path> </g> <g transform=\"matrix(1.1,0,0,1.1,-19.5,14.7)\"> <path d=\"M205,4.818C205,4.336 204.808,3.874 204.467,3.533C204.126,3.192 203.664,3 203.182,3L196.818,3C196.336,3 195.874,3.192 195.533,3.533C195.192,3.874 195,4.336 195,4.818L195,11.182C195,11.664 195.192,12.126 195.533,12.467C195.874,12.808 196.336,13 196.818,13L203.182,13C203.664,13 204.126,12.808 204.467,12.467C204.808,12.126 205,11.664 205,11.182L205,4.818Z\" style=\"fill:#e0f5ff;\"></path> </g> <path d=\"M207,20C207,19.204 206.684,18.441 206.121,17.879C205.559,17.316 204.796,17 204,17C202.014,17 198.986,17 197,17C196.204,17 195.441,17.316 194.879,17.879C194.316,18.441 194,19.204 194,20C194,21.986 194,25.014 194,27C194,27.796 194.316,28.559 194.879,29.121C195.441,29.684 196.204,30 197,30C198.986,30 202.014,30 204,30C204.796,30 205.559,29.684 206.121,29.121C206.684,28.559 207,27.796 207,27L207,20ZM219,29L219,28C219,28 221,28 221,28C221.552,28 222,27.552 222,27C222,26.448 221.552,26 221,26L218,26C217.448,26 217,26.448 217,27L217,29C217,29.552 217.448,30 218,30C218.552,30 219,29.552 219,29ZM210,27L210,29C210,29.552 210.448,30 211,30L215,30C215.552,30 216,29.552 216,29L216,27C216,26.448 215.552,26 215,26C214.448,26 214,26.448 214,27L214,28L212,28C212,28 212,27 212,27C212,26.448 211.552,26 211,26C210.448,26 210,26.448 210,27ZM205,20L205,27C205,27.265 204.895,27.52 204.707,27.707C204.52,27.895 204.265,28 204,28L197,28C196.735,28 196.48,27.895 196.293,27.707C196.105,27.52 196,27.265 196,27L196,20C196,19.735 196.105,19.48 196.293,19.293C196.48,19.105 196.735,19 197,19L204,19C204.265,19 204.52,19.105 204.707,19.293C204.895,19.48 205,19.735 205,20ZM204,22C204,21.47 203.789,20.961 203.414,20.586C203.039,20.211 202.53,20 202,20C201.129,20 199.871,20 199,20C198.47,20 197.961,20.211 197.586,20.586C197.211,20.961 197,21.47 197,22C197,22.871 197,24.129 197,25C197,25.53 197.211,26.039 197.586,26.414C197.961,26.789 198.47,27 199,27C199.871,27 201.129,27 202,27C202.53,27 203.039,26.789 203.414,26.414C203.789,26.039 204,25.53 204,25L204,22ZM202,22L202,25L199,25L199,22L202,22ZM212,24L212,22C212,21.448 211.552,21 211,21C210.448,21 210,21.448 210,22L210,24C210,24.552 210.448,25 211,25C211.552,25 212,24.552 212,24ZM215,24L215,23C215,23 216,23 216,23C216.552,23 217,22.552 217,22C217,21.448 216.552,21 216,21L214,21C213.448,21 213,21.448 213,22L213,24C213,24.552 213.448,25 214,25C214.552,25 215,24.552 215,24ZM218,25L221,25C221.552,25 222,24.552 222,24L222,22C222,21.448 221.552,21 221,21C220.448,21 220,21.448 220,22L220,23C220,23 218,23 218,23C217.448,23 217,23.448 217,24C217,24.552 217.448,25 218,25ZM221,18L211,18C210.448,18 210,18.448 210,19C210,19.552 210.448,20 211,20L221,20C221.552,20 222,19.552 222,19C222,18.448 221.552,18 221,18ZM207,5C207,4.204 206.684,3.441 206.121,2.879C205.559,2.316 204.796,2 204,2C202.014,2 198.986,2 197,2C196.204,2 195.441,2.316 194.879,2.879C194.316,3.441 194,4.204 194,5C194,6.986 194,10.014 194,12C194,12.796 194.316,13.559 194.879,14.121C195.441,14.684 196.204,15 197,15C198.986,15 202.014,15 204,15C204.796,15 205.559,14.684 206.121,14.121C206.684,13.559 207,12.796 207,12L207,5ZM222,5C222,4.204 221.684,3.441 221.121,2.879C220.559,2.316 219.796,2 219,2C217.014,2 213.986,2 212,2C211.204,2 210.441,2.316 209.879,2.879C209.316,3.441 209,4.204 209,5C209,6.986 209,10.014 209,12C209,12.796 209.316,13.559 209.879,14.121C210.441,14.684 211.204,15 212,15C213.986,15 217.014,15 219,15C219.796,15 220.559,14.684 221.121,14.121C221.684,13.559 222,12.796 222,12L222,5ZM205,5L205,12C205,12.265 204.895,12.52 204.707,12.707C204.52,12.895 204.265,13 204,13L197,13C196.735,13 196.48,12.895 196.293,12.707C196.105,12.52 196,12.265 196,12L196,5C196,4.735 196.105,4.48 196.293,4.293C196.48,4.105 196.735,4 197,4L204,4C204.265,4 204.52,4.105 204.707,4.293C204.895,4.48 205,4.735 205,5ZM220,5L220,12C220,12.265 219.895,12.52 219.707,12.707C219.52,12.895 219.265,13 219,13L212,13C211.735,13 211.48,12.895 211.293,12.707C211.105,12.52 211,12.265 211,12L211,5C211,4.735 211.105,4.48 211.293,4.293C211.48,4.105 211.735,4 212,4L219,4C219.265,4 219.52,4.105 219.707,4.293C219.895,4.48 220,4.735 220,5ZM204,7C204,6.47 203.789,5.961 203.414,5.586C203.039,5.211 202.53,5 202,5C201.129,5 199.871,5 199,5C198.47,5 197.961,5.211 197.586,5.586C197.211,5.961 197,6.47 197,7C197,7.871 197,9.129 197,10C197,10.53 197.211,11.039 197.586,11.414C197.961,11.789 198.47,12 199,12C199.871,12 201.129,12 202,12C202.53,12 203.039,11.789 203.414,11.414C203.789,11.039 204,10.53 204,10L204,7ZM219,7C219,6.47 218.789,5.961 218.414,5.586C218.039,5.211 217.53,5 217,5C216.129,5 214.871,5 214,5C213.47,5 212.961,5.211 212.586,5.586C212.211,5.961 212,6.47 212,7C212,7.871 212,9.129 212,10C212,10.53 212.211,11.039 212.586,11.414C212.961,11.789 213.47,12 214,12C214.871,12 216.129,12 217,12C217.53,12 218.039,11.789 218.414,11.414C218.789,11.039 219,10.53 219,10L219,7ZM202,7L202,10L199,10L199,7L202,7ZM217,7L217,10L214,10L214,7L217,7Z\" style=\"fill:#0d9488;\"></path> </g> </g></svg>"
+    },
+    {
+      "id": "follow-up-basic",
+      "titulo": "Follow-up Básico",
+      "descricao": "Pipeline de contatos simplificado com estágios, histórico e mensagem para copiar",
+      "icone": "📇",
+      "categoria": "produtividade",
+      "tags": [
+        "follow-up",
+        "vendas",
+        "lead",
+        "contato",
+        "pipeline",
+        "whatsapp"
+      ],
+      "destaque": false,
+      "ordem": 1.15,
+      "url": "apps/follow_up_basic_maleta_digital.html",
+      "iconeSvg": "<svg fill=\"#0d9488\" viewBox=\"0 0 512 512\" enable-background=\"new 0 0 512 512\" id=\"Followup_x5F_research\" version=\"1.1\" xml:space=\"preserve\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><g id=\"SVGRepo_bgCarrier\" stroke-width=\"0\"></g><g id=\"SVGRepo_tracerCarrier\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></g><g id=\"SVGRepo_iconCarrier\"> <g> <path d=\"M85.571,340.094c13.006,10.057,29.318,16.02,47.025,16.02c42.592,0,77.105-34.537,77.105-77.129 c0-42.57-34.514-77.107-77.105-77.107s-77.105,34.537-77.105,77.107c0,16.785,5.33,32.289,14.443,44.932L16.61,377.24 c-4.389,4.389-4.389,11.498,0,15.908c2.182,2.184,5.084,3.285,7.943,3.285c2.877,0,5.758-1.102,7.961-3.285l46.666-46.664 L85.571,340.094z M94.118,240.297c9.879-9.834,23.469-15.908,38.477-15.908c30.104,0,54.605,24.502,54.605,54.605 c0,15.008-6.074,28.598-15.908,38.477c-9.898,9.967-23.6,16.133-38.697,16.133c-30.105,0-54.609-24.504-54.609-54.609 C77.985,263.896,84.151,250.196,94.118,240.297z\"></path> <path d=\"M263.006,13.61c-55.46-1.557-110.201,16.127-154.158,49.797C65.524,96.59,34.354,143.84,21.083,196.454 c-0.838,3.313,1.172,6.676,4.484,7.512c3.314,0.848,6.678-1.172,7.514-4.484c12.594-49.918,42.174-94.756,83.293-126.25 c41.711-31.951,93.666-48.707,146.285-47.25c61.439,1.725,118.529,27.273,160.754,71.939 c42.223,44.666,64.527,103.104,62.801,164.542c-3.566,126.832-109.645,227.182-236.482,223.553 c-54.342-1.525-105.584-21.863-145.932-57.605l8.188-8.629c1.836-1.939,0.582-5.141-2.084-5.314l-27.441-1.783 c-1.967-0.129-3.566,1.559-3.336,3.516l3.232,27.309c0.314,2.652,3.58,3.738,5.418,1.797l7.506-7.912 c42.566,37.84,96.691,59.381,154.102,60.994c2.309,0.064,4.607,0.098,6.904,0.098c130.576,0,238.601-104.332,242.296-235.676 C502.338,129.155,396.658,17.364,263.006,13.61z\"></path> <path d=\"M21.645,291.207c0.252,0,0.506-0.016,0.764-0.047c3.389-0.414,5.803-3.502,5.387-6.895 c-1.402-11.438-1.947-23.121-1.619-34.732c0.148-5.359,0.49-10.801,1.016-16.174c0.33-3.4-2.158-6.426-5.561-6.758 c-3.404-0.33-6.426,2.16-6.758,5.559c-0.551,5.656-0.91,11.383-1.068,17.027c-0.346,12.224,0.23,24.533,1.707,36.585 C15.897,288.908,18.565,291.207,21.645,291.207z\"></path> <path d=\"M259.27,296.5h30.23v-14h-38.587c-3.854,0-9.413,3.855-9.413,7.709v140.232c0,3.854,5.559,7.059,9.413,7.059h80.859 c3.854,0,6.729-3.205,6.729-7.059V338.5h-13v71.211c0,1.641-0.439,3.789-2.08,3.789h-64.15c-1.641,0-3.77-2.148-3.77-3.789V298.559 C255.5,296.939,257.629,296.5,259.27,296.5z M291.342,423.266c2.445,0,4.428,1.979,4.428,4.424c0,2.443-1.982,4.426-4.428,4.426 c-2.443,0-4.426-1.982-4.426-4.426C286.916,425.244,288.898,423.266,291.342,423.266z\"></path> <g> <path d=\"M325.617,78.27c-0.508-0.191-1.057-0.77-1.635-0.77H189.004c-0.652,0-1.264,0.607-1.822,0.84l69.164,43.805L325.617,78.27 z\"></path> <path d=\"M418.459,158.5H327.5V94.823v-1.828l-67.965,43.313c-1.104,0.699-2.146,1.049-3.4,1.049s-2.827-0.35-3.931-1.049 L183.5,92.995v1.828v76.926c0,1.49,1,2.805,2,3.689v0.095c1,0.742,2.311,0.967,3.504,0.967H302.5v119.109v21.063v0.383 c0,4.908,5.072,8.445,9.982,8.445h105.977c4.91,0,8.041-3.537,8.041-8.445V168.329C426.5,163.42,423.369,158.5,418.459,158.5z M402.875,255.5h-75.023c-2.486,0-4.5-2.016-4.5-4.5s2.014-4.5,4.5-4.5h75.023c2.484,0,4.5,2.016,4.5,4.5 S405.359,255.5,402.875,255.5z M402.875,233.5h-75.023c-2.486,0-4.5-2.016-4.5-4.5s2.014-4.5,4.5-4.5h75.023 c2.484,0,4.5,2.016,4.5,4.5S405.359,233.5,402.875,233.5z\"></path> </g> </g> </g></svg>"
+    },
+    {
+      "id": "follow-up",
+      "titulo": "Follow-up",
+      "descricao": "Pipeline de contatos com funil, valor, histórico de interações e mensagem para copiar",
+      "icone": "📇",
+      "categoria": "produtividade",
+      "tags": [
+        "follow-up",
+        "vendas",
+        "lead",
+        "contato",
+        "pipeline",
+        "whatsapp"
+      ],
+      "url": "apps/follow_up_maleta_digital.html",
+      "destaque": true,
+      "ordem": 1.2,
+      "iconeSvg": "<svg fill=\"#0d9488\" viewBox=\"0 0 512 512\" enable-background=\"new 0 0 512 512\" id=\"Followup_x5F_research\" version=\"1.1\" xml:space=\"preserve\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><g id=\"SVGRepo_bgCarrier\" stroke-width=\"0\"></g><g id=\"SVGRepo_tracerCarrier\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></g><g id=\"SVGRepo_iconCarrier\"> <g> <path d=\"M85.571,340.094c13.006,10.057,29.318,16.02,47.025,16.02c42.592,0,77.105-34.537,77.105-77.129 c0-42.57-34.514-77.107-77.105-77.107s-77.105,34.537-77.105,77.107c0,16.785,5.33,32.289,14.443,44.932L16.61,377.24 c-4.389,4.389-4.389,11.498,0,15.908c2.182,2.184,5.084,3.285,7.943,3.285c2.877,0,5.758-1.102,7.961-3.285l46.666-46.664 L85.571,340.094z M94.118,240.297c9.879-9.834,23.469-15.908,38.477-15.908c30.104,0,54.605,24.502,54.605,54.605 c0,15.008-6.074,28.598-15.908,38.477c-9.898,9.967-23.6,16.133-38.697,16.133c-30.105,0-54.609-24.504-54.609-54.609 C77.985,263.896,84.151,250.196,94.118,240.297z\"></path> <path d=\"M263.006,13.61c-55.46-1.557-110.201,16.127-154.158,49.797C65.524,96.59,34.354,143.84,21.083,196.454 c-0.838,3.313,1.172,6.676,4.484,7.512c3.314,0.848,6.678-1.172,7.514-4.484c12.594-49.918,42.174-94.756,83.293-126.25 c41.711-31.951,93.666-48.707,146.285-47.25c61.439,1.725,118.529,27.273,160.754,71.939 c42.223,44.666,64.527,103.104,62.801,164.542c-3.566,126.832-109.645,227.182-236.482,223.553 c-54.342-1.525-105.584-21.863-145.932-57.605l8.188-8.629c1.836-1.939,0.582-5.141-2.084-5.314l-27.441-1.783 c-1.967-0.129-3.566,1.559-3.336,3.516l3.232,27.309c0.314,2.652,3.58,3.738,5.418,1.797l7.506-7.912 c42.566,37.84,96.691,59.381,154.102,60.994c2.309,0.064,4.607,0.098,6.904,0.098c130.576,0,238.601-104.332,242.296-235.676 C502.338,129.155,396.658,17.364,263.006,13.61z\"></path> <path d=\"M21.645,291.207c0.252,0,0.506-0.016,0.764-0.047c3.389-0.414,5.803-3.502,5.387-6.895 c-1.402-11.438-1.947-23.121-1.619-34.732c0.148-5.359,0.49-10.801,1.016-16.174c0.33-3.4-2.158-6.426-5.561-6.758 c-3.404-0.33-6.426,2.16-6.758,5.559c-0.551,5.656-0.91,11.383-1.068,17.027c-0.346,12.224,0.23,24.533,1.707,36.585 C15.897,288.908,18.565,291.207,21.645,291.207z\"></path> <path d=\"M259.27,296.5h30.23v-14h-38.587c-3.854,0-9.413,3.855-9.413,7.709v140.232c0,3.854,5.559,7.059,9.413,7.059h80.859 c3.854,0,6.729-3.205,6.729-7.059V338.5h-13v71.211c0,1.641-0.439,3.789-2.08,3.789h-64.15c-1.641,0-3.77-2.148-3.77-3.789V298.559 C255.5,296.939,257.629,296.5,259.27,296.5z M291.342,423.266c2.445,0,4.428,1.979,4.428,4.424c0,2.443-1.982,4.426-4.428,4.426 c-2.443,0-4.426-1.982-4.426-4.426C286.916,425.244,288.898,423.266,291.342,423.266z\"></path> <g> <path d=\"M325.617,78.27c-0.508-0.191-1.057-0.77-1.635-0.77H189.004c-0.652,0-1.264,0.607-1.822,0.84l69.164,43.805L325.617,78.27 z\"></path> <path d=\"M418.459,158.5H327.5V94.823v-1.828l-67.965,43.313c-1.104,0.699-2.146,1.049-3.4,1.049s-2.827-0.35-3.931-1.049 L183.5,92.995v1.828v76.926c0,1.49,1,2.805,2,3.689v0.095c1,0.742,2.311,0.967,3.504,0.967H302.5v119.109v21.063v0.383 c0,4.908,5.072,8.445,9.982,8.445h105.977c4.91,0,8.041-3.537,8.041-8.445V168.329C426.5,163.42,423.369,158.5,418.459,158.5z M402.875,255.5h-75.023c-2.486,0-4.5-2.016-4.5-4.5s2.014-4.5,4.5-4.5h75.023c2.484,0,4.5,2.016,4.5,4.5 S405.359,255.5,402.875,255.5z M402.875,233.5h-75.023c-2.486,0-4.5-2.016-4.5-4.5s2.014-4.5,4.5-4.5h75.023 c2.484,0,4.5,2.016,4.5,4.5S405.359,233.5,402.875,233.5z\"></path> </g> </g> </g></svg>"
+    },
+    {
+      "id": "painel-hoje",
+      "titulo": "Painel Hoje",
+      "descricao": "Painel do dia em curso: foco, Top 3, Pomodoro, mural e notas em tela cheia",
+      "icone": "🗓️",
+      "categoria": "produtividade",
+      "tags": [
+        "hoje",
+        "painel",
+        "dashboard",
+        "foco",
+        "post-it",
+        "pomodoro",
+        "checklist"
+      ],
+      "url": "apps/painel_hoje_maleta_digital.html",
+      "destaque": true,
+      "ordem": 1.29,
+      "iconeSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path opacity=\"0.4\" d=\"M17 3h-1V2a1 1 0 0 0-2 0v1H10V2a1 1 0 0 0-2 0v1H7a4 4 0 0 0-4 4v1h18V7a4 4 0 0 0-4-4Z\" fill=\"#d97706\"></path><path d=\"M3 8v9a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V8H3Zm9 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z\" fill=\"#0d9488\"></path></svg>"
+    },
+    {
+      "id": "tarefas",
+      "titulo": "Tarefas",
+      "descricao": "Lista de afazeres com prioridade, prazo e salvamento offline",
+      "icone": "✅",
+      "categoria": "produtividade",
+      "tags": [
+        "tarefas",
+        "produtividade",
+        "checklist",
+        "prazo"
+      ],
+      "url": "apps/tarefas_maleta_digital.html",
+      "destaque": true,
+      "ordem": 1.5,
+      "iconeSvg": "<svg viewBox=\"-0.5 0 21 21\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <path opacity=\"0.4\" d=\"M14.19 0.970215H5.81C2.17 0.970215 0 3.14022 0 6.78022V15.1602C0 18.8002 2.17 20.9702 5.81 20.9702H14.19C17.83 20.9702 20 18.8002 20 15.1602V6.78022C20 3.14022 17.83 0.970215 14.19 0.970215Z\" fill=\"#d97706\"></path> <path d=\"M16.3105 7.84033C16.3105 8.25033 15.9805 8.59033 15.5605 8.59033H10.3105C9.90055 8.59033 9.56055 8.25033 9.56055 7.84033C9.56055 7.43033 9.90055 7.09033 10.3105 7.09033H15.5605C15.9805 7.09033 16.3105 7.43033 16.3105 7.84033Z\" fill=\"#d97706\"></path> <path d=\"M7.97055 6.87027L5.72055 9.12027C5.57055 9.27027 5.38055 9.34027 5.19055 9.34027C5.00055 9.34027 4.80055 9.27027 4.66055 9.12027L3.91055 8.37027C3.61055 8.08027 3.61055 7.60027 3.91055 7.31027C4.20055 7.02027 4.67055 7.02027 4.97055 7.31027L5.19055 7.53027L6.91055 5.81027C7.20055 5.52027 7.67055 5.52027 7.97055 5.81027C8.26055 6.10027 8.26055 6.58027 7.97055 6.87027Z\" fill=\"#d97706\"></path> <path d=\"M16.3105 14.8403C16.3105 15.2503 15.9805 15.5903 15.5605 15.5903H10.3105C9.90055 15.5903 9.56055 15.2503 9.56055 14.8403C9.56055 14.4303 9.90055 14.0903 10.3105 14.0903H15.5605C15.9805 14.0903 16.3105 14.4303 16.3105 14.8403Z\" fill=\"#d97706\"></path> <path d=\"M7.97055 13.8703L5.72055 16.1203C5.57055 16.2703 5.38055 16.3403 5.19055 16.3403C5.00055 16.3403 4.80055 16.2703 4.66055 16.1203L3.91055 15.3703C3.61055 15.0803 3.61055 14.6003 3.91055 14.3103C4.20055 14.0203 4.67055 14.0203 4.97055 14.3103L5.19055 14.5303L6.91055 12.8103C7.20055 12.5203 7.67055 12.5203 7.97055 12.8103C8.26055 13.1003 8.26055 13.5803 7.97055 13.8703Z\" fill=\"#d97706\"></path> </svg>"
+    },
+    {
+      "id": "afazeres",
+      "titulo": "Afazeres",
+      "descricao": "Lista de afazeres com resumo, layout aprimorado e desfazer",
+      "icone": "📋",
+      "categoria": "produtividade",
+      "tags": [
+        "afazeres",
+        "tarefas",
+        "produtividade",
+        "checklist",
+        "prazo"
+      ],
+      "url": "apps/tarefas_afazeres_maleta_digital.html",
+      "destaque": true,
+      "ordem": 1.6,
+      "iconeSvg": "<svg viewBox=\"0 0 73 73\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"#d97706\"> <g id=\"build-tools/task-runners\" stroke=\"none\" stroke-width=\"1\" fill=\"none\" fill-rule=\"evenodd\"> <g id=\"container\" transform=\"translate(2.000000, 2.000000)\" fill=\"#FFFFFF\" fill-rule=\"nonzero\" stroke=\"#d97706\" stroke-width=\"2\"> <rect id=\"mask\" x=\"-1\" y=\"-1\" width=\"71\" height=\"71\" rx=\"14\"> </rect> </g> <g id=\"running-man\" transform=\"translate(14.000000, 16.000000)\" fill-rule=\"nonzero\"> <path d=\"M35.0666667,0.0151754386 L38.5348246,0.0151754386 L38.5348246,2.3272807 C36.077807,2.32807018 33.7210526,3.29991228 31.9785088,5.03166667 C31.7319298,4.5522807 31.6016667,4.02201754 31.5985965,3.48333333 C31.5985088,1.56815789 33.1514912,0.0151754386 35.0666667,0.0151754386 Z\" id=\"Shape\" fill=\"#d97706\"> </path> <path d=\"M38.5347368,3.48333333 C38.539386,5.39385965 36.9949123,6.94605263 35.0850877,6.95149123 C33.7687719,6.9545614 32.5649123,6.21087719 31.9784211,5.03166667 C33.7209649,3.30070175 36.0777193,2.32807018 38.5347473,2.3272807 L38.5347368,3.48333333 Z\" id=\"Shape\" fill=\"#d97706\"> </path> <path d=\"M17.7259649,26.9895614 L11.3569298,32.7220175 C10.5992982,33.4033333 10.4875439,34.5500877 11.0987719,35.3655263 C11.7515789,36.235614 12.9862281,36.4113158 13.8555263,35.7585965 C13.8771053,35.7424561 13.8986842,35.7254386 13.9202632,35.7077193 L20.8087719,30.0723684 L25.4329825,25.4481579 L31.5985088,30.0723684 L30.3654386,38.6995614 C30.2174561,39.7353509 30.9380702,40.6957018 31.9738596,40.8428947 C32.0617544,40.8552632 32.1511404,40.862193 32.2405263,40.862193 L32.2875439,40.862193 C33.2262281,40.8668421 34.0339474,40.2001754 34.2081579,39.2776316 C34.8355263,35.9490351 36.2227193,28.5310526 36.2227193,28.5310526 L30.057193,23.1362281 L23.1209649,19.2827193 L17.7259649,26.9895614 Z\" id=\"Shape\" fill=\"#d97706\"> </path> <polygon id=\"Shape\" fill=\"#0d9488\" points=\"40.7405263 15.4814912 39.3055263 16.1997368 34.6813158 10.0342105 30.0571053 6.95140351 20.0380702 5.41008772 15.7144737 9.71754386 18.0342982 12.367193 21.5794737 9.26359649 26.9742982 10.805 23.1207895 19.2826316 30.0570175 23.1361404 33.1398246 14.6585088 38.5347368 20.8240351 42.2764912 19.169386\"> </polygon> <g id=\"Group\" transform=\"translate(13.771930, 9.649123)\" fill=\"#d97706\"> <path d=\"M30.9985088,6.34026316 L30.9785088,6.29166667 C30.5677193,5.24964912 29.3900877,4.73868421 28.3481579,5.14947368 C28.2926316,5.17184211 28.237193,5.19570175 28.1840351,5.2227193 L26.9686842,5.83236842 L28.5046491,9.52017544 L29.9689474,8.87359649 C30.9376316,8.44429825 31.3931579,7.32447368 30.9985088,6.34026316 Z\" id=\"Shape\"> </path> <path d=\"M0.520614035,1.48491228 C-0.149122807,2.14 -0.160701754,3.21280702 0.493684211,3.88254386 C1.12640351,4.52991228 2.15605263,4.56535088 2.8327193,3.96421053 L4.26236842,2.71798246 L1.94254386,0.0683333333 L0.520614035,1.48491228 Z\" id=\"Shape\"> </path> </g> <g id=\"Group\" transform=\"translate(0.000000, 3.859649)\" fill=\"#d97706\"> <rect id=\"Rectangle-path\" x=\"4.62421053\" y=\"0.00903508772\" width=\"10.0190351\" height=\"1.54140351\"> </rect> <rect id=\"Rectangle-path\" x=\"1.54140351\" y=\"0.00903508772\" width=\"1.54140351\" height=\"1.54140351\"> </rect> <rect id=\"Rectangle-path\" x=\"7.70692982\" y=\"6.1745614\" width=\"1.54140351\" height=\"1.54140351\"> </rect> <rect id=\"Rectangle-path\" x=\"0\" y=\"6.1745614\" width=\"6.16552632\" height=\"1.54140351\"> </rect> <rect id=\"Rectangle-path\" x=\"3.85350877\" y=\"12.3401754\" width=\"7.70692982\" height=\"1.54140351\"> </rect> <rect id=\"Rectangle-path\" x=\"1.54140351\" y=\"18.5057018\" width=\"13.1018421\" height=\"1.54140351\"> </rect> <rect id=\"Rectangle-path\" x=\"3.08280702\" y=\"24.6713158\" width=\"6.16552632\" height=\"1.54140351\"> </rect> <rect id=\"Rectangle-path\" x=\"0\" y=\"24.6713158\" width=\"1.54140351\" height=\"1.54140351\"> </rect> <rect id=\"Rectangle-path\" x=\"1.54140351\" y=\"30.8368421\" width=\"5.39491228\" height=\"1.54140351\"> </rect> </g> <path d=\"M14.3811404,13.6118421 C15.0192982,14.1675439 15.9695614,14.1675439 16.6077193,13.6118421 L18.0342982,12.367193 L17.1457018,11.3514035 L14.3811404,13.6118421 Z\" id=\"Shape\" fill=\"#d97706\"> </path> <g id=\"Group\" transform=\"translate(17.105263, 7.719298)\" fill=\"#0d9488\"> <polygon id=\"Shape\" points=\"4.47421053 0.00289473684 0.0388596491 3.63210526 0.92745614 4.64780702 4.47421053 1.54421053 9.86912281 3.08561404 10.6397368 1.54421053\"> </polygon> <polygon id=\"Shape\" points=\"21.9035088 11.2242105 16.8053509 5.3977193 16.0346491 6.93912281 21.4294737 13.1046491 25.1712281 11.45 24.577807 10.0242105\"> </polygon> </g> <path d=\"M41.6830702,17.7412281 L42.2764912,19.1670175 L43.7407895,18.5204386 C44.5916667,18.1435965 45.0617544,17.2225439 44.8675439,16.3123684 L41.6830702,17.7412281 Z\" id=\"Shape\" fill=\"#d97706\"> </path> <polygon id=\"Shape\" fill=\"#0d9488\" points=\"26.525 21.1738596 30.0571053 23.1360526 33.1399123 14.6584211 33.910614 13.1170175\"> </polygon> <g id=\"Group\" transform=\"translate(30.350877, 39.035088)\" fill=\"#d97706\"> <path d=\"M0.679964912,1.27649123 C0.508464912,1.11346057 0.345964912,0.947481794 0.200964912,0.776491228 C0.346464912,0.9398167 0.508964912,1.11316576 0.679964912,1.27649123 Z\" id=\"Shape\"> </path> <path d=\"M1.1372807,1.84070175 C0.962266473,1.68589146 0.79465122,1.51922479 0.637280702,1.34070175 C0.797212404,1.51922479 0.962266473,1.68589146 1.1372807,1.84070175 Z\" id=\"Shape\"> </path> <path d=\"M0.894473684,1.58175439 C0.714786184,1.42236977 0.567464756,1.25190823 0.394473684,1.08175439 C0.554815946,1.26267746 0.714786184,1.42236977 0.894473684,1.58175439 Z\" id=\"Shape\"> </path> <path d=\"M0.356929825,0.932807018 C0.255929825,0.767729544 0.145929825,0.602950045 0.0669298246,0.432807018 C0.145929825,0.605631809 0.255929825,0.767729544 0.356929825,0.932807018 Z\" id=\"Shape\"> </path> <path d=\"M0.107692982,0.559035088 C0.0766929825,0.392368421 0.0196929825,0.228750535 0.00219298246,0.0590350877 C0.0196929825,0.228411781 0.0726929825,0.392368421 0.107692982,0.559035088 Z\" id=\"Shape\"> </path> <path d=\"M1.43412281,2.04263158 C1.24912281,1.93501697 1.07342105,1.76621355 0.911578947,1.54263158 C1.07342105,1.76776755 1.24921053,1.93676522 1.43412281,2.04263158 Z\" id=\"Shape\"> </path> </g> <g id=\"Group\" transform=\"translate(11.140351, 21.140351)\" fill=\"#0d9488\"> <path d=\"M19.8028333,18.9747368 C19.6228333,18.8120136 19.4643333,18.6452726 19.3283333,18.4747368 C19.4643333,18.6452726 19.6228333,18.8120136 19.8028333,18.9747368 Z\" id=\"Shape\"> </path> <path d=\"M20.2228947,19.6190351 C20.0522234,19.4570155 19.8783718,19.2878369 19.7228947,19.1190351 C19.8907393,19.2946191 20.0522234,19.4532476 20.2228947,19.6190351 Z\" id=\"Shape\"> </path> <path d=\"M20.5018421,19.7779123 C20.3351754,19.6419123 20.1590266,19.5229123 20.0018421,19.3649123 C20.1590266,19.5229123 20.3355401,19.6414123 20.5018421,19.7779123 Z\" id=\"Shape\"> </path> <path d=\"M19.4947281,18.5832456 C19.3762281,18.4191523 19.2882281,18.2520068 19.2312281,18.0832456 C19.2882281,18.2520068 19.3762281,18.4191523 19.4947281,18.5832456 Z\" id=\"Shape\"> </path> <path d=\"M19.2370857,18.0592105 C19.1845857,17.8922474 19.2065857,17.7251732 19.3075857,17.5592105 C19.2065857,17.7251732 19.1800857,17.8931367 19.2370857,18.0592105 Z\" id=\"Shape\"> </path> <path d=\"M19.9955263,19.3223684 C19.8160391,19.1624367 19.6505744,18.9948215 19.4955263,18.8223684 C19.6682026,18.9896991 19.8160391,19.1573144 19.9955263,19.3223684 Z\" id=\"Shape\"> </path> <polygon id=\"Shape\" points=\"20.6536491 19.6631579 20.6536491 19.6631579 20.6446491 19.6631579\"> </polygon> <path d=\"M18.9167544,1.99570175 L15.4485965,0.0689473684 L23.5408772,8.16122807 L20.8496491,19.6939474 C20.9321053,19.709386 21.0161404,19.7185965 21.1000877,19.7216667 L21.1471053,19.7216667 C22.0857895,19.7263158 22.8935088,19.0596491 23.0677193,18.1371053 C23.6950877,14.8085088 25.0822807,7.39052632 25.0822807,7.39052632 L18.9167544,1.99570175 Z\" id=\"Shape\"> </path> <path d=\"M8.12701754,8.16131579 L0.0571052632,14.3322807 C0.752280702,15.1337719 1.95763158,15.237807 2.78,14.5680702 L9.66850877,8.93201754 L14.2927193,4.30780702 L12.7513158,3.53710526 L8.12701754,8.16131579 Z\" id=\"Shape\"> </path> </g> <path d=\"M37.7640351,2.36508772 L37.7640351,2.71263158 C37.7640351,4.62780702 36.2110526,6.18078947 34.2958772,6.18078947 C33.5691228,6.18 32.8615789,5.94570175 32.2774561,5.51333333 C33.3895614,7.06245614 35.5467544,7.41614035 37.0958772,6.30403509 C38.0037719,5.65201754 38.5401754,4.60078947 38.5347368,3.48333333 L38.5347778,2.3272807 C38.2765789,2.3272807 38.0199123,2.34421053 37.7640351,2.36508772 Z\" id=\"Shape\" fill=\"#d97706\"> </path> <path d=\"M38.5347368,0.0151754386 C38.5686842,0.866052632 38.2950877,1.69991228 37.7640351,2.365 C38.0199123,2.34421053 38.2765789,2.32719298 38.5347368,2.32719298 L38.5347368,0.0151754386 Z\" id=\"Shape\" fill=\"#d97706\"> </path> </g> </g> </svg>"
+    },
+    {
+      "id": "checklists",
+      "titulo": "Checklists",
+      "descricao": "Rotinas reutilizáveis: crie modelos, execute em tela cheia e registre o histórico",
+      "icone": "📝",
+      "categoria": "produtividade",
+      "tags": [
+        "checklist",
+        "rotina",
+        "operacao",
+        "processo",
+        "comercio",
+        "produtividade"
+      ],
+      "url": "apps/checklists_maleta_digital.html",
+      "destaque": true,
+      "ordem": 1.7,
+      "iconeSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" fill=\"none\"><rect x=\"18\" y=\"14\" width=\"28\" height=\"40\" rx=\"3\" fill=\"#fff\" stroke=\"#0d9488\" stroke-width=\"2.5\"/><rect x=\"24\" y=\"10\" width=\"16\" height=\"8\" rx=\"2\" fill=\"#0d9488\" opacity=\"0.3\"/><path d=\"M26 30l4 4 8-8M26 42l4 4 8-8\" stroke=\"#0d9488\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+      "id": "editor-texto",
+      "titulo": "Editor Texto",
+      "descricao": "Editor simples com autosave e exporte TXT, MD, HTML, RTF ou DOC",
+      "icone": "✍️",
+      "categoria": "texto",
+      "tags": [
+        "texto",
+        "editor",
+        "exportar",
+        "autosave",
+        "documento"
+      ],
+      "url": "apps/editor_texto_simples.html",
+      "destaque": true,
+      "ordem": 2,
+      "iconeSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\"><g fill=\"#0d9488\"><path d=\"M5.002 10L12 3l2 2-7 7H5z\" fill-rule=\"evenodd\"/><path d=\"M1.094 0C.525 0 0 .503 0 1.063v13.874C0 15.498.525 16 1.094 16h10.812c.558 0 1.074-.485 1.094-1.031V8l-2 2v4H2V2h5l2 2 1.531-1.531L8.344.344A1.12 1.12 0 007.563 0z\"/><path d=\"M14.19 1.011a.513.513 0 00-.364.152l-1.162 1.16 2.004 2.005 1.163-1.162a.514.514 0 000-.728l-1.277-1.275a.514.514 0 00-.364-.152z\" fill-rule=\"evenodd\"/></g></svg>"
+    },
+    {
+      "id": "post-it",
+      "titulo": "Post-it",
+      "descricao": "Mural offline estilo Sticky Notes com cartões arrastáveis",
+      "icone": "📌",
+      "categoria": "produtividade",
+      "tags": [
+        "post-it",
+        "produtividade",
+        "anotacao",
+        "mural"
+      ],
+      "url": "apps/post_it_maleta_digital.html",
+      "destaque": true,
+      "ordem": 2,
+      "iconeSvg": "<svg viewBox=\"0 0 24 24\" xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\" xmlns:cc=\"http://creativecommons.org/ns#\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" fill=\"#000000\"> <g transform=\"translate(0 -1028.4)\"> <path d=\"m2 4v13.531 2.469c0 1.105 0.8954 2 2 2h4 8l6-6v-12h-20z\" transform=\"translate(0 1028.4)\" fill=\"#d97706\"></path> <path d=\"m22 1044.4-6 6v-4c0-1.1 0.895-2 2-2h4z\" fill=\"#f39c12\"></path> <path d=\"m4 2c-1.1046 0-2 0.8954-2 2v1 1h20v-1-1c0-1.1046-0.895-2-2-2h-4-8-4z\" transform=\"translate(0 1028.4)\" fill=\"#d97706\"></path> <g fill=\"#f39c12\"> <rect height=\"2\" width=\"14\" y=\"1034.4\" x=\"5\"></rect> <rect height=\"2\" width=\"14\" y=\"1038.4\" x=\"5\"></rect> <rect height=\"2\" width=\"9\" y=\"1042.4\" x=\"5\"></rect> </g> </g> </svg>"
+    },
+    {
+      "id": "quadro",
+      "titulo": "Quadro",
+      "descricao": "Kanban offline com colunas fixas e cards arrastáveis estilo post-it",
+      "icone": "📋",
+      "categoria": "produtividade",
+      "tags": [
+        "kanban",
+        "quadro",
+        "tarefas",
+        "post-it",
+        "drag"
+      ],
+      "url": "apps/quadro_maleta_digital.html",
+      "destaque": true,
+      "ordem": 2.5,
+      "iconeSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <path d=\"M9.6 4H4.4C3.6268 4 3 4.6268 3 5.4V19.6C3 20.3732 3.6268 21 4.4 21H9.6C10.3732 21 11 20.3732 11 19.6V5.4C11 4.6268 10.3732 4 9.6 4Z\" stroke=\"#d97706\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path> <path d=\"M19.6 4H15.4C14.6268 4 14 4.6268 14 5.4V14.6C14 15.3732 14.6268 16 15.4 16H19.6C20.3732 16 21 15.3732 21 14.6V5.4C21 4.6268 20.3732 4 19.6 4Z\" stroke=\"#0d9488\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path> </svg>"
+    },
+    {
+      "id": "caixa-texto",
+      "titulo": "Caixa Texto",
+      "descricao": "Formate e organize blocos de texto",
+      "icone": "📦",
+      "categoria": "texto",
+      "tags": [
+        "texto",
+        "formatar",
+        "caixa"
+      ],
+      "url": "apps/caixa_texto.html",
+      "destaque": true,
+      "ordem": 3,
+      "iconeSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <path d=\"M2.75 5H21.25C21.6642 5 22 5.33579 22 5.75C22 6.1297 21.7178 6.44349 21.3518 6.49315L21.25 6.5H2.75C2.33579 6.5 2 6.16421 2 5.75C2 5.3703 2.28215 5.05651 2.64823 5.00685L2.75 5Z\" fill=\"#0d9488\"></path> <path d=\"M21.25 9H2.75L2.64823 9.00685C2.28215 9.05651 2 9.3703 2 9.75C2 10.1642 2.33579 10.5 2.75 10.5H21.25L21.3518 10.4932C21.7178 10.4435 22 10.1297 22 9.75C22 9.33579 21.6642 9 21.25 9Z\" fill=\"#0d9488\"></path> <path d=\"M2.75 14.5H11.7322C12.0194 13.949 12.3832 13.4443 12.8096 13H2.75L2.64823 13.0068C2.28215 13.0565 2 13.3703 2 13.75C2 14.1642 2.33579 14.5 2.75 14.5Z\" fill=\"#0d9488\"></path> <path d=\"M2.75 17H11.0189C11.0064 17.165 11 17.3318 11 17.5C11 17.8401 11.0261 18.174 11.0764 18.5H2.75C2.33579 18.5 2 18.1642 2 17.75C2 17.3703 2.28215 17.0565 2.64823 17.0068L2.75 17Z\" fill=\"#0d9488\"></path> <path d=\"M12 17.5C12 20.5376 14.4624 23 17.5 23C20.5376 23 23 20.5376 23 17.5C23 14.4624 20.5376 12 17.5 12C14.4624 12 12 14.4624 12 17.5ZM18.35 20.3536L18.2808 20.4114C18.0859 20.5464 17.8165 20.5271 17.6429 20.3536L17.5851 20.2843C17.4501 20.0894 17.4694 19.82 17.6429 19.6464L19.289 18L14.5 18L14.4101 17.9919C14.1769 17.9496 14 17.7455 14 17.5L14.0081 17.4101C14.0504 17.1769 14.2545 17 14.5 17L19.289 17L17.6429 15.3536L17.5851 15.2843C17.4501 15.0894 17.4694 14.82 17.6429 14.6464C17.8382 14.4512 18.1548 14.4512 18.35 14.6464L20.8657 17.1629L20.9166 17.2289L20.9505 17.2902L20.9795 17.3704L20.9945 17.4557L20.9921 17.5659L20.9732 17.6512L20.9504 17.7099L20.9063 17.7866L20.8656 17.8372L18.35 20.3536Z\" fill=\"#0d9488\"></path> </g></svg>"
+    },
+    {
+      "id": "frases",
+      "titulo": "Frases",
+      "descricao": "Cofre offline de citações com categorias, favoritos e frase do dia",
+      "icone": "💬",
+      "categoria": "produtividade",
+      "tags": [
+        "frases",
+        "citacao",
+        "inspiracao",
+        "copy"
+      ],
+      "url": "apps/frases_maleta_digital.html",
+      "destaque": true,
+      "ordem": 3,
+      "iconeSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <path opacity=\"0.4\" d=\"M16.1898 2H7.81976C4.17976 2 2.00977 4.17 2.00977 7.81V16.18C2.00977 19.82 4.17976 21.99 7.81976 21.99H16.1898C19.8298 21.99 21.9998 19.82 21.9998 16.18V7.81C21.9998 4.17 19.8298 2 16.1898 2Z\" fill=\"#d97706\"></path> <path d=\"M8.19 16.78H9.68C10.77 16.78 11.62 15.93 11.62 14.84V13.35C11.62 12.26 10.77 11.41 9.68 11.41H7.77C7.85 9.59997 8.27 9.33 9.48 8.62C9.84 8.41 9.95 7.95003 9.74 7.59003C9.6 7.35003 9.35 7.21997 9.09 7.21997C8.96 7.21997 8.83 7.25001 8.71 7.32001C6.92 8.38001 6.25 9.07002 6.25 12.15V14.82C6.25 15.91 7.12 16.78 8.19 16.78Z\" fill=\"#d97706\"></path> <path d=\"M14.3209 16.78H15.8109C16.9009 16.78 17.7509 15.93 17.7509 14.84V13.35C17.7509 12.26 16.9009 11.41 15.8109 11.41H13.9009C13.9809 9.59997 14.4009 9.33 15.6109 8.62C15.9709 8.41 16.0809 7.95003 15.8709 7.59003C15.7309 7.35003 15.4809 7.21997 15.2209 7.21997C15.0909 7.21997 14.9609 7.25001 14.8409 7.32001C13.0509 8.38001 12.3809 9.07002 12.3809 12.15V14.82C12.3909 15.91 13.2609 16.78 14.3209 16.78Z\" fill=\"#d97706\"></path> </svg>"
+    },
+    {
+      "id": "afirmacoes",
+      "titulo": "Afirmações",
+      "descricao": "Deck de cartões com ritual matinal e sequência de dias",
+      "icone": "🃏",
+      "categoria": "produtividade",
+      "tags": [
+        "afirmacao",
+        "ritual",
+        "motivacao",
+        "deck"
+      ],
+      "url": "apps/afirmacoes_maleta_digital.html",
+      "destaque": false,
+      "ordem": 4,
+      "iconeSvg": "<svg viewBox=\"0 0 125 125\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <rect x=\"14\" y=\"14\" width=\"97\" height=\"97\" fill=\"white\"></rect> <path d=\"M84.9562 57.0697C84.9479 62.0925 80.0308 65.0556 78.0903 69.0896C78.0228 69.2299 77.9756 69.3844 77.9459 69.5372C75.0512 84.4047 71.3971 85.5993 63.0637 85.5856C56.0426 85.574 53.0691 87.2741 49.6129 70.7553C49.5734 70.5664 49.5059 70.3753 49.4121 70.2067C46.5765 65.1082 41.9959 62.0385 42.0069 55.3723C42.0327 39.6438 50.6546 30.3948 63.0637 30.4152C75.4728 30.4356 84.9821 41.3413 84.9562 57.0697Z\" fill=\"url(#paint0_linear)\"></path> <path d=\"M46.5 65C46.954 65.9053 48.8285 68.0054 49.2605 69C50.8824 72.734 52.2351 76.9934 52.464 81C52.6546 82.1118 53.5867 84.4134 55.8014 84.9585C55.9258 84.9892 56.0508 85 56.1789 85C59.2007 85 67.1332 85 70.7297 85C70.9106 85 71.0892 84.9778 71.2605 84.9195C72.572 84.4734 74.0498 83.3434 74.7942 81C75.3062 79.3885 76.4418 73.7161 78 69\" stroke=\"#d97706\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path> <path d=\"M48.5 67.5C47.5 66.5 48.058 66.8662 47.4997 66.249C44.0803 62.4693 42 57.4712 42 51.9908C42 42.8412 47.7984 35.0361 55.9459 32M78 69C78.5 68 79.1346 66.6748 79.7703 65.9449C83.0289 62.2031 85 57.3255 85 51.9908C85 47.5387 83.6271 43.4049 81.2787 39.9839\" stroke=\"#d97706\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path> <path d=\"M55.5 89H71.5\" stroke=\"#d97706\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path> <path d=\"M57 93H63.5H70M58.5 97H68.1087\" stroke=\"#d97706\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path> <defs> <linearGradient id=\"paint0_linear\" x1=\"71.5\" y1=\"45\" x2=\"21.5\" y2=\"111\" gradientUnits=\"userSpaceOnUse\"> <stop stop-color=\"#34ECE1\" stop-opacity=\"0\"></stop> <stop offset=\"1\" stop-color=\"#0d9488\"></stop> </linearGradient> </defs> </svg>"
+    },
+    {
+      "id": "contagem-texto",
+      "titulo": "Contagem Texto",
+      "descricao": "Conte palavras, caracteres e linhas",
+      "icone": "🔢",
+      "categoria": "texto",
+      "tags": [
+        "texto",
+        "contagem",
+        "palavras"
+      ],
+      "url": "apps/contagem_texto.html",
+      "destaque": false,
+      "ordem": 4,
+      "iconeSvg": "<svg fill=\"#0d9488\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 226 226\" stroke=\"#0d9488\" stroke-width=\"0.0022600000000000003\"> <g> <path d=\"M210.12,39.812L115.688,0.537c-1.721-0.716-3.655-0.716-5.376,0L15.88,39.812c-2.611,1.086-4.312,3.636-4.312,6.463V219 c0,3.866,3.134,7,7,7h188.864c3.866,0,7-3.134,7-7V46.276C214.432,43.448,212.731,40.898,210.12,39.812z M200.432,212H25.568 V50.946L113,14.582l87.432,36.364V212z\"></path> <path d=\"m76.94,95.529l-29.667,29.667c-2.734,2.734-2.734,7.166 0,9.899 1.367,1.367 3.158,2.05 4.95,2.05s3.583-0.684 4.95-2.05l29.667-29.667c5.019-5.019 12.952-5.422 18.455-0.936 11.09,9.042 27.083,8.23 37.201-1.887l24.283-24.283v7.907c0,3.866 3.134,7 7,7s7-3.134 7-7v-24.703c0-3.866-3.134-7-7-7h-24.703c-3.866,0-7,3.134-7,7s3.134,7 7,7h7.7l-24.18,24.18c-5.019,5.019-12.954,5.422-18.455,0.937-11.09-9.044-27.083-8.233-37.201,1.886z\"></path> <path d=\"m35.256,150.711c0,3.866 3.134,7 7,7h141.487c3.866,0 7-3.134 7-7s-3.134-7-7-7h-141.487c-3.866,0-7,3.133-7,7z\"></path> <path d=\"m183.744,164.139h-141.488c-3.866,0-7,3.134-7,7s3.134,7 7,7h141.487c3.866,0 7-3.134 7-7s-3.133-7-6.999-7z\"></path> <path d=\"m183.744,184.567h-141.488c-3.866,0-7,3.134-7,7s3.134,7 7,7h141.487c3.866,0 7-3.134 7-7s-3.133-7-6.999-7z\"></path> </g> </g></svg>"
+    },
+    {
+      "id": "extrair-dados",
+      "titulo": "Extrair Dados",
+      "descricao": "Extraia e-mails, URLs e números do texto",
+      "icone": "🎯",
+      "categoria": "texto",
+      "tags": [
+        "texto",
+        "extrair",
+        "dados",
+        "email"
+      ],
+      "url": "apps/extrair_dados_maleta_digital.html",
+      "destaque": false,
+      "ordem": 5,
+      "iconeSvg": "<svg fill=\"#d97706\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 446.766 446.767\" stroke=\"#d97706\" stroke-width=\"0.00446766\"> <g> <path d=\"M382.661,155.59c-0.645-0.404-1.33-0.715-2.039-0.936c-0.148-0.069-0.295-0.146-0.449-0.208L231.368,94.719V27.251 l35.59,35.591c1.557,1.559,3.602,2.338,5.645,2.338c2.041,0,4.086-0.779,5.645-2.338c3.117-3.118,3.117-8.169,0-11.287 L229.03,2.339c-3.118-3.118-8.169-3.118-11.287,0l-49.224,49.216c-3.118,3.113-3.118,8.169-0.002,11.287 c3.118,3.117,8.171,3.117,11.288,0l35.6-35.592v67.993L65.321,173.689c-0.135,0.07-0.259,0.152-0.388,0.229 c-0.415,0.199-0.82,0.423-1.204,0.69c-2.321,1.627-3.703,4.283-3.703,7.117v200.181c0,3.657,2.288,6.922,5.725,8.17l154.665,56.166 c0.15,0.054,0.303,0.097,0.455,0.143c0.065,0.021,0.128,0.042,0.193,0.062c0.333,0.093,0.67,0.16,1.009,0.214 c0.083,0.013,0.165,0.021,0.248,0.032c0.354,0.043,0.708,0.073,1.062,0.073c0.393,0,0.785-0.036,1.175-0.089 c0.117-0.017,0.231-0.039,0.348-0.06c0.287-0.053,0.57-0.117,0.853-0.197c0.113-0.032,0.227-0.062,0.338-0.097 c0.365-0.121,0.727-0.259,1.078-0.43l0.037-0.019c0.002-0.001,0.004-0.002,0.006-0.002l154.621-74.923 c2.998-1.451,4.902-4.49,4.902-7.82V162.95C386.739,159.961,385.198,157.178,382.661,155.59z M214.69,425.67L77.41,375.817V194.135 l137.28,49.852V425.67z M222.897,228.474L90.221,180.29l125.184-65.431v61.543c0,4.408,3.573,7.982,7.981,7.982 s7.982-3.574,7.982-7.982v-62.948l125.191,50.252L222.897,228.474z M369.354,357.688l-137.281,66.518V243.342l137.281-66.521 V357.688L369.354,357.688z\"></path> </g> </svg>"
+    },
+    {
+      "id": "snippets-whatsapp",
+      "titulo": "Snippets WhatsApp",
+      "descricao": "Respostas rápidas simples com placeholders e preview de chat",
+      "icone": "⚡",
+      "categoria": "produtividade",
+      "tags": [
+        "whatsapp",
+        "atendimento",
+        "snippet",
+        "copy"
+      ],
+      "url": "apps/snippets_whatsapp_maleta_digital.html",
+      "destaque": false,
+      "ordem": 5,
+      "iconeSvg": "<svg viewBox=\"0 0 1024 1024\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"#0d9488\"> <path fill=\"#d97706\" d=\"M450 510V336H232v552h432V550H490c-22.1 0-40-17.9-40-40z\"></path> <path d=\"M832 112H724V72c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v40H500V72c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v40H320c-17.7 0-32 14.3-32 32v120h-96c-17.7 0-32 14.3-32 32v632c0 17.7 14.3 32 32 32h512c17.7 0 32-14.3 32-32v-96h96c17.7 0 32-14.3 32-32V144c0-17.7-14.3-32-32-32zM664 888H232V336h218v174c0 22.1 17.9 40 40 40h174v338zm0-402H514V336h.2L664 485.8v.2zm128 274h-56V456L544 264H360v-80h68v32c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-32h152v32c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-32h68v576z\"></path> </svg>"
+    },
+    {
+      "id": "whatsapp-copiar",
+      "titulo": "WhatsApp Copiar",
+      "descricao": "Mensagens prontas com dicionário de variáveis, preview de chat e cópia com formatação WhatsApp",
+      "icone": "💬",
+      "categoria": "produtividade",
+      "tags": [
+        "whatsapp",
+        "atendimento",
+        "vendas",
+        "copy",
+        "placeholder"
+      ],
+      "url": "apps/whatsapp_copiar_maleta_digital.html",
+      "destaque": true,
+      "ordem": 5,
+      "iconeSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <path opacity=\"0.4\" d=\"M22 6.25V11.35C22 12.62 21.58 13.69 20.83 14.43C20.09 15.18 19.02 15.6 17.75 15.6V17.41C17.75 18.09 16.99 18.5 16.43 18.12L15.46 17.48C15.55 17.17 15.59 16.83 15.59 16.47V12.4C15.59 10.36 14.23 9 12.19 9H5.39999C5.25999 9 5.13 9.01002 5 9.02002V6.25C5 3.7 6.7 2 9.25 2H17.75C20.3 2 22 3.7 22 6.25Z\" fill=\"#d97706\"></path> <path d=\"M15.59 12.4V16.47C15.59 16.83 15.55 17.17 15.46 17.48C15.09 18.95 13.87 19.87 12.19 19.87H9.47L6.45 21.88C6 22.19 5.39999 21.86 5.39999 21.32V19.87C4.37999 19.87 3.53 19.53 2.94 18.94C2.34 18.34 2 17.49 2 16.47V12.4C2 10.5 3.18 9.19002 5 9.02002C5.13 9.01002 5.25999 9 5.39999 9H12.19C14.23 9 15.59 10.36 15.59 12.4Z\" fill=\"#d97706\"></path> </svg>"
+    },
+    {
+      "id": "filtrar-texto",
+      "titulo": "Filtrar Texto",
+      "descricao": "Filtre linhas por palavra-chave ou padrão",
+      "icone": "🔍",
+      "categoria": "texto",
+      "tags": [
+        "texto",
+        "filtrar",
+        "linhas"
+      ],
+      "url": "apps/filtrar_texto_maleta_digital.html",
+      "destaque": false,
+      "ordem": 6,
+      "iconeSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <path d=\"M17.9209 6.37C17.5909 6.29 17.2409 6.25 16.8809 6.25C14.2609 6.25 12.1309 8.38 12.1309 11C12.1309 11.89 12.3809 12.73 12.8209 13.45C13.1909 14.07 13.7009 14.6 14.3209 14.98C15.0609 15.47 15.9409 15.75 16.8809 15.75C18.6209 15.75 20.1309 14.82 20.9509 13.45C21.3909 12.73 21.6309 11.89 21.6309 11C21.6309 8.74 20.0509 6.84 17.9209 6.37ZM18.8309 10.57L16.4009 13C16.3109 13.09 16.1209 13.18 15.9909 13.2L15.0609 13.33C14.7209 13.38 14.4909 13.14 14.5409 12.81L14.6709 11.88C14.6909 11.75 14.7809 11.57 14.8709 11.47L16.9509 9.39L17.3009 9.04C17.7209 8.62 18.2109 8.42 18.8209 9.04C19.4309 9.66 19.2509 10.15 18.8309 10.57Z\" fill=\"#0d9488\"></path> <path d=\"M20.5799 4.02V4.98C20.5799 5.39 20.1099 5.64 19.7399 5.45C19.2799 5.21 18.7899 5.03 18.2699 4.91C17.8299 4.8 17.3599 4.75 16.8799 4.75C13.4299 4.75 10.6299 7.55 10.6299 11C10.6299 12.14 10.9399 13.26 11.5299 14.22C12.0299 15.06 12.7299 15.76 13.4899 16.23C13.6599 16.34 13.8399 16.44 14.0099 16.54C14.1799 16.63 14.2999 16.81 14.2999 17V19.07C14.2999 19.68 13.8999 20.49 13.3999 20.79L11.9999 21.7C10.6999 22.51 8.90992 21.6 8.90992 19.98V14.63C8.90992 13.92 8.50992 13.01 8.10992 12.51L4.31992 8.47C3.81992 7.96 3.41992 7.05 3.41992 6.45V4.12C3.41992 2.91 4.31992 2 5.40992 2H18.5899C19.6799 2 20.5799 2.91 20.5799 4.02Z\" fill=\"#0d9488\"></path> </svg>"
+    },
+    {
+      "id": "hashtags-ctas",
+      "titulo": "Hashtags & CTAs",
+      "descricao": "Conjuntos de hashtags e chamadas para redes sociais",
+      "icone": "#️⃣",
+      "categoria": "produtividade",
+      "tags": [
+        "hashtag",
+        "cta",
+        "redes",
+        "marketing"
+      ],
+      "url": "apps/hashtags_ctas_maleta_digital.html",
+      "destaque": false,
+      "ordem": 6,
+      "iconeSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <path d=\"M22 13V9C22 4 20 2 15 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22H15\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path> <g opacity=\"0.4\"> <path d=\"M19 22V16L17 18\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path> <path d=\"M19 16L21 18\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path> </g> <g opacity=\"0.4\"> <path d=\"M9.95039 6.25977L8.90039 15.7298\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path> <path d=\"M13.1105 6.25977L12.0605 15.7298\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path> <path d=\"M6.5293 9.41992H15.9993\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path> <path d=\"M6 12.5801H15.47\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>  </svg>"
+    },
+    {
+      "id": "limpa",
+      "titulo": "Limpa",
+      "descricao": "Limpe e normalize texto colado",
+      "icone": "🧹",
+      "categoria": "texto",
+      "tags": [
+        "texto",
+        "limpar",
+        "normalizar"
+      ],
+      "url": "apps/limpa_maleta_digital.html",
+      "destaque": false,
+      "ordem": 7,
+      "iconeSvg": "<svg version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"#000000\"> <style type=\"text/css\"> .flatshadows_een{fill:#d97706;} .flatshadows_twee{fill:#0d9488;} .flatshadows_drie{fill:#C4CCCC;} .flatshadows_vier{fill:#ecbb83;} .flatshadows_vijf{fill:#8D9999;} .st0{fill:#C4CCCC;} .st1{fill:#0d9488;} </style> <g> <rect x=\"14\" y=\"4\" class=\"flatshadows_twee\" width=\"14\" height=\"28\"></rect> <polygon class=\"flatshadows_drie\" points=\"14,32 18,28 18,0 14,4 \"></polygon> <rect x=\"4\" class=\"flatshadows_een\" width=\"14\" height=\"28\"></rect> <g> <g> <rect x=\"6\" y=\"2\" class=\"flatshadows_vier\" width=\"10\" height=\"10\"></rect> <rect x=\"6\" y=\"14\" class=\"flatshadows_vier\" width=\"10\" height=\"1\"></rect> <rect x=\"6\" y=\"17\" class=\"flatshadows_vier\" width=\"10\" height=\"1\"></rect> <rect x=\"6\" y=\"20\" class=\"flatshadows_vier\" width=\"10\" height=\"1\"></rect> <rect x=\"6\" y=\"23\" class=\"flatshadows_vier\" width=\"10\" height=\"1\"></rect> </g> <g> <rect x=\"6\" y=\"2\" class=\"flatshadows_vier\" width=\"10\" height=\"10\"></rect> <rect x=\"6\" y=\"14\" class=\"flatshadows_vier\" width=\"10\" height=\"1\"></rect> <rect x=\"6\" y=\"17\" class=\"flatshadows_vier\" width=\"10\" height=\"1\"></rect> <rect x=\"6\" y=\"20\" class=\"flatshadows_vier\" width=\"10\" height=\"1\"></rect> <rect x=\"6\" y=\"23\" class=\"flatshadows_vier\" width=\"10\" height=\"1\"></rect> </g> </g> <g> <g> <rect x=\"18\" y=\"17\" class=\"flatshadows_vijf\" width=\"8\" height=\"1\"></rect> <rect x=\"18\" y=\"20\" class=\"flatshadows_vijf\" width=\"8\" height=\"1\"></rect> <rect x=\"18\" y=\"23\" class=\"flatshadows_vijf\" width=\"8\" height=\"1\"></rect> <rect x=\"18\" y=\"26\" class=\"flatshadows_vijf\" width=\"8\" height=\"1\"></rect> <rect x=\"18\" y=\"14\" class=\"flatshadows_vijf\" width=\"8\" height=\"1\"></rect> <rect x=\"18\" y=\"11\" class=\"flatshadows_vijf\" width=\"8\" height=\"1\"></rect> <rect x=\"18\" y=\"8\" class=\"flatshadows_vijf\" width=\"8\" height=\"1\"></rect> </g> <g> <rect x=\"18\" y=\"17\" class=\"flatshadows_vijf\" width=\"8\" height=\"1\"></rect> <rect x=\"18\" y=\"20\" class=\"flatshadows_vijf\" width=\"8\" height=\"1\"></rect> <rect x=\"18\" y=\"23\" class=\"flatshadows_vijf\" width=\"8\" height=\"1\"></rect> <rect x=\"18\" y=\"26\" class=\"flatshadows_vijf\" width=\"8\" height=\"1\"></rect> <rect x=\"18\" y=\"14\" class=\"flatshadows_vijf\" width=\"8\" height=\"1\"></rect> <rect x=\"18\" y=\"11\" class=\"flatshadows_vijf\" width=\"8\" height=\"1\"></rect> <rect x=\"18\" y=\"8\" class=\"flatshadows_vijf\" width=\"8\" height=\"1\"></rect> </g> </g> </g> </svg>"
+    },
+    {
+      "id": "fortuna",
+      "titulo": "Fortuna",
+      "descricao": "Sorteio gamificado de frases com raridades e cooldown",
+      "icone": "🎁",
+      "categoria": "produtividade",
+      "tags": [
+        "fortuna",
+        "sorteio",
+        "inspiracao",
+        "gacha"
+      ],
+      "url": "apps/fortuna_maleta_digital.html",
+      "destaque": false,
+      "ordem": 8,
+      "iconeSvg": "<svg viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"#000000\"><path d=\"M804.6 473.9v292.6c0 21.9-17.8 39.7-39.7 39.7H259.7c-21.9 0-39.7-17.8-39.7-39.7V473.9h-18.8c-21.9 0-39.7-17.8-39.7-39.7v-68.3c0-21.9 17.8-39.7 39.7-39.7h622.1c21.9 0 39.7 17.8 39.7 39.7v68.3c0 21.9-17.8 39.7-39.7 39.7h-18.7z\" fill=\"#ffffff\"></path><path d=\"M764.9 832.7H259.7c-36.5 0-66.2-29.7-66.2-66.2V499.9c-32.9-3.8-58.5-31.9-58.5-65.7v-68.3c0-36.5 29.7-66.2 66.2-66.2h622.1c36.5 0 66.2 29.7 66.2 66.2v68.3c0 33.9-25.6 61.9-58.5 65.7v266.6c0.1 36.5-29.6 66.2-66.1 66.2z m-563.7-480c-7.3 0-13.2 5.9-13.2 13.2v68.3c0 7.3 5.9 13.2 13.2 13.2h45.2v319.1c0 7.3 5.9 13.2 13.2 13.2h505.3c7.3 0 13.2-5.9 13.2-13.2V447.4h45.2c7.3 0 13.2-5.9 13.2-13.2v-68.3c0-7.3-5.9-13.2-13.2-13.2H201.2z\" fill=\"#d97706\"></path><path d=\"M473.3 492.3h78v295.4h-78z\" fill=\"#f39c12\"></path><path d=\"M239.5 447.4h545.6v51.7H239.5z\" fill=\"#d97706\"></path><path d=\"M305.751 228.226l19.659-11.35c15.502-8.95 35.246-3.952 44.665 11.163l41.115 66.213-104.068 2.35-13.486-23.16c-9.237-15.799-3.82-36.016 11.979-45.252 0.05 0.086 0.05 0.086 0.136 0.036z\" fill=\"#f39c12\"></path><path d=\"M277.11 350.417l-29.174-50.129c-23.786-41-9.93-93.801 31.069-117.588l0.26-0.15 19.658-11.35c40.444-23.35 91.48-10.553 116.078 29.053l90.15 144.944-228.041 5.22z m28.641-122.19l-0.346 0.2c-15.539 9.086-20.906 29.39-11.806 45.151l13.437 23.073 104.154-2.399-41.115-66.213c-9.52-15.288-29.163-20.113-44.665-11.163l-19.659 11.35zM414.8 492.3h58.5v295.4h-58.5zM551.3 492.3h58.5v295.4h-58.5z\" fill=\"#d97706\"></path><path d=\"M716.76 228.266l-19.66-11.35c-15.501-8.95-35.245-3.952-44.665 11.163l-41.115 66.213 104.068 2.349 13.437-23.073c9.237-15.798 3.82-36.015-11.979-45.252l-0.086-0.05z\" fill=\"#f39c12\"></path><path d=\"M745.364 350.32l-228.041-5.22 90.15-144.943c24.649-39.694 75.634-52.404 116.078-29.054l20.611 11.9c19.509 11.61 33.455 30.054 39.262 51.997 5.88 22.217 2.787 45.373-8.8 65.241l-29.26 50.08zM611.27 294.38l104.068 2.349 13.487-23.16c4.4-7.62 5.655-16.596 3.386-25.065-2.22-8.556-7.707-15.65-15.278-20.137l-19.832-11.45c-15.589-9-35.196-4.039-44.666 11.163l-41.165 66.3z\" fill=\"#d97706\"></path></svg>"
+    },
+    {
+      "id": "lorem-ipsum",
+      "titulo": "Lorem Ipsum",
+      "descricao": "Gere texto placeholder para layouts",
+      "icone": "📄",
+      "categoria": "texto",
+      "tags": [
+        "texto",
+        "lorem",
+        "placeholder"
+      ],
+      "url": "apps/lorem_ipsum.html",
+      "destaque": false,
+      "ordem": 8,
+      "iconeSvg": "<svg version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 60\" fill=\"#000000\"> <polyline fill=\"none\" stroke=\"#d97706\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"10\" points=\" 32.594,13.253 2,13.253 2,53.078 49.88,53.078 49.88,30.414 \"></polyline> <g> <line fill=\"none\" stroke=\"#d97706\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"10\" x1=\"49.88\" y1=\"4.633\" x2=\"49.88\" y2=\"21.873\"></line> <line fill=\"none\" stroke=\"#d97706\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"10\" x1=\"58.5\" y1=\"13.253\" x2=\"41.26\" y2=\"13.253\"></line> </g> <g> <line fill=\"none\" stroke=\"#0d9488\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"10\" x1=\"12.235\" y1=\"28.077\" x2=\"31.87\" y2=\"28.077\"></line> <line fill=\"none\" stroke=\"#0d9488\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"10\" x1=\"12.235\" y1=\"38.254\" x2=\"39.645\" y2=\"38.254\"></line> </g></svg>"
+    },
+    {
+      "id": "duelo-frases",
+      "titulo": "Duelo de Frases",
+      "descricao": "Escolha entre duas frases e monte seu ranking pessoal Elo",
+      "icone": "⚔️",
+      "categoria": "produtividade",
+      "tags": [
+        "duelo",
+        "ranking",
+        "frases",
+        "curadoria"
+      ],
+      "url": "apps/duelo_frases_maleta_digital.html",
+      "destaque": false,
+      "ordem": 9,
+      "iconeSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <path d=\"M8.67 14H4C2.9 14 2 14.9 2 16V22H8.67V14Z\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path> <path d=\"M13.3302 10H10.6602C9.56016 10 8.66016 10.9 8.66016 12V22H15.3302V12C15.3302 10.9 14.4402 10 13.3302 10Z\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path> <path d=\"M20.0001 17H15.3301V22H22.0001V19C22.0001 17.9 21.1001 17 20.0001 17Z\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path> <path opacity=\"0.4\" d=\"M12.5202 2.06982L13.0502 3.12982C13.1202 3.27982 13.3102 3.41982 13.4702 3.43982L14.4302 3.59982C15.0402 3.69982 15.1902 4.1498 14.7502 4.5798L14.0002 5.3298C13.8702 5.4598 13.8002 5.69981 13.8402 5.86981L14.0502 6.78982C14.2202 7.51982 13.8302 7.79983 13.1902 7.41983L12.2902 6.88983C12.1302 6.78983 11.8602 6.78983 11.7002 6.88983L10.8002 7.41983C10.1602 7.79983 9.77023 7.51982 9.94023 6.78982L10.1502 5.86981C10.1902 5.69981 10.1202 5.4498 9.99023 5.3298L9.25023 4.58981C8.81023 4.14981 8.95023 3.7098 9.57023 3.6098L10.5302 3.44983C10.6902 3.41983 10.8802 3.27983 10.9502 3.13983L11.4802 2.0798C11.7702 1.4998 12.2302 1.49982 12.5202 2.06982Z\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path> </svg>"
+    },
+    {
+      "id": "substituir-texto",
+      "titulo": "Substituir Texto",
+      "descricao": "Busque e substitua trechos em massa",
+      "icone": "🔄",
+      "categoria": "texto",
+      "tags": [
+        "texto",
+        "substituir",
+        "buscar"
+      ],
+      "url": "apps/substituir_texto_maleta_digital.html",
+      "destaque": false,
+      "ordem": 9,
+      "iconeSvg": "<svg fill=\"#000000\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><polyline points=\"21 12 21 10 13 10 13 12\" style=\"fill: none; stroke: #0d9488; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2;\"></polyline><path d=\"M17,10V20m-2,0h4\" style=\"fill: none; stroke: #0d9488; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2;\"></path><polyline points=\"3 6 3 4 13 4 13 6\" style=\"fill: none; stroke: #d97706; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2;\"></polyline><path d=\"M8,4V20M6,20h4\" style=\"fill: none; stroke: #d97706; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2;\"></path></svg>"
+    },
+    {
+      "id": "jardim-haiku",
+      "titulo": "Jardim Haiku",
+      "descricao": "Microtextos em jardim visual com paleta por estação",
+      "icone": "🌸",
+      "categoria": "produtividade",
+      "tags": [
+        "haiku",
+        "jardim",
+        "poesia",
+        "microtexto"
+      ],
+      "url": "apps/jardim_haiku_maleta_digital.html",
+      "destaque": false,
+      "ordem": 10,
+      "iconeSvg": "<svg version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" fill=\"#000000\"> <path style=\"fill:#0d9488;\" d=\"M81.752,139.362c14.378-14.38,33.499-22.299,53.834-22.299c16.108,0,31.452,4.969,44.282,14.18 V91.743c0-41.98,34.153-76.133,76.133-76.133v326.061l-50.868,48.925c-12.163,12.096-28.302,18.755-45.462,18.755 c-17.224,0-33.416-6.706-45.595-18.885c-25.14-25.14-25.14-66.047,0-91.189l13.506-11.92L82.59,247.816l-0.838-0.787 C52.068,217.345,52.068,169.046,81.752,139.362z\"></path> <g> <path style=\"fill:#d97706;\" d=\"M441.288,128.325c-17.327-17.329-40.364-26.871-64.873-26.871c-8.62,0-15.61,6.989-15.61,15.61 s6.99,15.61,15.61,15.61c16.167,0,31.367,6.295,42.796,17.727c11.409,11.408,17.692,26.606,17.692,42.796 s-6.283,31.387-17.724,42.827l-45.064,39.612c-3.372,2.963-5.304,7.235-5.304,11.725c0,4.489,1.933,8.762,5.304,11.726 l12.486,10.974l0.457,0.428c9.104,9.191,14.115,21.393,14.115,34.386c0,13.073-5.073,25.346-14.285,34.557 c-9.229,9.23-21.501,14.313-34.556,14.313c-13.003,0-25.24-5.048-34.457-14.213c-6.111-6.079-15.997-6.052-22.076,0.062 c-6.08,6.113-6.052,15.997,0.062,22.076c15.107,15.023,35.161,23.296,56.471,23.296c21.393,0,41.507-8.331,56.63-23.457 c15.109-15.107,23.431-35.219,23.431-56.631c0-21.412-8.32-41.526-23.427-56.633c-0.123-0.122-0.247-0.242-0.373-0.361 l-0.542-0.507l32.097-28.21c0.262-0.231,0.517-0.47,0.763-0.718l0.375-0.376c17.305-17.304,26.835-40.344,26.835-64.872 S458.593,145.628,441.288,128.325z\"></path> <path style=\"fill:#d97706;\" d=\"M271.611,33.301c20.182,5.442,36.722,21.167,42.621,41.914c2.359,8.292,10.993,13.101,19.285,10.744 c8.294-2.359,13.103-10.993,10.746-19.285C333.1,27.417,296.805,0,256.001,0c-50.586,0-91.741,41.156-91.743,91.743v14.253 c-9.151-3-18.798-4.544-28.671-4.544c-24.508,0-47.546,9.542-64.873,26.871c-17.305,17.304-26.835,40.342-26.835,64.872 s9.53,47.567,26.835,64.873c0.116,0.116,0.233,0.228,0.353,0.34l0.838,0.787c0.125,0.117,0.251,0.233,0.381,0.347l31.677,27.842 l-0.217,0.192c-0.244,0.215-0.481,0.437-0.709,0.667c-0.963,0.963-1.897,1.948-2.805,2.952c-0.18,0.2-0.347,0.407-0.524,0.607 c-0.726,0.818-1.442,1.641-2.131,2.484c-0.105,0.128-0.2,0.259-0.303,0.387c-0.752,0.932-1.486,1.873-2.192,2.833 c-0.008,0.009-0.014,0.02-0.022,0.03c-10.026,13.637-15.449,30.063-15.449,47.339c0,17.286,5.429,33.721,15.466,47.362l0.002,0.002 c0.713,0.969,1.455,1.92,2.213,2.86c0.097,0.12,0.186,0.243,0.283,0.362c0.699,0.855,1.425,1.691,2.162,2.519 c0.167,0.189,0.323,0.384,0.493,0.571c0.909,1.004,1.844,1.989,2.807,2.953c15.124,15.126,35.238,23.457,56.631,23.457 c21.264,0,41.279-8.237,56.375-23.201l46.58-44.802l4.198-4.037l0,0l0.002-0.002c1.962-1.887,3.32-4.163,4.077-6.591 c0.014-0.045,0.023-0.092,0.036-0.137c0.133-0.442,0.251-0.887,0.345-1.336c0.031-0.153,0.048-0.309,0.076-0.464 c0.061-0.347,0.122-0.693,0.159-1.043c0.022-0.197,0.027-0.396,0.041-0.595c0.022-0.314,0.045-0.628,0.048-0.943 c0-0.047,0.008-0.094,0.008-0.14V33.301H271.611z M125.113,379.428c-0.585-0.585-1.154-1.183-1.703-1.79 c-0.133-0.147-0.254-0.298-0.386-0.446c-0.415-0.471-0.829-0.943-1.224-1.425c-0.094-0.114-0.178-0.233-0.27-0.347 c-0.423-0.528-0.841-1.058-1.239-1.6c-0.037-0.05-0.072-0.103-0.109-0.155c-4.752-6.508-7.697-13.933-8.829-21.579 c-0.347-2.366-0.524-4.777-0.524-7.215c0-1.586,0.076-3.158,0.225-4.716c0.022-0.228,0.053-0.454,0.078-0.682 c0.058-0.528,0.117-1.054,0.19-1.578c0.064-0.445,0.142-0.888,0.217-1.333c0.052-0.301,0.097-0.603,0.155-0.902 c0.116-0.612,0.248-1.219,0.389-1.828c0.03-0.131,0.056-0.265,0.087-0.396c0.173-0.727,0.364-1.45,0.571-2.171 c0.005-0.014,0.008-0.028,0.011-0.042c1.086-3.759,2.632-7.412,4.636-10.869c0.002-0.003,0.003-0.006,0.005-0.008 c0.375-0.645,0.766-1.282,1.172-1.912c0.034-0.055,0.067-0.111,0.103-0.164c0.368-0.568,0.757-1.127,1.152-1.683 c0.08-0.111,0.153-0.226,0.234-0.336c0.362-0.5,0.741-0.99,1.124-1.478c0.122-0.156,0.237-0.315,0.361-0.47 c0.359-0.446,0.737-0.884,1.113-1.321c0.159-0.184,0.309-0.373,0.471-0.554c0.426-0.479,0.869-0.946,1.317-1.411 c0.12-0.125,0.233-0.254,0.354-0.378l13.114-11.575c3.361-2.967,5.286-7.237,5.281-11.72c-0.005-4.485-1.937-8.749-5.304-11.709 l-44.794-39.37l-0.465-0.437c-11.303-11.391-17.527-26.52-17.527-42.631c0-16.189,6.283-31.387,17.692-42.796 c11.43-11.431,26.629-17.727,42.796-17.727c12.763,0,24.928,3.89,35.175,11.25c4.759,3.415,11.025,3.881,16.23,1.208 c5.209-2.672,8.486-8.034,8.486-13.888V91.743c0-0.968,0.028-1.931,0.073-2.888c0.014-0.308,0.039-0.612,0.059-0.916 c0.041-0.652,0.087-1.302,0.148-1.948c0.033-0.353,0.073-0.702,0.112-1.054c0.067-0.604,0.144-1.205,0.229-1.803 c0.05-0.351,0.101-0.701,0.158-1.049c0.1-0.618,0.212-1.233,0.331-1.845c0.059-0.311,0.116-0.621,0.18-0.93 c0.165-0.788,0.348-1.572,0.543-2.349c0.03-0.12,0.055-0.244,0.086-0.364c0.231-0.894,0.485-1.781,0.757-2.658 c0.083-0.268,0.175-0.532,0.261-0.798c0.198-0.612,0.401-1.221,0.618-1.825c0.116-0.318,0.236-0.635,0.356-0.952 c0.209-0.551,0.425-1.097,0.648-1.641c0.131-0.318,0.265-0.637,0.401-0.954c0.239-0.551,0.489-1.097,0.743-1.639 c0.134-0.286,0.265-0.574,0.404-0.859c0.315-0.646,0.645-1.283,0.983-1.915c0.091-0.169,0.173-0.34,0.265-0.509 c0.432-0.795,0.885-1.577,1.352-2.348c0.126-0.209,0.261-0.412,0.39-0.618c0.35-0.562,0.704-1.121,1.072-1.67 c0.181-0.27,0.368-0.537,0.553-0.804c0.334-0.482,0.671-0.96,1.018-1.431c0.201-0.275,0.406-0.546,0.612-0.818 c0.356-0.467,0.72-0.927,1.088-1.383c0.203-0.251,0.403-0.503,0.609-0.751c0.431-0.517,0.874-1.024,1.322-1.525 c0.151-0.17,0.298-0.343,0.451-0.512c0.606-0.665,1.227-1.316,1.862-1.953c0.142-0.144,0.292-0.279,0.436-0.421 c0.498-0.489,1.001-0.972,1.516-1.445c0.233-0.214,0.471-0.421,0.707-0.632c0.442-0.393,0.887-0.78,1.339-1.161 c0.259-0.217,0.52-0.431,0.782-0.645c0.454-0.368,0.915-0.731,1.38-1.085c0.259-0.198,0.517-0.396,0.779-0.59 c0.52-0.384,1.049-0.757,1.581-1.125c0.212-0.147,0.42-0.298,0.634-0.442c0.749-0.504,1.509-0.993,2.281-1.464 c0.122-0.075,0.248-0.142,0.37-0.215c0.652-0.392,1.313-0.773,1.982-1.141c0.268-0.147,0.54-0.287,0.81-0.429 c0.537-0.284,1.076-0.564,1.622-0.832c0.304-0.15,0.61-0.295,0.916-0.439c0.534-0.251,1.071-0.495,1.613-0.731 c0.306-0.133,0.61-0.267,0.918-0.395c0.59-0.245,1.186-0.478,1.784-0.706c0.261-0.098,0.518-0.203,0.78-0.298 c0.865-0.314,1.736-0.612,2.618-0.888c0.039-0.012,0.08-0.022,0.119-0.034c0.746-0.231,1.502-0.44,2.259-0.643v301.754 l-21.056,20.252l-25.024,24.067c-0.061,0.061-0.123,0.122-0.186,0.183c-9.216,9.166-21.454,14.214-34.456,14.214 C146.616,393.742,134.343,388.658,125.113,379.428z\"></path> <path style=\"fill:#d97706;\" d=\"M256.001,512c-8.62,0-15.61-6.989-15.61-15.61v-154.72c0-8.621,6.99-15.61,15.61-15.61 c8.62,0,15.61,6.989,15.61,15.61v154.72C271.611,505.011,264.622,512,256.001,512z\"></path>  </svg>"
+    },
+    {
+      "id": "analogias",
+      "titulo": "Analogias",
+      "descricao": "Conceitos explicados com analogias e analogia do dia",
+      "icone": "💡",
+      "categoria": "produtividade",
+      "tags": [
+        "analogia",
+        "explicacao",
+        "vendas",
+        "ensino"
+      ],
+      "url": "apps/analogias_maleta_digital.html",
+      "destaque": false,
+      "ordem": 11,
+      "iconeSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <path d=\"M3 18.433C3 16.4308 4.45485 14.7254 6.43204 14.4098L6.61013 14.3814C8.19336 14.1287 9.80664 14.1287 11.3899 14.3814L11.568 14.4098C13.5451 14.7254 15 16.4308 15 18.433C15 19.2984 14.2984 20 13.433 20H4.56697C3.70156 20 3 19.2984 3 18.433Z\" stroke=\"#d97706\" stroke-width=\"1.5\"></path> <path d=\"M12.5 7.5C12.5 9.433 10.933 11 9 11C7.067 11 5.5 9.433 5.5 7.5C5.5 5.567 7.067 4 9 4C10.933 4 12.5 5.567 12.5 7.5Z\" stroke=\"#d97706\" stroke-width=\"1.5\"></path> <path d=\"M15 11C16.933 11 18.5 9.433 18.5 7.5C18.5 5.567 16.933 4 15 4M17.3899 20H19.433C20.2984 20 21 19.2984 21 18.433C21 16.4308 19.5451 14.7254 17.568 14.4098V14.4098C17.4494 14.3909 17.3293 14.3814 17.2093 14.3814C16.8895 14.3814 16.7902 14.3814 16.2412 14.3814\" stroke=\"#0d9488\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path> </svg>"
+    },
+    {
+      "id": "assinaturas",
+      "titulo": "Assinaturas",
+      "descricao": "Blocos de assinatura e bio com variáveis e preview",
+      "icone": "✉️",
+      "categoria": "produtividade",
+      "tags": [
+        "assinatura",
+        "email",
+        "linkedin",
+        "bio"
+      ],
+      "url": "apps/assinaturas_maleta_digital.html",
+      "destaque": false,
+      "ordem": 12,
+      "iconeSvg": "<svg version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" fill=\"#000000\"><style type=\"text/css\"> .st0{fill:#d97706;} </style> <g> <path class=\"st0\" d=\"M56.007,114.35c-5.535-5.539-14.51-5.539-20.045,0L4.148,146.159c-5.531,5.539-5.531,14.506,0,20.046 l20.622,20.621l51.859-51.855L56.007,114.35z\"></path> <polygon class=\"st0\" points=\"286.422,396.623 268.742,327.077 216.884,378.94 \"></polygon> <path class=\"st0\" d=\"M258.136,316.475L86.058,144.397L34.2,196.26l172.073,172.077L258.136,316.475z M87.468,166.56 l149.919,149.922l-11.784,11.78L75.684,178.348L87.468,166.56z\"></path> <rect x=\"195.662\" y=\"132.491\" class=\"st0\" width=\"29.356\" height=\"28.017\"></rect> <rect x=\"195.662\" y=\"200.693\" class=\"st0\" width=\"29.356\" height=\"28.009\"></rect> <rect x=\"256.69\" y=\"132.491\" class=\"st0\" width=\"173.056\" height=\"28.017\"></rect> <rect x=\"256.69\" y=\"200.693\" class=\"st0\" width=\"173.056\" height=\"28.009\"></rect> <rect x=\"288.598\" y=\"268.894\" class=\"st0\" width=\"141.148\" height=\"28.01\"></rect> <path class=\"st0\" d=\"M429.817,11.059H195.582c-45.32,0-82.182,36.858-82.182,82.179v32.726l30.427,30.435V93.238 c0-28.586,23.178-51.752,51.755-51.752h234.235c28.594,0,51.756,23.166,51.756,51.752v254.042h-80.097 c-23.822,0-43.124,19.318-43.124,43.132v80.101h-162.77c-28.578,0-51.755-23.166-51.755-51.752v-37.072l-6.234-1.587l6.234-6.235 v-22.202L113.4,321.239v97.522c0,45.313,36.862,82.179,82.182,82.179h162.77h12.598l8.917-8.913l123.224-123.224l8.909-8.912 v-12.61V93.238C512,47.917,475.138,11.059,429.817,11.059z\"></path> </g></svg>"
+    },
+    {
+      "id": "modelos-copiar",
+      "titulo": "Modelos Copiar",
+      "descricao": "Dicionário de dados e modelos de texto com placeholders para copiar",
+      "icone": "📋",
+      "categoria": "produtividade",
+      "tags": [
+        "modelo",
+        "placeholder",
+        "assinatura",
+        "copy",
+        "dicionario"
+      ],
+      "url": "apps/modelos_copiar_maleta_digital.html",
+      "destaque": true,
+      "ordem": 12,
+      "iconeSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <path d=\"M6.59961 11.3974C6.59961 8.67119 6.59961 7.3081 7.44314 6.46118C8.28667 5.61426 9.64432 5.61426 12.3596 5.61426H15.2396C17.9549 5.61426 19.3125 5.61426 20.1561 6.46118C20.9996 7.3081 20.9996 8.6712 20.9996 11.3974V16.2167C20.9996 18.9429 20.9996 20.306 20.1561 21.1529C19.3125 21.9998 17.9549 21.9998 15.2396 21.9998H12.3596C9.64432 21.9998 8.28667 21.9998 7.44314 21.1529C6.59961 20.306 6.59961 18.9429 6.59961 16.2167V11.3974Z\" fill=\"#d97706\"></path> <path opacity=\"0.5\" d=\"M4.17157 3.17157C3 4.34315 3 6.22876 3 10V12C3 15.7712 3 17.6569 4.17157 18.8284C4.78913 19.446 5.6051 19.738 6.79105 19.8761C6.59961 19.0353 6.59961 17.8796 6.59961 16.2167V11.3974C6.59961 8.6712 6.59961 7.3081 7.44314 6.46118C8.28667 5.61426 9.64432 5.61426 12.3596 5.61426H15.2396C16.8915 5.61426 18.0409 5.61426 18.8777 5.80494C18.7403 4.61146 18.4484 3.79154 17.8284 3.17157C16.6569 2 14.7712 2 11 2C7.22876 2 5.34315 2 4.17157 3.17157Z\" fill=\"#d97706\"></path> </svg>"
+    },
+    {
+      "id": "vitorias",
+      "titulo": "Mural de Vitórias",
+      "descricao": "Timeline de conquistas com lembrete do passado",
+      "icone": "🏆",
+      "categoria": "produtividade",
+      "tags": [
+        "vitoria",
+        "gratidao",
+        "timeline",
+        "conquista"
+      ],
+      "url": "apps/vitorias_maleta_digital.html",
+      "destaque": false,
+      "ordem": 13,
+      "iconeSvg": "<svg viewBox=\"0 0 48 48\" version=\"1\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"#000000\"> <path fill=\"#0d9488\" d=\"M42,29H20.8c-0.5,0-1-0.2-1.4-0.6l-3.7-3.7c-0.4-0.4-0.4-1,0-1.4l3.7-3.7c0.4-0.4,0.9-0.6,1.4-0.6H42 c0.6,0,1,0.4,1,1v8C43,28.6,42.6,29,42,29z\"></path> <rect x=\"9\" y=\"6\" fill=\"#f39c12\" width=\"2\" height=\"36\"></rect> <g fill=\"#d97706\"> <circle cx=\"10\" cy=\"10\" r=\"3\"></circle> <circle cx=\"10\" cy=\"24\" r=\"3\"></circle> <circle cx=\"10\" cy=\"38\" r=\"3\"></circle> </g> <path fill=\"#86c9c3\" d=\"M34,43H20.8c-0.5,0-1-0.2-1.4-0.6l-3.7-3.7c-0.4-0.4-0.4-1,0-1.4l3.7-3.7c0.4-0.4,0.9-0.6,1.4-0.6H34 c0.6,0,1,0.4,1,1v8C35,42.6,34.6,43,34,43z\"></path> <path fill=\"#86c9c3\" d=\"M35,15H20.8c-0.5,0-1-0.2-1.4-0.6l-3.7-3.7c-0.4-0.4-0.4-1,0-1.4l3.7-3.7C19.8,5.2,20.3,5,20.8,5H35 c0.6,0,1,0.4,1,1v8C36,14.6,35.6,15,35,15z\"></path> </svg>"
+    },
+    {
+      "id": "prompts-criativos",
+      "titulo": "Prompts Criativos",
+      "descricao": "Combina personagem, cenário e conflito com dados criativos",
+      "icone": "🎲",
+      "categoria": "produtividade",
+      "tags": [
+        "prompt",
+        "criatividade",
+        "escrita",
+        "brainstorm"
+      ],
+      "url": "apps/prompts_criativos_maleta_digital.html",
+      "destaque": true,
+      "ordem": 14,
+      "iconeSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <path opacity=\"0.5\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M10 22H14C17.7712 22 19.6569 22 20.8284 20.8284C22 19.6569 22 17.7712 22 14V13.5629C22 12.6901 22 12.0344 21.9574 11.5001H18L17.9051 11.5001C16.808 11.5002 15.8385 11.5003 15.0569 11.3952C14.2098 11.2813 13.3628 11.0198 12.6716 10.3285C11.9803 9.63726 11.7188 8.79028 11.6049 7.94316C11.4998 7.16164 11.4999 6.19207 11.5 5.09497L11.5092 2.26057C11.5095 2.17813 11.5166 2.09659 11.53 2.01666C11.1214 2 10.6358 2 10.0298 2C6.23869 2 4.34315 2 3.17157 3.17157C2 4.34315 2 6.22876 2 10V14C2 17.7712 2 19.6569 3.17157 20.8284C4.34315 22 6.22876 22 10 22Z\" fill=\"#d97706\"></path> <path d=\"M10.7022 14.2635C10.8477 13.8757 10.6512 13.4434 10.2633 13.298C9.8755 13.1525 9.44319 13.349 9.29775 13.7369L7.79775 17.7369C7.65231 18.1247 7.84882 18.557 8.23666 18.7024C8.6245 18.8479 9.05681 18.6514 9.20225 18.2635L10.7022 14.2635Z\" fill=\"#d97706\"></path> <path d=\"M7.53033 14.5305C7.82322 14.2376 7.82322 13.7628 7.53033 13.4699C7.23744 13.177 6.76256 13.177 6.46967 13.4699L5.46967 14.4699C5.17678 14.7628 5.17678 15.2376 5.46967 15.5305L6.46967 16.5305C6.76256 16.8234 7.23744 16.8234 7.53033 16.5305C7.82322 16.2376 7.82322 15.7628 7.53033 15.4699L7.06066 15.0002L7.53033 14.5305Z\" fill=\"#d97706\"></path> <path d=\"M12.0303 15.4699C11.7374 15.177 11.2626 15.177 10.9697 15.4699C10.6768 15.7628 10.6768 16.2376 10.9697 16.5305L11.4393 17.0002L10.9697 17.4699C10.6768 17.7628 10.6768 18.2376 10.9697 18.5305C11.2626 18.8234 11.7374 18.8234 12.0303 18.5305L13.0303 17.5305C13.3232 17.2376 13.3232 16.7628 13.0303 16.4699L12.0303 15.4699Z\" fill=\"#d97706\"></path> <path d=\"M11.5092 2.2601L11.5 5.0945C11.4999 6.1916 11.4998 7.16117 11.6049 7.94269C11.7188 8.78981 11.9803 9.6368 12.6716 10.3281C13.3629 11.0193 14.2098 11.2808 15.057 11.3947C15.8385 11.4998 16.808 11.4997 17.9051 11.4996L21.9574 11.4996C21.9698 11.6552 21.9786 11.821 21.9848 11.9995H22C22 11.732 22 11.5983 21.9901 11.4408C21.9335 10.5463 21.5617 9.52125 21.0315 8.79853C20.9382 8.6713 20.8743 8.59493 20.7467 8.44218C19.9542 7.49359 18.911 6.31193 18 5.49953C17.1892 4.77645 16.0787 3.98536 15.1101 3.3385C14.2781 2.78275 13.862 2.50487 13.2915 2.29834C13.1403 2.24359 12.9408 2.18311 12.7846 2.14466C12.4006 2.05013 12.0268 2.01725 11.5 2.00586L11.5092 2.2601Z\" fill=\"#d97706\"></path> </svg>"
+    },
+    {
+      "id": "versiculos-momento",
+      "titulo": "Versículos",
+      "descricao": "Versículos por momento com oração e modo discreto",
+      "icone": "📖",
+      "categoria": "produtividade",
+      "tags": [
+        "versiculo",
+        "fe",
+        "oracao",
+        "momento"
+      ],
+      "url": "apps/versiculos_momento_maleta_digital.html",
+      "destaque": false,
+      "ordem": 15,
+      "iconeSvg": "<svg version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" fill=\"#000000\"> <path style=\"fill:#d97706;\" d=\"M63.035,457.579c-8.479,0-15.352-6.874-15.352-15.352V59.036C47.684,26.483,74.167,0,106.72,0 h281.069c32.553,0,59.036,26.483,59.036,59.036v255.671c0,8.477-6.873,15.352-15.352,15.352s-15.352-6.874-15.352-15.352V59.036 c0-15.623-12.71-28.333-28.333-28.333H106.72c-15.623,0-28.333,12.71-28.333,28.333v383.191 C78.387,450.706,71.512,457.579,63.035,457.579z\"></path> <polygon style=\"fill:#faffff;\" points=\"327.047,148.967 276.792,148.967 276.792,103.912 219.726,103.912 219.726,148.967 169.471,148.967 169.471,206.034 219.726,206.034 219.726,308.036 276.792,308.036 276.792,206.034 327.047,206.034 \"></polygon> <path style=\"fill:#d97706;\" d=\"M276.792,323.387h-57.065c-8.479,0-15.352-6.874-15.352-15.352v-86.651h-34.903 c-8.479,0-15.352-6.874-15.352-15.352v-57.066c0-8.477,6.873-15.352,15.352-15.352h34.903V103.91 c0-8.477,6.873-15.352,15.352-15.352h57.065c8.479,0,15.352,6.874,15.352,15.352v29.705h34.905c8.479,0,15.352,6.874,15.352,15.352 v57.066c0,8.477-6.873,15.352-15.352,15.352h-34.905v86.651C292.144,316.514,285.271,323.387,276.792,323.387z M235.077,292.684 h26.362v-86.651c0-8.477,6.873-15.352,15.352-15.352h34.905v-26.363h-34.905c-8.479,0-15.352-6.874-15.352-15.352v-29.705h-26.362 v29.705c0,8.477-6.873,15.352-15.352,15.352h-34.903v26.363h34.903c8.479,0,15.352,6.874,15.352,15.352V292.684z\"></path> <path style=\"fill:#faffff;\" d=\"M272.626,496.648h176.339c-25.838,0-46.786-20.947-46.786-46.786v-6.692 c0-25.838,20.947-46.786,46.786-46.786H113.166c-27.687,0-50.131,22.444-50.131,50.131l0,0c0,27.687,22.444,50.131,50.131,50.131 h40.904h118.556V496.648z\"></path> <g> <path style=\"fill:#d97706;\" d=\"M448.965,512H113.166c-36.107,0-65.482-29.375-65.482-65.482s29.375-65.482,65.482-65.482h335.799 c8.479,0,15.352,6.874,15.352,15.352c0,8.477-6.873,15.352-15.352,15.352c-17.332,0-31.434,14.102-31.434,31.435v6.69 c0,17.332,14.102,31.434,31.434,31.434c8.479,0,15.352,6.874,15.352,15.352C464.316,505.127,457.444,512,448.965,512z M113.166,411.737c-19.177,0-34.779,15.602-34.779,34.779c0,19.177,15.602,34.779,34.779,34.779H395.38 c-5.433-9.226-8.552-19.974-8.552-31.434v-6.69c0-11.463,3.118-22.208,8.552-31.435H113.166V411.737z\"></path> <path style=\"fill:#d97706;\" d=\"M400.747,461.868H267.211c-8.479,0-15.352-6.874-15.352-15.352c0-8.477,6.873-15.352,15.352-15.352 h133.536c8.479,0,15.352,6.874,15.352,15.352C416.099,454.993,409.226,461.868,400.747,461.868z\"></path> </g></svg>"
+    }
+  ]
+}
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const MAX_VISIBLE_TAGS = 10;
+      const STORAGE_KEY = 'maletadigital-launcher-data';
+      const DESTAQUES_KEY = 'maletadigital-index-destaques';
+      const data = JSON.parse(document.getElementById('apps-data').textContent);
+      const collapsedSections = new Set();
+      let searchQuery = '';
+      let activeTag = '';
+      let tagsExpanded = false;
+
+      function migrateStorageKey(newKey, oldKeys) {
+        if (localStorage.getItem(newKey) != null) return;
+        for (var i = 0; i < oldKeys.length; i++) {
+          var legacy = localStorage.getItem(oldKeys[i]);
+          if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+        }
+      }
+
+      function applyStoredDestaques() {
+        migrateStorageKey(DESTAQUES_KEY, ['kitlocal-index-destaques']);
+
+        try {
+          var mapRaw = localStorage.getItem(DESTAQUES_KEY);
+          if (mapRaw) {
+            var map = JSON.parse(mapRaw);
+            data.apps.forEach(function (app) {
+              if (Object.prototype.hasOwnProperty.call(map, app.id)) {
+                app.destaque = !!map[app.id];
+              }
+            });
+            return;
+          }
+        } catch (e) { /* ignore */ }
+
+        try {
+          migrateStorageKey(STORAGE_KEY, ['kitlocal-launcher-data']);
+          var stored = localStorage.getItem(STORAGE_KEY);
+          if (!stored) return;
+          var parsed = JSON.parse(stored);
+          if (!Array.isArray(parsed.apps)) return;
+          parsed.apps.forEach(function (storedApp) {
+            var app = data.apps.find(function (a) { return a.id === storedApp.id; });
+            if (app) app.destaque = !!storedApp.destaque;
+          });
+        } catch (e) { /* ignore */ }
+      }
+
+      function persistDestaques() {
+        var map = {};
+        data.apps.forEach(function (app) { map[app.id] = !!app.destaque; });
+
+        try {
+          localStorage.setItem(DESTAQUES_KEY, JSON.stringify(map));
+        } catch (e) { /* ignore */ }
+
+        try {
+          var stored = localStorage.getItem(STORAGE_KEY);
+          if (!stored) return;
+          var full = JSON.parse(stored);
+          if (!Array.isArray(full.apps)) return;
+          full.apps.forEach(function (app) {
+            if (Object.prototype.hasOwnProperty.call(map, app.id)) {
+              app.destaque = map[app.id];
+            }
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(full));
+        } catch (e) { /* ignore */ }
+      }
+
+      function toggleDestaque(appId) {
+        var app = data.apps.find(function (a) { return a.id === appId; });
+        if (!app) return;
+        app.destaque = !app.destaque;
+        persistDestaques();
+        renderMain();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      var KIT_DB_NAME = 'maletadigital-kit-files';
+      var KIT_DB_VERSION = 1;
+      var pendingKitApp = null;
+
+      function needsManualLinkResolve() {
+        var href = window.location.href;
+        return /^file:/i.test(href) || /^content:/i.test(href) || /^blob:/i.test(href);
+      }
+
+      function isOpaqueContentUri(href) {
+        href = String(href || window.location.href).split(/[#?]/)[0];
+        if (!/^content:/i.test(href)) return false;
+        var last = href.slice(href.lastIndexOf('/') + 1);
+        if (!last) return true;
+        if (/%2F|%2f/.test(last)) return false;
+        if (/\.[a-z0-9]{2,5}$/i.test(last)) return false;
+        return true;
+      }
+
+      function needsKitFolderIndex() {
+        return /^content:/i.test(window.location.href) || /^blob:/i.test(window.location.href);
+      }
+
+      function normalizeKitRelativePath(rawPath) {
+        var p = String(rawPath || '').replace(/\\/g, '/');
+        var appsIdx = p.indexOf('apps/');
+        if (appsIdx !== -1) return p.slice(appsIdx);
+        if (/\/maletadigital\.html$/i.test(p)) return 'maletadigital.html';
+        var marker = 'kit_produtividade_v2.0/';
+        var kitIdx = p.indexOf(marker);
+        if (kitIdx !== -1) return p.slice(kitIdx + marker.length);
+        return p.replace(/^\.?\//, '');
+      }
+
+      function openKitDb() {
+        return new Promise(function (resolve, reject) {
+          if (!window.indexedDB) { reject(new Error('indexedDB indisponível')); return; }
+          var req = indexedDB.open(KIT_DB_NAME, KIT_DB_VERSION);
+          req.onupgradeneeded = function () {
+            var db = req.result;
+            if (!db.objectStoreNames.contains('files')) {
+              db.createObjectStore('files', { keyPath: 'path' });
+            }
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error); };
+        });
+      }
+
+      function saveKitFilesToDb(fileList) {
+        return openKitDb().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction('files', 'readwrite');
+            var store = tx.objectStore('files');
+            store.clear();
+            Array.prototype.forEach.call(fileList, function (file) {
+              var path = normalizeKitRelativePath(file.webkitRelativePath || file.name);
+              if (!path) return;
+              store.put({ path: path, blob: file, updatedAt: Date.now() });
+            });
+            tx.oncomplete = function () { resolve(); };
+            tx.onerror = function () { reject(tx.error); };
+          });
+        });
+      }
+
+      function kitDbHasFiles() {
+        return openKitDb().then(function (db) {
+          return new Promise(function (resolve) {
+            var tx = db.transaction('files', 'readonly');
+            var req = tx.objectStore('files').count();
+            req.onsuccess = function () { resolve(req.result > 0); };
+            req.onerror = function () { resolve(false); };
+          });
+        }).catch(function () { return false; });
+      }
+
+      function getKitFileFromDb(path) {
+        return openKitDb().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction('files', 'readonly');
+            var req = tx.objectStore('files').get(path);
+            req.onsuccess = function () { resolve(req.result || null); };
+            req.onerror = function () { reject(req.error); };
+          });
+        }).catch(function () { return null; });
+      }
+
+      function clearKitFolderError() {
+        var el = document.getElementById('kit-folder-error');
+        if (!el) return;
+        el.hidden = true;
+        el.textContent = '';
+      }
+
+      function setKitFolderError(message) {
+        var el = document.getElementById('kit-folder-error');
+        if (!el) return;
+        el.textContent = message;
+        el.hidden = false;
+      }
+
+      function showKitFolderSetup(show, context) {
+        var el = document.getElementById('kit-folder-setup');
+        if (!el) return;
+        if (!show) {
+          el.hidden = true;
+          clearKitFolderError();
+          return;
+        }
+        if (context && context.url) {
+          pendingKitApp = { url: context.url, title: context.title || 'esta ferramenta' };
+        }
+        var titleEl = document.getElementById('kit-folder-title');
+        var bodyEl = document.getElementById('kit-folder-body');
+        if (titleEl) {
+          titleEl.textContent = pendingKitApp && pendingKitApp.title
+            ? 'Abrir ' + pendingKitApp.title
+            : '📁 Configurar kit no celular';
+        }
+        if (bodyEl) {
+          bodyEl.textContent = pendingKitApp && pendingKitApp.title
+            ? 'No seu celular, precisamos localizar os arquivos do kit uma vez para abrir “' + pendingKitApp.title + '” offline. Selecione a pasta kit_produtividade (com maletadigital.html e a pasta apps).'
+            : 'No seu celular, precisamos localizar os arquivos do kit uma vez para abrir as ferramentas offline. Selecione a pasta kit_produtividade (com maletadigital.html e a pasta apps).';
+        }
+        clearKitFolderError();
+        el.hidden = false;
+      }
+
+      function bindKitFolderPicker() {
+        var pickBtn = document.getElementById('kit-folder-pick');
+        var dismissBtn = document.getElementById('kit-folder-dismiss');
+        var input = document.getElementById('kit-folder-input');
+        if (!pickBtn || !input) return;
+
+        pickBtn.addEventListener('click', function () {
+          clearKitFolderError();
+          input.click();
+        });
+
+        if (dismissBtn) {
+          dismissBtn.addEventListener('click', function () {
+            pendingKitApp = null;
+            showKitFolderSetup(false);
+          });
+        }
+
+        input.addEventListener('change', function () {
+          if (!input.files || !input.files.length) return;
+          var hasLauncher = false;
+          var hasApps = false;
+          Array.prototype.forEach.call(input.files, function (file) {
+            var path = normalizeKitRelativePath(file.webkitRelativePath || file.name);
+            if (path === 'maletadigital.html') hasLauncher = true;
+            if (path.indexOf('apps/') === 0) hasApps = true;
+          });
+          if (!hasLauncher || !hasApps) {
+            setKitFolderError('Pasta incompleta. Selecione a pasta kit_produtividade inteira (com maletadigital.html e a pasta apps). Dica: em Downloads, entre na pasta do kit antes de confirmar.');
+            input.value = '';
+            return;
+          }
+          pickBtn.disabled = true;
+          pickBtn.textContent = 'Carregando…';
+          saveKitFilesToDb(input.files).then(function () {
+            var pending = pendingKitApp;
+            showKitFolderSetup(false);
+            pickBtn.disabled = false;
+            pickBtn.textContent = 'Selecionar pasta do kit';
+            input.value = '';
+            pendingKitApp = null;
+            if (pending && pending.url) openKitApp(pending.url, pending.title);
+          }).catch(function () {
+            setKitFolderError('Não foi possível salvar os arquivos. Tente novamente no Chrome.');
+            pickBtn.disabled = false;
+            pickBtn.textContent = 'Selecionar pasta do kit';
+            input.value = '';
+          });
+        });
+      }
+
+      function bootKitStorage() {
+        bindKitFolderPicker();
+        return Promise.resolve();
+      }
+
+      function joinLocalPath(baseHref, relativePath) {
+        var base = String(baseHref).split(/[#?]/)[0];
+        if (isOpaqueContentUri(base)) return null;
+        var rel = String(relativePath).replace(/^\.\//, '');
+
+        if (/^content:/i.test(base)) {
+          var slash = base.lastIndexOf('/');
+          if (slash > 0) {
+            var tail = base.slice(slash + 1);
+            if (/%2F|%2f/.test(tail)) {
+              try {
+                var parts = decodeURIComponent(tail).split('/');
+                if (parts.length && /\./.test(parts[parts.length - 1])) parts.pop();
+                rel.split('/').forEach(function (p) {
+                  if (p === '..') { if (parts.length) parts.pop(); }
+                  else if (p && p !== '.') parts.push(p);
+                });
+                return base.slice(0, slash + 1) + encodeURIComponent(parts.join('/'));
+              } catch (e) { /* fall through */ }
+            }
+          }
+        }
+
+        var baseParts = base.split('/');
+        if (baseParts.length && baseParts[baseParts.length - 1]) baseParts.pop();
+        rel.split('/').forEach(function (p) {
+          if (p === '..') { if (baseParts.length) baseParts.pop(); }
+          else if (p && p !== '.') baseParts.push(p);
+        });
+        return baseParts.join('/');
+      }
+
+      function resolveAppUrl(url) {
+        if (!url || /^(https?:|mailto:|tel:|data:|javascript:)/i.test(url)) return url;
+        if (needsManualLinkResolve()) return joinLocalPath(window.location.href, url);
+        try {
+          return new URL(url, window.location.href).href;
+        } catch (e) {
+          return url;
+        }
+      }
+
+      function openKitApp(relativePath, appTitle) {
+        var key = String(relativePath || '').replace(/^\.\//, '');
+        if (!key) return;
+
+        function openBlob(blob) {
+          if (!blob) return false;
+          window.location.assign(URL.createObjectURL(blob));
+          return true;
+        }
+
+        if (needsKitFolderIndex() || needsManualLinkResolve()) {
+          getKitFileFromDb(key).then(function (record) {
+            if (openBlob(record && record.blob)) return;
+            if (/^content:/i.test(window.location.href)) {
+              showKitFolderSetup(true, { url: key, title: appTitle });
+              return;
+            }
+            var joined = joinLocalPath(window.location.href, key);
+            if (joined) {
+              window.location.assign(joined);
+              return;
+            }
+            showKitFolderSetup(true, { url: key, title: appTitle });
+          });
+          return;
+        }
+
+        var resolved = resolveAppUrl(key);
+        if (resolved) window.location.assign(resolved);
+      }
+
+      function initLocalNavigation() {
+        if (!needsManualLinkResolve()) return;
+        document.addEventListener('click', function (e) {
+          var link = e.target.closest('a.card-link');
+          if (!link) return;
+          var url = link.getAttribute('data-app-url');
+          if (!url) return;
+          e.preventDefault();
+          e.stopPropagation();
+          openKitApp(url, link.getAttribute('data-app-title') || '');
+        }, true);
+      }
+
+      function getCategoriaNome(id) {
+        const cat = data.categorias.find(function (c) { return c.id === id; });
+        return cat ? cat.nome : id;
+      }
+
+      function getCardCatClass(categoriaId) {
+        const map = {
+          zap: 'card-cat-zap',
+          texto: 'card-cat-texto',
+          utilidades: 'card-cat-utilidades',
+          produtividade: 'card-cat-produtividade'
+        };
+        return map[categoriaId] || 'card-cat-texto';
+      }
+
+      function applyTheme() {
+        const tema = data.meta.tema || {};
+        document.documentElement.style.setProperty('--cor-primaria', tema.corPrimaria || '#0d9488');
+        document.documentElement.style.setProperty('--cor-fundo', tema.corFundo || '#f7f5f2');
+        document.documentElement.style.setProperty('--cor-accent', tema.corAccent || '#d97706');
+        document.documentElement.style.setProperty('--cor-texto', tema.corTexto || '#1c1917');
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.setAttribute('content', tema.corPrimaria || '#0d9488');        document.title = (data.meta.nome || 'Maleta Digital') + ' — Home';
+      }
+
+      function renderCardIcon(app) {
+        if (app.iconeSvg) {
+          return '<span class="card-emoji card-emoji-svg" aria-hidden="true">' + app.iconeSvg + '</span>';
+        }
+        return '<span class="card-emoji" aria-hidden="true">' + escapeHtml(app.icone || '📦') + '</span>';
+      }
+
+      function renderCard(app, mini) {
+        const cardClass = mini ? 'card-mini' : 'card';
+        const catClass = mini ? '' : ' ' + getCardCatClass(app.categoria);
+        const starLabel = app.destaque ? 'Remover dos destaques' : 'Adicionar aos destaques';
+        const inner =
+          '<div class="' + cardClass + catClass + '">' +
+            renderCardIcon(app) +
+            '<div class="card-title">' + escapeHtml(app.titulo) + '</div>' +
+            (mini ? '' : '<div class="card-desc">' + escapeHtml(app.descricao || '') + '</div>') +
+          '</div>';
+        const isLocalNav = needsManualLinkResolve();
+        const linkAttrs = isLocalNav
+          ? 'href="#" data-app-url="' + escapeHtml(app.url) + '" data-app-title="' + escapeHtml(app.titulo) + '"'
+          : 'href="' + escapeHtml(resolveAppUrl(app.url)) + '"';
+        return (
+          '<div class="card-wrap' + (mini ? ' card-wrap--mini' : '') + '">' +
+            '<a class="card-link" ' + linkAttrs + '>' + inner + '</a>' +
+            '<button type="button" class="card-star" data-destaque-toggle="' + escapeHtml(app.id) + '" ' +
+              'aria-pressed="' + (app.destaque ? 'true' : 'false') + '" ' +
+              'aria-label="' + escapeHtml(starLabel) + '" title="' + escapeHtml(starLabel) + '">' +
+              (app.destaque ? '★' : '☆') +
+            '</button>' +
+          '</div>'
+        );
+      }
+
+      function renderGrid(apps, mini) {
+        if (!apps.length) return '';
+        return '<div class="' + (mini ? 'grid-mini' : 'grid') + '">' +
+          apps.map(function (a) { return renderCard(a, mini); }).join('') +
+        '</div>';
+      }
+
+      function filterApps(apps) {
+        const q = searchQuery.toLowerCase().trim();
+        let result = apps;
+
+        if (activeTag) {
+          result = result.filter(function (a) {
+            return (a.tags || []).includes(activeTag);
+          });
+        }
+
+        if (q) {
+          result = result.filter(function (a) {
+            const catNome = getCategoriaNome(a.categoria).toLowerCase();
+            const tags = (a.tags || []).join(' ').toLowerCase();
+            return (
+              (a.titulo || '').toLowerCase().includes(q) ||
+              (a.descricao || '').toLowerCase().includes(q) ||
+              tags.includes(q) ||
+              catNome.includes(q)
+            );
+          });
+        }
+
+        return result;
+      }
+
+      function bindSectionToggles(root) {
+        root.querySelectorAll('[data-section-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.dataset.sectionToggle;
+            const body = document.getElementById('section-body-' + id);
+            if (collapsedSections.has(id)) {
+              collapsedSections.delete(id);
+              body.classList.remove('collapsed');
+              body.style.maxHeight = body.scrollHeight + 'px';
+              btn.setAttribute('aria-expanded', 'true');
+            } else {
+              collapsedSections.add(id);
+              body.style.maxHeight = body.scrollHeight + 'px';
+              requestAnimationFrame(function () {
+                body.classList.add('collapsed');
+                body.style.maxHeight = '0';
+              });
+              btn.setAttribute('aria-expanded', 'false');
+            }
+          });
+        });
+
+        root.querySelectorAll('.category-body:not(.collapsed)').forEach(function (body) {
+          body.style.maxHeight = body.scrollHeight + 'px';
+        });
+      }
+
+      function bindDestaqueToggles(root) {
+        root.querySelectorAll('[data-destaque-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleDestaque(btn.dataset.destaqueToggle);
+          });
+        });
+      }
+
+      function renderMain() {
+        const main = document.getElementById('main-content');
+        const isSearching = searchQuery.trim().length > 0 || activeTag;
+
+        if (isSearching) {
+          const results = filterApps(data.apps);
+          if (!results.length) {
+            const term = searchQuery.trim() || ('#' + activeTag);
+            main.innerHTML =
+              '<div class="empty-state">' +
+                '<div class="icon" aria-hidden="true">🔍</div>' +
+                '<p>Nenhuma ferramenta encontrada para «' + escapeHtml(term) + '»</p>' +
+              '</div>';
+            return;
+          }
+          main.innerHTML =
+            '<section class="section">' +
+              '<div class="section-title"><span>Resultados</span></div>' +
+              renderGrid(results, false) +
+            '</section>';
+          bindDestaqueToggles(main);
+          return;
+        }
+
+        let html = '';
+        const destaques = data.apps
+          .filter(function (a) { return a.destaque; })
+          .sort(function (a, b) {
+            if (a.categoria === 'produtividade' && b.categoria !== 'produtividade') return -1;
+            if (a.categoria !== 'produtividade' && b.categoria === 'produtividade') return 1;
+            return a.ordem - b.ordem;
+          });
+
+        if (destaques.length) {
+          const collapsed = collapsedSections.has('destaques');
+          html +=
+            '<section class="section section-destaques">' +
+              '<button type="button" class="category-header" aria-expanded="' + !collapsed + '" data-section-toggle="destaques">' +
+                '<span aria-hidden="true">⭐</span>' +
+                '<span>Destaques</span>' +
+                '<span class="section-count">(' + destaques.length + ')</span>' +
+                '<span class="category-chevron" aria-hidden="true">▼</span>' +
+              '</button>' +
+              '<div class="category-body' + (collapsed ? ' collapsed' : '') + '" id="section-body-destaques">' +
+                renderGrid(destaques, true) +
+              '</div>' +
+            '</section>';
+        }
+
+        data.categorias.slice().sort(function (a, b) { return a.ordem - b.ordem; }).forEach(function (cat) {
+          const apps = data.apps
+            .filter(function (a) { return a.categoria === cat.id; })
+            .sort(function (a, b) { return a.ordem - b.ordem; });
+          if (!apps.length) return;
+
+          const collapsed = collapsedSections.has(cat.id);
+          html +=
+            '<section class="section">' +
+              '<button type="button" class="category-header" aria-expanded="' + !collapsed + '" data-section-toggle="' + escapeHtml(cat.id) + '">' +
+                '<span aria-hidden="true">' + escapeHtml(cat.icone || '') + '</span>' +
+                '<span>' + escapeHtml(cat.nome) + '</span>' +
+                '<span class="section-count">(' + apps.length + ')</span>' +
+                '<span class="category-chevron" aria-hidden="true">▼</span>' +
+              '</button>' +
+              '<div class="category-body' + (collapsed ? ' collapsed' : '') + '" id="section-body-' + escapeHtml(cat.id) + '">' +
+                renderGrid(apps, false) +
+              '</div>' +
+            '</section>';
+        });
+
+        main.innerHTML = html;
+        bindSectionToggles(main);
+        bindDestaqueToggles(main);
+      }
+
+      function renderTagsBar() {
+        const tags = [];
+        const set = new Set();
+        data.apps.forEach(function (a) {
+          (a.tags || []).forEach(function (t) { set.add(t); });
+        });
+        set.forEach(function (t) { tags.push(t); });
+        tags.sort();
+
+        const bar = document.getElementById('tags-bar');
+        if (!tags.length) { bar.innerHTML = ''; return; }
+
+        const hasOverflow = tags.length > MAX_VISIBLE_TAGS;
+        const visibleTags = tagsExpanded || !hasOverflow ? tags : tags.slice(0, MAX_VISIBLE_TAGS);
+        const hiddenCount = tags.length - visibleTags.length;
+
+        let html = visibleTags.map(function (t) {
+          return '<button type="button" class="tag-chip' + (activeTag === t ? ' active' : '') +
+            '" data-tag="' + escapeHtml(t) + '">#' + escapeHtml(t) + '</button>';
+        }).join('');
+
+        if (hiddenCount > 0) {
+          html += '<button type="button" class="tag-chip tag-chip-more" data-tags-expand>+' + hiddenCount + ' mais</button>';
+        } else if (tagsExpanded && hasOverflow) {
+          html += '<button type="button" class="tag-chip tag-chip-more" data-tags-collapse>Ver menos</button>';
+        }
+
+        bar.innerHTML = html;
+
+        bar.querySelectorAll('[data-tag]').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            activeTag = activeTag === chip.dataset.tag ? '' : chip.dataset.tag;
+            renderTagsBar();
+            renderMain();
+          });
+        });
+
+        const expandBtn = bar.querySelector('[data-tags-expand]');
+        if (expandBtn) {
+          expandBtn.addEventListener('click', function () {
+            tagsExpanded = true;
+            renderTagsBar();
+          });
+        }
+
+        const collapseBtn = bar.querySelector('[data-tags-collapse]');
+        if (collapseBtn) {
+          collapseBtn.addEventListener('click', function () {
+            tagsExpanded = false;
+            renderTagsBar();
+          });
+        }
+      }
+
+      document.getElementById('search-input').addEventListener('input', function (e) {
+        searchQuery = e.target.value;
+        renderMain();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          document.getElementById('search-input').focus();
+        }
+      });
+
+      initLocalNavigation();
+      bootKitStorage().finally(function () {
+        applyStoredDestaques();
+        applyTheme();
+        renderTagsBar();
+        renderMain();
+      });
+    })();
+  </script>
+
+<script>
+(function () {
+  var header = document.querySelector('.header');
+  if (!header) return;
+
+  var lastY = window.scrollY;
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    var y = window.scrollY;
+    var dy = y - lastY;
+
+    header.classList.toggle('is-scrolled', y > 4);
+
+    if (Math.abs(dy) > 10) {
+      if (dy > 0 && y > 80) header.classList.add('is-hidden');
+      else header.classList.remove('is-hidden');
+      lastY = y;
+    }
+  }
+
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

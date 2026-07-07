@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M22%2013V9C22%204%2020%202%2015%202H9C4%202%202%204%202%209V15C2%2020%204%2022%209%2022H15%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%20%3Cg%20opacity%3D%220.4%22%3E%20%3Cpath%20d%3D%22M19%2022V16L17%2018%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M19%2016L21%2018%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%20%3C%2Fg%3E%20%3Cg%20opacity%3D%220.4%22%3E%20%3Cpath%20d%3D%22M9.95039%206.25977L8.90039%2015.7298%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M13.1105%206.25977L12.0605%2015.7298%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M6.5293%209.41992H15.9993%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M6%2012.5801H15.47%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Hashtags &amp; CTAs — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488; --cor-accent: #d97706; --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff; --cor-texto: #1c1917; --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4; --cor-primaria-suave: rgba(13, 148, 136, 0.14);
+      --cor-accent-suave: rgba(217, 119, 6, 0.14); --cor-erro: #dc2626;
+      --sombra-card: 0 1px 3px rgba(28, 25, 23, 0.06); --raio: 12px; --transicao: 150ms ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--cor-fundo); color: var(--cor-texto); line-height: 1.5; min-height: 100vh; }
+    .header { position: sticky; top: 0; z-index: 100; background: var(--cor-superficie); border-bottom: 1px solid var(--cor-borda); padding: 6px 12px; }
+    .header::before { content: ''; display: block; height: 3px; margin: -6px -12px 6px; background: linear-gradient(90deg, var(--cor-primaria), #14b8a6); }
+    .header-bar { display: flex; align-items: center; gap: 8px; position: relative; min-height: 32px; }
+    .header-brand { display: flex; align-items: center; gap: 8px; margin: 0; min-width: 0; flex-shrink: 0; }
+    .brand-logo { font-size: 1.125rem; line-height: 1; flex-shrink: 0; }
+    .brand-logo svg, .brand-logo .app-icone-svg-inner { width: 1.75rem; height: 1.75rem; display: block; }
+    .brand-inline { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+    .brand-nome { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+            .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+    a.brand-maleta-digital {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.brand-maleta-digital:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+.brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+
+.brand-word.brand-maleta { color: var(--cor-accent); font-weight: 700; }
+    .brand-word.brand-digital { color: var(--cor-primaria); font-weight: 800; }
+    #contagem { font-size: 0.6875rem; color: var(--cor-texto-suave); white-space: nowrap; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    #contagem strong { color: var(--cor-texto); font-weight: 600; }
+    .btn-header-novo { height: 28px; padding: 0 10px; font-size: 0.75rem; flex-shrink: 0; line-height: 1; }
+    .header-menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--cor-borda); border-radius: 6px; background: var(--cor-superficie); cursor: pointer; font-family: inherit; font-size: 0.875rem; flex-shrink: 0; }
+    .header-actions { display: none; position: absolute; top: calc(100% + 4px); right: 0; flex-direction: column; gap: 4px; min-width: 200px; padding: 6px; background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 120; }
+    .header-actions.is-open { display: flex; }
+    .header-actions .btn { width: 100%; justify-content: flex-start; font-size: 0.8125rem; padding: 7px 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--cor-borda); border-radius: 8px; background: var(--cor-superficie); font-size: 0.875rem; font-weight: 500; cursor: pointer; font-family: inherit; white-space: nowrap; transition: background var(--transicao), filter var(--transicao); }
+    .btn:hover:not(:disabled):not(.btn-primary):not(.btn-accent) { background: var(--cor-fundo); }
+    .btn:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .btn-primary { background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-accent { background: var(--cor-accent); color: #fff; border-color: var(--cor-accent); }
+    .btn-accent:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--cor-texto-suave); }
+    .btn-ghost:hover { background: var(--cor-fundo); color: var(--cor-texto); }
+    main { max-width: 1100px; margin: 0 auto; padding: 12px 16px 16px; }
+    #hero-mix { background: linear-gradient(135deg, var(--cor-primaria-suave), var(--cor-accent-suave)); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 24px 20px; margin-bottom: 16px; box-shadow: var(--sombra-card); }
+    #hero-mix.oculto { display: none; }
+    .hero-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cor-primaria); margin-bottom: 12px; }
+    .hero-set-select { width: 100%; max-width: 320px; padding: 8px 12px; border: 1px solid var(--cor-borda); border-radius: 8px; font-size: 0.875rem; font-family: inherit; margin-bottom: 14px; background: var(--cor-superficie); }
+    .hero-hashtags { font-size: clamp(1rem, 2.5vw, 1.25rem); font-weight: 500; line-height: 1.5; margin-bottom: 8px; word-break: break-word; color: var(--cor-primaria); }
+    .hero-cta { font-size: 0.9375rem; color: var(--cor-texto-suave); margin-bottom: 8px; }
+    .hero-contagem { font-size: 0.8125rem; color: var(--cor-texto-suave); margin-bottom: 14px; }
+    .hero-contagem strong { color: var(--cor-texto); }
+    .hero-contagem.aviso { color: var(--cor-accent); }
+    .hero-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-empty { color: var(--cor-texto-suave); font-size: 0.9375rem; }
+    #toolbar { background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 12px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--sombra-card); }
+    .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    #busca { flex: 1; min-width: 160px; padding: 9px 12px; border: 1px solid var(--cor-borda); border-radius: 8px; font-size: 0.875rem; font-family: inherit; }
+    #busca:focus { outline: none; border-color: var(--cor-primaria); box-shadow: 0 0 0 3px var(--cor-primaria-suave); }
+    #chips-categorias { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; width: 100%; }
+    #chips-categorias::-webkit-scrollbar { display: none; }
+    .chip-cat { flex-shrink: 0; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cor-borda); background: var(--cor-superficie); font-size: 0.8125rem; cursor: pointer; font-family: inherit; transition: all var(--transicao); }
+    .chip-cat[aria-selected="true"] { background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria); }
+    #ordem-lista { padding: 7px 10px; border: 1px solid var(--cor-borda); border-radius: 8px; font-size: 0.8125rem; font-family: inherit; }
+    #lista-sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .set-card { background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 14px 16px; box-shadow: var(--sombra-card); display: flex; flex-direction: column; gap: 8px; }
+    .set-card.focado { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .set-card-nome { font-size: 1rem; font-weight: 600; }
+    .set-card-hashtags { font-size: 0.8125rem; color: var(--cor-primaria); word-break: break-word; }
+    .set-card-cta { font-size: 0.8125rem; color: var(--cor-texto-suave); font-style: italic; }
+    .set-card-meta { font-size: 0.75rem; color: var(--cor-texto-suave); }
+    .badge-cat { display: inline-block; font-size: 0.6875rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--cor-fundo); color: var(--cor-texto-suave); border: 1px solid var(--cor-borda); width: fit-content; }
+    .set-card-acoes { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: var(--cor-superficie); border: 1px dashed var(--cor-borda); border-radius: var(--raio); color: var(--cor-texto-suave); }
+    .empty-state .icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; padding: 16px; opacity: 0; visibility: hidden; transition: opacity var(--transicao), visibility var(--transicao); }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+    .modal { background: var(--cor-superficie); border-radius: var(--raio); width: min(480px, 100%); max-height: 90vh; overflow-y: auto; box-shadow: 0 8px 32px rgba(0,0,0,0.15); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px; border-bottom: 1px solid var(--cor-borda); }
+    .modal-header h2 { font-size: 1.125rem; }
+    .modal-body { padding: 16px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid var(--cor-borda); border-radius: 8px; font-size: 0.9375rem; font-family: inherit; }
+    .form-group textarea { min-height: 80px; resize: vertical; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--cor-primaria); box-shadow: 0 0 0 3px var(--cor-primaria-suave); }
+    .form-hint { font-size: 0.75rem; color: var(--cor-texto-suave); margin-top: 4px; }
+    .form-row { display: flex; gap: 8px; align-items: flex-end; }
+    .form-row .form-group { flex: 1; margin-bottom: 0; }
+    .form-actions { display: flex; gap: 8px; justify-content: flex-end; padding: 0 16px 16px; }
+    .drawer-overlay, .help-overlay { position: fixed; inset: 0; z-index: 250; background: rgba(0,0,0,0.4); opacity: 0; visibility: hidden; transition: opacity var(--transicao), visibility var(--transicao); }
+    .drawer-overlay.open, .help-overlay.open { opacity: 1; visibility: visible; }
+    .drawer { position: fixed; top: 0; right: 0; width: min(400px, 100vw); height: 100vh; background: var(--cor-superficie); z-index: 251; transform: translateX(100%); transition: transform 250ms ease; display: flex; flex-direction: column; }
+    .drawer-overlay.open .drawer { transform: translateX(0); }
+    .drawer-header, .help-header { display: flex; justify-content: space-between; align-items: center; padding: 16px; border-bottom: 1px solid var(--cor-borda); }
+    .drawer-body, .help-body { flex: 1; overflow-y: auto; padding: 16px; }
+    .drawer-footer { padding: 12px 16px; border-top: 1px solid var(--cor-borda); }
+    .help-overlay { display: flex; align-items: center; padding: 16px; z-index: 300; }
+    .help-modal { background: var(--cor-superficie); border-radius: var(--raio); width: min(520px, 100%); max-height: 85vh; display: flex; flex-direction: column; margin: auto; }
+    .help-topic { border-bottom: 1px solid var(--cor-borda); }
+    .help-topic-toggle { width: 100%; padding: 12px 0; border: none; background: none; font-weight: 600; text-align: left; cursor: pointer; font-family: inherit; }
+    .help-topic-content { display: none; padding-bottom: 12px; font-size: 0.875rem; color: var(--cor-texto-suave); line-height: 1.55; }
+    .help-topic.open .help-topic-content { display: block; }
+    .help-topic-content ul { margin: 8px 0 8px 18px; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px); z-index: 400; background: var(--cor-texto); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.875rem; opacity: 0; visibility: hidden; transition: all 280ms ease; }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
+    #input-import-json { display: none; }
+    @media (max-width: 767px) {
+      .header { padding: 5px 10px; } .header::before { margin: -5px -10px 5px; }
+      .brand-maleta-digital, #contagem { display: none; }
+      .btn-header-novo span.btn-label { display: none; }
+      #lista-sets { grid-template-columns: 1fr; }
+      .help-overlay { align-items: flex-end; padding: 0; }
+      .help-modal { width: 100%; max-height: 92vh; border-radius: var(--raio) var(--raio) 0 0; }
+    }
+    @media (max-width: 480px) { .brand-nome { display: none; } }
+  
+    .btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--cor-borda, #e7e5e4);
+      border-radius: 6px;
+      background: var(--cor-superficie, #fff);
+      color: var(--cor-texto, #1c1917);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-voltar[hidden] { display: none !important; }
+
+    .btn-voltar:hover { background: var(--cor-fundo, #f7f5f2); }
+
+    .btn-voltar:focus-visible {
+      outline: 2px solid var(--cor-primaria, #0d9488);
+      outline-offset: 2px;
+    }
+
+    .header-top .btn-voltar { margin-right: 4px; }
+
+  </style>
+</head>
+<body>
+  <header class="header" title="Conjuntos de hashtags e CTAs para posts — copie na hora, offline.">
+    <div class="header-bar">
+      <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+      <h1 class="header-brand">
+        <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M22 13V9C22 4 20 2 15 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22H15" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> <g opacity="0.4"> <path d="M19 22V16L17 18" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M19 16L21 18" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g> <g opacity="0.4"> <path d="M9.95039 6.25977L8.90039 15.7298" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M13.1105 6.25977L12.0605 15.7298" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M6.5293 9.41992H15.9993" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M6 12.5801H15.47" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g> </svg></span>
+        <span class="brand-inline">
+          <span class="brand-nome">Hashtags &amp; CTAs</span>
+          <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+        </span>
+      </h1>
+      <p id="contagem" aria-live="polite" aria-atomic="true"></p>
+      <button type="button" class="btn btn-primary btn-header-novo" id="btn-nova-header" aria-label="Novo conjunto">+<span class="btn-label"> Novo conjunto</span></button>
+      <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions" aria-label="Menu">☰</button>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" id="btn-exportar">💾 Exportar JSON</button>
+        <button type="button" class="btn" id="btn-importar-json">📂 Importar JSON</button>
+        <button type="button" class="btn" id="btn-prefs">⚙️ Preferências</button>
+        <button type="button" class="btn" id="btn-ajuda">📖 Ajuda</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero-mix" aria-labelledby="hero-label">
+      <p class="hero-label" id="hero-label">✨ Mix aleatório</p>
+      <div id="hero-conteudo"></div>
+    </section>
+
+    <div id="toolbar" role="toolbar" aria-label="Filtrar conjuntos">
+      <div class="toolbar-row">
+        <input type="search" id="busca" placeholder="Buscar conjuntos…" aria-label="Buscar conjuntos">
+        <select id="ordem-lista" aria-label="Ordenar lista">
+          <option value="recentes">Mais recentes</option>
+          <option value="antigas">Mais antigas</option>
+          <option value="az">A → Z</option>
+          <option value="za">Z → A</option>
+        </select>
+      </div>
+      <div class="toolbar-row">
+        <div id="chips-categorias" role="tablist" aria-label="Categorias"></div>
+      </div>
+    </div>
+
+    <div id="lista-sets" role="list"></div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="input-import-json" accept="application/json,.json">
+
+  <div class="modal-overlay" id="modal-set" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modal-set-title" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-set-title">Novo conjunto</h2>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-fechar-set" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-set-id" value="">
+        <div class="form-group">
+          <label for="set-nome">Nome *</label>
+          <input type="text" id="set-nome" maxlength="120" required placeholder="Ex.: Lançamento verão">
+        </div>
+        <div class="form-group">
+          <label for="set-hashtags">Hashtags *</label>
+          <textarea id="set-hashtags" rows="3" maxlength="2000" placeholder="#marketing #empreendedor #vendas"></textarea>
+          <p class="form-hint">Separe por espaço. Use # no início de cada tag.</p>
+        </div>
+        <div class="form-group">
+          <label for="set-cta">Texto do CTA</label>
+          <input type="text" id="set-cta" maxlength="500" placeholder="Ex.: Link na bio 👆">
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="flex:1;margin-bottom:14px">
+            <label for="set-categoria">Categoria</label>
+            <select id="set-categoria"></select>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-nova-categoria" style="margin-bottom:14px">+ Nova categoria</button>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="btn-cancelar-set">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-salvar-set">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-overlay" id="prefs-overlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-labelledby="prefs-title" aria-modal="true">
+      <div class="drawer-header">
+        <h2 id="prefs-title">⚙️ Preferências</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-prefs" aria-label="Fechar">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="form-group">
+          <label for="pref-limite-chars">Limite de caracteres (alerta)</label>
+          <input type="number" id="pref-limite-chars" min="100" max="5000" value="2200">
+          <p class="form-hint">Instagram permite ~2.200 caracteres na legenda.</p>
+        </div>
+        <div class="form-group">
+          <label for="pref-qtd-hashtags">Hashtags no mix aleatório</label>
+          <select id="pref-qtd-hashtags">
+            <option value="3">3</option>
+            <option value="5" selected>5</option>
+            <option value="8">8</option>
+            <option value="10">10</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pref-ordem">Ordenação padrão</label>
+          <select id="pref-ordem">
+            <option value="recentes">Mais recentes</option>
+            <option value="antigas">Mais antigas</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+          </select>
+        </div>
+        <p class="form-hint">Dados salvos apenas neste navegador.</p>
+      </div>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-primary" id="btn-salvar-prefs">Salvar</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog" aria-labelledby="help-title" aria-modal="true">
+      <div class="help-header">
+        <h2 id="help-title">📖 Ajuda — Hashtags &amp; CTAs</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-ajuda" aria-label="Fechar">✕</button>
+      </div>
+      <div class="help-body">
+        <div class="help-topic open">
+          <button type="button" class="help-topic-toggle">Como funciona</button>
+          <div class="help-topic-content">
+            <p>Crie conjuntos nomeados com hashtags e texto de CTA. O hero sorteia um mix aleatório para copiar rápido.</p>
+            <ul>
+              <li><strong>Mix aleatório</strong> — escolha o conjunto e copie N hashtags + CTA</li>
+              <li><strong>Contagem</strong> — acompanhe o total de caracteres</li>
+              <li><strong>Ctrl+N</strong> novo · <strong>Ctrl+F</strong> busca</li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Backup JSON</button>
+          <div class="help-topic-content">
+            <p>Exporte e importe com mesclagem: mesma id atualiza; nome idêntico é ignorado na importação.</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Privacidade</button>
+          <div class="help-topic-content">
+            <p>Tudo fica no <strong>localStorage</strong>. Nada é enviado à rede.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+      function migrateStorageKey(newKey, oldKeys) {
+        if (localStorage.getItem(newKey) != null) return;
+        for (var i = 0; i < oldKeys.length; i++) {
+          var legacy = localStorage.getItem(oldKeys[i]);
+          if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+        }
+      }
+(function () {
+      'use strict';
+      var STORAGE_DATA = 'maletadigital-hashtags-ctas-data';
+      migrateStorageKey('maletadigital-hashtags-ctas-data', ['kitlocal-hashtags-ctas-data']);
+      var STORAGE_PREFS = 'maletadigital-hashtags-ctas-prefs';
+      migrateStorageKey('maletadigital-hashtags-ctas-prefs', ['kitlocal-hashtags-ctas-prefs']);
+      var CATEGORIAS_PADRAO = ['Geral', 'Instagram', 'Vendas', 'Marca pessoal', 'Lançamento'];
+      var sets = [];
+      var categoriasCustom = [];
+      var prefs = { limiteChars: 2200, qtdHashtags: 5, ordemLista: 'recentes' };
+      var filtroBusca = '';
+      var filtroCategoria = 'Todas';
+      var focadoId = null;
+      var heroSetId = null;
+      var heroMix = [];
+      var toastTimer = null;
+
+      var SEED = [
+        { nome: 'Lançamento produto', hashtags: '#lancamento #novidade #produto #empreendedor #marketing #startup #inovacao', cta: 'Link na bio para garantir o seu 👆', categoria: 'Lançamento' },
+        { nome: 'Marca pessoal', hashtags: '#marcapessoal #autoridade #conteudo #digital #negocios #mindset', cta: 'Salve este post e compartilhe!', categoria: 'Marca pessoal' },
+        { nome: 'Vendas diretas', hashtags: '#vendas #oferta #promocao #compreagora #desconto #ecommerce', cta: 'Chame no direct ou acesse o link 🔗', categoria: 'Vendas' }
+      ];
+
+      function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+      function gerarId() { return (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : 'ht_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8); }
+      function agoraIso() { return new Date().toISOString(); }
+
+      function parseHashtags(str) {
+        return String(str || '').trim().split(/\s+/).filter(function (t) { return t && t.indexOf('#') === 0; });
+      }
+
+      function todasCategorias() {
+        var set = {};
+        CATEGORIAS_PADRAO.forEach(function (c) { set[c] = true; });
+        categoriasCustom.forEach(function (c) { if (c) set[c] = true; });
+        sets.forEach(function (s) { if (s.categoria) set[s.categoria] = true; });
+        return Object.keys(set).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
+      }
+
+      function seedIfEmpty() {
+        if (sets.length) return;
+        SEED.forEach(function (s) {
+          sets.push({ id: gerarId(), nome: s.nome, hashtags: s.hashtags, cta: s.cta || '', categoria: s.categoria, criadoEm: agoraIso(), atualizadoEm: agoraIso() });
+        });
+        saveData();
+      }
+
+      function saveData() {
+        try { localStorage.setItem(STORAGE_DATA, JSON.stringify({ sets: sets, categoriasCustom: categoriasCustom, versao: 1 })); } catch (e) {}
+      }
+
+      function loadData() {
+        try {
+          var raw = localStorage.getItem(STORAGE_DATA);
+          if (!raw) return;
+          var data = JSON.parse(raw);
+          if (data && Array.isArray(data.sets)) sets = data.sets;
+          if (data && Array.isArray(data.categoriasCustom)) categoriasCustom = data.categoriasCustom;
+        } catch (e) { sets = []; categoriasCustom = []; }
+      }
+
+      function savePrefs() { try { localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs)); } catch (e) {} }
+      function loadPrefs() {
+        try {
+          var p = JSON.parse(localStorage.getItem(STORAGE_PREFS) || '{}');
+          if (p.limiteChars) prefs.limiteChars = p.limiteChars;
+          if (p.qtdHashtags) prefs.qtdHashtags = p.qtdHashtags;
+          if (p.ordemLista) prefs.ordemLista = p.ordemLista;
+        } catch (e) {}
+        document.getElementById('pref-limite-chars').value = prefs.limiteChars;
+        document.getElementById('pref-qtd-hashtags').value = String(prefs.qtdHashtags);
+        document.getElementById('pref-ordem').value = prefs.ordemLista;
+        document.getElementById('ordem-lista').value = prefs.ordemLista;
+      }
+
+      function toast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000);
+      }
+
+      function porId(id) { return sets.find(function (s) { return s.id === id; }); }
+
+      function copiarTexto(texto) {
+        function ok() { toast('Copiado!'); }
+        function fb() {
+          var ta = document.createElement('textarea');
+          ta.value = texto; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); ok(); } catch (e) { toast('Não foi possível copiar.'); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(texto).then(ok).catch(fb);
+        }
+        fb(); return Promise.resolve();
+      }
+
+      function sortearMix(set) {
+        var tags = parseHashtags(set.hashtags);
+        if (!tags.length) return [];
+        var qtd = Math.min(prefs.qtdHashtags || 5, tags.length);
+        var copia = tags.slice();
+        for (var i = copia.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copia[i]; copia[i] = copia[j]; copia[j] = tmp;
+        }
+        return copia.slice(0, qtd);
+      }
+
+      function montarTextoCopia(tags, cta) {
+        var partes = tags.join(' ');
+        if (cta && cta.trim()) partes += (partes ? '\n\n' : '') + cta.trim();
+        return partes;
+      }
+
+      function contarChars(tags, cta) {
+        return montarTextoCopia(tags, cta).length;
+      }
+
+      function filtrar(lista) {
+        return lista.filter(function (s) {
+          if (filtroCategoria !== 'Todas' && s.categoria !== filtroCategoria) return false;
+          if (filtroBusca) {
+            var q = filtroBusca.toLowerCase();
+            if (s.nome.toLowerCase().indexOf(q) < 0 && s.hashtags.toLowerCase().indexOf(q) < 0 && (s.cta || '').toLowerCase().indexOf(q) < 0) return false;
+          }
+          return true;
+        });
+      }
+
+      function ordenar(lista) {
+        var ordem = document.getElementById('ordem-lista').value || prefs.ordemLista;
+        var copia = lista.slice();
+        if (ordem === 'recentes') copia.sort(function (a, b) { return b.atualizadoEm.localeCompare(a.atualizadoEm); });
+        else if (ordem === 'antigas') copia.sort(function (a, b) { return a.criadoEm.localeCompare(b.criadoEm); });
+        else if (ordem === 'az') copia.sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt-BR'); });
+        else if (ordem === 'za') copia.sort(function (a, b) { return b.nome.localeCompare(a.nome, 'pt-BR'); });
+        return copia;
+      }
+
+      function preencherSelectCategorias(el, val) {
+        el.innerHTML = todasCategorias().map(function (c) {
+          return '<option value="' + escapeHtml(c) + '"' + (c === val ? ' selected' : '') + '>' + escapeHtml(c) + '</option>';
+        }).join('');
+      }
+
+      function renderChips() {
+        var cats = ['Todas'].concat(todasCategorias());
+        document.getElementById('chips-categorias').innerHTML = cats.map(function (c) {
+          return '<button type="button" class="chip-cat" role="tab" data-cat="' + escapeHtml(c) + '" aria-selected="' + (filtroCategoria === c ? 'true' : 'false') + '">' + escapeHtml(c) + '</button>';
+        }).join('');
+        document.querySelectorAll('.chip-cat').forEach(function (chip) {
+          chip.onclick = function () { filtroCategoria = chip.dataset.cat; render(); };
+        });
+      }
+
+      function renderHero() {
+        var hero = document.getElementById('hero-mix');
+        var conteudo = document.getElementById('hero-conteudo');
+        if (!sets.length) {
+          hero.classList.remove('oculto');
+          conteudo.innerHTML = '<p class="hero-empty">Cadastre conjuntos para gerar mixes aleatórios.</p>';
+          heroSetId = null; heroMix = [];
+          return;
+        }
+        if (!heroSetId || !porId(heroSetId)) heroSetId = sets[0].id;
+        var set = porId(heroSetId);
+        if (!heroMix.length) heroMix = sortearMix(set);
+        var chars = contarChars(heroMix, set.cta);
+        var aviso = chars > prefs.limiteChars ? ' aviso' : '';
+        var opts = sets.map(function (s) {
+          return '<option value="' + escapeHtml(s.id) + '"' + (s.id === heroSetId ? ' selected' : '') + '>' + escapeHtml(s.nome) + '</option>';
+        }).join('');
+        conteudo.innerHTML =
+          '<select class="hero-set-select" id="hero-select-set" aria-label="Conjunto para mix">' + opts + '</select>' +
+          '<p class="hero-hashtags">' + escapeHtml(heroMix.join(' ')) + '</p>' +
+          (set.cta ? '<p class="hero-cta">' + escapeHtml(set.cta) + '</p>' : '') +
+          '<p class="hero-contagem' + aviso + '"><strong>' + chars + '</strong> caracteres' + (aviso ? ' (acima do limite de ' + prefs.limiteChars + ')' : '') + '</p>' +
+          '<div class="hero-acoes">' +
+            '<button type="button" class="btn btn-accent" id="btn-hero-copiar">Copiar mix + CTA</button>' +
+            '<button type="button" class="btn" id="btn-hero-remix">Novo mix</button>' +
+          '</div>';
+        document.getElementById('hero-select-set').onchange = function () {
+          heroSetId = this.value; heroMix = sortearMix(porId(heroSetId)); renderHero();
+        };
+        document.getElementById('btn-hero-copiar').onclick = function () {
+          copiarTexto(montarTextoCopia(heroMix, set.cta));
+        };
+        document.getElementById('btn-hero-remix').onclick = function () {
+          heroMix = sortearMix(set); renderHero();
+        };
+        hero.classList.remove('oculto');
+      }
+
+      function renderLista() {
+        var visiveis = ordenar(filtrar(sets));
+        var container = document.getElementById('lista-sets');
+        var total = sets.length;
+        document.getElementById('contagem').innerHTML = '<strong>' + total + '</strong> conjunto' + (total !== 1 ? 's' : '') +
+          (visiveis.length !== total ? ' · <strong>' + visiveis.length + '</strong> exibido' + (visiveis.length !== 1 ? 's' : '') : '');
+
+        if (!total) {
+          container.innerHTML = '<div class="empty-state" role="listitem"><div class="icon" aria-hidden="true">#️⃣</div><p>Adicione seu primeiro conjunto de hashtags.</p><button type="button" class="btn btn-primary" style="margin-top:12px" id="btn-empty-nova">+ Novo conjunto</button></div>';
+          var b = document.getElementById('btn-empty-nova');
+          if (b) b.onclick = abrirModalNova;
+          return;
+        }
+        if (!visiveis.length) {
+          container.innerHTML = '<div class="empty-state" role="listitem"><p>Nenhum conjunto encontrado.</p></div>';
+          return;
+        }
+        container.innerHTML = visiveis.map(function (s) {
+          var tags = parseHashtags(s.hashtags);
+          var chars = contarChars(tags, s.cta);
+          return '<article class="set-card' + (focadoId === s.id ? ' focado' : '') + '" role="listitem" data-id="' + escapeHtml(s.id) + '" tabindex="0">' +
+            '<span class="badge-cat">' + escapeHtml(s.categoria) + '</span>' +
+            '<h3 class="set-card-nome">' + escapeHtml(s.nome) + '</h3>' +
+            '<p class="set-card-hashtags">' + escapeHtml(s.hashtags) + '</p>' +
+            (s.cta ? '<p class="set-card-cta">' + escapeHtml(s.cta) + '</p>' : '') +
+            '<p class="set-card-meta">' + tags.length + ' hashtag' + (tags.length !== 1 ? 's' : '') + ' · ' + chars + ' caracteres</p>' +
+            '<div class="set-card-acoes">' +
+              '<button type="button" class="btn btn-sm btn-accent" data-action="copiar" data-id="' + escapeHtml(s.id) + '">Copiar tudo</button>' +
+              '<button type="button" class="btn btn-sm btn-ghost" data-action="usar-hero" data-id="' + escapeHtml(s.id) + '">Usar no mix</button>' +
+              '<button type="button" class="btn btn-sm btn-ghost" data-action="editar" data-id="' + escapeHtml(s.id) + '">Editar</button>' +
+              '<button type="button" class="btn btn-sm btn-ghost" data-action="excluir" data-id="' + escapeHtml(s.id) + '">Excluir</button>' +
+            '</div></article>';
+        }).join('');
+
+        container.querySelectorAll('.set-card').forEach(function (card) {
+          card.onclick = function (e) {
+            if (e.target.closest('button')) return;
+            focadoId = card.dataset.id; renderLista();
+          };
+        });
+        container.querySelectorAll('[data-action]').forEach(function (btn) {
+          btn.onclick = function (e) {
+            e.stopPropagation();
+            var id = btn.dataset.id;
+            var s = porId(id);
+            if (!s) return;
+            if (btn.dataset.action === 'copiar') copiarTexto(montarTextoCopia(parseHashtags(s.hashtags), s.cta));
+            else if (btn.dataset.action === 'usar-hero') { heroSetId = id; heroMix = sortearMix(s); renderHero(); toast('Conjunto selecionado no mix'); }
+            else if (btn.dataset.action === 'editar') abrirModalEditar(id);
+            else if (btn.dataset.action === 'excluir') excluirSet(id);
+          };
+        });
+      }
+
+      function render() { renderChips(); renderHero(); renderLista(); }
+
+      function abrirModalNova() {
+        document.getElementById('modal-set-title').textContent = 'Novo conjunto';
+        document.getElementById('edit-set-id').value = '';
+        document.getElementById('set-nome').value = '';
+        document.getElementById('set-hashtags').value = '';
+        document.getElementById('set-cta').value = '';
+        preencherSelectCategorias(document.getElementById('set-categoria'), 'Geral');
+        document.getElementById('modal-set').classList.add('open');
+        document.getElementById('modal-set').setAttribute('aria-hidden', 'false');
+        document.getElementById('set-nome').focus();
+      }
+
+      function abrirModalEditar(id) {
+        var s = porId(id);
+        if (!s) return;
+        document.getElementById('modal-set-title').textContent = 'Editar conjunto';
+        document.getElementById('edit-set-id').value = id;
+        document.getElementById('set-nome').value = s.nome;
+        document.getElementById('set-hashtags').value = s.hashtags;
+        document.getElementById('set-cta').value = s.cta || '';
+        preencherSelectCategorias(document.getElementById('set-categoria'), s.categoria);
+        document.getElementById('modal-set').classList.add('open');
+        document.getElementById('modal-set').setAttribute('aria-hidden', 'false');
+      }
+
+      function fecharModal() {
+        document.getElementById('modal-set').classList.remove('open');
+        document.getElementById('modal-set').setAttribute('aria-hidden', 'true');
+      }
+
+      function salvarModal() {
+        var nome = document.getElementById('set-nome').value.trim();
+        var hashtags = document.getElementById('set-hashtags').value.trim();
+        if (!nome) { alert('Digite o nome do conjunto.'); return; }
+        if (!hashtags) { alert('Digite as hashtags.'); return; }
+        var payload = { nome: nome, hashtags: hashtags, cta: document.getElementById('set-cta').value.trim(), categoria: document.getElementById('set-categoria').value };
+        var id = document.getElementById('edit-set-id').value;
+        if (id) {
+          var s = porId(id);
+          if (s) { Object.assign(s, payload); s.atualizadoEm = agoraIso(); }
+        } else {
+          sets.unshift(Object.assign({ id: gerarId(), criadoEm: agoraIso(), atualizadoEm: agoraIso() }, payload));
+        }
+        saveData(); fecharModal(); render();
+      }
+
+      function excluirSet(id) {
+        if (!confirm('Excluir este conjunto permanentemente?')) return;
+        sets = sets.filter(function (s) { return s.id !== id; });
+        if (focadoId === id) focadoId = null;
+        if (heroSetId === id) { heroSetId = null; heroMix = []; }
+        saveData(); render(); toast('Conjunto excluído');
+      }
+
+      function exportarJson() {
+        var blob = new Blob([JSON.stringify({ sets: sets, categoriasCustom: categoriasCustom, versao: 1, exportadoEm: agoraIso() }, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'hashtags_ctas_maleta_digital.json';
+        a.click(); URL.revokeObjectURL(a.href);
+        toast('JSON exportado');
+      }
+
+      function importarJson(file) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(reader.result);
+            var lista = Array.isArray(data) ? data : (data.sets || []);
+            if (!Array.isArray(lista)) throw new Error('formato');
+            var novas = 0, atualizadas = 0, ignoradas = 0;
+            if (data.categoriasCustom) data.categoriasCustom.forEach(function (c) { if (c && categoriasCustom.indexOf(c) < 0) categoriasCustom.push(c); });
+            lista.forEach(function (item) {
+              var nome = String(item.nome || '').trim();
+              if (!nome) return;
+              var existente = item.id && porId(item.id);
+              var dup = sets.some(function (s) { return s.nome === nome && (!existente || s.id !== item.id); });
+              if (dup && !existente) { ignoradas++; return; }
+              var obj = { nome: nome, hashtags: String(item.hashtags || ''), cta: String(item.cta || ''), categoria: item.categoria || 'Geral' };
+              if (existente) { Object.assign(existente, obj); existente.atualizadoEm = agoraIso(); atualizadas++; }
+              else { sets.push(Object.assign({ id: item.id || gerarId(), criadoEm: item.criadoEm || agoraIso(), atualizadoEm: agoraIso() }, obj)); novas++; }
+            });
+            saveData(); render();
+            toast('Importado: ' + novas + ' nova(s), ' + atualizadas + ' atualizada(s), ' + ignoradas + ' ignorada(s)');
+          } catch (e) { alert('Arquivo JSON inválido.'); }
+        };
+        reader.readAsText(file);
+      }
+
+      function closeMenu() {
+        document.getElementById('header-actions').classList.remove('is-open');
+        document.getElementById('btn-header-menu').setAttribute('aria-expanded', 'false');
+      }
+
+      document.getElementById('btn-nova-header').onclick = function () { abrirModalNova(); closeMenu(); };
+      document.getElementById('btn-salvar-set').onclick = salvarModal;
+      document.getElementById('btn-cancelar-set').onclick = fecharModal;
+      document.getElementById('btn-fechar-set').onclick = fecharModal;
+      document.getElementById('modal-set').onclick = function (e) { if (e.target.id === 'modal-set') fecharModal(); };
+      document.getElementById('btn-nova-categoria').onclick = function () {
+        var nome = prompt('Nome da nova categoria:');
+        if (!nome || !nome.trim()) return;
+        nome = nome.trim();
+        if (todasCategorias().indexOf(nome) < 0) { categoriasCustom.push(nome); saveData(); }
+        preencherSelectCategorias(document.getElementById('set-categoria'), nome);
+      };
+      document.getElementById('busca').oninput = function () { filtroBusca = this.value.trim(); renderLista(); };
+      document.getElementById('ordem-lista').onchange = function () { prefs.ordemLista = this.value; savePrefs(); renderLista(); };
+      document.getElementById('btn-exportar').onclick = function () { exportarJson(); closeMenu(); };
+      document.getElementById('btn-importar-json').onclick = function () { document.getElementById('input-import-json').click(); closeMenu(); };
+      document.getElementById('input-import-json').onchange = function () { if (this.files && this.files[0]) importarJson(this.files[0]); this.value = ''; };
+      document.getElementById('btn-prefs').onclick = function () { document.getElementById('prefs-overlay').classList.add('open'); closeMenu(); };
+      document.getElementById('btn-fechar-prefs').onclick = function () { document.getElementById('prefs-overlay').classList.remove('open'); };
+      document.getElementById('btn-salvar-prefs').onclick = function () {
+        prefs.limiteChars = parseInt(document.getElementById('pref-limite-chars').value, 10) || 2200;
+        prefs.qtdHashtags = parseInt(document.getElementById('pref-qtd-hashtags').value, 10) || 5;
+        prefs.ordemLista = document.getElementById('pref-ordem').value;
+        document.getElementById('ordem-lista').value = prefs.ordemLista;
+        savePrefs(); document.getElementById('prefs-overlay').classList.remove('open'); render();
+      };
+      document.getElementById('prefs-overlay').onclick = function (e) { if (e.target.id === 'prefs-overlay') document.getElementById('prefs-overlay').classList.remove('open'); };
+      document.getElementById('btn-ajuda').onclick = function () { document.getElementById('help-overlay').classList.add('open'); closeMenu(); };
+      document.getElementById('btn-fechar-ajuda').onclick = function () { document.getElementById('help-overlay').classList.remove('open'); };
+      document.getElementById('help-overlay').onclick = function (e) { if (e.target.id === 'help-overlay') document.getElementById('help-overlay').classList.remove('open'); };
+      document.querySelectorAll('.help-topic-toggle').forEach(function (btn) { btn.onclick = function () { btn.closest('.help-topic').classList.toggle('open'); }; });
+      document.getElementById('btn-header-menu').onclick = function (e) {
+        e.stopPropagation();
+        var p = document.getElementById('header-actions');
+        var o = !p.classList.contains('is-open');
+        p.classList.toggle('is-open', o);
+        this.setAttribute('aria-expanded', o);
+      };
+      document.addEventListener('click', closeMenu);
+      document.getElementById('header-actions').addEventListener('click', function (e) { e.stopPropagation(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { closeMenu(); fecharModal(); document.getElementById('prefs-overlay').classList.remove('open'); document.getElementById('help-overlay').classList.remove('open'); }
+        if (e.ctrlKey && (e.key === 'n' || e.key === 'N')) { e.preventDefault(); abrirModalNova(); }
+        if (e.ctrlKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); document.getElementById('busca').focus(); }
+      });
+
+      loadPrefs();
+      loadData();
+      seedIfEmpty();
+      render();
+    })();
+  </script>
+
+<script>
+(function () {
+  var btn = document.getElementById('btn-voltar');
+  if (!btn) return;
+  if (window.history.length <= 1) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    history.back();
+  });
+})();
+</script>
+</body>
+</html>

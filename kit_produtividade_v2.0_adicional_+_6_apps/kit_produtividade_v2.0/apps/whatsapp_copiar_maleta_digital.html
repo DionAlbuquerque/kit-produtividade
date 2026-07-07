@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20opacity%3D%220.4%22%20d%3D%22M22%206.25V11.35C22%2012.62%2021.58%2013.69%2020.83%2014.43C20.09%2015.18%2019.02%2015.6%2017.75%2015.6V17.41C17.75%2018.09%2016.99%2018.5%2016.43%2018.12L15.46%2017.48C15.55%2017.17%2015.59%2016.83%2015.59%2016.47V12.4C15.59%2010.36%2014.23%209%2012.19%209H5.39999C5.25999%209%205.13%209.01002%205%209.02002V6.25C5%203.7%206.7%202%209.25%202H17.75C20.3%202%2022%203.7%2022%206.25Z%22%20fill%3D%22%23d97706%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M15.59%2012.4V16.47C15.59%2016.83%2015.55%2017.17%2015.46%2017.48C15.09%2018.95%2013.87%2019.87%2012.19%2019.87H9.47L6.45%2021.88C6%2022.19%205.39999%2021.86%205.39999%2021.32V19.87C4.37999%2019.87%203.53%2019.53%202.94%2018.94C2.34%2018.34%202%2017.49%202%2016.47V12.4C2%2010.5%203.18%209.19002%205%209.02002C5.13%209.01002%205.25999%209%205.39999%209H12.19C14.23%209%2015.59%2010.36%2015.59%2012.4Z%22%20fill%3D%22%23d97706%22%3E%3C%2Fpath%3E%20%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>WhatsApp Copiar — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488; --cor-accent: #d97706; --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff; --cor-texto: #1c1917; --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4; --cor-primaria-suave: rgba(13,148,136,0.14);
+      --cor-accent-suave: rgba(217,119,6,0.14); --cor-erro: #dc2626;
+      --cor-erro-suave: rgba(220,38,38,0.1);
+      --cor-wa: #25d366; --cor-wa-fundo: #e5ddd5; --cor-wa-header: #075e54;
+      --sombra-card: 0 1px 3px rgba(28,25,23,0.06); --raio: 12px; --transicao: 150ms ease;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--cor-fundo);color:var(--cor-texto);line-height:1.5;min-height:100vh}
+    .header{position:sticky;top:0;z-index:100;background:var(--cor-superficie);border-bottom:1px solid var(--cor-borda);padding:6px 12px}
+    .header::before{content:'';display:block;height:3px;margin:-6px -12px 6px;background:linear-gradient(90deg,var(--cor-primaria),#14b8a6)}
+    .header-bar{display:flex;align-items:center;gap:8px;position:relative;min-height:32px}
+    .header-brand{display:flex;align-items:center;gap:8px;margin:0;min-width:0;flex-shrink:0}
+    .brand-logo{font-size:1.125rem;line-height:1;flex-shrink:0}
+    .brand-logo svg, .brand-logo .app-icone-svg-inner { width: 1.75rem; height: 1.75rem; display: block; }
+    .brand-inline{display:flex;align-items: center; gap: 6px;flex-wrap:wrap;min-width:0}
+    .brand-nome{font-size:1rem;font-weight:700;letter-spacing:-0.02em;white-space:nowrap}
+            .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+    a.brand-maleta-digital {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.brand-maleta-digital:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+.brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+
+.brand-word.brand-maleta{color:var(--cor-accent);font-weight:700}
+    .brand-word.brand-digital{color:var(--cor-primaria);font-weight:800}
+    #contagem{font-size:.6875rem;color:var(--cor-texto-suave);white-space:nowrap;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+    #contagem strong{color:var(--cor-texto);font-weight:600}
+    .btn-header-novo{height:28px;padding:0 10px;font-size:.75rem;flex-shrink:0;line-height:1}
+    .header-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--cor-borda);border-radius:6px;background:var(--cor-superficie);cursor:pointer;font-family:inherit;font-size:.875rem;flex-shrink:0}
+    .header-actions{display:none;position:absolute;top:calc(100% + 4px);right:0;flex-direction:column;gap:4px;min-width:220px;padding:6px;background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:120}
+    .header-actions.is-open{display:flex}
+    .header-actions .btn{width:100%;justify-content:flex-start;font-size:.8125rem;padding:7px 10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border:1px solid var(--cor-borda);border-radius:8px;background:var(--cor-superficie);font-size:.875rem;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background var(--transicao),filter var(--transicao)}
+    .btn:hover:not(:disabled):not(.btn-primary):not(.btn-accent){background:var(--cor-fundo)}
+    .btn:focus-visible{outline:2px solid var(--cor-primaria);outline-offset:2px}
+    .btn-sm{padding:5px 10px;font-size:.8rem}
+    .btn-primary{background:var(--cor-primaria);color:#fff;border-color:var(--cor-primaria)}
+    .btn-primary:hover:not(:disabled){filter:brightness(1.08)}
+    .btn-accent{background:var(--cor-accent);color:#fff;border-color:var(--cor-accent)}
+    .btn-accent:hover:not(:disabled){filter:brightness(1.08)}
+    .btn-ghost{background:transparent;border-color:transparent;color:var(--cor-texto-suave)}
+    .btn-ghost:hover{background:var(--cor-fundo);color:var(--cor-texto)}
+    .btn-editar{color:var(--cor-primaria);border-color:rgba(13,148,136,.35);background:var(--cor-primaria-suave)}
+    .btn-editar:hover:not(:disabled){background:rgba(13,148,136,.22)}
+    .btn-excluir{color:var(--cor-erro);border-color:rgba(220,38,38,.35);background:var(--cor-erro-suave)}
+    .btn-excluir:hover:not(:disabled){background:rgba(220,38,38,.16)}
+    main{max-width:1280px;margin:0 auto;padding:12px 16px 24px}
+    .hero{background:linear-gradient(135deg,var(--cor-primaria-suave),var(--cor-accent-suave));border:1px solid var(--cor-borda);border-radius:var(--raio);padding:20px;margin-bottom:16px;box-shadow:var(--sombra-card)}
+    .hero-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--cor-primaria);margin-bottom:12px}
+    .hero-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .layout-principal{display:grid;grid-template-columns:min(300px,30%) 1fr;gap:16px;align-items:start}
+    .dict-sidebar{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);box-shadow:var(--sombra-card);display:flex;flex-direction:column;position:sticky;top:48px;max-height:calc(100vh - 56px);overflow:hidden}
+    .dict-sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--cor-borda);flex-shrink:0;background:var(--cor-fundo)}
+    .dict-sidebar-head h2{font-size:.8125rem;font-weight:700;color:var(--cor-texto)}
+    .dict-sidebar-scroll{overflow-y:auto;flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+    .dict-field label{display:block;font-size:.6875rem;font-weight:600;color:var(--cor-texto-suave);margin-bottom:4px}
+    .dict-field label code{font-size:.625rem;color:var(--cor-primaria);font-weight:500}
+    .dict-field input{width:100%;padding:8px 10px;border:1px solid var(--cor-borda);border-radius:8px;font-size:.8125rem;font-family:inherit}
+    .dict-field input:focus{outline:none;border-color:var(--cor-primaria);box-shadow:0 0 0 3px var(--cor-primaria-suave)}
+    .modelos-area{min-width:0}
+    .preview-wrap{margin-top:0}
+    .chat-preview{background:var(--cor-wa-fundo);border-radius:var(--raio);padding:12px;max-width:420px;box-shadow:var(--sombra-card)}
+    .chat-header{background:var(--cor-wa-header);color:#fff;padding:10px 14px;border-radius:8px 8px 0 0;font-size:.8125rem;font-weight:600;display:flex;align-items:center;gap:8px}
+    .chat-header::before{content:'💬';font-size:1rem}
+    .chat-body{padding:12px 8px 4px}
+    .bubble{background:#fff;border-radius:8px 8px 8px 2px;padding:10px 12px;font-size:.9375rem;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-wrap;word-break:break-word;color:var(--cor-texto)}
+    .bubble strong{font-weight:700}
+    .bubble em{font-style:italic}
+    .bubble s{text-decoration:line-through;color:var(--cor-texto-suave)}
+    .bubble-meta{font-size:.6875rem;color:var(--cor-texto-suave);margin-top:4px;padding-left:4px}
+    .preview-msg-titulo{font-size:.75rem;font-weight:600;color:var(--cor-texto-suave);margin-bottom:8px}
+    .preview-empty{color:var(--cor-texto-suave);font-size:.875rem}
+    .fmt-hint{font-size:.75rem;color:var(--cor-texto-suave);margin-top:8px}
+    .fmt-hint code{font-size:.7rem;background:var(--cor-fundo);padding:1px 5px;border-radius:4px}
+    .toolbar{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:12px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sombra-card)}
+    .toolbar-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+    .busca{flex:1;min-width:140px;padding:9px 12px;border:1px solid var(--cor-borda);border-radius:8px;font-size:.875rem;font-family:inherit}
+    .busca:focus{outline:none;border-color:var(--cor-primaria);box-shadow:0 0 0 3px var(--cor-primaria-suave)}
+    .chips{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0;width:100%}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{flex-shrink:0;padding:6px 12px;border-radius:999px;border:1px solid var(--cor-borda);background:var(--cor-superficie);font-size:.8125rem;cursor:pointer;font-family:inherit}
+    .chip.ativo{background:var(--cor-primaria);color:#fff;border-color:var(--cor-primaria)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+    .card{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:14px 16px;box-shadow:var(--sombra-card);display:flex;flex-direction:column;gap:8px}
+    .card.ativo{outline:2px solid var(--cor-primaria);outline-offset:2px}
+    .card.preferencial{border-left:3px solid var(--cor-accent)}
+    .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+    .btn-pref{color:var(--cor-texto-suave);padding:2px 6px;font-size:1rem;line-height:1;border:none;background:none;cursor:pointer;font-family:inherit}
+    .btn-pref.ativo{color:var(--cor-accent)}
+    .btn-pref:hover{color:var(--cor-accent)}
+    .toggle-pref{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;cursor:pointer;user-select:none;white-space:nowrap}
+    .toggle-pref input{accent-color:var(--cor-accent)}
+    .badge{display:inline-block;font-size:.6875rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--cor-fundo);color:var(--cor-texto-suave);border:1px solid var(--cor-borda);width:fit-content}
+    .card-titulo{font-weight:600;font-size:.9375rem}
+    .card-texto{font-size:.8125rem;color:var(--cor-texto-suave);white-space:pre-wrap;word-break:break-word;flex:1}
+    .card-acoes{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+    .empty-state{grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--cor-superficie);border:1px dashed var(--cor-borda);border-radius:var(--raio);color:var(--cor-texto-suave)}
+    .empty-state .icon{font-size:2.5rem;margin-bottom:10px}
+    .placeholder-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .ph-chip{padding:4px 10px;border-radius:999px;border:1px dashed var(--cor-primaria);background:var(--cor-primaria-suave);font-size:.75rem;cursor:pointer;font-family:monospace;color:var(--cor-primaria)}
+    .ph-chip:hover{background:rgba(13,148,136,.22)}
+    .dict-list{display:flex;flex-direction:column;gap:10px}
+    .dict-row{display:grid;grid-template-columns:1fr 1fr 1.2fr auto;gap:8px;align-items:end;padding:10px;background:var(--cor-fundo);border-radius:8px;border:1px solid var(--cor-borda)}
+    .dict-row .form-group{margin-bottom:0}
+    .dict-row-actions{display:flex;gap:4px;padding-bottom:2px}
+    .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity var(--transicao),visibility var(--transicao)}
+    .modal-overlay.open{opacity:1;visibility:visible}
+    .modal{background:var(--cor-superficie);border-radius:var(--raio);width:min(520px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.15)}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--cor-borda)}
+    .modal-header h2{font-size:1.125rem}
+    .modal-body{padding:16px}
+    .form-group{margin-bottom:14px}
+    .form-group label{display:block;font-size:.8125rem;font-weight:600;margin-bottom:6px}
+    .form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 12px;border:1px solid var(--cor-borda);border-radius:8px;font-size:.9375rem;font-family:inherit}
+    .form-group textarea{min-height:120px;resize:vertical}
+    .form-hint{font-size:.75rem;color:var(--cor-texto-suave);margin-top:4px}
+    .form-actions{display:flex;gap:8px;justify-content:flex-end;padding:0 16px 16px}
+    .drawer-overlay,.help-overlay{position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.4);opacity:0;visibility:hidden;transition:opacity var(--transicao),visibility var(--transicao)}
+    .drawer-overlay.open,.help-overlay.open{opacity:1;visibility:visible}
+    .drawer{position:fixed;top:0;right:0;width:min(440px,100vw);height:100vh;background:var(--cor-superficie);z-index:251;transform:translateX(100%);transition:transform 250ms ease;display:flex;flex-direction:column}
+    .drawer-overlay.open .drawer{transform:translateX(0)}
+    .drawer-header,.help-header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--cor-borda)}
+    .drawer-body,.help-body{flex:1;overflow-y:auto;padding:16px}
+    .drawer-footer{padding:12px 16px;border-top:1px solid var(--cor-borda);display:flex;gap:8px;flex-wrap:wrap}
+    .help-overlay{display:flex;align-items:center;padding:16px;z-index:300}
+    .help-modal{background:var(--cor-superficie);border-radius:var(--raio);width:min(520px,100%);max-height:85vh;display:flex;flex-direction:column;margin:auto}
+    .help-topic{border-bottom:1px solid var(--cor-borda)}
+    .help-topic-toggle{width:100%;padding:12px 0;border:none;background:none;font-weight:600;text-align:left;cursor:pointer;font-family:inherit}
+    .help-topic-content{display:none;padding-bottom:12px;font-size:.875rem;color:var(--cor-texto-suave);line-height:1.55}
+    .help-topic.open .help-topic-content{display:block}
+    .help-topic-content ul{margin:8px 0 8px 18px}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);z-index:400;background:var(--cor-texto);color:#fff;padding:10px 18px;border-radius:999px;font-size:.875rem;opacity:0;visibility:hidden;transition:all 280ms ease}
+    .toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+    #input-import-json{display:none}
+    @media(max-width:900px){.layout-principal{grid-template-columns:1fr}.dict-sidebar{position:static;max-height:min(360px,50vh)}}
+    @media(max-width:767px){.header{padding:5px 10px}.header::before{margin:-5px -10px 5px}.brand-maleta-digital,#contagem{display:none}.btn-header-novo span.btn-label{display:none}.grid{grid-template-columns:1fr}.dict-row{grid-template-columns:1fr}}
+    @media(max-width:480px){.brand-nome{display:none}}
+  
+    .btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--cor-borda, #e7e5e4);
+      border-radius: 6px;
+      background: var(--cor-superficie, #fff);
+      color: var(--cor-texto, #1c1917);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-voltar[hidden] { display: none !important; }
+
+    .btn-voltar:hover { background: var(--cor-fundo, #f7f5f2); }
+
+    .btn-voltar:focus-visible {
+      outline: 2px solid var(--cor-primaria, #0d9488);
+      outline-offset: 2px;
+    }
+
+    .header-top .btn-voltar { margin-right: 4px; }
+
+  </style>
+</head>
+<body>
+  <header class="header" title="Mensagens prontas para WhatsApp — preencha os dados e copie na hora.">
+    <div class="header-bar">
+      <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+      <h1 class="header-brand">
+        <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path opacity="0.4" d="M22 6.25V11.35C22 12.62 21.58 13.69 20.83 14.43C20.09 15.18 19.02 15.6 17.75 15.6V17.41C17.75 18.09 16.99 18.5 16.43 18.12L15.46 17.48C15.55 17.17 15.59 16.83 15.59 16.47V12.4C15.59 10.36 14.23 9 12.19 9H5.39999C5.25999 9 5.13 9.01002 5 9.02002V6.25C5 3.7 6.7 2 9.25 2H17.75C20.3 2 22 3.7 22 6.25Z" fill="#d97706"></path> <path d="M15.59 12.4V16.47C15.59 16.83 15.55 17.17 15.46 17.48C15.09 18.95 13.87 19.87 12.19 19.87H9.47L6.45 21.88C6 22.19 5.39999 21.86 5.39999 21.32V19.87C4.37999 19.87 3.53 19.53 2.94 18.94C2.34 18.34 2 17.49 2 16.47V12.4C2 10.5 3.18 9.19002 5 9.02002C5.13 9.01002 5.25999 9 5.39999 9H12.19C14.23 9 15.59 10.36 15.59 12.4Z" fill="#d97706"></path> </svg></span>
+        <span class="brand-inline">
+          <span class="brand-nome">WhatsApp Copiar</span>
+          <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+        </span>
+      </h1>
+      <p id="contagem" aria-live="polite"></p>
+      <button type="button" class="btn btn-primary btn-header-novo" id="btn-nova-header">+<span class="btn-label"> Nova mensagem</span></button>
+      <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions" aria-label="Menu">☰</button>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" id="btn-dicionario">📚 Dicionário de dados</button>
+        <button type="button" class="btn" id="btn-exportar">💾 Exportar backup</button>
+        <button type="button" class="btn" id="btn-importar-json">📂 Importar JSON</button>
+        <button type="button" class="btn" id="btn-ajuda">📖 Ajuda</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-label">
+      <p class="hero-label" id="hero-label">💬 Preview da mensagem</p>
+      <div class="preview-wrap" id="preview-wrap">
+        <p class="preview-empty">Selecione uma mensagem ou crie a primeira.</p>
+      </div>
+      <p class="fmt-hint">Formatação WhatsApp: <code>*negrito*</code> <code>_itálico_</code> <code>~riscado~</code></p>
+      <div class="hero-acoes">
+        <button type="button" class="btn btn-accent" id="btn-copiar-preview">Copiar para WhatsApp</button>
+        <button type="button" class="btn" id="btn-copiar-bruto">Copiar sem formatação</button>
+      </div>
+    </section>
+
+    <div class="layout-principal">
+      <aside class="dict-sidebar" aria-labelledby="dict-sidebar-title">
+        <div class="dict-sidebar-head">
+          <h2 id="dict-sidebar-title">📝 Variáveis da mensagem</h2>
+          <button type="button" class="btn btn-sm" id="btn-dict-gerenciar" title="Adicionar ou remover campos">Gerenciar</button>
+        </div>
+        <div class="dict-sidebar-scroll" id="dict-grid"></div>
+      </aside>
+
+      <div class="modelos-area">
+        <div class="toolbar">
+          <div class="toolbar-row">
+            <input class="busca" id="busca" placeholder="Buscar mensagens…" aria-label="Buscar">
+            <label class="toggle-pref"><input type="checkbox" id="filtro-preferencial"> ★ Preferenciais</label>
+          </div>
+          <div class="toolbar-row">
+            <div class="chips" id="chips-cat" role="tablist" aria-label="Categoria"></div>
+          </div>
+        </div>
+        <div class="grid" id="lista" role="list"></div>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="input-import-json" accept="application/json,.json">
+
+  <div class="modal-overlay" id="modal-edit" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-title">Nova mensagem</h2>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-fechar-modal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id" value="">
+        <div class="form-group">
+          <label for="edit-titulo">Título *</label>
+          <input type="text" id="edit-titulo" maxlength="120" placeholder="Ex.: Boas-vindas — lead novo">
+        </div>
+        <div class="form-group">
+          <label for="edit-categoria">Situação</label>
+          <select id="edit-categoria"></select>
+        </div>
+        <div class="form-group">
+          <label for="edit-texto">Texto da mensagem *</label>
+          <textarea id="edit-texto" rows="8" placeholder="Olá *{nome_cliente}*! Sou {nome} da {nome_empresa}…"></textarea>
+          <p class="form-hint">Use placeholders do painel lateral. Formatação: *negrito* _itálico_ ~riscado~</p>
+          <div class="placeholder-chips" id="ph-chips-modal"></div>
+        </div>
+        <div class="form-group">
+          <label class="toggle-pref"><input type="checkbox" id="edit-preferencial"> ★ Marcar como preferencial</label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="btn-cancelar">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-salvar">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-overlay" id="dict-overlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-labelledby="dict-title" aria-modal="true">
+      <div class="drawer-header">
+        <h2 id="dict-title">📚 Dicionário de dados</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-dict" aria-label="Fechar">✕</button>
+      </div>
+      <div class="drawer-body">
+        <p class="form-hint" style="margin-bottom:12px">Cada campo vira um placeholder <code>{chave}</code> nas mensagens. A chave usa apenas letras minúsculas, números e _.</p>
+        <div class="dict-list" id="dict-list"></div>
+        <button type="button" class="btn btn-sm" id="btn-add-campo" style="margin-top:12px">+ Novo campo</button>
+      </div>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-primary" id="btn-salvar-dict">Salvar dicionário</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog" aria-labelledby="help-title" aria-modal="true">
+      <div class="help-header">
+        <h2 id="help-title">📖 Ajuda — WhatsApp Copiar</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-ajuda" aria-label="Fechar">✕</button>
+      </div>
+      <div class="help-body">
+        <div class="help-topic open">
+          <button type="button" class="help-topic-toggle">Como funciona</button>
+          <div class="help-topic-content">
+            <p>Monte <strong>mensagens prontas para WhatsApp</strong> com placeholders ({nome_cliente}, {produto}…). Preencha as variáveis na lateral — dados do cliente e seus dados fixos (nome, empresa, telefone…) — e copie pronto para colar no chat.</p>
+            <ul>
+              <li><strong>Variáveis</strong> — preencha uma vez; todas as mensagens usam os mesmos valores</li>
+              <li><strong>Mensagens</strong> — filtre por situação (vendas, follow-up, objeção…)</li>
+              <li><strong>Copiar para WhatsApp</strong> — texto com *negrito*, _itálico_ e ~riscado~</li>
+              <li><strong>Copiar sem formatação</strong> — texto puro, sem marcas * _ ~</li>
+              <li><strong>★ Preferencial</strong> — destaque as mensagens que você mais usa</li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Formatação WhatsApp</button>
+          <div class="help-topic-content">
+            <p><code>*texto*</code> negrito · <code>_texto_</code> itálico · <code>~texto~</code> riscado. O preview mostra como ficará no chat. O botão <strong>Copiar</strong> em cada card funciona igual ao <strong>Copiar para WhatsApp</strong> do preview.</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Placeholders</button>
+          <div class="help-topic-content">
+            <p>Escreva <code>{chave}</code> na mensagem. Campos padrão: <code>{nome_cliente}</code>, <code>{nome}</code>, <code>{produto}</code>, <code>{valor}</code>, <code>{prazo}</code>, <code>{telefone}</code>, <code>{nome_empresa}</code>, <code>{cargo}</code>, <code>{link}</code>, <code>{endereco}</code>. Você pode criar campos extras em <strong>Dicionário de dados</strong>.</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Backup e importação</button>
+          <div class="help-topic-content">
+            <p>Use <strong>Exportar backup</strong> no menu para salvar um arquivo <code>whatsapp_copiar_maleta_digital_backup.json</code>. <strong>Importar JSON</strong> mescla campos e mensagens do backup nesta página. Para trazer dados de outra ferramenta, converta para o formato <code>{ campos, modelos }</code> ou importe um backup exportado daqui.</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Privacidade e dados</button>
+          <div class="help-topic-content">
+            <p>Tudo fica no <strong>localStorage</strong> deste navegador, na chave <code>maletadigital-whatsapp-copiar-data</code>. Nada é enviado à rede. Os dados são <strong>independentes</strong> de Modelos Copiar, Snippets WhatsApp e das demais páginas Maleta Digital.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+      function migrateStorageKey(newKey, oldKeys) {
+        if (localStorage.getItem(newKey) != null) return;
+        for (var i = 0; i < oldKeys.length; i++) {
+          var legacy = localStorage.getItem(oldKeys[i]);
+          if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+        }
+      }
+(function () {
+      'use strict';
+
+      var STORAGE = 'maletadigital-whatsapp-copiar-data';
+      migrateStorageKey('maletadigital-whatsapp-copiar-data', ['kitlocal-whatsapp-copiar-data']);
+      var CATEGORIAS = ['Boas-vindas', 'Atendimento', 'Vendas', 'Follow-up', 'Objeção', 'Agendamento', 'Pós-venda', 'Geral'];
+      var MODELOS_PADRAO = [
+        { seedKey: 'wa-boas-vindas', titulo: 'Boas-vindas — lead novo', categoria: 'Boas-vindas',
+          texto: 'Olá *{nome_cliente}*! 👋\n\nSou *{nome}* da *{nome_empresa}*.\nVi seu interesse em *{produto}* e estou aqui para ajudar.\n\nPosso te passar mais detalhes?' },
+        { seedKey: 'wa-apresentacao', titulo: 'Apresentação rápida', categoria: 'Atendimento',
+          texto: 'Oi! Sou *{nome}*, {cargo} na *{nome_empresa}*.\n\nAtendo por aqui no WhatsApp — como posso te ajudar hoje?' },
+        { seedKey: 'wa-orcamento', titulo: 'Envio de orçamento', categoria: 'Vendas',
+          texto: 'Olá *{nome_cliente}*!\n\nSegue o orçamento do *{produto}*:\n💰 *{valor}*\n\nQualquer dúvida, estou à disposição.\n— {nome}' },
+        { seedKey: 'wa-followup', titulo: 'Follow-up gentil', categoria: 'Follow-up',
+          texto: 'Oi *{nome_cliente}*! 😊\n\nPassando para saber se ainda faz sentido conversarmos sobre *{produto}*.\n\nFico no aguardo!' },
+        { seedKey: 'wa-followup-2', titulo: 'Retomada após silêncio', categoria: 'Follow-up',
+          texto: 'Olá *{nome_cliente}*, tudo bem?\n\nSei que a correria é grande — só queria retomar nosso papo sobre *{produto}*.\n\nQuer que eu te ligue ou prefere continuar por aqui?' },
+        { seedKey: 'wa-objecao-preco', titulo: 'Objeção — preço', categoria: 'Objeção',
+          texto: 'Entendo perfeitamente, *{nome_cliente}*.\n\nO investimento em *{produto}* reflete [benefício principal].\n\nPosso te mostrar opções que cabem melhor no seu momento?' },
+        { seedKey: 'wa-objecao-pensar', titulo: 'Objeção — vou pensar', categoria: 'Objeção',
+          texto: 'Claro, *{nome_cliente}*! Fique à vontade para pensar.\n\nSe quiser, te mando um resumo do *{produto}* por *{valor}* para facilitar a decisão.\n\nEstou por aqui! 🙂' },
+        { seedKey: 'wa-agendar', titulo: 'Proposta de agendamento', categoria: 'Agendamento',
+          texto: '*{nome_cliente}*, que tal marcarmos 15 min para eu te explicar o *{produto}*?\n\nTenho horários hoje e amanhã.\nQual fica melhor para você?' },
+        { seedKey: 'wa-confirmar-visita', titulo: 'Confirmação de visita', categoria: 'Agendamento',
+          texto: 'Confirmado, *{nome_cliente}*! ✅\n\n📅 [data] às [hora]\n📍 {endereco}\n\nQualquer imprevisto, me avise por aqui.\n— {nome} · {telefone}' },
+        { seedKey: 'wa-pos-venda', titulo: 'Pós-venda — agradecimento', categoria: 'Pós-venda',
+          texto: '*{nome_cliente}*, muito obrigado(a) pela confiança! 🙏\n\nFoi um prazer fechar o *{produto}* com você.\n\nPrecisando de algo, chame direto:\n📱 {telefone}' },
+        { seedKey: 'wa-indicacao', titulo: 'Pedido de indicação', categoria: 'Pós-venda',
+          texto: 'Oi *{nome_cliente}*! Se conhecer alguém que precise de *{produto}*, pode indicar 🙌\n\nPeça para chamar *{nome}* da *{nome_empresa}*:\n📱 {telefone}' },
+        { seedKey: 'wa-link', titulo: 'Envio de link/material', categoria: 'Atendimento',
+          texto: '*{nome_cliente}*, conforme combinado:\n\n🔗 {link}\n\nSe tiver dúvidas ao ver o material, me chama!' },
+        { seedKey: 'wa-fora-horario', titulo: 'Fora do horário comercial', categoria: 'Atendimento',
+          texto: 'Olá! Obrigado pela mensagem 😊\n\nNo momento estou fora do horário, mas retorno em breve.\n\nDeixe sua dúvida que respondo assim que possível.\n— *{nome}* · {nome_empresa}' },
+        { seedKey: 'wa-proposta-resumo', titulo: 'Resumo da proposta', categoria: 'Vendas',
+          texto: 'Resumo para *{nome_cliente}*:\n\n📦 *{produto}*\n💰 *{valor}*\n⏱ Prazo: {prazo}\n\nFicou alguma dúvida?' },
+        { seedKey: 'wa-dados-pix', titulo: 'Dados para pagamento', categoria: 'Vendas',
+          texto: '*{nome_cliente}*, seguem os dados para pagamento:\n\n💰 Valor: *{valor}*\n📦 *{produto}*\n\n[Chave PIX / dados bancários]\n\nAssim que confirmar, me avise por aqui!' }
+      ];
+      var CAMPOS_PADRAO = [
+        { chave: 'nome', rotulo: 'Seu nome' },
+        { chave: 'nome_cliente', rotulo: 'Nome do cliente' },
+        { chave: 'produto', rotulo: 'Produto / serviço' },
+        { chave: 'valor', rotulo: 'Valor' },
+        { chave: 'prazo', rotulo: 'Prazo / entrega' },
+        { chave: 'telefone', rotulo: 'Seu telefone' },
+        { chave: 'nome_empresa', rotulo: 'Empresa' },
+        { chave: 'cargo', rotulo: 'Seu cargo' },
+        { chave: 'link', rotulo: 'Link' },
+        { chave: 'endereco', rotulo: 'Endereço / local' }
+      ];
+      var PREF_SEEDS = { 'wa-boas-vindas': true, 'wa-orcamento': true, 'wa-followup': true, 'wa-agendar': true };
+
+      var campos = [];
+      var modelos = [];
+      var filtro = '';
+      var catFiltro = 'Todas';
+      var filtroPreferencial = false;
+      var previewId = null;
+      var toastTimer = null;
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function gerarId() {
+        if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
+        return 'wa_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      }
+      function agoraIso() { return new Date().toISOString(); }
+      function toast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000);
+      }
+      function closeMenu() {
+        document.getElementById('header-actions').classList.remove('is-open');
+        document.getElementById('btn-header-menu').setAttribute('aria-expanded', 'false');
+      }
+      function openOverlay(id) {
+        var el = document.getElementById(id);
+        el.classList.add('open');
+        el.setAttribute('aria-hidden', 'false');
+      }
+      function closeOverlay(id) {
+        var el = document.getElementById(id);
+        el.classList.remove('open');
+        el.setAttribute('aria-hidden', 'true');
+      }
+      function porIdModelo(id) { return modelos.find(function (x) { return x.id === id; }); }
+      function porChave(chave) { return campos.find(function (c) { return c.chave === chave; }); }
+
+      function normalizarChave(s) {
+        return String(s || '').trim().toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9_]+/g, '_').replace(/^_|_$/g, '');
+      }
+
+      function validarChave(chave, ignorarId) {
+        if (!chave) return 'Chave obrigatória.';
+        if (!/^[a-z][a-z0-9_]*$/.test(chave)) return 'Use letras minúsculas, números e _ (começando com letra).';
+        var dup = campos.filter(function (c) { return c.chave === chave && c.id !== ignorarId; });
+        if (dup.length) return 'Esta chave já existe.';
+        return null;
+      }
+
+      function aplicarVars(texto, substituir) {
+        if (!substituir) return texto;
+        var t = texto;
+        campos.forEach(function (c) {
+          if (!c.chave) return;
+          var val = c.valor != null ? String(c.valor) : '';
+          t = t.replace(new RegExp('\\{' + c.chave + '\\}', 'gi'), val);
+        });
+        return t;
+      }
+
+      function formatarWhatsAppHtml(texto) {
+        var html = escapeHtml(texto);
+        html = html.replace(/\*([^*\n]+)\*/g, '<strong>$1</strong>');
+        html = html.replace(/_([^_\n]+)_/g, '<em>$1</em>');
+        html = html.replace(/~([^~\n]+)~/g, '<s>$1</s>');
+        return html;
+      }
+
+      function stripWhatsAppFormat(texto) {
+        return texto
+          .replace(/\*([^*]+)\*/g, '$1')
+          .replace(/_([^_]+)_/g, '$1')
+          .replace(/~([^~]+)~/g, '$1');
+      }
+
+      function nomeClientePreview() {
+        var c = porChave('nome_cliente');
+        var v = c && c.valor ? String(c.valor).trim() : '';
+        return v || 'Cliente';
+      }
+
+      function placeholdersUsados(texto) {
+        var found = [];
+        var re = /\{([a-z][a-z0-9_]*)\}/gi;
+        var m;
+        while ((m = re.exec(texto)) !== null) {
+          if (found.indexOf(m[1].toLowerCase()) < 0) found.push(m[1].toLowerCase());
+        }
+        return found;
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE, JSON.stringify({ campos: campos, modelos: modelos, versao: 2 }));
+        } catch (e) { toast('Erro ao salvar.'); }
+      }
+
+      function load() {
+        try {
+          var d = JSON.parse(localStorage.getItem(STORAGE) || '{}');
+          if (Array.isArray(d.campos)) campos = d.campos;
+          if (Array.isArray(d.modelos)) modelos = d.modelos;
+          if (d.versao === 1 || (!d.campos && d.perfil)) migrarAssinaturas(d);
+        } catch (e) {
+          campos = [];
+          modelos = [];
+        }
+      }
+
+      function migrarAssinaturas(d) {
+        if (!campos.length) {
+          campos = CAMPOS_PADRAO.map(function (c) {
+            return { id: gerarId(), chave: c.chave, rotulo: c.rotulo, valor: '' };
+          });
+        }
+        if (Array.isArray(d.items)) {
+          modelos = d.items.map(function (it) {
+            return {
+              id: it.id || gerarId(),
+              titulo: it.titulo,
+              texto: it.texto,
+              categoria: 'Geral',
+              criadoEm: it.criadoEm || agoraIso()
+            };
+          });
+        }
+        if (d.perfil) {
+          var map = { nome: 'nome', cargo: 'cargo', telefone: 'telefone', link: 'link' };
+          Object.keys(map).forEach(function (k) {
+            var c = porChave(map[k]);
+            if (c && d.perfil[k]) c.valor = d.perfil[k];
+          });
+        }
+      }
+
+      function seedIfEmpty() {
+        if (campos.length && modelos.length) return;
+        if (!campos.length) {
+          campos = CAMPOS_PADRAO.map(function (c) {
+            return { id: gerarId(), chave: c.chave, rotulo: c.rotulo, valor: '' };
+          });
+          var exemplos = {
+            nome: 'Maria',
+            nome_cliente: 'João',
+            produto: 'Consultoria Premium',
+            valor: 'R$ 1.200',
+            prazo: '5 dias úteis',
+            telefone: '(11) 99999-0000',
+            nome_empresa: 'Silva Consultoria',
+            cargo: 'Consultora',
+            link: 'https://exemplo.com/proposta',
+            endereco: 'Av. Paulista, 1000 — São Paulo'
+          };
+          campos.forEach(function (c) { if (exemplos[c.chave]) c.valor = exemplos[c.chave]; });
+        }
+        if (!modelos.length) modelos = modelosFromPadrao();
+        save();
+      }
+
+      function modelosFromPadrao() {
+        return MODELOS_PADRAO.map(function (m) {
+          return {
+            id: gerarId(),
+            seedKey: m.seedKey,
+            titulo: m.titulo,
+            categoria: m.categoria,
+            texto: m.texto,
+            preferencial: !!PREF_SEEDS[m.seedKey],
+            criadoEm: agoraIso()
+          };
+        });
+      }
+
+      function vincularModelosLegados() {
+        var mapTitulo = {
+          'apresentação whatsapp': 'wa-apresentacao',
+          'apresentacao whatsapp': 'wa-apresentacao',
+          'boas-vindas — lead novo': 'wa-boas-vindas',
+          'envio de orçamento': 'wa-orcamento',
+          'follow-up gentil': 'wa-followup'
+        };
+        modelos.forEach(function (m) {
+          if (m.seedKey) return;
+          var key = mapTitulo[m.titulo.trim().toLowerCase()];
+          if (key) m.seedKey = key;
+        });
+      }
+
+      function complementarModelosPadrao() {
+        vincularModelosLegados();
+        var existentes = {};
+        modelos.forEach(function (m) {
+          if (m.seedKey) existentes[m.seedKey] = true;
+        });
+        var novos = 0;
+        MODELOS_PADRAO.forEach(function (m) {
+          if (existentes[m.seedKey]) return;
+          modelos.push({
+            id: gerarId(),
+            seedKey: m.seedKey,
+            titulo: m.titulo,
+            categoria: m.categoria,
+            texto: m.texto,
+            preferencial: !!PREF_SEEDS[m.seedKey],
+            criadoEm: agoraIso()
+          });
+          novos++;
+        });
+        if (novos) save();
+        return novos;
+      }
+
+      function copiarTexto(texto, msg) {
+        msg = msg || 'Copiado!';
+        function ok() { toast(msg); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(texto).then(ok).catch(function () { return fallbackCopiar(texto, msg); });
+        }
+        return fallbackCopiar(texto, msg);
+      }
+      function fallbackCopiar(texto, msg) {
+        var ta = document.createElement('textarea');
+        ta.value = texto;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); toast(msg); }
+        catch (e) { toast('Não foi possível copiar.'); }
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      }
+
+      function renderDictGrid() {
+        var el = document.getElementById('dict-grid');
+        if (!campos.length) {
+          el.innerHTML = '<p class="preview-empty">Nenhum campo. Abra o dicionário para adicionar.</p>';
+          return;
+        }
+        el.innerHTML = campos.map(function (c) {
+          return '<div class="dict-field">' +
+            '<label>' + escapeHtml(c.rotulo || c.chave) + ' <code>{' + escapeHtml(c.chave) + '}</code></label>' +
+            '<input type="text" data-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.valor || '') + '" placeholder="' + escapeHtml(c.rotulo || '') + '">' +
+          '</div>';
+        }).join('');
+        el.querySelectorAll('input').forEach(function (inp) {
+          inp.oninput = function () {
+            var c = campos.find(function (x) { return x.id === inp.dataset.id; });
+            if (c) { c.valor = inp.value; save(); updatePreview(); }
+          };
+        });
+      }
+
+      function renderPreviewCard(item) {
+        if (!item) return '<p class="preview-empty">Selecione uma mensagem ou crie a primeira.</p>';
+        var texto = aplicarVars(item.texto, true);
+        var prefTag = item.preferencial ? '<span style="color:var(--cor-accent);margin-right:4px" aria-hidden="true">★</span>' : '';
+        return '<div class="chat-preview">' +
+          '<div class="chat-header">Para: ' + escapeHtml(nomeClientePreview()) + '</div>' +
+          '<div class="chat-body">' +
+            '<div class="preview-msg-titulo">' + prefTag + escapeHtml(item.titulo) + '</div>' +
+            '<div class="bubble">' + formatarWhatsAppHtml(texto) + '</div>' +
+            '<div class="bubble-meta">Agora · ✓✓</div>' +
+          '</div></div>';
+      }
+
+      function modeloPreviewDefault() {
+        if (previewId && porIdModelo(previewId)) return porIdModelo(previewId);
+        var pref = modelos.find(function (m) { return m.preferencial; });
+        return pref || modelos[0] || null;
+      }
+
+      function updatePreview() {
+        var item = modeloPreviewDefault();
+        if (!previewId && item) previewId = item.id;
+        document.getElementById('preview-wrap').innerHTML = renderPreviewCard(item);
+      }
+
+      function togglePreferencial(id) {
+        var m = porIdModelo(id);
+        if (!m) return;
+        m.preferencial = !m.preferencial;
+        save();
+        renderLista();
+        updatePreview();
+        toast(m.preferencial ? 'Marcado como preferencial' : 'Preferencial removido');
+      }
+
+      function ordenarModelos(lista) {
+        return lista.slice().sort(function (a, b) {
+          if (!!a.preferencial !== !!b.preferencial) return a.preferencial ? -1 : 1;
+          return (a.titulo || '').localeCompare(b.titulo || '', 'pt-BR');
+        });
+      }
+
+      function renderPhChips(targetId) {
+        var el = document.getElementById(targetId);
+        if (!el) return;
+        if (!campos.length) {
+          el.innerHTML = '<span class="form-hint">Adicione campos no dicionário primeiro.</span>';
+          return;
+        }
+        el.innerHTML = campos.map(function (c) {
+          return '<button type="button" class="ph-chip" data-chave="' + escapeHtml(c.chave) + '">{' + escapeHtml(c.chave) + '}</button>';
+        }).join('');
+        el.querySelectorAll('.ph-chip').forEach(function (btn) {
+          btn.onclick = function () {
+            var ta = document.getElementById('edit-texto');
+            if (!ta) return;
+            var ph = '{' + btn.dataset.chave + '}';
+            var start = ta.selectionStart;
+            var end = ta.selectionEnd;
+            var before = ta.value.slice(0, start);
+            var after = ta.value.slice(end);
+            ta.value = before + ph + after;
+            ta.focus();
+            ta.selectionStart = ta.selectionEnd = start + ph.length;
+          };
+        });
+      }
+
+      function renderDictDrawer() {
+        var el = document.getElementById('dict-list');
+        if (!campos.length) {
+          el.innerHTML = '<p class="form-hint">Nenhum campo ainda.</p>';
+          return;
+        }
+        el.innerHTML = campos.map(function (c) {
+          return '<div class="dict-row" data-id="' + escapeHtml(c.id) + '">' +
+            '<div class="form-group"><label>Chave</label><input type="text" class="dict-chave" value="' + escapeHtml(c.chave) + '" placeholder="nome_empresa"></div>' +
+            '<div class="form-group"><label>Rótulo</label><input type="text" class="dict-rotulo" value="' + escapeHtml(c.rotulo || '') + '" placeholder="Empresa"></div>' +
+            '<div class="form-group"><label>Valor</label><input type="text" class="dict-valor" value="' + escapeHtml(c.valor || '') + '"></div>' +
+            '<div class="dict-row-actions"><button type="button" class="btn btn-sm btn-excluir dict-del" title="Remover">✕</button></div>' +
+          '</div>';
+        }).join('');
+        el.querySelectorAll('.dict-del').forEach(function (btn) {
+          btn.onclick = function () {
+            var row = btn.closest('.dict-row');
+            var id = row.dataset.id;
+            var campo = campos.find(function (x) { return x.id === id; });
+            if (!campo) return;
+            var usado = modelos.some(function (m) {
+              return placeholdersUsados(m.texto).indexOf(campo.chave) >= 0;
+            });
+            var msg = usado
+              ? 'O campo {' + campo.chave + '} é usado em mensagens. Remover mesmo assim?'
+              : 'Remover o campo {' + campo.chave + '}?';
+            if (!confirm(msg)) return;
+            campos = campos.filter(function (x) { return x.id !== id; });
+            renderDictDrawer();
+          };
+        });
+      }
+
+      function coletarDictDrawer() {
+        var erros = [];
+        var novos = [];
+        document.querySelectorAll('#dict-list .dict-row').forEach(function (row) {
+          var id = row.dataset.id;
+          var existente = campos.find(function (x) { return x.id === id; });
+          var chave = normalizarChave(row.querySelector('.dict-chave').value);
+          var rotulo = row.querySelector('.dict-rotulo').value.trim();
+          var valor = row.querySelector('.dict-valor').value;
+          var err = validarChave(chave, id);
+          if (err) erros.push((rotulo || chave) + ': ' + err);
+          novos.push({
+            id: id,
+            chave: chave,
+            rotulo: rotulo || chave,
+            valor: valor
+          });
+        });
+        if (erros.length) {
+          alert(erros.join('\n'));
+          return false;
+        }
+        campos = novos;
+        return true;
+      }
+
+      function filtrados() {
+        return ordenarModelos(modelos.filter(function (x) {
+          if (filtroPreferencial && !x.preferencial) return false;
+          if (catFiltro !== 'Todas' && x.categoria !== catFiltro) return false;
+          if (filtro) {
+            var q = filtro.toLowerCase();
+            if (x.titulo.toLowerCase().indexOf(q) < 0 && x.texto.toLowerCase().indexOf(q) < 0) return false;
+          }
+          return true;
+        }));
+      }
+
+      function renderChips() {
+        var cats = ['Todas'].concat(CATEGORIAS);
+        document.getElementById('chips-cat').innerHTML = cats.map(function (c) {
+          return '<button type="button" class="chip' + (catFiltro === c ? ' ativo' : '') + '" data-c="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>';
+        }).join('');
+        document.getElementById('chips-cat').querySelectorAll('.chip').forEach(function (ch) {
+          ch.onclick = function () { catFiltro = ch.dataset.c; renderChips(); renderLista(); };
+        });
+      }
+
+      function renderLista() {
+        var vis = filtrados();
+        var el = document.getElementById('lista');
+        if (!vis.length) {
+          el.innerHTML = '<div class="empty-state"><div class="icon">💬</div><p>Nenhuma mensagem encontrada.</p></div>';
+          return;
+        }
+        el.innerHTML = vis.map(function (x) {
+          var phs = placeholdersUsados(x.texto);
+          var phHint = phs.length ? phs.map(function (p) { return '{' + p + '}'; }).join(' ') : '';
+          return '<article class="card' + (previewId === x.id ? ' ativo' : '') + (x.preferencial ? ' preferencial' : '') + '" role="listitem">' +
+            '<div class="card-head">' +
+              '<span class="badge">' + escapeHtml(x.categoria || 'Geral') + '</span>' +
+              '<button type="button" class="btn-pref' + (x.preferencial ? ' ativo' : '') + '" data-a="pref" data-id="' + x.id + '" aria-label="Preferencial" aria-pressed="' + !!x.preferencial + '" title="Marcar como preferencial">★</button>' +
+            '</div>' +
+            '<p class="card-titulo">' + escapeHtml(x.titulo) + '</p>' +
+            '<p class="card-texto">' + escapeHtml(x.texto.slice(0, 100)) + (x.texto.length > 100 ? '…' : '') + '</p>' +
+            (phHint ? '<p class="form-hint" style="font-family:monospace;font-size:.7rem">' + escapeHtml(phHint) + '</p>' : '') +
+            '<div class="card-acoes">' +
+              '<button type="button" class="btn btn-sm btn-accent" data-a="prev" data-id="' + x.id + '">Preview</button>' +
+              '<button type="button" class="btn btn-sm" data-a="copy" data-id="' + x.id + '">Copiar</button>' +
+              '<button type="button" class="btn btn-sm btn-editar" data-a="edit" data-id="' + x.id + '">Editar</button>' +
+              '<button type="button" class="btn btn-sm btn-excluir" data-a="del" data-id="' + x.id + '">Excluir</button>' +
+            '</div></article>';
+        }).join('');
+        el.querySelectorAll('[data-a]').forEach(function (b) {
+          b.onclick = function () {
+            var x = porIdModelo(b.dataset.id);
+            if (b.dataset.a === 'prev') { previewId = x.id; updatePreview(); renderLista(); }
+            else if (b.dataset.a === 'pref') togglePreferencial(x.id);
+            else if (b.dataset.a === 'copy') copiarTexto(aplicarVars(x.texto, true), 'Mensagem copiada!');
+            else if (b.dataset.a === 'edit') abrirEdit(x);
+            else if (b.dataset.a === 'del' && confirm('Excluir a mensagem "' + x.titulo + '"?')) {
+              modelos = modelos.filter(function (i) { return i.id !== x.id; });
+              if (previewId === x.id) previewId = null;
+              save(); render();
+            }
+          };
+        });
+      }
+
+      function render() {
+        renderDictGrid();
+        renderChips();
+        updatePreview();
+        renderLista();
+        var prefs = modelos.filter(function (m) { return m.preferencial; }).length;
+        document.getElementById('contagem').innerHTML =
+          '<strong>' + modelos.length + '</strong> ' + (modelos.length === 1 ? 'mensagem' : 'mensagens') +
+          (prefs ? ' · <strong>' + prefs + '</strong> preferencial' + (prefs !== 1 ? 'is' : '') : '') +
+          ' · <strong>' + campos.length + '</strong> campo' + (campos.length !== 1 ? 's' : '');
+      }
+
+      function preencherSelectCategorias(sel, valor) {
+        sel.innerHTML = CATEGORIAS.map(function (c) {
+          return '<option value="' + escapeHtml(c) + '"' + (valor === c ? ' selected' : '') + '>' + escapeHtml(c) + '</option>';
+        }).join('');
+      }
+
+      function abrirEdit(x) {
+        document.getElementById('modal-title').textContent = x ? 'Editar mensagem' : 'Nova mensagem';
+        document.getElementById('edit-id').value = x ? x.id : '';
+        document.getElementById('edit-titulo').value = x ? x.titulo : '';
+        document.getElementById('edit-texto').value = x ? x.texto : 'Olá *{nome_cliente}*!\n\nSou *{nome}* da *{nome_empresa}*.\nComo posso ajudar?';
+        preencherSelectCategorias(document.getElementById('edit-categoria'), x ? x.categoria : 'Geral');
+        document.getElementById('edit-preferencial').checked = x ? !!x.preferencial : false;
+        renderPhChips('ph-chips-modal');
+        openOverlay('modal-edit');
+      }
+
+      function salvarEdit() {
+        var titulo = document.getElementById('edit-titulo').value.trim();
+        var texto = document.getElementById('edit-texto').value.trim();
+        if (!titulo || !texto) { toast('Preencha título e texto.'); return; }
+        var id = document.getElementById('edit-id').value;
+        var o = {
+          titulo: titulo,
+          texto: texto,
+          categoria: document.getElementById('edit-categoria').value,
+          preferencial: document.getElementById('edit-preferencial').checked,
+          atualizadoEm: agoraIso()
+        };
+        if (id) Object.assign(porIdModelo(id), o);
+        else { o.id = gerarId(); o.criadoEm = agoraIso(); o.preferencial = o.preferencial || false; modelos.unshift(o); previewId = o.id; }
+        save(); closeOverlay('modal-edit'); render(); toast('Salvo!');
+      }
+
+      function exportarJson() {
+        var blob = new Blob([JSON.stringify({
+          app: 'whatsapp-copiar',
+          campos: campos,
+          modelos: modelos,
+          versao: 2,
+          exportadoEm: agoraIso()
+        }, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'whatsapp_copiar_maleta_digital_backup.json';
+        a.click();
+        toast('Backup exportado');
+      }
+
+      function importarJson(file) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var d = JSON.parse(reader.result);
+            if (d.app && d.app !== 'whatsapp-copiar') {
+              toast('Aviso: backup de outra página — importando o que for compatível.');
+            }
+            if (Array.isArray(d.campos)) {
+              d.campos.forEach(function (c) {
+                if (!c.chave) return;
+                var ex = campos.find(function (x) { return x.chave === c.chave; });
+                if (ex) Object.assign(ex, c);
+                else campos.push(c);
+              });
+            }
+            if (Array.isArray(d.modelos)) {
+              d.modelos.forEach(function (m) {
+                if (!m.texto || !m.titulo) return;
+                var ex = m.id && porIdModelo(m.id);
+                if (ex) Object.assign(ex, m);
+                else modelos.push(m);
+              });
+            }
+            if (d.perfil && !d.campos) migrarAssinaturas(d);
+            save(); render(); toast('Importado com sucesso!');
+          } catch (e) { toast('Erro ao importar JSON.'); }
+        };
+        reader.readAsText(file);
+      }
+
+      document.getElementById('btn-header-menu').onclick = function (e) {
+        e.stopPropagation();
+        var p = document.getElementById('header-actions');
+        var o = !p.classList.contains('is-open');
+        p.classList.toggle('is-open', o);
+        this.setAttribute('aria-expanded', o);
+      };
+      document.addEventListener('click', closeMenu);
+      document.getElementById('header-actions').addEventListener('click', function (e) { e.stopPropagation(); });
+
+      document.getElementById('btn-nova-header').onclick = function () { abrirEdit(null); closeMenu(); };
+      document.getElementById('btn-salvar').onclick = salvarEdit;
+      document.getElementById('btn-cancelar').onclick = function () { closeOverlay('modal-edit'); };
+      document.getElementById('btn-fechar-modal').onclick = function () { closeOverlay('modal-edit'); };
+      document.getElementById('modal-edit').onclick = function (e) { if (e.target.id === 'modal-edit') closeOverlay('modal-edit'); };
+
+      document.getElementById('btn-copiar-preview').onclick = function () {
+        var item = modeloPreviewDefault();
+        if (item) copiarTexto(aplicarVars(item.texto, true), 'Mensagem copiada para o WhatsApp!');
+        else toast('Nenhuma mensagem para copiar.');
+      };
+      document.getElementById('btn-copiar-bruto').onclick = function () {
+        var item = modeloPreviewDefault();
+        if (item) copiarTexto(stripWhatsAppFormat(aplicarVars(item.texto, true)), 'Copiado sem formatação!');
+        else toast('Nenhuma mensagem para copiar.');
+      };
+
+      document.getElementById('btn-dict-gerenciar').onclick = function () {
+        renderDictDrawer();
+        openOverlay('dict-overlay');
+      };
+
+      document.getElementById('btn-dicionario').onclick = function () {
+        renderDictDrawer();
+        openOverlay('dict-overlay');
+        closeMenu();
+      };
+      document.getElementById('btn-fechar-dict').onclick = function () { closeOverlay('dict-overlay'); };
+      document.getElementById('dict-overlay').onclick = function (e) { if (e.target.id === 'dict-overlay') closeOverlay('dict-overlay'); };
+
+      document.getElementById('btn-add-campo').onclick = function () {
+        campos.push({ id: gerarId(), chave: 'novo_campo_' + campos.length, rotulo: 'Novo campo', valor: '' });
+        renderDictDrawer();
+      };
+
+      document.getElementById('btn-salvar-dict').onclick = function () {
+        if (!coletarDictDrawer()) return;
+        save();
+        closeOverlay('dict-overlay');
+        render();
+        toast('Dicionário salvo!');
+      };
+
+      document.getElementById('busca').oninput = function () { filtro = this.value.trim(); renderLista(); };
+      document.getElementById('filtro-preferencial').onchange = function () {
+        filtroPreferencial = this.checked;
+        renderLista();
+      };
+      document.getElementById('btn-exportar').onclick = function () { exportarJson(); closeMenu(); };
+      document.getElementById('btn-importar-json').onclick = function () {
+        document.getElementById('input-import-json').click();
+        closeMenu();
+      };
+      document.getElementById('input-import-json').onchange = function () {
+        if (this.files && this.files[0]) importarJson(this.files[0]);
+        this.value = '';
+      };
+
+      document.getElementById('btn-ajuda').onclick = function () { openOverlay('help-overlay'); closeMenu(); };
+      document.getElementById('btn-fechar-ajuda').onclick = function () { closeOverlay('help-overlay'); };
+      document.getElementById('help-overlay').onclick = function (e) { if (e.target.id === 'help-overlay') closeOverlay('help-overlay'); };
+      document.querySelectorAll('.help-topic-toggle').forEach(function (btn) {
+        btn.onclick = function () { btn.closest('.help-topic').classList.toggle('open'); };
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeMenu();
+          closeOverlay('modal-edit');
+          closeOverlay('dict-overlay');
+          closeOverlay('help-overlay');
+        }
+      });
+
+      load(); seedIfEmpty(); complementarModelosPadrao(); render();
+    })();
+  </script>
+
+<script>
+(function () {
+  var btn = document.getElementById('btn-voltar');
+  if (!btn) return;
+  if (window.history.length <= 1) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    history.back();
+  });
+})();
+</script>
+</body>
+</html>

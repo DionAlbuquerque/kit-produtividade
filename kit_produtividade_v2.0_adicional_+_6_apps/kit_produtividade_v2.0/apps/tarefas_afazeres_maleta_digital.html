@@ -1,0 +1,2464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2073%2073%22%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22%23d97706%22%3E%20%3Cg%20id%3D%22build-tools%2Ftask-runners%22%20stroke%3D%22none%22%20stroke-width%3D%221%22%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%20%3Cg%20id%3D%22container%22%20transform%3D%22translate%282.000000%2C%202.000000%29%22%20fill%3D%22%23FFFFFF%22%20fill-rule%3D%22nonzero%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%222%22%3E%20%3Crect%20id%3D%22mask%22%20x%3D%22-1%22%20y%3D%22-1%22%20width%3D%2271%22%20height%3D%2271%22%20rx%3D%2214%22%3E%20%3C%2Frect%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22running-man%22%20transform%3D%22translate%2814.000000%2C%2016.000000%29%22%20fill-rule%3D%22nonzero%22%3E%20%3Cpath%20d%3D%22M35.0666667%2C0.0151754386%20L38.5348246%2C0.0151754386%20L38.5348246%2C2.3272807%20C36.077807%2C2.32807018%2033.7210526%2C3.29991228%2031.9785088%2C5.03166667%20C31.7319298%2C4.5522807%2031.6016667%2C4.02201754%2031.5985965%2C3.48333333%20C31.5985088%2C1.56815789%2033.1514912%2C0.0151754386%2035.0666667%2C0.0151754386%20Z%22%20id%3D%22Shape%22%20fill%3D%22%23d97706%22%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M38.5347368%2C3.48333333%20C38.539386%2C5.39385965%2036.9949123%2C6.94605263%2035.0850877%2C6.95149123%20C33.7687719%2C6.9545614%2032.5649123%2C6.21087719%2031.9784211%2C5.03166667%20C33.7209649%2C3.30070175%2036.0777193%2C2.32807018%2038.5347473%2C2.3272807%20L38.5347368%2C3.48333333%20Z%22%20id%3D%22Shape%22%20fill%3D%22%23d97706%22%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M17.7259649%2C26.9895614%20L11.3569298%2C32.7220175%20C10.5992982%2C33.4033333%2010.4875439%2C34.5500877%2011.0987719%2C35.3655263%20C11.7515789%2C36.235614%2012.9862281%2C36.4113158%2013.8555263%2C35.7585965%20C13.8771053%2C35.7424561%2013.8986842%2C35.7254386%2013.9202632%2C35.7077193%20L20.8087719%2C30.0723684%20L25.4329825%2C25.4481579%20L31.5985088%2C30.0723684%20L30.3654386%2C38.6995614%20C30.2174561%2C39.7353509%2030.9380702%2C40.6957018%2031.9738596%2C40.8428947%20C32.0617544%2C40.8552632%2032.1511404%2C40.862193%2032.2405263%2C40.862193%20L32.2875439%2C40.862193%20C33.2262281%2C40.8668421%2034.0339474%2C40.2001754%2034.2081579%2C39.2776316%20C34.8355263%2C35.9490351%2036.2227193%2C28.5310526%2036.2227193%2C28.5310526%20L30.057193%2C23.1362281%20L23.1209649%2C19.2827193%20L17.7259649%2C26.9895614%20Z%22%20id%3D%22Shape%22%20fill%3D%22%23d97706%22%3E%20%3C%2Fpath%3E%20%3Cpolygon%20id%3D%22Shape%22%20fill%3D%22%230d9488%22%20points%3D%2240.7405263%2015.4814912%2039.3055263%2016.1997368%2034.6813158%2010.0342105%2030.0571053%206.95140351%2020.0380702%205.41008772%2015.7144737%209.71754386%2018.0342982%2012.367193%2021.5794737%209.26359649%2026.9742982%2010.805%2023.1207895%2019.2826316%2030.0570175%2023.1361404%2033.1398246%2014.6585088%2038.5347368%2020.8240351%2042.2764912%2019.169386%22%3E%20%3C%2Fpolygon%3E%20%3Cg%20id%3D%22Group%22%20transform%3D%22translate%2813.771930%2C%209.649123%29%22%20fill%3D%22%23d97706%22%3E%20%3Cpath%20d%3D%22M30.9985088%2C6.34026316%20L30.9785088%2C6.29166667%20C30.5677193%2C5.24964912%2029.3900877%2C4.73868421%2028.3481579%2C5.14947368%20C28.2926316%2C5.17184211%2028.237193%2C5.19570175%2028.1840351%2C5.2227193%20L26.9686842%2C5.83236842%20L28.5046491%2C9.52017544%20L29.9689474%2C8.87359649%20C30.9376316%2C8.44429825%2031.3931579%2C7.32447368%2030.9985088%2C6.34026316%20Z%22%20id%3D%22Shape%22%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M0.520614035%2C1.48491228%20C-0.149122807%2C2.14%20-0.160701754%2C3.21280702%200.493684211%2C3.88254386%20C1.12640351%2C4.52991228%202.15605263%2C4.56535088%202.8327193%2C3.96421053%20L4.26236842%2C2.71798246%20L1.94254386%2C0.0683333333%20L0.520614035%2C1.48491228%20Z%22%20id%3D%22Shape%22%3E%20%3C%2Fpath%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22Group%22%20transform%3D%22translate%280.000000%2C%203.859649%29%22%20fill%3D%22%23d97706%22%3E%20%3Crect%20id%3D%22Rectangle-path%22%20x%3D%224.62421053%22%20y%3D%220.00903508772%22%20width%3D%2210.0190351%22%20height%3D%221.54140351%22%3E%20%3C%2Frect%3E%20%3Crect%20id%3D%22Rectangle-path%22%20x%3D%221.54140351%22%20y%3D%220.00903508772%22%20width%3D%221.54140351%22%20height%3D%221.54140351%22%3E%20%3C%2Frect%3E%20%3Crect%20id%3D%22Rectangle-path%22%20x%3D%227.70692982%22%20y%3D%226.1745614%22%20width%3D%221.54140351%22%20height%3D%221.54140351%22%3E%20%3C%2Frect%3E%20%3Crect%20id%3D%22Rectangle-path%22%20x%3D%220%22%20y%3D%226.1745614%22%20width%3D%226.16552632%22%20height%3D%221.54140351%22%3E%20%3C%2Frect%3E%20%3Crect%20id%3D%22Rectangle-path%22%20x%3D%223.85350877%22%20y%3D%2212.3401754%22%20width%3D%227.70692982%22%20height%3D%221.54140351%22%3E%20%3C%2Frect%3E%20%3Crect%20id%3D%22Rectangle-path%22%20x%3D%221.54140351%22%20y%3D%2218.5057018%22%20width%3D%2213.1018421%22%20height%3D%221.54140351%22%3E%20%3C%2Frect%3E%20%3Crect%20id%3D%22Rectangle-path%22%20x%3D%223.08280702%22%20y%3D%2224.6713158%22%20width%3D%226.16552632%22%20height%3D%221.54140351%22%3E%20%3C%2Frect%3E%20%3Crect%20id%3D%22Rectangle-path%22%20x%3D%220%22%20y%3D%2224.6713158%22%20width%3D%221.54140351%22%20height%3D%221.54140351%22%3E%20%3C%2Frect%3E%20%3Crect%20id%3D%22Rectangle-path%22%20x%3D%221.54140351%22%20y%3D%2230.8368421%22%20width%3D%225.39491228%22%20height%3D%221.54140351%22%3E%20%3C%2Frect%3E%20%3C%2Fg%3E%20%3Cpath%20d%3D%22M14.3811404%2C13.6118421%20C15.0192982%2C14.1675439%2015.9695614%2C14.1675439%2016.6077193%2C13.6118421%20L18.0342982%2C12.367193%20L17.1457018%2C11.3514035%20L14.3811404%2C13.6118421%20Z%22%20id%3D%22Shape%22%20fill%3D%22%23d97706%22%3E%20%3C%2Fpath%3E%20%3Cg%20id%3D%22Group%22%20transform%3D%22translate%2817.105263%2C%207.719298%29%22%20fill%3D%22%230d9488%22%3E%20%3Cpolygon%20id%3D%22Shape%22%20points%3D%224.47421053%200.00289473684%200.0388596491%203.63210526%200.92745614%204.64780702%204.47421053%201.54421053%209.86912281%203.08561404%2010.6397368%201.54421053%22%3E%20%3C%2Fpolygon%3E%20%3Cpolygon%20id%3D%22Shape%22%20points%3D%2221.9035088%2011.2242105%2016.8053509%205.3977193%2016.0346491%206.93912281%2021.4294737%2013.1046491%2025.1712281%2011.45%2024.577807%2010.0242105%22%3E%20%3C%2Fpolygon%3E%20%3C%2Fg%3E%20%3Cpath%20d%3D%22M41.6830702%2C17.7412281%20L42.2764912%2C19.1670175%20L43.7407895%2C18.5204386%20C44.5916667%2C18.1435965%2045.0617544%2C17.2225439%2044.8675439%2C16.3123684%20L41.6830702%2C17.7412281%20Z%22%20id%3D%22Shape%22%20fill%3D%22%23d97706%22%3E%20%3C%2Fpath%3E%20%3Cpolygon%20id%3D%22Shape%22%20fill%3D%22%230d9488%22%20points%3D%2226.525%2021.1738596%2030.0571053%2023.1360526%2033.1399123%2014.6584211%2033.910614%2013.1170175%22%3E%20%3C%2Fpolygon%3E%20%3Cg%20id%3D%22Group%22%20transform%3D%22translate%2830.350877%2C%2039.035088%29%22%20fill%3D%22%23d97706%22%3E%20%3Cpath%20d%3D%22M0.679964912%2C1.27649123%20C0.508464912%2C1.11346057%200.345964912%2C0.947481794%200.200964912%2C0.776491228%20C0.346464912%2C0.9398167%200.508964912%2C1.11316576%200.679964912%2C1.27649123%20Z%22%20id%3D%22Shape%22%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M1.1372807%2C1.84070175%20C0.962266473%2C1.68589146%200.79465122%2C1.51922479%200.637280702%2C1.34070175%20C0.797212404%2C1.51922479%200.962266473%2C1.68589146%201.1372807%2C1.84070175%20Z%22%20id%3D%22Shape%22%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M0.894473684%2C1.58175439%20C0.714786184%2C1.42236977%200.567464756%2C1.25190823%200.394473684%2C1.08175439%20C0.554815946%2C1.26267746%200.714786184%2C1.42236977%200.894473684%2C1.58175439%20Z%22%20id%3D%22Shape%22%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M0.356929825%2C0.932807018%20C0.255929825%2C0.767729544%200.145929825%2C0.602950045%200.0669298246%2C0.432807018%20C0.145929825%2C0.605631809%200.255929825%2C0.767729544%200.356929825%2C0.932807018%20Z%22%20id%3D%22Shape%22%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M0.107692982%2C0.559035088%20C0.0766929825%2C0.392368421%200.0196929825%2C0.228750535%200.00219298246%2C0.0590350877%20C0.0196929825%2C0.228411781%200.0726929825%2C0.392368421%200.107692982%2C0.559035088%20Z%22%20id%3D%22Shape%22%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M1.43412281%2C2.04263158%20C1.24912281%2C1.93501697%201.07342105%2C1.76621355%200.911578947%2C1.54263158%20C1.07342105%2C1.76776755%201.24921053%2C1.93676522%201.43412281%2C2.04263158%20Z%22%20id%3D%22Shape%22%3E%20%3C%2Fpath%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22Group%22%20transform%3D%22translate%2811.140351%2C%2021.140351%29%22%20fill%3D%22%230d9488%22%3E%20%3Cpath%20d%3D%22M19.8028333%2C18.9747368%20C19.6228333%2C18.8120136%2019.4643333%2C18.6452726%2019.3283333%2C18.4747368%20C19.4643333%2C18.6452726%2019.6228333%2C18.8120136%2019.8028333%2C18.9747368%20Z%22%20id%3D%22Shape%22%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M20.2228947%2C19.6190351%20C20.0522234%2C19.4570155%2019.8783718%2C19.2878369%2019.7228947%2C19.1190351%20C19.8907393%2C19.2946191%2020.0522234%2C19.4532476%2020.2228947%2C19.6190351%20Z%22%20id%3D%22Shape%22%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M20.5018421%2C19.7779123%20C20.3351754%2C19.6419123%2020.1590266%2C19.5229123%2020.0018421%2C19.3649123%20C20.1590266%2C19.5229123%2020.3355401%2C19.6414123%2020.5018421%2C19.7779123%20Z%22%20id%3D%22Shape%22%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M19.4947281%2C18.5832456%20C19.3762281%2C18.4191523%2019.2882281%2C18.2520068%2019.2312281%2C18.0832456%20C19.2882281%2C18.2520068%2019.3762281%2C18.4191523%2019.4947281%2C18.5832456%20Z%22%20id%3D%22Shape%22%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M19.2370857%2C18.0592105%20C19.1845857%2C17.8922474%2019.2065857%2C17.7251732%2019.3075857%2C17.5592105%20C19.2065857%2C17.7251732%2019.1800857%2C17.8931367%2019.2370857%2C18.0592105%20Z%22%20id%3D%22Shape%22%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M19.9955263%2C19.3223684%20C19.8160391%2C19.1624367%2019.6505744%2C18.9948215%2019.4955263%2C18.8223684%20C19.6682026%2C18.9896991%2019.8160391%2C19.1573144%2019.9955263%2C19.3223684%20Z%22%20id%3D%22Shape%22%3E%20%3C%2Fpath%3E%20%3Cpolygon%20id%3D%22Shape%22%20points%3D%2220.6536491%2019.6631579%2020.6536491%2019.6631579%2020.6446491%2019.6631579%22%3E%20%3C%2Fpolygon%3E%20%3Cpath%20d%3D%22M18.9167544%2C1.99570175%20L15.4485965%2C0.0689473684%20L23.5408772%2C8.16122807%20L20.8496491%2C19.6939474%20C20.9321053%2C19.709386%2021.0161404%2C19.7185965%2021.1000877%2C19.7216667%20L21.1471053%2C19.7216667%20C22.0857895%2C19.7263158%2022.8935088%2C19.0596491%2023.0677193%2C18.1371053%20C23.6950877%2C14.8085088%2025.0822807%2C7.39052632%2025.0822807%2C7.39052632%20L18.9167544%2C1.99570175%20Z%22%20id%3D%22Shape%22%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M8.12701754%2C8.16131579%20L0.0571052632%2C14.3322807%20C0.752280702%2C15.1337719%201.95763158%2C15.237807%202.78%2C14.5680702%20L9.66850877%2C8.93201754%20L14.2927193%2C4.30780702%20L12.7513158%2C3.53710526%20L8.12701754%2C8.16131579%20Z%22%20id%3D%22Shape%22%3E%20%3C%2Fpath%3E%20%3C%2Fg%3E%20%3Cpath%20d%3D%22M37.7640351%2C2.36508772%20L37.7640351%2C2.71263158%20C37.7640351%2C4.62780702%2036.2110526%2C6.18078947%2034.2958772%2C6.18078947%20C33.5691228%2C6.18%2032.8615789%2C5.94570175%2032.2774561%2C5.51333333%20C33.3895614%2C7.06245614%2035.5467544%2C7.41614035%2037.0958772%2C6.30403509%20C38.0037719%2C5.65201754%2038.5401754%2C4.60078947%2038.5347368%2C3.48333333%20L38.5347778%2C2.3272807%20C38.2765789%2C2.3272807%2038.0199123%2C2.34421053%2037.7640351%2C2.36508772%20Z%22%20id%3D%22Shape%22%20fill%3D%22%23d97706%22%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M38.5347368%2C0.0151754386%20C38.5686842%2C0.866052632%2038.2950877%2C1.69991228%2037.7640351%2C2.365%20C38.0199123%2C2.34421053%2038.2765789%2C2.32719298%2038.5347368%2C2.32719298%20L38.5347368%2C0.0151754386%20Z%22%20id%3D%22Shape%22%20fill%3D%22%23d97706%22%3E%20%3C%2Fpath%3E%20%3C%2Fg%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Afazeres — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488;
+      --cor-primaria-escura: #0f766e;
+      --cor-accent: #d97706;
+      --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff;
+      --cor-texto: #1c1917;
+      --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4;
+      --cor-primaria-suave: rgba(13, 148, 136, 0.14);
+      --cor-accent-suave: rgba(217, 119, 6, 0.14);
+      --cor-erro: #dc2626;
+      --cor-erro-suave: #fef2f2;
+      --sombra-card: 0 1px 3px rgba(28, 25, 23, 0.06);
+      --sombra-elevada: 0 12px 40px rgba(28, 25, 23, 0.1);
+      --raio: 12px;
+      --raio-sm: 8px;
+      --raio-lg: 14px;
+      --transicao: 150ms ease;
+    }
+
+    html { font-size: 100%; }
+    html.fonte-grande { font-size: 112.5%; }
+    html.fonte-muito-grande { font-size: 125%; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+    body.app {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.55;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-ambient {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(13, 148, 136, 0.18), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 95% 0%, rgba(234, 88, 12, 0.1), transparent 50%),
+        radial-gradient(ellipse 50% 30% at 50% 100%, rgba(13, 148, 136, 0.08), transparent 50%);
+    }
+
+    .header {
+      position: sticky; top: 0; z-index: 500;
+      padding: 6px max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
+      background: var(--cor-superficie);
+      border-bottom: 1px solid var(--cor-borda);
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .header::before {
+      content: ''; display: block; height: 3px;
+      margin: -6px -12px 6px;
+      background: linear-gradient(90deg, var(--cor-primaria), #14b8a6);
+    }
+
+    .header-shell {
+      position: relative;
+      overflow: visible;
+    }
+
+    .header-spacer { display: none; }
+
+    .header-bar {
+      display: flex; flex-direction: column; gap: 0;
+      position: relative; min-height: 0;
+    }
+
+    .header-row {
+      display: flex; align-items: center; gap: 8px;
+      min-height: 32px;
+    }
+    .header-row--top { padding-bottom: 4px; }
+    .header-row--tools { gap: 6px; padding-top: 2px; }
+
+    .header-brand {
+      display: flex; align-items: center; gap: 10px;
+      margin: 0; min-width: 0; flex: 1;
+    }
+
+    .brand-logo {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; line-height: 1;
+    }
+    .brand-logo svg { width: 1.75rem; height: 1.75rem; display: block; }
+
+    .app-icone-svg { display: inline-flex; align-items: center; vertical-align: -0.2em; }
+    .app-icone-svg svg { width: 1.5em; height: 1.5em; display: block; }
+    .app-icone-inline { display: inline-flex; align-items: center; vertical-align: -0.12em; }
+    .app-icone-inline svg { width: 1em; height: 1em; display: block; }
+    .chip-filtro .app-icone-inline svg { width: 0.95em; height: 0.95em; }
+
+    .brand-inline {
+      display: flex; align-items: center; gap: 6px;
+      flex-wrap: wrap; min-width: 0;
+    }
+
+    .brand-nome {
+      font-size: 1rem; font-weight: 700;
+      letter-spacing: -0.02em; white-space: nowrap;
+    }
+
+    .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1; transform: translateY(1px);
+    }
+    .brand-word { line-height: 1; display: inline-block; }
+    a.brand-maleta-digital {
+      text-decoration: none; color: inherit; cursor: pointer;
+    }
+    a.brand-maleta-digital:hover { background: rgba(13, 148, 136, 0.2); }
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria); outline-offset: 2px;
+    }
+    .brand-word.brand-maleta { color: var(--cor-accent); font-weight: 700; }
+    .brand-word.brand-digital { color: var(--cor-primaria); font-weight: 800; }
+
+    .header-actions-group {
+      display: flex; align-items: center; gap: 6px;
+      flex-shrink: 0; margin-left: auto;
+    }
+
+    #contagem {
+      display: none;
+    }
+
+    .stats-bar {
+      display: flex; gap: 10px; margin-bottom: 16px;
+    }
+    .stat-pill {
+      flex: 1; display: flex; flex-direction: column; gap: 2px;
+      padding: 12px 14px;
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra-card);
+    }
+    .stat-pill-label {
+      font-size: 0.6875rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--cor-texto-suave);
+    }
+    .stat-pill-valor {
+      font-size: 1.5rem; font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-pill--abertas .stat-pill-valor { color: var(--cor-primaria-escura); }
+    .stat-pill--feitas .stat-pill-valor { color: var(--cor-texto-suave); }
+
+    .header-tools {
+      flex: 1; display: flex; align-items: center; gap: 8px;
+      min-width: 0; margin-left: 0; overflow: visible;
+      width: 100%;
+    }
+
+    .busca-wrap {
+      position: relative; flex: 1; min-width: 0;
+      display: flex; align-items: center;
+    }
+    .busca-wrap::before {
+      content: '⌕'; position: absolute; left: 12px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.875rem; color: var(--cor-texto-suave);
+      pointer-events: none; opacity: 0.7;
+    }
+    .busca-input {
+      height: 28px; padding: 0 30px 0 30px; width: 100%;
+      border: 1px solid var(--cor-borda); border-radius: var(--raio-sm);
+      font-size: 0.875rem; font-family: inherit;
+      background: var(--cor-fundo);
+      transition: border-color var(--transicao), box-shadow var(--transicao), background var(--transicao);
+    }
+    .busca-input:focus {
+      outline: none; border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px var(--cor-primaria-suave);
+      background: var(--cor-superficie);
+    }
+    .busca-wrap .busca-input { max-width: none; }
+    .busca-limpar {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      width: 26px; height: 26px; padding: 0;
+      border: none; border-radius: 8px;
+      background: transparent; color: var(--cor-texto-suave);
+      font-size: 1.125rem; line-height: 1; cursor: pointer; font-family: inherit;
+    }
+    .busca-limpar:hover { background: var(--cor-borda); color: var(--cor-texto); }
+    .busca-limpar:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 1px; }
+    .busca-limpar[hidden] { display: none !important; }
+
+    .filtro-status {
+      display: flex; align-items: center; gap: 4px;
+      flex: 0 0 auto; overflow-x: auto; overflow-y: hidden;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      padding: 2px 0;
+    }
+    .filtro-status::-webkit-scrollbar { display: none; }
+
+    .chip-filtro {
+      height: 24px; padding: 0 8px; border-radius: 999px;
+      border: 1px solid var(--cor-borda); background: var(--cor-superficie);
+      font-size: 0.75rem; font-weight: 600; font-family: inherit;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: all var(--transicao);
+    }
+    .chip-filtro:hover { border-color: var(--cor-primaria); color: var(--cor-primaria-escura); }
+    .chip-filtro:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .chip-filtro.ativo {
+      background: linear-gradient(135deg, var(--cor-primaria), #14b8a6);
+      color: #fff; border-color: transparent;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
+    }
+
+    .btn-header-novo {
+      height: 28px; padding: 0 10px; font-size: 0.75rem;
+      flex-shrink: 0; line-height: 1;
+    }
+    .btn-header-novo .btn-label { white-space: nowrap; }
+
+    .header-menu-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; padding: 0;
+      border: 1px solid var(--cor-borda); border-radius: var(--raio-sm);
+      background: var(--cor-superficie); cursor: pointer;
+      font-family: inherit; font-size: 1rem; flex-shrink: 0;
+      transition: all var(--transicao);
+    }
+    .header-menu-btn:hover { background: var(--cor-fundo); border-color: var(--cor-primaria); }
+    .header-menu-btn:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .header-menu-btn[aria-expanded="true"] {
+      background: var(--cor-primaria-suave); border-color: var(--cor-primaria); color: var(--cor-primaria-escura);
+    }
+
+    .header-actions {
+      display: none; position: absolute; top: calc(100% + 8px); right: 12px;
+      flex-direction: column; gap: 4px;
+      min-width: min(240px, calc(100vw - 32px));
+      max-width: calc(100vw - 32px);
+      max-height: min(70vh, calc(100dvh - 100px));
+      overflow-y: auto;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra-elevada); z-index: 120;
+    }
+    .header-actions.is-open { display: flex; }
+    .header-actions .btn {
+      width: 100%; justify-content: flex-start;
+      font-size: 0.8125rem; padding: 9px 12px; border-radius: var(--raio-sm);
+    }
+    .header-actions .btn.ativo-fonte {
+      background: var(--cor-primaria-suave); border-color: var(--cor-primaria);
+      color: var(--cor-primaria-escura); font-weight: 700;
+    }
+    .menu-separador { height: 1px; background: var(--cor-borda); margin: 4px 0; }
+    .menu-rotulo {
+      padding: 6px 12px 4px; font-size: 0.625rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--cor-texto-suave);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 16px; border: 1px solid var(--cor-borda); border-radius: var(--raio-sm);
+      background: var(--cor-superficie); font-size: 0.875rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+      transition: all var(--transicao);
+    }
+    .btn:hover:not(:disabled):not(.btn-primary):not(.btn-accent) { background: var(--cor-fundo); }
+    .btn:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sm { padding: 5px 10px; font-size: 0.75rem; min-width: 32px; min-height: 32px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cor-primaria), #14b8a6);
+      color: #fff; border-color: transparent;
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-accent { background: var(--cor-accent); color: #fff; border-color: var(--cor-accent); }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--cor-texto-suave); }
+    .btn-ghost:hover { background: var(--cor-fundo); color: var(--cor-texto); }
+    .btn-danger { color: var(--cor-erro); border-color: #fecaca; background: #fff; }
+    .btn-danger:hover { background: var(--cor-erro-suave); }
+
+    .btn-voltar {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; height: 36px; padding: 0 12px;
+      border: 1px solid var(--cor-borda); border-radius: var(--raio-sm);
+      background: var(--cor-superficie); color: var(--cor-texto);
+      font-size: 0.75rem; font-weight: 600; font-family: inherit;
+      cursor: pointer; margin-right: 4px;
+    }
+    .btn-voltar[hidden] { display: none !important; }
+    .btn-voltar:hover { background: var(--cor-fundo); }
+
+    main.main-shell {
+      position: relative; z-index: 1;
+      max-width: 680px; margin: 0 auto;
+      padding: 8px max(16px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+
+    .quick-add {
+      display: flex; flex-direction: column; gap: 10px;
+      margin-bottom: 20px; padding: 16px;
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio-lg);
+      box-shadow: var(--sombra-card);
+      position: relative; overflow: hidden;
+    }
+    .quick-add::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--cor-primaria), #2dd4bf, var(--cor-accent));
+    }
+
+    .quick-add-cabecalho {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; min-height: 28px;
+    }
+    .quick-add-label {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.04em; color: var(--cor-primaria-escura);
+    }
+    .quick-add-ferramentas { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+    .quick-contador { font-size: 0.6875rem; font-weight: 600; color: var(--cor-texto-suave); font-variant-numeric: tabular-nums; }
+    .quick-contador.quase-limite { color: var(--cor-erro); }
+
+    .quick-add-row { display: flex; align-items: stretch; gap: 8px; min-width: 0; }
+    .quick-add-campo {
+      flex: 1; min-width: 0; min-height: 44px;
+      padding: 10px 14px; line-height: 1.45;
+      border: 1px solid var(--cor-borda); border-radius: var(--raio-sm);
+      font-size: 0.9375rem; font-family: inherit; background: var(--cor-fundo);
+      resize: none; overflow-y: auto; word-break: break-word;
+      transition: max-height 200ms ease, border-color var(--transicao), box-shadow var(--transicao);
+    }
+    .quick-add.quick-nivel-compacto .quick-add-campo { max-height: 44px; }
+    .quick-add.quick-nivel-auto .quick-add-campo { max-height: 88px; }
+    .quick-add.quick-nivel-expandido .quick-add-campo { max-height: 220px; }
+    .quick-add-campo:focus {
+      outline: none; border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px var(--cor-primaria-suave); background: var(--cor-superficie);
+    }
+    .quick-add-submit { flex-shrink: 0; height: 44px; padding: 0 18px; align-self: flex-end; border-radius: var(--raio-sm); }
+    .quick-add-submit-top { display: none; }
+    .quick-add-submit-top .quick-add-submit-icon { font-size: 1.25rem; font-weight: 400; }
+    .quick-add-submit-inline .quick-add-submit-icon { display: none; }
+    .quick-add-submit-inline .quick-add-submit-text { display: inline; }
+
+    .secao {
+      margin-bottom: 20px;
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio-lg);
+      padding: 12px 12px 10px;
+      box-shadow: var(--sombra-card);
+    }
+    .secao-titulo {
+      font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--cor-texto-suave);
+      margin-bottom: 10px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--cor-borda);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .secao-count {
+      font-weight: 700; background: var(--cor-fundo);
+      padding: 2px 8px; border-radius: 999px; font-size: 0.6875rem;
+      color: var(--cor-primaria-escura);
+    }
+
+    .lista-tarefas { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+
+    .tarefa-card {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 12px 10px 10px;
+      background: var(--cor-fundo);
+      border: 1px solid transparent;
+      border-radius: var(--raio);
+      transition: all var(--transicao);
+      min-height: 44px;
+      position: relative;
+    }
+    .tarefa-card::before {
+      content: ''; position: absolute; left: 0; top: 10px; bottom: 10px;
+      width: 3px; border-radius: 999px;
+      background: var(--cor-primaria);
+    }
+    .tarefa-card:hover, .tarefa-card:focus-within {
+      background: var(--cor-superficie);
+      border-color: var(--cor-borda);
+      box-shadow: var(--sombra-card);
+      transform: translateY(-1px);
+    }
+    .tarefa-card.com-notas, .tarefa-card.com-notas-longas {
+      align-items: flex-start; padding-top: 12px; padding-bottom: 12px;
+    }
+    .tarefa-card.prioridade-alta::before { background: var(--cor-accent); }
+    .tarefa-card.prioridade-baixa::before { background: #94a3b8; }
+    .tarefa-card.concluida { opacity: 0.55; }
+    .tarefa-card.atrasada {
+      background: var(--cor-erro-suave);
+    }
+    .tarefa-card.atrasada::before { background: var(--cor-erro); }
+    .tarefa-card.destaque {
+      background: linear-gradient(135deg, #fffbeb 0%, var(--cor-fundo) 100%);
+      border-color: #fcd34d;
+    }
+    .tarefa-card.destaque::before { background: #f59e0b; width: 4px; }
+
+    .tarefa-corpo { flex: 1; min-width: 0; padding-left: 6px; }
+    .tarefa-linha-principal { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; min-width: 0; }
+    .tarefa-linha-titulo { display: flex; align-items: center; gap: 10px; flex: 1 1 8rem; min-width: 0; }
+    .tarefa-check {
+      flex-shrink: 0; width: 22px; height: 22px; cursor: pointer;
+      margin: 0; padding: 0; border: none; background: transparent;
+      border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .tarefa-check svg { width: 20px; height: 20px; display: block; }
+    .tarefa-check:hover { opacity: 0.85; }
+    .tarefa-check:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .tarefa-card.com-notas .tarefa-linha-titulo,
+    .tarefa-card.com-notas-longas .tarefa-linha-titulo { align-items: flex-start; }
+    .tarefa-card.com-notas .tarefa-check,
+    .tarefa-card.com-notas-longas .tarefa-check { margin-top: 3px; }
+    .tarefa-titulo {
+      font-size: 0.9375rem; font-weight: 600; line-height: 1.35;
+      word-break: break-word; cursor: pointer; flex: 1; min-width: 0;
+      letter-spacing: -0.01em;
+    }
+    .tarefa-card.concluida .tarefa-titulo { text-decoration: line-through; color: var(--cor-texto-suave); font-weight: 500; }
+    .tarefa-notas {
+      font-size: 0.8125rem; color: var(--cor-texto-suave);
+      margin-top: 6px; line-height: 1.45; word-break: break-word;
+      padding: 8px 10px; background: rgba(255,255,255,0.6);
+      border-radius: 8px; border: 1px solid var(--cor-borda);
+    }
+    .tarefa-card.com-notas-longas .tarefa-notas {
+      display: -webkit-box; -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2; overflow: hidden;
+    }
+    .tarefa-card.com-notas-longas:hover .tarefa-notas,
+    .tarefa-card.com-notas-longas:focus-within .tarefa-notas,
+    .tarefa-card.com-notas-longas.expandida .tarefa-notas {
+      display: block; -webkit-line-clamp: unset;
+    }
+    .tarefa-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; flex-shrink: 0; }
+    .tarefa-card.com-notas .tarefa-linha-principal,
+    .tarefa-card.com-notas-longas .tarefa-linha-principal { align-items: flex-start; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px 8px; border-radius: 999px; font-weight: 700;
+      font-size: 0.625rem; line-height: 1.5; letter-spacing: 0.02em;
+    }
+    .badge-hoje { background: var(--cor-primaria-suave); color: var(--cor-primaria-escura); }
+    .badge-atrasado { background: #fee2e2; color: #b91c1c; }
+    .badge-prazo { background: #f1f5f9; color: var(--cor-texto-suave); }
+    .badge-sem-prazo { background: transparent; color: var(--cor-texto-suave); border: 1px dashed var(--cor-borda); }
+    .badge-prioridade-alta { background: var(--cor-accent-suave); color: #c2410c; }
+    .badge-destaque { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+
+    .tarefa-acoes {
+      display: flex; align-items: center; gap: 2px;
+      flex-shrink: 0; opacity: 0.35; transition: opacity var(--transicao);
+    }
+    .tarefa-card:hover .tarefa-acoes,
+    .tarefa-card:focus-within .tarefa-acoes { opacity: 1; }
+
+    .tarefa-arrastar {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; min-height: 36px; padding: 0;
+      border: none; border-radius: 8px;
+      background: transparent; cursor: grab;
+      font-size: 1rem; color: var(--cor-texto-suave);
+      touch-action: none; user-select: none; opacity: 0.5;
+      transition: all var(--transicao);
+    }
+    .tarefa-card:hover .tarefa-arrastar { opacity: 1; background: var(--cor-superficie); }
+    .tarefa-arrastar:active { cursor: grabbing; }
+    .tarefa-card.arrastando { opacity: 0.4; }
+    .tarefa-card.drag-over-top { box-shadow: inset 0 3px 0 var(--cor-primaria); }
+    .tarefa-card.drag-over-bottom { box-shadow: inset 0 -3px 0 var(--cor-primaria); }
+
+    .btn-destaque, .btn-card-mini {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; padding: 0;
+      border: none; border-radius: 8px;
+      background: transparent; cursor: pointer;
+      font-size: 0.8125rem; font-family: inherit;
+      color: var(--cor-texto-suave); transition: all var(--transicao);
+    }
+    .btn-destaque:hover { background: #fffbeb; }
+    .btn-destaque.ativo { color: var(--cor-accent); background: var(--cor-accent-suave); }
+    .btn-card-mini:hover { background: var(--cor-superficie); color: var(--cor-texto); }
+    .btn-card-mini.btn-excluir:hover { background: var(--cor-erro-suave); color: var(--cor-erro); }
+    .btn-mover { display: none; }
+
+    @media (hover: none) {
+      .tarefa-arrastar { display: none; }
+      .btn-mover { display: inline-flex; }
+      .tarefa-acoes { opacity: 1; }
+    }
+
+    .empty-state {
+      text-align: center; padding: 56px 24px;
+      background: var(--cor-superficie);
+      border: 2px dashed var(--cor-borda);
+      border-radius: var(--raio-lg);
+      color: var(--cor-texto-suave);
+    }
+    .empty-state .icon {
+      font-size: 3rem; margin-bottom: 14px;
+      display: inline-flex; width: 72px; height: 72px;
+      align-items: center; justify-content: center;
+      background: var(--cor-primaria-suave); border-radius: 20px;
+    }
+    .empty-state p { max-width: 380px; margin: 0 auto; font-size: 1rem; line-height: 1.6; }
+
+    #confirm-overlay { z-index: 750; }
+    .modal-overlay, .drawer-overlay, .help-overlay {
+      position: fixed; inset: 0; z-index: 700;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      opacity: 0; visibility: hidden;
+      transition: opacity var(--transicao), visibility var(--transicao);
+    }
+    .modal-overlay.open, .drawer-overlay.open, .help-overlay.open { opacity: 1; visibility: visible; }
+    .modal-overlay { display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .modal {
+      background: var(--cor-superficie); border-radius: var(--raio-lg);
+      width: min(460px, 100%); max-height: 90vh; overflow-y: auto;
+      box-shadow: var(--sombra-elevada); border: 1px solid var(--cor-borda);
+    }
+    .modal-header, .drawer-header, .help-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 20px; border-bottom: 1px solid var(--cor-borda);
+    }
+    .modal-header h2, .drawer-header h2, .help-header h2 {
+      font-size: 1.125rem; font-weight: 800; letter-spacing: -0.02em;
+    }
+    .modal-body, .drawer-body, .help-body { padding: 20px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.8125rem; font-weight: 700; margin-bottom: 6px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 11px 14px;
+      border: 1px solid var(--cor-borda); border-radius: var(--raio-sm);
+      font-size: 0.9375rem; font-family: inherit; background: var(--cor-fundo);
+      transition: border-color var(--transicao), box-shadow var(--transicao);
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none; border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px var(--cor-primaria-suave); background: var(--cor-superficie);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-hint { font-size: 0.75rem; color: var(--cor-texto-suave); margin-top: 6px; line-height: 1.45; }
+    .form-hint-acoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .form-hint-acoes .btn { padding: 4px 10px; }
+    .modal-confirm .modal-body p { font-size: 0.9375rem; line-height: 1.55; }
+    .form-actions {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end;
+      padding: 0 20px 20px;
+    }
+    .form-actions .btn-danger { margin-right: auto; }
+    .form-actions-spacer { flex: 1; }
+
+    .drawer {
+      position: fixed; top: 0; right: 0; width: min(400px, 100vw); height: 100vh;
+      background: var(--cor-superficie); z-index: 701;
+      transform: translateX(100%); transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex; flex-direction: column;
+      border-left: 1px solid var(--cor-borda);
+      box-shadow: var(--sombra-elevada);
+    }
+    .drawer-overlay.open .drawer { transform: translateX(0); }
+    .drawer-body { flex: 1; overflow-y: auto; }
+    .drawer-footer { padding: 16px 20px; border-top: 1px solid var(--cor-borda); }
+
+    .help-overlay { display: flex; align-items: center; padding: 20px; z-index: 800; }
+    .help-modal {
+      background: var(--cor-superficie); border-radius: var(--raio-lg);
+      width: min(540px, 100%); max-height: 85vh;
+      display: flex; flex-direction: column; margin: auto;
+      border: 1px solid var(--cor-borda); box-shadow: var(--sombra-elevada);
+    }
+    .help-body { flex: 1; overflow-y: auto; padding: 8px 20px 20px; }
+    .help-topic { border-bottom: 1px solid var(--cor-borda); }
+    .help-topic-toggle {
+      width: 100%; padding: 14px 0; border: none; background: none;
+      font-weight: 700; text-align: left; cursor: pointer; font-family: inherit;
+      font-size: 0.9375rem;
+    }
+    .help-topic-content {
+      display: none; padding-bottom: 14px;
+      font-size: 0.875rem; color: var(--cor-texto-suave); line-height: 1.6;
+    }
+    .help-topic.open .help-topic-content { display: block; }
+    .help-topic-content ul { margin: 8px 0 8px 20px; }
+    .help-topic-content kbd {
+      padding: 2px 6px; border-radius: 4px;
+      background: var(--cor-fundo); border: 1px solid var(--cor-borda);
+      font-size: 0.75rem; font-family: inherit;
+    }
+
+    .toast {
+      position: fixed; bottom: max(24px, env(safe-area-inset-bottom));
+      left: 50%; width: min(440px, calc(100vw - 32px));
+      transform: translateX(-50%) translateY(120%);
+      z-index: 900; padding: 12px 18px;
+      background: var(--cor-texto); color: #fff;
+      border-radius: var(--raio); font-size: 0.875rem; font-weight: 500;
+      box-shadow: var(--sombra-elevada);
+      opacity: 0; visibility: hidden;
+      transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms, visibility 300ms;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
+    .toast.com-undo { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; }
+    .toast-msg { flex: 1; min-width: 0; }
+    .toast-undo {
+      flex-shrink: 0; padding: 5px 12px;
+      border: 1px solid rgba(255,255,255,0.4); border-radius: 8px;
+      background: transparent; color: #fff;
+      font-size: 0.8125rem; font-weight: 700; font-family: inherit; cursor: pointer;
+    }
+    .toast-undo:hover { background: rgba(255,255,255,0.12); }
+
+    .drawer-nota {
+      padding: 0 20px 8px; font-size: 0.75rem;
+      color: var(--cor-texto-suave); line-height: 1.45;
+    }
+    .sobre-corpo { font-size: 0.9375rem; line-height: 1.55; color: var(--cor-texto-suave); }
+    .sobre-corpo p + p { margin-top: 10px; }
+    .sobre-corpo a { color: var(--cor-primaria-escura); font-weight: 600; }
+    .sobre-versao {
+      display: inline-block; margin-top: 4px;
+      font-size: 0.8125rem; font-weight: 700; color: var(--cor-texto);
+    }
+
+    #input-import { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      .tarefa-card:hover { transform: none; }
+      .btn-primary:hover:not(:disabled) { transform: none; }
+      .header { transition: none; }
+    }
+
+    @media (max-width: 767px) {
+      .header {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        padding: max(4px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 4px max(10px, env(safe-area-inset-left));
+      }
+      .header.header--oculto {
+        transform: translateY(-100%);
+        pointer-events: none;
+      }
+      .header::before { margin: -5px -10px 5px; }
+      .header-row--top { flex-wrap: nowrap; gap: 6px; padding-bottom: 2px; }
+      .header-brand { order: 1; flex: 1 1 auto; min-width: 0; }
+      .header-actions-group { order: 2; flex-shrink: 0; }
+      .header-row--tools { order: 3; flex: 1 1 100%; width: 100%; padding-top: 0; }
+      .header-tools {
+        flex-direction: column; align-items: stretch;
+        gap: 6px; width: 100%;
+      }
+      .busca-wrap { flex: none; width: 100%; max-width: none; }
+      .filtro-status { max-width: none; width: 100%; flex: none; padding-bottom: 0; }
+      .header-actions {
+        left: max(12px, env(safe-area-inset-left));
+        right: max(12px, env(safe-area-inset-right));
+        min-width: 0; max-width: none;
+      }
+      .btn-header-novo {
+        width: 36px; height: 36px; min-width: 36px; padding: 0; font-size: 1.125rem;
+      }
+      .btn-header-novo .btn-label { display: none; }
+      .header-menu-btn { width: 36px; height: 36px; }
+      .brand-maleta-digital { display: none; }
+      .busca-input { height: 34px; font-size: 16px; }
+      .chip-filtro { height: 28px; }
+      .header-spacer {
+        display: block;
+        height: var(--altura-header-mobile, 132px);
+      }
+      .main-shell {
+        padding: 8px max(10px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+      }
+      .stats-bar {
+        gap: 6px; margin-bottom: 8px;
+      }
+      .stat-pill {
+        flex-direction: row; align-items: center; justify-content: space-between;
+        padding: 5px 10px; min-width: 0; gap: 8px;
+      }
+      .stat-pill-label { font-size: 0.625rem; }
+      .stat-pill-valor { font-size: 1rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-actions { flex-direction: column-reverse; }
+      .form-actions-spacer { display: none; }
+      .form-actions .btn-danger { margin-right: 0; width: 100%; }
+      .form-actions .btn, .form-actions .btn-primary { width: 100%; min-height: 44px; }
+      .modal-overlay, .help-overlay { align-items: flex-end; padding: 0; }
+      .modal, .help-modal { width: 100%; max-height: 92dvh; border-radius: var(--raio-lg) var(--raio-lg) 0 0; }
+      .drawer-overlay { padding: 0; }
+      .drawer {
+        width: 100vw; max-width: 100vw;
+        height: 100dvh; max-height: 100dvh;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      .quick-add {
+        flex-direction: row; align-items: center;
+        gap: 6px; padding: 6px 8px; margin-bottom: 8px;
+        border-radius: var(--raio-sm);
+      }
+      .quick-add::before { height: 2px; }
+      .quick-add-cabecalho { display: none; }
+      .quick-add-row {
+        flex: 1; width: 100%; min-width: 0;
+        align-items: center; gap: 6px;
+      }
+      .quick-add-submit-top { display: none !important; }
+      .quick-add-submit-inline {
+        display: inline-flex !important;
+        width: 40px; height: 40px; min-width: 40px; padding: 0;
+        border-radius: 8px; flex-shrink: 0;
+      }
+      .quick-add-submit-inline .quick-add-submit-text { display: none; }
+      .quick-add-submit-inline .quick-add-submit-icon { display: block; font-size: 1.25rem; font-weight: 400; }
+      .quick-add-campo {
+        font-size: 16px; min-height: 40px;
+        padding: 8px 10px; line-height: 1.3;
+        overflow-x: hidden; -webkit-overflow-scrolling: touch;
+      }
+      .quick-add.quick-nivel-compacto .quick-add-campo,
+      .quick-add.quick-nivel-auto .quick-add-campo,
+      .quick-add.quick-nivel-expandido .quick-add-campo {
+        max-height: 40px; min-height: 40px;
+      }
+      .quick-add:focus-within .quick-add-campo,
+      .quick-add.quick-add--expandido .quick-add-campo {
+        max-height: min(120px, 32vh);
+      }
+      .quick-add:focus-within.quick-nivel-expandido .quick-add-campo,
+      .quick-add.quick-add--expandido.quick-nivel-expandido .quick-add-campo {
+        max-height: min(200px, 40vh);
+      }
+      .secao {
+        margin-bottom: 10px; padding: 8px 8px 6px;
+        border-radius: var(--raio-sm);
+      }
+      .secao-titulo {
+        margin-bottom: 6px; padding-bottom: 4px;
+        font-size: 0.6875rem; gap: 6px;
+      }
+      .secao-count { padding: 1px 6px; font-size: 0.625rem; }
+      .lista-tarefas { gap: 4px; }
+      .tarefa-card {
+        align-items: flex-start;
+        padding: 7px 8px 7px 6px; min-height: 40px; gap: 4px;
+      }
+      .tarefa-card::before {
+        top: 0; bottom: 0;
+        border-radius: var(--raio-sm) 0 0 var(--raio-sm);
+      }
+      .tarefa-card.destaque::before {
+        border-radius: var(--raio-sm) 0 0 var(--raio-sm);
+      }
+      .tarefa-card.com-notas, .tarefa-card.com-notas-longas {
+        padding-top: 8px; padding-bottom: 8px;
+      }
+      .tarefa-corpo { padding-left: 4px; }
+      .tarefa-linha-titulo { gap: 8px; }
+      .tarefa-titulo { font-size: 0.875rem; line-height: 1.3; }
+      .tarefa-notas {
+        margin-top: 4px; padding: 5px 8px;
+        font-size: 0.75rem; line-height: 1.4;
+      }
+      .badge { padding: 1px 6px; font-size: 0.5625rem; }
+      .tarefa-acoes { opacity: 1; }
+      .btn-destaque, .btn-card-mini {
+        width: 32px; height: 32px; min-width: 32px; min-height: 32px;
+        font-size: 0.75rem;
+      }
+      .empty-state { padding: 32px 16px; }
+      .empty-state .icon { width: 56px; height: 56px; font-size: 2.25rem; margin-bottom: 10px; }
+    }
+
+    @media (max-width: 480px) {
+      .brand-nome { display: none; }
+      .header-row--top .btn-voltar {
+        padding: 0 8px; font-size: 0.6875rem; min-height: 36px; flex-shrink: 0;
+      }
+      .chip-filtro {
+        height: 30px; min-height: 30px;
+        padding: 0 10px; font-size: 0.6875rem;
+      }
+      .chip-filtro .chip-label { display: none; }
+      .stats-bar { gap: 4px; margin-bottom: 6px; }
+      .stat-pill { padding: 4px 8px; }
+      .quick-add { padding: 5px 6px; margin-bottom: 6px; }
+      .quick-add-campo { min-height: 38px; padding: 7px 9px; }
+      .quick-add.quick-nivel-compacto .quick-add-campo,
+      .quick-add.quick-nivel-auto .quick-add-campo,
+      .quick-add.quick-nivel-expandido .quick-add-campo {
+        max-height: 38px; min-height: 38px;
+      }
+      .quick-add-submit-inline { width: 38px; height: 38px; min-width: 38px; }
+      .tarefa-linha-principal {
+        flex-direction: row; flex-wrap: wrap;
+        align-items: center; gap: 4px;
+      }
+      .tarefa-linha-titulo { flex: 1 1 8rem; min-width: 0; }
+      .tarefa-meta { width: auto; flex: 0 1 auto; margin-left: auto; }
+      .tarefa-card {
+        flex-wrap: wrap; align-items: flex-start;
+        padding: 6px 6px 5px 5px;
+      }
+      .tarefa-corpo { flex: 1 1 100%; min-width: 0; }
+      .tarefa-acoes {
+        flex: 1 1 100%; justify-content: flex-end;
+        padding-top: 3px; margin-top: 2px;
+        border-top: 1px solid var(--cor-borda);
+        gap: 0;
+      }
+      .empty-state { padding: 28px 12px; }
+      .modal-header, .drawer-header, .help-header { padding: 14px 16px; }
+      .modal-body, .drawer-body, .help-body { padding: 16px; }
+      .form-actions { padding: 0 16px 16px; }
+    }
+
+    @media (max-width: 360px) {
+      .header-actions-group { gap: 4px; }
+      .chip-filtro { padding: 0 8px; font-size: 0.625rem; }
+      .btn-destaque, .btn-card-mini {
+        width: 30px; height: 30px; min-width: 30px; min-height: 30px;
+      }
+    }
+  </style>
+</head>
+<body class="app">
+  <div class="app-ambient" aria-hidden="true"></div>
+
+  <header class="header" title="Lista de tarefas com prioridade, prazo e salvamento offline.">
+    <div class="header-shell">
+      <div class="header-bar">
+        <div class="header-row header-row--top">
+          <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+          <h1 class="header-brand">
+            <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" viewBox="0 0 73 73" version="1.1" xmlns="http://www.w3.org/2000/svg" fill="#d97706"> <g id="build-tools/task-runners" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="container" transform="translate(2.000000, 2.000000)" fill="#FFFFFF" fill-rule="nonzero" stroke="#d97706" stroke-width="2"> <rect id="mask" x="-1" y="-1" width="71" height="71" rx="14"> </rect> </g> <g id="running-man" transform="translate(14.000000, 16.000000)" fill-rule="nonzero"> <path d="M35.0666667,0.0151754386 L38.5348246,0.0151754386 L38.5348246,2.3272807 C36.077807,2.32807018 33.7210526,3.29991228 31.9785088,5.03166667 C31.7319298,4.5522807 31.6016667,4.02201754 31.5985965,3.48333333 C31.5985088,1.56815789 33.1514912,0.0151754386 35.0666667,0.0151754386 Z" id="Shape" fill="#d97706"> </path> <path d="M38.5347368,3.48333333 C38.539386,5.39385965 36.9949123,6.94605263 35.0850877,6.95149123 C33.7687719,6.9545614 32.5649123,6.21087719 31.9784211,5.03166667 C33.7209649,3.30070175 36.0777193,2.32807018 38.5347473,2.3272807 L38.5347368,3.48333333 Z" id="Shape" fill="#d97706"> </path> <path d="M17.7259649,26.9895614 L11.3569298,32.7220175 C10.5992982,33.4033333 10.4875439,34.5500877 11.0987719,35.3655263 C11.7515789,36.235614 12.9862281,36.4113158 13.8555263,35.7585965 C13.8771053,35.7424561 13.8986842,35.7254386 13.9202632,35.7077193 L20.8087719,30.0723684 L25.4329825,25.4481579 L31.5985088,30.0723684 L30.3654386,38.6995614 C30.2174561,39.7353509 30.9380702,40.6957018 31.9738596,40.8428947 C32.0617544,40.8552632 32.1511404,40.862193 32.2405263,40.862193 L32.2875439,40.862193 C33.2262281,40.8668421 34.0339474,40.2001754 34.2081579,39.2776316 C34.8355263,35.9490351 36.2227193,28.5310526 36.2227193,28.5310526 L30.057193,23.1362281 L23.1209649,19.2827193 L17.7259649,26.9895614 Z" id="Shape" fill="#d97706"> </path> <polygon id="Shape" fill="#0d9488" points="40.7405263 15.4814912 39.3055263 16.1997368 34.6813158 10.0342105 30.0571053 6.95140351 20.0380702 5.41008772 15.7144737 9.71754386 18.0342982 12.367193 21.5794737 9.26359649 26.9742982 10.805 23.1207895 19.2826316 30.0570175 23.1361404 33.1398246 14.6585088 38.5347368 20.8240351 42.2764912 19.169386"> </polygon> <g id="Group" transform="translate(13.771930, 9.649123)" fill="#d97706"> <path d="M30.9985088,6.34026316 L30.9785088,6.29166667 C30.5677193,5.24964912 29.3900877,4.73868421 28.3481579,5.14947368 C28.2926316,5.17184211 28.237193,5.19570175 28.1840351,5.2227193 L26.9686842,5.83236842 L28.5046491,9.52017544 L29.9689474,8.87359649 C30.9376316,8.44429825 31.3931579,7.32447368 30.9985088,6.34026316 Z" id="Shape"> </path> <path d="M0.520614035,1.48491228 C-0.149122807,2.14 -0.160701754,3.21280702 0.493684211,3.88254386 C1.12640351,4.52991228 2.15605263,4.56535088 2.8327193,3.96421053 L4.26236842,2.71798246 L1.94254386,0.0683333333 L0.520614035,1.48491228 Z" id="Shape"> </path> </g> <g id="Group" transform="translate(0.000000, 3.859649)" fill="#d97706"> <rect id="Rectangle-path" x="4.62421053" y="0.00903508772" width="10.0190351" height="1.54140351"> </rect> <rect id="Rectangle-path" x="1.54140351" y="0.00903508772" width="1.54140351" height="1.54140351"> </rect> <rect id="Rectangle-path" x="7.70692982" y="6.1745614" width="1.54140351" height="1.54140351"> </rect> <rect id="Rectangle-path" x="0" y="6.1745614" width="6.16552632" height="1.54140351"> </rect> <rect id="Rectangle-path" x="3.85350877" y="12.3401754" width="7.70692982" height="1.54140351"> </rect> <rect id="Rectangle-path" x="1.54140351" y="18.5057018" width="13.1018421" height="1.54140351"> </rect> <rect id="Rectangle-path" x="3.08280702" y="24.6713158" width="6.16552632" height="1.54140351"> </rect> <rect id="Rectangle-path" x="0" y="24.6713158" width="1.54140351" height="1.54140351"> </rect> <rect id="Rectangle-path" x="1.54140351" y="30.8368421" width="5.39491228" height="1.54140351"> </rect> </g> <path d="M14.3811404,13.6118421 C15.0192982,14.1675439 15.9695614,14.1675439 16.6077193,13.6118421 L18.0342982,12.367193 L17.1457018,11.3514035 L14.3811404,13.6118421 Z" id="Shape" fill="#d97706"> </path> <g id="Group" transform="translate(17.105263, 7.719298)" fill="#0d9488"> <polygon id="Shape" points="4.47421053 0.00289473684 0.0388596491 3.63210526 0.92745614 4.64780702 4.47421053 1.54421053 9.86912281 3.08561404 10.6397368 1.54421053"> </polygon> <polygon id="Shape" points="21.9035088 11.2242105 16.8053509 5.3977193 16.0346491 6.93912281 21.4294737 13.1046491 25.1712281 11.45 24.577807 10.0242105"> </polygon> </g> <path d="M41.6830702,17.7412281 L42.2764912,19.1670175 L43.7407895,18.5204386 C44.5916667,18.1435965 45.0617544,17.2225439 44.8675439,16.3123684 L41.6830702,17.7412281 Z" id="Shape" fill="#d97706"> </path> <polygon id="Shape" fill="#0d9488" points="26.525 21.1738596 30.0571053 23.1360526 33.1399123 14.6584211 33.910614 13.1170175"> </polygon> <g id="Group" transform="translate(30.350877, 39.035088)" fill="#d97706"> <path d="M0.679964912,1.27649123 C0.508464912,1.11346057 0.345964912,0.947481794 0.200964912,0.776491228 C0.346464912,0.9398167 0.508964912,1.11316576 0.679964912,1.27649123 Z" id="Shape"> </path> <path d="M1.1372807,1.84070175 C0.962266473,1.68589146 0.79465122,1.51922479 0.637280702,1.34070175 C0.797212404,1.51922479 0.962266473,1.68589146 1.1372807,1.84070175 Z" id="Shape"> </path> <path d="M0.894473684,1.58175439 C0.714786184,1.42236977 0.567464756,1.25190823 0.394473684,1.08175439 C0.554815946,1.26267746 0.714786184,1.42236977 0.894473684,1.58175439 Z" id="Shape"> </path> <path d="M0.356929825,0.932807018 C0.255929825,0.767729544 0.145929825,0.602950045 0.0669298246,0.432807018 C0.145929825,0.605631809 0.255929825,0.767729544 0.356929825,0.932807018 Z" id="Shape"> </path> <path d="M0.107692982,0.559035088 C0.0766929825,0.392368421 0.0196929825,0.228750535 0.00219298246,0.0590350877 C0.0196929825,0.228411781 0.0726929825,0.392368421 0.107692982,0.559035088 Z" id="Shape"> </path> <path d="M1.43412281,2.04263158 C1.24912281,1.93501697 1.07342105,1.76621355 0.911578947,1.54263158 C1.07342105,1.76776755 1.24921053,1.93676522 1.43412281,2.04263158 Z" id="Shape"> </path> </g> <g id="Group" transform="translate(11.140351, 21.140351)" fill="#0d9488"> <path d="M19.8028333,18.9747368 C19.6228333,18.8120136 19.4643333,18.6452726 19.3283333,18.4747368 C19.4643333,18.6452726 19.6228333,18.8120136 19.8028333,18.9747368 Z" id="Shape"> </path> <path d="M20.2228947,19.6190351 C20.0522234,19.4570155 19.8783718,19.2878369 19.7228947,19.1190351 C19.8907393,19.2946191 20.0522234,19.4532476 20.2228947,19.6190351 Z" id="Shape"> </path> <path d="M20.5018421,19.7779123 C20.3351754,19.6419123 20.1590266,19.5229123 20.0018421,19.3649123 C20.1590266,19.5229123 20.3355401,19.6414123 20.5018421,19.7779123 Z" id="Shape"> </path> <path d="M19.4947281,18.5832456 C19.3762281,18.4191523 19.2882281,18.2520068 19.2312281,18.0832456 C19.2882281,18.2520068 19.3762281,18.4191523 19.4947281,18.5832456 Z" id="Shape"> </path> <path d="M19.2370857,18.0592105 C19.1845857,17.8922474 19.2065857,17.7251732 19.3075857,17.5592105 C19.2065857,17.7251732 19.1800857,17.8931367 19.2370857,18.0592105 Z" id="Shape"> </path> <path d="M19.9955263,19.3223684 C19.8160391,19.1624367 19.6505744,18.9948215 19.4955263,18.8223684 C19.6682026,18.9896991 19.8160391,19.1573144 19.9955263,19.3223684 Z" id="Shape"> </path> <polygon id="Shape" points="20.6536491 19.6631579 20.6536491 19.6631579 20.6446491 19.6631579"> </polygon> <path d="M18.9167544,1.99570175 L15.4485965,0.0689473684 L23.5408772,8.16122807 L20.8496491,19.6939474 C20.9321053,19.709386 21.0161404,19.7185965 21.1000877,19.7216667 L21.1471053,19.7216667 C22.0857895,19.7263158 22.8935088,19.0596491 23.0677193,18.1371053 C23.6950877,14.8085088 25.0822807,7.39052632 25.0822807,7.39052632 L18.9167544,1.99570175 Z" id="Shape"> </path> <path d="M8.12701754,8.16131579 L0.0571052632,14.3322807 C0.752280702,15.1337719 1.95763158,15.237807 2.78,14.5680702 L9.66850877,8.93201754 L14.2927193,4.30780702 L12.7513158,3.53710526 L8.12701754,8.16131579 Z" id="Shape"> </path> </g> <path d="M37.7640351,2.36508772 L37.7640351,2.71263158 C37.7640351,4.62780702 36.2110526,6.18078947 34.2958772,6.18078947 C33.5691228,6.18 32.8615789,5.94570175 32.2774561,5.51333333 C33.3895614,7.06245614 35.5467544,7.41614035 37.0958772,6.30403509 C38.0037719,5.65201754 38.5401754,4.60078947 38.5347368,3.48333333 L38.5347778,2.3272807 C38.2765789,2.3272807 38.0199123,2.34421053 37.7640351,2.36508772 Z" id="Shape" fill="#d97706"> </path> <path d="M38.5347368,0.0151754386 C38.5686842,0.866052632 38.2950877,1.69991228 37.7640351,2.365 C38.0199123,2.34421053 38.2765789,2.32719298 38.5347368,2.32719298 L38.5347368,0.0151754386 Z" id="Shape" fill="#d97706"> </path> </g> </g> </svg></span>
+            <span class="brand-inline">
+              <span class="brand-nome">Afazeres</span>
+              <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+            </span>
+          </h1>
+          <div class="header-actions-group">
+            <button type="button" class="btn btn-primary btn-header-novo" id="btn-novo" aria-label="Nova tarefa">+<span class="btn-label"> Nova</span></button>
+            <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions" aria-label="Menu">☰</button>
+          </div>
+          <p id="contagem" class="hidden" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <div class="header-row header-row--tools">
+          <div class="header-tools" role="toolbar" aria-label="Ferramentas da lista">
+            <div class="busca-wrap">
+              <input type="search" class="busca-input" id="busca" placeholder="Buscar tarefas…" aria-label="Buscar tarefas" enterkeyhint="search">
+              <button type="button" class="busca-limpar" id="btn-limpar-busca" hidden aria-label="Limpar busca">×</button>
+            </div>
+            <div class="filtro-status" id="filtro-status" aria-label="Filtrar tarefas">
+              <button type="button" class="chip-filtro ativo" data-filtro="todas" aria-pressed="true">Todas</button>
+              <button type="button" class="chip-filtro" data-filtro="pendentes" aria-pressed="false">Pendentes</button>
+              <button type="button" class="chip-filtro" data-filtro="concluidas" aria-pressed="false" aria-label="Concluídas"><span class="app-icone-inline" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><path d="M16 32l8 8 12-14" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 32l8 8 20-22" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="chip-label"> Concluídas</span></button>
+              <button type="button" class="chip-filtro" data-filtro="atrasadas" aria-pressed="false">Atrasadas</button>
+              <button type="button" class="chip-filtro" data-filtro="destaques" aria-pressed="false">⭐<span class="chip-label"> Destaques</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn btn-danger" id="btn-limpar-tudo">🗑️ Limpar todos os dados</button>
+        <button type="button" class="btn" id="btn-limpar-concluidas">🧹 Limpar concluídas</button>
+        <button type="button" class="btn" id="btn-exportar">💾 Exportar JSON</button>
+        <button type="button" class="btn" id="btn-importar">📂 Importar JSON</button>
+        <div class="menu-separador" role="presentation"></div>
+        <p class="menu-rotulo" role="presentation">Tamanho da fonte</p>
+        <button type="button" class="btn btn-fonte-opcao" id="btn-fonte-normal" data-fonte="normal">🔤 Fonte normal</button>
+        <button type="button" class="btn btn-fonte-opcao ativo-fonte" id="btn-fonte-grande" data-fonte="grande">🔤 Fonte grande</button>
+        <button type="button" class="btn btn-fonte-opcao" id="btn-fonte-muito-grande" data-fonte="muito-grande">🔤 Fonte muito grande</button>
+        <div class="menu-separador" role="presentation"></div>
+        <button type="button" class="btn" id="btn-prefs">⚙️ Preferências</button>
+        <button type="button" class="btn" id="btn-ajuda">📖 Ajuda</button>
+        <button type="button" class="btn" id="btn-sobre">ℹ️ Sobre</button>
+      </div>
+    </div>
+  </header>
+  <div class="header-spacer" id="header-spacer" aria-hidden="true"></div>
+
+  <main class="main-shell">
+    <div class="stats-bar" aria-label="Resumo das tarefas">
+      <div class="stat-pill stat-pill--abertas">
+        <span class="stat-pill-label">Abertas</span>
+        <span class="stat-pill-valor" id="stat-abertas">0</span>
+      </div>
+      <div class="stat-pill stat-pill--feitas">
+        <span class="stat-pill-label"><span class="app-icone-inline" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><path d="M16 32l8 8 12-14" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 32l8 8 20-22" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Concluídas</span>
+        <span class="stat-pill-valor" id="stat-feitas">0</span>
+      </div>
+    </div>
+
+    <form class="quick-add quick-nivel-auto" id="form-quick-add" aria-label="Adicionar tarefa rápida">
+      <div class="quick-add-cabecalho">
+        <label class="quick-add-label" for="quick-titulo">Nova tarefa</label>
+        <div class="quick-add-ferramentas">
+          <span class="quick-contador" id="quick-contador" hidden aria-live="polite">0/300</span>
+          <button type="submit" class="btn btn-primary quick-add-submit quick-add-submit-top" aria-label="Adicionar tarefa">
+            <span class="quick-add-submit-icon" aria-hidden="true">+</span>
+          </button>
+        </div>
+      </div>
+      <div class="quick-add-row">
+        <textarea id="quick-titulo" class="quick-add-campo" rows="1" placeholder="O que precisa fazer?" maxlength="300" autocomplete="off" enterkeyhint="done"></textarea>
+        <button type="submit" class="btn btn-primary quick-add-submit quick-add-submit-inline" aria-label="Adicionar tarefa">
+          <span class="quick-add-submit-icon" aria-hidden="true">+</span>
+          <span class="quick-add-submit-text">Adicionar</span>
+        </button>
+      </div>
+    </form>
+    <div id="lista-container" aria-live="polite"></div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="input-import" accept="application/json,.json">
+
+  <div class="modal-overlay" id="confirm-overlay" aria-hidden="true">
+    <div class="modal modal-confirm" role="alertdialog" aria-labelledby="confirm-titulo" aria-describedby="confirm-mensagem" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="confirm-titulo">Confirmar</h2>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-mensagem"></p>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="btn-confirm-cancelar">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-ok">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-title">Nova tarefa</h2>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-fechar-modal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id" value="">
+        <div class="form-group">
+          <label for="tarefa-titulo">Título *</label>
+          <input type="text" id="tarefa-titulo" placeholder="Ex.: Enviar proposta ao cliente" maxlength="300" required>
+        </div>
+        <div class="form-group">
+          <label for="tarefa-notas">Notas (opcional)</label>
+          <textarea id="tarefa-notas" rows="3" placeholder="Detalhes, links ou contexto…" maxlength="2000"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tarefa-prazo">Prazo</label>
+            <input type="date" id="tarefa-prazo">
+            <p class="form-hint form-hint-acoes">
+              <button type="button" class="btn btn-sm btn-ghost" id="btn-hoje">Hoje</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="btn-sem-prazo">Sem prazo</button>
+            </p>
+          </div>
+          <div class="form-group">
+            <label for="tarefa-prioridade">Prioridade</label>
+            <select id="tarefa-prioridade">
+              <option value="alta">Alta</option>
+              <option value="normal" selected>Normal</option>
+              <option value="baixa">Baixa</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" id="tarefa-destaque"> Marcar em destaque ⭐</label>
+          <p class="form-hint">Destaques ficam sempre no topo do grupo. No desktop, arraste pelo ⠿; no celular, use ↑ ↓ no card.</p>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-danger" id="btn-excluir-modal" hidden>Excluir</button>
+        <span class="form-actions-spacer"></span>
+        <button type="button" class="btn" id="btn-cancelar-modal">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-salvar-tarefa">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-overlay" id="prefs-overlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-labelledby="prefs-title" aria-modal="true">
+      <div class="drawer-header">
+        <h2 id="prefs-title">⚙️ Preferências</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-prefs" aria-label="Fechar">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="form-group">
+          <label><input type="checkbox" id="pref-mostrar-concluidas" checked> Mostrar tarefas concluídas na lista</label>
+        </div>
+        <div class="form-group">
+          <label for="pref-prioridade-padrao">Prioridade padrão ao criar</label>
+          <select id="pref-prioridade-padrao">
+            <option value="alta">Alta</option>
+            <option value="normal" selected>Normal</option>
+            <option value="baixa">Baixa</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" id="pref-confirmar-excluir" checked> Confirmar antes de excluir</label>
+        </div>
+        <div class="form-group">
+          <label for="pref-tamanho-fonte">Tamanho da fonte (acessibilidade)</label>
+          <select id="pref-tamanho-fonte">
+            <option value="normal">Normal</option>
+            <option value="grande" selected>Grande (+12%)</option>
+            <option value="muito-grande">Muito grande (+25%)</option>
+          </select>
+          <p class="form-hint">Aumenta o texto da lista para facilitar a leitura. Também disponível no menu ☰.</p>
+        </div>
+        <div class="form-group">
+          <label for="pref-nivel-quick-add">Área do campo “Nova tarefa”</label>
+          <select id="pref-nivel-quick-add">
+            <option value="0">Compacta (1 linha)</option>
+            <option value="1" selected>Automática</option>
+            <option value="2">Expandida</option>
+          </select>
+          <p class="form-hint">Define a altura máxima do campo de adição rápida.</p>
+        </div>
+      </div>
+      <p class="drawer-nota">Dados salvos apenas neste navegador.</p>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-primary" id="btn-salvar-prefs">Salvar</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="help-overlay" id="sobre-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog" aria-labelledby="sobre-title" aria-modal="true">
+      <div class="help-header">
+        <h2 id="sobre-title">ℹ️ Sobre — Afazeres</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-sobre" aria-label="Fechar">✕</button>
+      </div>
+      <div class="help-body sobre-corpo">
+        <p><span class="app-icone-svg" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" focusable="false"><circle cx="32" cy="32" r="22" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><path d="M16 32l8 8 12-14" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 32l8 8 20-22" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <strong>Afazeres</strong> — lista com prioridade, prazo, destaques, resumo e layout aprimorado.</p>
+        <p class="sobre-versao">Versão <span id="sobre-versao">1.0.0</span></p>
+        <p>Roda 100% no navegador, offline, sem instalar.</p>
+        <p>Parte do ecossistema <a href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer">Maleta Digital</a>.</p>
+        <p>Seus dados ficam só neste dispositivo — faça backup em JSON quando precisar.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog" aria-labelledby="help-title" aria-modal="true">
+      <div class="help-header">
+        <h2 id="help-title">📖 Ajuda — Afazeres</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-ajuda" aria-label="Fechar">✕</button>
+      </div>
+      <div class="help-body">
+        <div class="help-topic open">
+          <button type="button" class="help-topic-toggle">Como funciona</button>
+          <div class="help-topic-content">
+            <p>Organize afazeres com título, notas, prioridade e prazo opcional. Tudo fica salvo no navegador (offline).</p>
+            <ul>
+              <li><strong>Adição rápida</strong> — digite e pressione <kbd>Enter</kbd> (<kbd>Shift+Enter</kbd> quebra linha)</li>
+              <li><strong>Edição</strong> — clique no título ou use ✏️ no card</li>
+              <li><strong>Concluir</strong> — marque o checkbox (desfazer no toast)</li>
+              <li><strong>Atalho</strong> — <kbd>Ctrl+N</kbd> ou <kbd>⌘N</kbd> abre nova tarefa completa</li>
+              <li><strong>Destaque</strong> — clique em ⭐ no card ou marque no formulário</li>
+              <li><strong>Ordem</strong> — arraste pelo ⠿ (desktop) ou ↑ ↓ (celular)</li>
+              <li><strong>Fonte</strong> — padrão grande; altere no menu ☰ ou Preferências</li>
+              <li><strong>Campo Nova tarefa</strong> — ajuste a área em Preferências</li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Passo a passo</button>
+          <div class="help-topic-content">
+            <ol>
+              <li>Digite no campo <strong>Nova tarefa</strong> e pressione <kbd>Enter</kbd> para adicionar rápido.</li>
+              <li>Clique no título ou em ✏️ para definir prazo, prioridade e notas.</li>
+              <li>Marque o checkbox para concluir; use <strong>Desfazer</strong> no toast se errar.</li>
+              <li>Use os filtros e a busca (<kbd>/</kbd>) para encontrar tarefas.</li>
+              <li>Exporte JSON no menu ☰ antes de trocar de dispositivo ou limpar dados.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Backup JSON</button>
+          <div class="help-topic-content">
+            <p><strong>Exportar</strong> gera um arquivo com suas tarefas. <strong>Importar</strong> substitui a lista atual do Afazeres — confirme antes.</p>
+            <p>Backups da ferramenta <strong>Tarefas</strong> (clássica) podem ser importados se não tiverem identificador de outro app.</p>
+            <p>Use <strong>Limpar todos os dados</strong> apenas se quiser zerar tudo neste navegador.</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Perguntas frequentes</button>
+          <div class="help-topic-content">
+            <p><strong>Funciona offline?</strong> Sim, após abrir uma vez. Nada é enviado à internet.</p>
+            <p><strong>Afazeres vs Tarefas?</strong> Listas separadas — cada ferramenta tem seu próprio armazenamento.</p>
+            <p><strong>Como reordenar no celular?</strong> Use ↑ ↓ no card; no desktop, arraste pelo ⠿.</p>
+            <p><strong>Limite de tarefas?</strong> Até 5000 por importação; uso normal não tem limite rígido.</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Privacidade</button>
+          <div class="help-topic-content">
+            <p>Tudo fica no <strong>localStorage</strong> do seu navegador. Nenhum dado é enviado a servidores.</p>
+            <p>Limpar cache do site ou usar outro navegador apaga as tarefas — exporte backup com frequência.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function migrateStorageKey(newKey, oldKeys) {
+      if (localStorage.getItem(newKey) != null) return;
+      for (var i = 0; i < oldKeys.length; i++) {
+        var legacy = localStorage.getItem(oldKeys[i]);
+        if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+      }
+    }
+
+    (function () {
+      'use strict';
+
+      var APP_ID = 'maletadigital-afazeres';
+      var APP_VERSION = '1.0.2';
+      var SVG_CHECK_DUPLO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><path d="M16 32l8 8 12-14" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 32l8 8 20-22" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var SVG_CHECK_PENDENTE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" opacity="0.65"/></svg>';
+      var STORAGE_DATA = 'maletadigital-afazeres-data';
+      var STORAGE_PREFS = 'maletadigital-afazeres-prefs';
+      migrateStorageKey(STORAGE_DATA, ['maletadigital-tarefas-pro-data', 'kitlocal-tarefas-pro-data']);
+      migrateStorageKey(STORAGE_PREFS, ['maletadigital-tarefas-pro-prefs', 'kitlocal-tarefas-pro-prefs']);
+
+      var tarefas = [];
+      var prefs = { mostrarConcluidas: true, prioridadePadrao: 'normal', confirmarExcluir: true, tamanhoFonte: 'grande', nivelQuickAdd: 1 };
+      var QUICK_NIVELS = ['compacto', 'auto', 'expandido'];
+      var quickAddNivel = 1;
+      var filtroAtivo = 'todas';
+      var buscaAtiva = '';
+      var toastTimer = null;
+      var buscaDebounceTimer = null;
+      var dragId = null;
+      var dragGrupo = null;
+      var confirmResolve = null;
+      var focusTrap = { el: null, restore: null, handler: null };
+      var IMPORT_MAX_BYTES = 2 * 1024 * 1024;
+
+      function uid() {
+        return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      }
+
+      function hojeStr() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function amanhaStr() {
+        var d = new Date();
+        d.setDate(d.getDate() + 1);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function fimSemanaStr() {
+        var d = new Date();
+        var dia = d.getDay();
+        var diff = dia === 0 ? 0 : 7 - dia;
+        d.setDate(d.getDate() + diff);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function formatarData(iso) {
+        if (!iso) return '';
+        var p = iso.split('-');
+        return p[2] + '/' + p[1] + '/' + p[0];
+      }
+
+      function esc(s) {
+        if (!s) return '';
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function validarPrazoISO(s) {
+        if (!s || typeof s !== 'string') return null;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+        return s;
+      }
+
+      function getFocusable(root) {
+        return Array.prototype.slice.call(root.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(function (el) {
+          return el.offsetParent !== null || el.getClientRects().length > 0;
+        });
+      }
+
+      function desativarFocusTrap() {
+        if (focusTrap.handler) document.removeEventListener('keydown', focusTrap.handler);
+        if (focusTrap.restore && focusTrap.restore.focus) {
+          try { focusTrap.restore.focus(); } catch (e) { /* ignore */ }
+        }
+        focusTrap = { el: null, restore: null, handler: null };
+      }
+
+      function ativarFocusTrap(container) {
+        desativarFocusTrap();
+        if (!container) return;
+        focusTrap.el = container;
+        focusTrap.restore = document.activeElement;
+        var items = getFocusable(container);
+        if (items.length) items[0].focus();
+        focusTrap.handler = function (e) {
+          if (e.key !== 'Tab' || !focusTrap.el) return;
+          var nodes = getFocusable(focusTrap.el);
+          if (!nodes.length) return;
+          var first = nodes[0];
+          var last = nodes[nodes.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        };
+        document.addEventListener('keydown', focusTrap.handler);
+      }
+
+      function confirmarDialog(mensagem, opts) {
+        opts = opts || {};
+        return new Promise(function (resolve) {
+          confirmResolve = resolve;
+          document.getElementById('confirm-titulo').textContent = opts.titulo || 'Confirmar';
+          document.getElementById('confirm-mensagem').textContent = mensagem;
+          var okBtn = document.getElementById('btn-confirm-ok');
+          okBtn.textContent = opts.okLabel || 'Confirmar';
+          okBtn.className = 'btn ' + (opts.danger ? 'btn-danger' : 'btn-primary');
+          var overlay = document.getElementById('confirm-overlay');
+          overlay.classList.add('open');
+          overlay.setAttribute('aria-hidden', 'false');
+          ativarFocusTrap(overlay.querySelector('.modal'));
+          setTimeout(function () { okBtn.focus(); }, 30);
+        });
+      }
+
+      function fecharConfirm(resultado) {
+        var overlay = document.getElementById('confirm-overlay');
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        desativarFocusTrap();
+        if (confirmResolve) {
+          confirmResolve(!!resultado);
+          confirmResolve = null;
+        }
+      }
+
+      function toast(msg, undoFn) {
+        var el = document.getElementById('toast');
+        el.classList.remove('com-undo');
+        el.textContent = '';
+        clearTimeout(toastTimer);
+        if (undoFn) {
+          el.classList.add('com-undo');
+          var span = document.createElement('span');
+          span.className = 'toast-msg';
+          span.textContent = msg;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'toast-undo';
+          btn.textContent = 'Desfazer';
+          btn.addEventListener('click', function () {
+            clearTimeout(toastTimer);
+            el.classList.remove('show', 'com-undo');
+            el.textContent = '';
+            undoFn();
+          });
+          el.appendChild(span);
+          el.appendChild(btn);
+          toastTimer = setTimeout(function () {
+            el.classList.remove('show', 'com-undo');
+            el.textContent = '';
+          }, 7000);
+        } else {
+          el.textContent = msg;
+          toastTimer = setTimeout(function () {
+            el.classList.remove('show');
+            el.textContent = '';
+          }, 2600);
+        }
+        el.classList.add('show');
+      }
+
+      function sincronizarFiltrosChips() {
+        document.querySelectorAll('#filtro-status .chip-filtro').forEach(function (c) {
+          var ativo = c.getAttribute('data-filtro') === filtroAtivo;
+          c.classList.toggle('ativo', ativo);
+          c.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+        });
+      }
+
+      function carregar() {
+        try {
+          var raw = localStorage.getItem(STORAGE_DATA);
+          tarefas = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(tarefas)) tarefas = [];
+        } catch (e) {
+          tarefas = [];
+        }
+        tarefas.forEach(function (t) {
+          t.destaque = !!t.destaque;
+          if (t.ordem == null) t.ordem = null;
+        });
+        normalizarOrdens();
+        try {
+          var pr = localStorage.getItem(STORAGE_PREFS);
+          if (pr) Object.assign(prefs, JSON.parse(pr));
+        } catch (e2) { /* ignore */ }
+        aplicarTamanhoFonte(prefs.tamanhoFonte || 'grande', true);
+        quickAddNivel = Math.min(2, Math.max(0, parseInt(prefs.nivelQuickAdd, 10) || 1));
+        aplicarNivelQuickAdd(true);
+        sincronizarFiltrosChips();
+      }
+
+      function aplicarTamanhoFonte(tamanho, silencioso) {
+        var t = tamanho || 'grande';
+        if (t !== 'normal' && t !== 'grande' && t !== 'muito-grande') t = 'grande';
+        prefs.tamanhoFonte = t;
+        var html = document.documentElement;
+        html.classList.remove('fonte-grande', 'fonte-muito-grande');
+        if (t === 'grande') html.classList.add('fonte-grande');
+        if (t === 'muito-grande') html.classList.add('fonte-muito-grande');
+        document.querySelectorAll('.btn-fonte-opcao').forEach(function (btn) {
+          btn.classList.toggle('ativo-fonte', btn.getAttribute('data-fonte') === t);
+        });
+        var sel = document.getElementById('pref-tamanho-fonte');
+        if (sel) sel.value = t;
+        if (!silencioso) {
+          salvarPrefs();
+          var rotulos = { normal: 'normal', grande: 'grande', 'muito-grande': 'muito grande' };
+          toast('Fonte ' + rotulos[t] + '.');
+        }
+      }
+
+      function itensDoGrupo(grupo) {
+        return tarefas.filter(function (t) { return agrupar(t) === grupo; });
+      }
+
+      function normalizarOrdens() {
+        var grupos = ['atrasadas', 'hoje', 'semana', 'depois', 'sem-prazo', 'concluidas'];
+        grupos.forEach(function (g) {
+          var items = itensDoGrupo(g);
+          if (!items.length) return;
+          if (items.every(function (t) { return t.ordem != null; })) return;
+          items.sort(function (a, b) {
+            if (!!b.destaque !== !!a.destaque) return b.destaque ? 1 : -1;
+            return (b.criadaEm || '').localeCompare(a.criadaEm || '');
+          });
+          items.forEach(function (t, i) { t.ordem = i * 10; });
+        });
+      }
+
+      function proximaOrdemNoGrupo(t, somenteDestaque) {
+        var items = itensDoGrupo(agrupar(t));
+        if (somenteDestaque) {
+          items = items.filter(function (x) { return x.destaque && x.id !== t.id; });
+        }
+        if (!items.length) return 0;
+        var min = items.reduce(function (m, x) {
+          return x.ordem != null && x.ordem < m ? x.ordem : m;
+        }, Infinity);
+        return min === Infinity ? 0 : min - 10;
+      }
+
+      function salvar() {
+        try {
+          localStorage.setItem(STORAGE_DATA, JSON.stringify(tarefas));
+        } catch (e) {
+          toast('Não foi possível salvar — espaço do navegador pode estar cheio.');
+        }
+      }
+
+      function salvarPrefs() {
+        try {
+          localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
+        } catch (e) {
+          toast('Não foi possível salvar preferências.');
+        }
+      }
+
+      function isAtrasada(t) {
+        return !t.concluida && t.prazo && t.prazo < hojeStr();
+      }
+
+      function passaFiltro(t) {
+        if (buscaAtiva) {
+          var q = buscaAtiva.toLowerCase();
+          var texto = ((t.titulo || '') + ' ' + (t.notas || '')).toLowerCase();
+          if (texto.indexOf(q) === -1) return false;
+        }
+        if (filtroAtivo === 'pendentes') return !t.concluida;
+        if (filtroAtivo === 'concluidas') return t.concluida;
+        if (filtroAtivo === 'atrasadas') return isAtrasada(t);
+        if (filtroAtivo === 'destaques') return !!t.destaque;
+        if (!prefs.mostrarConcluidas && t.concluida) return false;
+        return true;
+      }
+
+      function agrupar(t) {
+        if (t.concluida) return 'concluidas';
+        if (!t.prazo) return 'sem-prazo';
+        var h = hojeStr();
+        var a = amanhaStr();
+        var f = fimSemanaStr();
+        if (t.prazo < h) return 'atrasadas';
+        if (t.prazo === h) return 'hoje';
+        if (t.prazo <= f) return 'semana';
+        return 'depois';
+      }
+
+      function ordenarGrupo(items) {
+        return items.slice().sort(function (a, b) {
+          if (!!b.destaque !== !!a.destaque) return b.destaque ? 1 : -1;
+          var ordA = a.ordem != null ? a.ordem : 999999;
+          var ordB = b.ordem != null ? b.ordem : 999999;
+          if (ordA !== ordB) return ordA - ordB;
+          var pa = { alta: 0, normal: 1, baixa: 2 };
+          var paA = pa[a.prioridade] != null ? pa[a.prioridade] : 1;
+          var paB = pa[b.prioridade] != null ? pa[b.prioridade] : 1;
+          if (paA !== paB) return paA - paB;
+          if (a.prazo && b.prazo && a.prazo !== b.prazo) return a.prazo < b.prazo ? -1 : 1;
+          if (a.prazo && !b.prazo) return -1;
+          if (!a.prazo && b.prazo) return 1;
+          return (b.criadaEm || '').localeCompare(a.criadaEm || '');
+        });
+      }
+
+      function badgesTarefa(t) {
+        var html = '';
+        if (t.destaque) {
+          html += '<span class="badge badge-destaque">⭐ Destaque</span>';
+        }
+        if (t.prioridade === 'alta' && !t.concluida) {
+          html += '<span class="badge badge-prioridade-alta">Alta</span>';
+        }
+        if (!t.prazo) {
+          html += '<span class="badge badge-sem-prazo">Sem prazo</span>';
+        } else if (isAtrasada(t)) {
+          html += '<span class="badge badge-atrasado">Atrasada · ' + esc(formatarData(t.prazo)) + '</span>';
+        } else if (t.prazo === hojeStr()) {
+          html += '<span class="badge badge-hoje">Hoje</span>';
+        } else {
+          html += '<span class="badge badge-prazo">📅 ' + esc(formatarData(t.prazo)) + '</span>';
+        }
+        return html;
+      }
+
+      function btnCheckTarefa(concluida) {
+        return '<button type="button" class="tarefa-check" aria-label="' +
+          (concluida ? 'Reabrir tarefa' : 'Marcar como concluída') +
+          '" aria-pressed="' + (concluida ? 'true' : 'false') + '">' +
+          (concluida ? SVG_CHECK_DUPLO : SVG_CHECK_PENDENTE) + '</button>';
+      }
+
+      function renderCard(t) {
+        var classes = 'tarefa-card';
+        if (t.concluida) classes += ' concluida';
+        if (t.destaque) classes += ' destaque';
+        if (t.prioridade === 'alta' && !t.concluida) classes += ' prioridade-alta';
+        if (t.prioridade === 'baixa' && !t.concluida) classes += ' prioridade-baixa';
+        if (isAtrasada(t)) classes += ' atrasada';
+        if (t.notas) {
+          classes += t.notas.length > 72 ? ' com-notas-longas' : ' com-notas';
+        }
+
+        return '<li class="' + classes + '" data-id="' + esc(t.id) + '">' +
+          '<button type="button" class="tarefa-arrastar" draggable="true" aria-label="Arrastar para reordenar" title="Arrastar para reordenar">⠿</button>' +
+          '<div class="tarefa-corpo">' +
+          '<div class="tarefa-linha-principal">' +
+          '<div class="tarefa-linha-titulo">' +
+          btnCheckTarefa(t.concluida) +
+          '<div class="tarefa-titulo" tabindex="0" role="button">' + esc(t.titulo) + '</div>' +
+          '</div>' +
+          '<div class="tarefa-meta">' + badgesTarefa(t) + '</div>' +
+          '</div>' +
+          (t.notas ? '<p class="tarefa-notas" tabindex="0" role="button" title="Clique para expandir">' + esc(t.notas) + '</p>' : '') +
+          '</div>' +
+          '<div class="tarefa-acoes">' +
+          '<button type="button" class="btn-card-mini btn-mover btn-subir" aria-label="Mover para cima">↑</button>' +
+          '<button type="button" class="btn-card-mini btn-mover btn-descer" aria-label="Mover para baixo">↓</button>' +
+          '<button type="button" class="btn-destaque' + (t.destaque ? ' ativo' : '') + '" aria-label="' +
+          (t.destaque ? 'Remover destaque' : 'Marcar em destaque') + '" aria-pressed="' +
+          (t.destaque ? 'true' : 'false') + '">' + (t.destaque ? '⭐' : '☆') + '</button>' +
+          '<button type="button" class="btn-card-mini btn-editar" aria-label="Editar tarefa">✏️</button>' +
+          '<button type="button" class="btn-card-mini btn-excluir" aria-label="Excluir tarefa">🗑️</button>' +
+          '</div></li>';
+      }
+
+      function atualizarContagem() {
+        var total = tarefas.length;
+        var pendentes = tarefas.filter(function (t) { return !t.concluida; }).length;
+        var concluidas = total - pendentes;
+        document.getElementById('contagem').innerHTML =
+          '<strong>' + pendentes + '</strong> abertas · <strong>' + concluidas + '</strong> feitas';
+        var statAbertas = document.getElementById('stat-abertas');
+        var statFeitas = document.getElementById('stat-feitas');
+        if (statAbertas) statAbertas.textContent = String(pendentes);
+        if (statFeitas) statFeitas.textContent = String(concluidas);
+      }
+
+      function renderizar() {
+        var scrollY = window.scrollY;
+        var container = document.getElementById('lista-container');
+        var visiveis = tarefas.filter(passaFiltro);
+
+        atualizarContagem();
+
+        if (!visiveis.length) {
+          var msg = buscaAtiva
+            ? 'Nenhuma tarefa encontrada para “' + esc(buscaAtiva) + '”.'
+            : filtroAtivo === 'concluidas'
+              ? 'Nenhuma tarefa concluída ainda.'
+              : filtroAtivo === 'atrasadas'
+                ? 'Nenhuma tarefa atrasada. Ótimo!'
+                : filtroAtivo === 'destaques'
+                  ? 'Nenhuma tarefa em destaque. Clique em ☆ em um card para marcar.'
+                  : 'Sua lista está vazia. Digite acima, clique em <strong>+ Tarefa</strong> ou use <kbd>Ctrl+N</kbd> / <kbd>⌘N</kbd>.';
+          container.innerHTML = '<div class="empty-state"><div class="icon" aria-hidden="true">✅</div><p>' + msg + '</p></div>';
+          window.scrollTo(0, scrollY);
+          return;
+        }
+
+        var grupos = {
+          atrasadas: [], hoje: [], semana: [], depois: [],
+          'sem-prazo': [], concluidas: []
+        };
+        visiveis.forEach(function (t) { grupos[agrupar(t)].push(t); });
+
+        var ordem = ['atrasadas', 'hoje', 'semana', 'depois', 'sem-prazo', 'concluidas'];
+        var titulos = {
+          atrasadas: '⚠️ Atrasadas',
+          hoje: '📌 Hoje',
+          semana: '📅 Esta semana',
+          depois: '🗓️ Depois',
+          'sem-prazo': '📝 Sem prazo',
+          concluidas: '<span class="app-icone-inline" aria-hidden="true">' + SVG_CHECK_DUPLO + '</span> Concluídas'
+        };
+
+        var html = '';
+        ordem.forEach(function (g) {
+          var items = ordenarGrupo(grupos[g]);
+          if (!items.length) return;
+          html += '<section class="secao" aria-labelledby="sec-' + g + '">' +
+            '<h2 class="secao-titulo" id="sec-' + g + '">' + titulos[g] +
+            ' <span class="secao-count">' + items.length + '</span></h2>' +
+            '<ul class="lista-tarefas" data-grupo="' + g + '">' + items.map(function (t) {
+              return renderCard(t);
+            }).join('') + '</ul></section>';
+        });
+        container.innerHTML = html;
+        window.scrollTo(0, scrollY);
+      }
+
+      function moverTarefa(id, delta) {
+        var t = tarefas.find(function (x) { return x.id === id; });
+        if (!t) return;
+        var g = agrupar(t);
+        var items = ordenarGrupo(itensDoGrupo(g));
+        var idx = items.findIndex(function (x) { return x.id === id; });
+        var novoIdx = idx + delta;
+        if (idx < 0 || novoIdx < 0 || novoIdx >= items.length) return;
+        var outro = items[novoIdx];
+        if (!!t.destaque !== !!outro.destaque) return;
+        var ordemT = t.ordem;
+        t.ordem = outro.ordem;
+        outro.ordem = ordemT;
+        salvar();
+        renderizar();
+      }
+
+      function limparIndicadoresDrag() {
+        document.querySelectorAll('.tarefa-card').forEach(function (c) {
+          c.classList.remove('arrastando', 'drag-over-top', 'drag-over-bottom');
+        });
+        document.querySelectorAll('.lista-tarefas').forEach(function (l) {
+          l.classList.remove('drag-ativa');
+        });
+        dragId = null;
+        dragGrupo = null;
+      }
+
+      function reordenarPorDrag(origemId, destinoId, inserirAntes) {
+        if (!origemId || !destinoId || origemId === destinoId) return;
+        var origem = tarefas.find(function (x) { return x.id === origemId; });
+        var destino = tarefas.find(function (x) { return x.id === destinoId; });
+        if (!origem || !destino) return;
+        if (agrupar(origem) !== agrupar(destino)) return;
+        if (!!origem.destaque !== !!destino.destaque) return;
+
+        var g = agrupar(origem);
+        var items = ordenarGrupo(itensDoGrupo(g).slice());
+        var fromIdx = items.findIndex(function (x) { return x.id === origemId; });
+        var toIdx = items.findIndex(function (x) { return x.id === destinoId; });
+        if (fromIdx < 0 || toIdx < 0) return;
+
+        items.splice(fromIdx, 1);
+        var insertAt = items.findIndex(function (x) { return x.id === destinoId; });
+        if (insertAt < 0) insertAt = items.length;
+        if (!inserirAntes) insertAt += 1;
+        items.splice(insertAt, 0, origem);
+        items.forEach(function (x, i) { x.ordem = i * 10; });
+        salvar();
+        renderizar();
+      }
+
+      function criarTarefa(titulo, extras) {
+        var t = {
+          id: uid(),
+          titulo: titulo.trim(),
+          notas: '',
+          prioridade: prefs.prioridadePadrao || 'normal',
+          prazo: null,
+          destaque: false,
+          ordem: null,
+          concluida: false,
+          criadaEm: new Date().toISOString()
+        };
+        if (extras) Object.assign(t, extras);
+        if (!t.titulo) return null;
+        if (t.ordem == null) t.ordem = proximaOrdemNoGrupo(t, t.destaque);
+        tarefas.unshift(t);
+        salvar();
+        renderizar();
+        return t;
+      }
+
+      function abrirModal(editar) {
+        var overlay = document.getElementById('modal-overlay');
+        var tituloEl = document.getElementById('modal-title');
+        var btnExcluir = document.getElementById('btn-excluir-modal');
+        document.getElementById('edit-id').value = editar ? editar.id : '';
+        document.getElementById('tarefa-titulo').value = editar ? editar.titulo : '';
+        document.getElementById('tarefa-notas').value = editar ? (editar.notas || '') : '';
+        document.getElementById('tarefa-prazo').value = editar && editar.prazo ? editar.prazo : '';
+        document.getElementById('tarefa-prioridade').value = editar ? (editar.prioridade || 'normal') : (prefs.prioridadePadrao || 'normal');
+        document.getElementById('tarefa-destaque').checked = editar ? !!editar.destaque : false;
+        tituloEl.textContent = editar ? 'Editar tarefa' : 'Nova tarefa';
+        btnExcluir.hidden = !editar;
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        ativarFocusTrap(overlay.querySelector('.modal'));
+        document.getElementById('tarefa-titulo').focus();
+      }
+
+      function fecharModal() {
+        var overlay = document.getElementById('modal-overlay');
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        desativarFocusTrap();
+      }
+
+      function salvarModal() {
+        var titulo = document.getElementById('tarefa-titulo').value.trim();
+        if (!titulo) {
+          toast('Informe um título para a tarefa.');
+          document.getElementById('tarefa-titulo').focus();
+          return;
+        }
+        var id = document.getElementById('edit-id').value;
+        var dados = {
+          titulo: titulo,
+          notas: document.getElementById('tarefa-notas').value.trim(),
+          prioridade: document.getElementById('tarefa-prioridade').value,
+          prazo: validarPrazoISO(document.getElementById('tarefa-prazo').value),
+          destaque: document.getElementById('tarefa-destaque').checked
+        };
+        if (id) {
+          var t = tarefas.find(function (x) { return x.id === id; });
+          if (t) {
+            var eraDestaque = !!t.destaque;
+            var grupoAntes = agrupar(t);
+            Object.assign(t, dados);
+            if (dados.destaque && !eraDestaque) {
+              t.ordem = proximaOrdemNoGrupo(t, true);
+            } else if (agrupar(t) !== grupoAntes) {
+              t.ordem = proximaOrdemNoGrupo(t);
+            }
+          }
+          toast('Tarefa atualizada.');
+        } else {
+          criarTarefa(titulo, dados);
+          toast('Tarefa adicionada.');
+        }
+        salvar();
+        renderizar();
+        fecharModal();
+      }
+
+      function executarExclusao(id, silencioso) {
+        var idx = tarefas.findIndex(function (x) { return x.id === id; });
+        if (idx < 0) return;
+        var copia = JSON.parse(JSON.stringify(tarefas[idx]));
+        tarefas = tarefas.filter(function (x) { return x.id !== id; });
+        salvar();
+        renderizar();
+        if (!silencioso) {
+          toast('Tarefa excluída.', function () {
+            tarefas.splice(Math.min(idx, tarefas.length), 0, copia);
+            salvar();
+            renderizar();
+            toast('Exclusão desfeita.');
+          });
+        }
+      }
+
+      function excluirTarefa(id, silencioso, onDone) {
+        var t = tarefas.find(function (x) { return x.id === id; });
+        if (!t) return;
+        if (!silencioso && prefs.confirmarExcluir) {
+          confirmarDialog('Excluir a tarefa “' + t.titulo + '”?', { titulo: 'Excluir tarefa', danger: true, okLabel: 'Excluir' }).then(function (ok) {
+            if (ok) {
+              executarExclusao(id, false);
+              if (onDone) onDone();
+            }
+          });
+          return;
+        }
+        executarExclusao(id, silencioso);
+        if (onDone) onDone();
+      }
+
+      function toggleConcluida(id, concluida) {
+        var t = tarefas.find(function (x) { return x.id === id; });
+        if (!t) return;
+        var prev = {
+          concluida: t.concluida,
+          concluidaEm: t.concluidaEm,
+          ordem: t.ordem
+        };
+        t.concluida = concluida;
+        t.concluidaEm = concluida ? new Date().toISOString() : null;
+        t.ordem = proximaOrdemNoGrupo(t);
+        salvar();
+        renderizar();
+        toast(concluida ? 'Tarefa concluída.' : 'Tarefa reaberta.', function () {
+          t.concluida = prev.concluida;
+          t.concluidaEm = prev.concluidaEm;
+          t.ordem = prev.ordem;
+          salvar();
+          renderizar();
+          toast('Alteração desfeita.');
+        });
+      }
+
+      function toggleDestaque(id) {
+        var t = tarefas.find(function (x) { return x.id === id; });
+        if (!t) return;
+        t.destaque = !t.destaque;
+        if (t.destaque) t.ordem = proximaOrdemNoGrupo(t, true);
+        salvar();
+        renderizar();
+        toast(t.destaque ? 'Tarefa em destaque — no topo do grupo.' : 'Destaque removido.');
+      }
+
+      function limparConcluidas() {
+        var backup = tarefas.filter(function (t) { return t.concluida; }).map(function (t) {
+          return JSON.parse(JSON.stringify(t));
+        });
+        var qtd = backup.length;
+        if (!qtd) { toast('Nenhuma tarefa concluída para limpar.'); return; }
+        confirmarDialog('Remover ' + qtd + ' tarefa(s) concluída(s)?', { titulo: 'Limpar concluídas', danger: true, okLabel: 'Remover' }).then(function (ok) {
+          if (!ok) return;
+          tarefas = tarefas.filter(function (t) { return !t.concluida; });
+          salvar();
+          renderizar();
+          toast(qtd + ' tarefa(s) removida(s).', function () {
+            backup.forEach(function (t) { tarefas.push(t); });
+            salvar();
+            renderizar();
+            toast('Remoção desfeita.');
+          });
+        });
+      }
+
+      function extrairListaImport(data) {
+        if (Array.isArray(data)) return data;
+        if (data.dados && Array.isArray(data.dados.tarefas)) return data.dados.tarefas;
+        if (Array.isArray(data.tarefas)) return data.tarefas;
+        return null;
+      }
+
+      function appImportPermitido(data) {
+        if (!data || typeof data !== 'object' || Array.isArray(data)) return true;
+        if (!data.app) return true;
+        return data.app === APP_ID || data.app === 'maletadigital-tarefas' || data.app === 'maletadigital-tarefas-pro';
+      }
+
+      function exportarJSON() {
+        var payload = {
+          app: APP_ID,
+          versao: 1,
+          exportadoEm: new Date().toISOString(),
+          dados: { tarefas: tarefas }
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'afazeres-backup-' + hojeStr() + '.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        toast('Backup exportado.');
+        fecharMenu();
+      }
+
+      function importarJSON(file) {
+        if (file.size > IMPORT_MAX_BYTES) {
+          toast('Arquivo muito grande (máx. 2 MB).');
+          fecharMenu();
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(reader.result);
+            if (!appImportPermitido(data)) throw new Error('app');
+            var lista = extrairListaImport(data);
+            if (!Array.isArray(lista) || !lista.length) throw new Error('vazio');
+            if (lista.length > 5000) throw new Error('limite');
+            confirmarDialog('Importar ' + lista.length + ' tarefa(s)? Isso substitui a lista atual do Afazeres.', {
+              titulo: 'Importar backup',
+              okLabel: 'Importar'
+            }).then(function (ok) {
+              if (!ok) return;
+              var prioridades = { alta: 1, normal: 1, baixa: 1 };
+              tarefas = lista.map(function (item) {
+                var pr = item.prioridade || 'normal';
+                if (!prioridades[pr]) pr = 'normal';
+                return {
+                  id: item.id || uid(),
+                  titulo: String(item.titulo || '').trim().slice(0, 300) || 'Sem título',
+                  notas: String(item.notas || '').slice(0, 2000),
+                  prioridade: pr,
+                  prazo: validarPrazoISO(item.prazo),
+                  destaque: !!item.destaque,
+                  ordem: item.ordem != null ? item.ordem : null,
+                  concluida: !!item.concluida,
+                  criadaEm: item.criadaEm || new Date().toISOString(),
+                  concluidaEm: item.concluidaEm || null
+                };
+              });
+              normalizarOrdens();
+              salvar();
+              renderizar();
+              toast('Importação concluída.');
+            });
+          } catch (e) {
+            if (e && e.message === 'limite') toast('Arquivo com tarefas demais (máx. 5000).');
+            else if (e && e.message === 'app') toast('Este backup é de outra ferramenta e não pode ser importado aqui.');
+            else toast('Arquivo JSON inválido.');
+          }
+        };
+        reader.readAsText(file);
+        fecharMenu();
+      }
+
+      function prefsPadrao() {
+        return { mostrarConcluidas: true, prioridadePadrao: 'normal', confirmarExcluir: true, tamanhoFonte: 'grande', nivelQuickAdd: 1 };
+      }
+
+      function limparTodosDados() {
+        confirmarDialog(
+          'Isso apaga permanentemente todas as tarefas e preferências do Afazeres neste navegador. Não há como desfazer.',
+          { titulo: 'Limpar todos os dados', danger: true, okLabel: 'Limpar tudo' }
+        ).then(function (ok) {
+          if (!ok) return;
+          localStorage.removeItem(STORAGE_DATA);
+          localStorage.removeItem(STORAGE_PREFS);
+          tarefas = [];
+          prefs = prefsPadrao();
+          quickAddNivel = 1;
+          filtroAtivo = 'todas';
+          buscaAtiva = '';
+          var busca = document.getElementById('busca');
+          if (busca) busca.value = '';
+          aplicarTamanhoFonte(prefs.tamanhoFonte, true);
+          aplicarNivelQuickAdd(true);
+          sincronizarFiltrosChips();
+          atualizarLimparBusca();
+          renderizar();
+          toast('Dados apagados.');
+          fecharMenu();
+        });
+      }
+
+      function fecharMenu() {
+        document.getElementById('header-actions').classList.remove('is-open');
+        document.getElementById('btn-header-menu').setAttribute('aria-expanded', 'false');
+      }
+
+      function abrirOverlay(id) {
+        var overlay = document.getElementById(id);
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        fecharMenu();
+        var painel = overlay.querySelector('.drawer, .help-modal');
+        if (painel) ativarFocusTrap(painel);
+      }
+
+      function fecharOverlay(id) {
+        var overlay = document.getElementById(id);
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        desativarFocusTrap();
+      }
+
+      function alturaMaxQuickAdd() {
+        var mobile = window.matchMedia('(max-width: 767px)').matches;
+        var el = document.getElementById('quick-titulo');
+        var focado = el && document.activeElement === el;
+        var form = document.getElementById('form-quick-add');
+        var expandido = form && form.classList.contains('quick-add--expandido');
+        if (mobile && !focado && !expandido && quickAddNivel !== 2) {
+          return window.matchMedia('(max-width: 480px)').matches ? 38 : 40;
+        }
+        if (quickAddNivel === 0) return mobile ? 40 : 34;
+        if (quickAddNivel === 2) {
+          return mobile ? Math.min(focado || expandido ? 200 : 40, window.innerHeight * 0.4) : 200;
+        }
+        return mobile ? (focado || expandido ? 120 : 40) : 72;
+      }
+
+      function aplicarNivelQuickAdd(silencioso) {
+        var form = document.getElementById('form-quick-add');
+        if (!form) return;
+        QUICK_NIVELS.forEach(function (n) { form.classList.remove('quick-nivel-' + n); });
+        form.classList.add('quick-nivel-' + QUICK_NIVELS[quickAddNivel]);
+        var sel = document.getElementById('pref-nivel-quick-add');
+        if (sel) sel.value = String(quickAddNivel);
+        if (!silencioso) {
+          prefs.nivelQuickAdd = quickAddNivel;
+          salvarPrefs();
+        }
+        ajustarAlturaQuickAdd();
+      }
+
+      function ajustarAlturaQuickAdd() {
+        var el = document.getElementById('quick-titulo');
+        if (!el) return;
+        var limite = alturaMaxQuickAdd();
+        el.style.height = 'auto';
+        el.style.height = Math.min(el.scrollHeight, limite) + 'px';
+        atualizarContadorQuick();
+      }
+
+      function atualizarContadorQuick() {
+        var el = document.getElementById('quick-titulo');
+        var cont = document.getElementById('quick-contador');
+        if (!el || !cont) return;
+        var len = el.value.length;
+        if (!len) {
+          cont.hidden = true;
+          return;
+        }
+        cont.hidden = false;
+        cont.textContent = len + '/300';
+        cont.classList.toggle('quase-limite', len >= 270);
+      }
+
+      function resetQuickAddCampo() {
+        var el = document.getElementById('quick-titulo');
+        var form = document.getElementById('form-quick-add');
+        if (!el) return;
+        el.value = '';
+        el.style.height = '';
+        if (form) form.classList.remove('quick-add--expandido');
+        atualizarContadorQuick();
+        ajustarAlturaQuickAdd();
+      }
+
+      function atualizarLimparBusca() {
+        var busca = document.getElementById('busca');
+        var btn = document.getElementById('btn-limpar-busca');
+        if (!busca || !btn) return;
+        btn.hidden = !busca.value.trim();
+      }
+
+      function limparBusca() {
+        var busca = document.getElementById('busca');
+        if (!busca) return;
+        busca.value = '';
+        buscaAtiva = '';
+        atualizarLimparBusca();
+        renderizar();
+        busca.focus();
+      }
+
+      function mostrarHeaderMobile() {
+        var hdr = document.querySelector('.header');
+        if (hdr) hdr.classList.remove('header--oculto');
+      }
+
+      function initHeaderScrollMobile() {
+        var header = document.querySelector('.header');
+        if (!header) return;
+        var mq = window.matchMedia('(max-width: 767px)');
+        var lastY = window.scrollY || 0;
+        var oculto = false;
+        var ticking = false;
+        var LIMIAR = 14;
+        var MIN_SCROLL = 72;
+
+        function medirHeader() {
+          if (!mq.matches) {
+            document.documentElement.style.removeProperty('--altura-header-mobile');
+            setHeaderOculto(false);
+            return;
+          }
+          var altura = header.offsetHeight + 2;
+          document.documentElement.style.setProperty('--altura-header-mobile', altura + 'px');
+        }
+
+        function agendarMedicaoHeader() {
+          medirHeader();
+          requestAnimationFrame(function () {
+            medirHeader();
+            requestAnimationFrame(medirHeader);
+          });
+        }
+
+        function setHeaderOculto(novoOculto) {
+          if (novoOculto === oculto) return;
+          oculto = novoOculto;
+          header.classList.toggle('header--oculto', oculto);
+          if (oculto) fecharMenu();
+        }
+
+        function deveManterVisivel() {
+          var panel = document.getElementById('header-actions');
+          var busca = document.getElementById('busca');
+          if (panel && panel.classList.contains('is-open')) return true;
+          if (busca && document.activeElement === busca) return true;
+          return false;
+        }
+
+        function atualizarHeader(y) {
+          if (!mq.matches) {
+            setHeaderOculto(false);
+            lastY = y;
+            return;
+          }
+          if (deveManterVisivel()) {
+            setHeaderOculto(false);
+            lastY = y;
+            return;
+          }
+          var delta = y - lastY;
+          if (y <= MIN_SCROLL) {
+            setHeaderOculto(false);
+          } else if (delta > LIMIAR) {
+            setHeaderOculto(true);
+          } else if (delta < -LIMIAR) {
+            setHeaderOculto(false);
+          }
+          if (Math.abs(delta) > LIMIAR) lastY = y;
+        }
+
+        function onScroll() {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () {
+            atualizarHeader(window.scrollY || window.pageYOffset || 0);
+            ticking = false;
+          });
+        }
+
+        agendarMedicaoHeader();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', agendarMedicaoHeader);
+        window.addEventListener('load', agendarMedicaoHeader);
+        if (mq.addEventListener) {
+          mq.addEventListener('change', function () {
+            agendarMedicaoHeader();
+            atualizarHeader(window.scrollY || 0);
+          });
+        } else if (mq.addListener) {
+          mq.addListener(function () {
+            agendarMedicaoHeader();
+            atualizarHeader(window.scrollY || 0);
+          });
+        }
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(agendarMedicaoHeader).observe(header);
+        }
+      }
+
+      function bindEventos() {
+        var quickTitulo = document.getElementById('quick-titulo');
+        var formQuick = document.getElementById('form-quick-add');
+
+        quickTitulo.addEventListener('input', ajustarAlturaQuickAdd);
+        quickTitulo.addEventListener('focus', function () {
+          if (formQuick) formQuick.classList.add('quick-add--expandido');
+          mostrarHeaderMobile();
+          ajustarAlturaQuickAdd();
+        });
+        quickTitulo.addEventListener('blur', function () {
+          if (formQuick) formQuick.classList.remove('quick-add--expandido');
+          ajustarAlturaQuickAdd();
+        });
+        quickTitulo.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            document.getElementById('form-quick-add').requestSubmit();
+          }
+        });
+
+        document.getElementById('form-quick-add').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var t = criarTarefa(quickTitulo.value);
+          if (t) {
+            resetQuickAddCampo();
+            toast('Tarefa adicionada.');
+          }
+        });
+
+        document.getElementById('btn-limpar-busca').addEventListener('click', limparBusca);
+
+        document.getElementById('btn-novo').addEventListener('click', function () { abrirModal(null); });
+        document.getElementById('btn-fechar-modal').addEventListener('click', fecharModal);
+        document.getElementById('btn-cancelar-modal').addEventListener('click', fecharModal);
+        document.getElementById('btn-salvar-tarefa').addEventListener('click', salvarModal);
+        document.getElementById('btn-excluir-modal').addEventListener('click', function () {
+          var id = document.getElementById('edit-id').value;
+          if (id) excluirTarefa(id, false, fecharModal);
+        });
+
+        document.getElementById('btn-confirm-cancelar').addEventListener('click', function () { fecharConfirm(false); });
+        document.getElementById('btn-confirm-ok').addEventListener('click', function () { fecharConfirm(true); });
+        document.getElementById('confirm-overlay').addEventListener('click', function (e) {
+          if (e.target === this) fecharConfirm(false);
+        });
+        document.getElementById('btn-hoje').addEventListener('click', function () {
+          document.getElementById('tarefa-prazo').value = hojeStr();
+        });
+        document.getElementById('btn-sem-prazo').addEventListener('click', function () {
+          document.getElementById('tarefa-prazo').value = '';
+        });
+
+        document.getElementById('modal-overlay').addEventListener('click', function (e) {
+          if (e.target === this) fecharModal();
+        });
+
+        document.getElementById('busca').addEventListener('input', function () {
+          var val = this.value.trim();
+          atualizarLimparBusca();
+          clearTimeout(buscaDebounceTimer);
+          buscaDebounceTimer = setTimeout(function () {
+            buscaAtiva = val;
+            renderizar();
+          }, 180);
+        });
+        document.getElementById('busca').addEventListener('focus', mostrarHeaderMobile);
+        document.getElementById('busca').addEventListener('search', function () {
+          if (!this.value) limparBusca();
+        });
+
+        document.getElementById('filtro-status').addEventListener('click', function (e) {
+          var btn = e.target.closest('.chip-filtro');
+          if (!btn) return;
+          filtroAtivo = btn.getAttribute('data-filtro');
+          sincronizarFiltrosChips();
+          renderizar();
+        });
+
+        document.getElementById('lista-container').addEventListener('click', function (e) {
+          var notas = e.target.closest('.tarefa-notas');
+          if (notas) {
+            var cardNotas = notas.closest('.tarefa-card');
+            if (cardNotas && cardNotas.classList.contains('com-notas-longas')) {
+              cardNotas.classList.toggle('expandida');
+            }
+            return;
+          }
+
+          var card = e.target.closest('.tarefa-card');
+          if (!card) return;
+          var id = card.getAttribute('data-id');
+
+          var btnCheck = e.target.closest('.tarefa-check');
+          if (btnCheck) {
+            toggleConcluida(id, btnCheck.getAttribute('aria-pressed') !== 'true');
+            return;
+          }
+          if (e.target.closest('.btn-subir')) {
+            moverTarefa(id, -1);
+            return;
+          }
+          if (e.target.closest('.btn-descer')) {
+            moverTarefa(id, 1);
+            return;
+          }
+          if (e.target.closest('.btn-destaque')) {
+            toggleDestaque(id);
+            return;
+          }
+          if (e.target.closest('.btn-editar') || e.target.classList.contains('tarefa-titulo')) {
+            var t = tarefas.find(function (x) { return x.id === id; });
+            if (t) abrirModal(t);
+            return;
+          }
+          if (e.target.closest('.btn-excluir')) {
+            excluirTarefa(id);
+          }
+        });
+
+        document.getElementById('lista-container').addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          var titulo = e.target.closest('.tarefa-titulo');
+          if (titulo) {
+            e.preventDefault();
+            var cardT = titulo.closest('.tarefa-card');
+            var tEdit = tarefas.find(function (x) { return x.id === cardT.getAttribute('data-id'); });
+            if (tEdit) abrirModal(tEdit);
+            return;
+          }
+          var notasEl = e.target.closest('.tarefa-notas');
+          if (notasEl) {
+            var cardN = notasEl.closest('.tarefa-card');
+            if (cardN && cardN.classList.contains('com-notas-longas')) {
+              e.preventDefault();
+              cardN.classList.toggle('expandida');
+            }
+          }
+        });
+
+        document.getElementById('lista-container').addEventListener('dragstart', function (e) {
+          var handle = e.target.closest('.tarefa-arrastar');
+          if (!handle) return;
+          var card = handle.closest('.tarefa-card');
+          var lista = handle.closest('.lista-tarefas');
+          if (!card || !lista) return;
+          dragId = card.getAttribute('data-id');
+          dragGrupo = lista.getAttribute('data-grupo');
+          card.classList.add('arrastando');
+          lista.classList.add('drag-ativa');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', dragId);
+        });
+
+        document.getElementById('lista-container').addEventListener('dragend', function (e) {
+          if (!e.target.closest('.tarefa-arrastar')) return;
+          limparIndicadoresDrag();
+        });
+
+        document.getElementById('lista-container').addEventListener('dragover', function (e) {
+          if (!dragId) return;
+          var card = e.target.closest('.tarefa-card');
+          if (!card) return;
+          var lista = card.closest('.lista-tarefas');
+          if (!lista || lista.getAttribute('data-grupo') !== dragGrupo) return;
+          if (card.getAttribute('data-id') === dragId) return;
+          var origem = tarefas.find(function (x) { return x.id === dragId; });
+          var destino = tarefas.find(function (x) { return x.id === card.getAttribute('data-id'); });
+          if (!origem || !destino || !!origem.destaque !== !!destino.destaque) return;
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          document.querySelectorAll('.tarefa-card').forEach(function (c) {
+            c.classList.remove('drag-over-top', 'drag-over-bottom');
+          });
+          var rect = card.getBoundingClientRect();
+          var antes = e.clientY < rect.top + rect.height / 2;
+          card.classList.add(antes ? 'drag-over-top' : 'drag-over-bottom');
+          card.setAttribute('data-drop-before', antes ? '1' : '0');
+        });
+
+        document.getElementById('lista-container').addEventListener('dragleave', function (e) {
+          var card = e.target.closest('.tarefa-card');
+          if (card && !card.contains(e.relatedTarget)) {
+            card.classList.remove('drag-over-top', 'drag-over-bottom');
+          }
+        });
+
+        document.getElementById('lista-container').addEventListener('drop', function (e) {
+          e.preventDefault();
+          var card = e.target.closest('.tarefa-card');
+          if (!card || !dragId) {
+            limparIndicadoresDrag();
+            return;
+          }
+          var destinoId = card.getAttribute('data-id');
+          var antes = card.getAttribute('data-drop-before') === '1';
+          reordenarPorDrag(dragId, destinoId, antes);
+          limparIndicadoresDrag();
+        });
+
+        document.querySelectorAll('.btn-fonte-opcao').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            aplicarTamanhoFonte(this.getAttribute('data-fonte'));
+            fecharMenu();
+          });
+        });
+
+        document.getElementById('btn-header-menu').addEventListener('click', function () {
+          var panel = document.getElementById('header-actions');
+          var open = !panel.classList.contains('is-open');
+          panel.classList.toggle('is-open', open);
+          this.setAttribute('aria-expanded', open);
+          if (open) mostrarHeaderMobile();
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest('.header-shell')) fecharMenu();
+        });
+
+        document.getElementById('btn-limpar-tudo').addEventListener('click', limparTodosDados);
+        document.getElementById('btn-limpar-concluidas').addEventListener('click', limparConcluidas);
+        document.getElementById('btn-exportar').addEventListener('click', exportarJSON);
+        document.getElementById('btn-importar').addEventListener('click', function () {
+          document.getElementById('input-import').click();
+        });
+        document.getElementById('input-import').addEventListener('change', function () {
+          if (this.files && this.files[0]) importarJSON(this.files[0]);
+          this.value = '';
+        });
+        document.getElementById('btn-prefs').addEventListener('click', function () {
+          document.getElementById('pref-mostrar-concluidas').checked = prefs.mostrarConcluidas;
+          document.getElementById('pref-prioridade-padrao').value = prefs.prioridadePadrao || 'normal';
+          document.getElementById('pref-confirmar-excluir').checked = prefs.confirmarExcluir;
+          document.getElementById('pref-tamanho-fonte').value = prefs.tamanhoFonte || 'grande';
+          document.getElementById('pref-nivel-quick-add').value = String(quickAddNivel);
+          abrirOverlay('prefs-overlay');
+        });
+        document.getElementById('btn-ajuda').addEventListener('click', function () { abrirOverlay('help-overlay'); });
+        document.getElementById('btn-sobre').addEventListener('click', function () { abrirOverlay('sobre-overlay'); });
+
+        document.getElementById('btn-fechar-prefs').addEventListener('click', function () { fecharOverlay('prefs-overlay'); });
+        document.getElementById('prefs-overlay').addEventListener('click', function (e) {
+          if (e.target === this) fecharOverlay('prefs-overlay');
+        });
+        document.getElementById('btn-salvar-prefs').addEventListener('click', function () {
+          prefs.mostrarConcluidas = document.getElementById('pref-mostrar-concluidas').checked;
+          prefs.prioridadePadrao = document.getElementById('pref-prioridade-padrao').value;
+          prefs.confirmarExcluir = document.getElementById('pref-confirmar-excluir').checked;
+          aplicarTamanhoFonte(document.getElementById('pref-tamanho-fonte').value, true);
+          quickAddNivel = Math.min(2, Math.max(0, parseInt(document.getElementById('pref-nivel-quick-add').value, 10) || 1));
+          prefs.nivelQuickAdd = quickAddNivel;
+          aplicarNivelQuickAdd(true);
+          salvarPrefs();
+          fecharOverlay('prefs-overlay');
+          renderizar();
+          toast('Preferências salvas.');
+        });
+
+        document.getElementById('btn-fechar-ajuda').addEventListener('click', function () { fecharOverlay('help-overlay'); });
+        document.getElementById('help-overlay').addEventListener('click', function (e) {
+          if (e.target === this) fecharOverlay('help-overlay');
+        });
+        document.getElementById('btn-fechar-sobre').addEventListener('click', function () { fecharOverlay('sobre-overlay'); });
+        document.getElementById('sobre-overlay').addEventListener('click', function (e) {
+          if (e.target === this) fecharOverlay('sobre-overlay');
+        });
+
+        document.querySelectorAll('.help-topic-toggle').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var topic = this.closest('.help-topic');
+            var wasOpen = topic.classList.contains('open');
+            document.querySelectorAll('.help-topic').forEach(function (t) { t.classList.remove('open'); });
+            if (!wasOpen) topic.classList.add('open');
+          });
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
+            e.preventDefault();
+            abrirModal(null);
+          }
+          if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            var tag = (document.activeElement && document.activeElement.tagName) || '';
+            if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+              e.preventDefault();
+              document.getElementById('busca').focus();
+            }
+          }
+          if (e.key === 'Escape') {
+            var confirmAberto = document.getElementById('confirm-overlay').classList.contains('open');
+            if (confirmAberto) {
+              fecharConfirm(false);
+              return;
+            }
+            var busca = document.getElementById('busca');
+            if (document.activeElement === quickTitulo && quickTitulo.value) {
+              resetQuickAddCampo();
+              return;
+            }
+            if (busca && document.activeElement === busca && busca.value) {
+              limparBusca();
+              return;
+            }
+            fecharModal();
+            fecharOverlay('prefs-overlay');
+            fecharOverlay('help-overlay');
+            fecharOverlay('sobre-overlay');
+            fecharMenu();
+          }
+        });
+      }
+
+      document.getElementById('sobre-versao').textContent = APP_VERSION;
+
+      carregar();
+      bindEventos();
+      initHeaderScrollMobile();
+      renderizar();
+      atualizarLimparBusca();
+      ajustarAlturaQuickAdd();
+      window.addEventListener('resize', ajustarAlturaQuickAdd);
+    })();
+
+    (function () {
+      var btn = document.getElementById('btn-voltar');
+      if (!btn || window.history.length <= 1) return;
+      btn.hidden = false;
+      btn.addEventListener('click', function () { history.back(); });
+    })();
+  </script>
+</body>
+</html>

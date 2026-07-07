@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20fill%3D%22%230d9488%22%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20226%20226%22%20stroke%3D%22%230d9488%22%20stroke-width%3D%220.0022600000000000003%22%3E%20%3Cg%3E%20%3Cpath%20d%3D%22M210.12%2C39.812L115.688%2C0.537c-1.721-0.716-3.655-0.716-5.376%2C0L15.88%2C39.812c-2.611%2C1.086-4.312%2C3.636-4.312%2C6.463V219%20c0%2C3.866%2C3.134%2C7%2C7%2C7h188.864c3.866%2C0%2C7-3.134%2C7-7V46.276C214.432%2C43.448%2C212.731%2C40.898%2C210.12%2C39.812z%20M200.432%2C212H25.568%20V50.946L113%2C14.582l87.432%2C36.364V212z%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22m76.94%2C95.529l-29.667%2C29.667c-2.734%2C2.734-2.734%2C7.166%200%2C9.899%201.367%2C1.367%203.158%2C2.05%204.95%2C2.05s3.583-0.684%204.95-2.05l29.667-29.667c5.019-5.019%2012.952-5.422%2018.455-0.936%2011.09%2C9.042%2027.083%2C8.23%2037.201-1.887l24.283-24.283v7.907c0%2C3.866%203.134%2C7%207%2C7s7-3.134%207-7v-24.703c0-3.866-3.134-7-7-7h-24.703c-3.866%2C0-7%2C3.134-7%2C7s3.134%2C7%207%2C7h7.7l-24.18%2C24.18c-5.019%2C5.019-12.954%2C5.422-18.455%2C0.937-11.09-9.044-27.083-8.233-37.201%2C1.886z%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22m35.256%2C150.711c0%2C3.866%203.134%2C7%207%2C7h141.487c3.866%2C0%207-3.134%207-7s-3.134-7-7-7h-141.487c-3.866%2C0-7%2C3.133-7%2C7z%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22m183.744%2C164.139h-141.488c-3.866%2C0-7%2C3.134-7%2C7s3.134%2C7%207%2C7h141.487c3.866%2C0%207-3.134%207-7s-3.133-7-6.999-7z%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22m183.744%2C184.567h-141.488c-3.866%2C0-7%2C3.134-7%2C7s3.134%2C7%207%2C7h141.487c3.866%2C0%207-3.134%207-7s-3.133-7-6.999-7z%22%3E%3C%2Fpath%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Contagem Texto — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488;
+      --cor-accent: #d97706;
+      --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff;
+      --cor-texto: #1c1917;
+      --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4;
+      --cor-primaria-suave: rgba(13, 148, 136, 0.14);
+      --cor-accent-suave: rgba(217, 119, 6, 0.14);
+      --sombra-card: 0 1px 3px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.04);
+      --sombra-card-hover: 0 4px 14px rgba(28, 25, 23, 0.1);
+      --raio: 12px;
+      --transicao: 150ms ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--cor-superficie);
+      border-bottom: 1px solid var(--cor-borda);
+      padding: 6px 12px;
+    }
+
+    .header::before {
+      content: '';
+      display: block;
+      height: 3px;
+      margin: -6px -12px 6px;
+      background: linear-gradient(90deg, var(--cor-primaria), #14b8a6);
+    }
+
+    .header-bar {
+      display: flex; align-items: center; gap: 8px;
+      position: relative; min-height: 32px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .brand-inline {
+      display: flex; align-items: center; gap: 6px;
+      flex-wrap: wrap; min-width: 0;
+    }
+
+    .brand-logo { font-size: 1.125rem; line-height: 1; flex-shrink: 0; }
+    .brand-logo svg, .brand-logo .app-icone-svg-inner { width: 1.75rem; height: 1.75rem; display: block; }
+
+    .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+    a.brand-maleta-digital {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.brand-maleta-digital:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+.brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+
+.brand-nome { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+
+    .brand-word.brand-maleta {
+      color: var(--cor-accent);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-word.brand-digital {
+      color: var(--cor-primaria);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .header-tools {
+      flex: 1; display: flex; align-items: center; gap: 6px;
+      min-width: 0; margin-left: auto; justify-content: flex-end;
+    }
+
+    .btn-header-action {
+      height: 28px; padding: 0 10px; font-size: 0.75rem;
+      flex-shrink: 0; line-height: 1;
+    }
+
+    .header-menu-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; padding: 0;
+      border: 1px solid var(--cor-borda); border-radius: 6px;
+      background: var(--cor-superficie); cursor: pointer;
+      font-family: inherit; font-size: 0.875rem; flex-shrink: 0;
+    }
+
+    .header-menu-btn:hover { background: var(--cor-fundo); }
+
+    .header-menu-btn:focus-visible {
+      outline: 2px solid var(--cor-primaria); outline-offset: 2px;
+    }
+
+    .header-menu-btn[aria-expanded="true"] {
+      background: var(--cor-fundo); border-color: var(--cor-primaria);
+      color: var(--cor-primaria);
+    }
+
+    .header-actions {
+      display: none; position: absolute; top: calc(100% + 4px); right: 0;
+      flex-direction: column; gap: 4px; min-width: 200px;
+      padding: 6px; background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda); border-radius: var(--raio);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 120;
+    }
+
+    .header-actions.is-open { display: flex; }
+
+    .header-actions .btn {
+      width: 100%; justify-content: flex-start;
+      font-size: 0.8125rem; padding: 7px 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      background: var(--cor-superficie);
+      color: var(--cor-texto);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--transicao), border-color var(--transicao), filter var(--transicao);
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn:hover:not(.btn-accent):not(.btn-primary) { background: var(--cor-fundo); }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+    .btn-accent {
+      background: var(--cor-accent);
+      color: #fff;
+      border-color: var(--cor-accent);
+    }
+
+    .btn-accent:hover { filter: brightness(1.08); }
+
+    .btn-primary {
+      background: var(--cor-primaria);
+      color: #fff;
+      border-color: var(--cor-primaria);
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+    /* Main layout */
+    main { padding: 16px; max-width: 1280px; margin: 0 auto; }
+
+    .layout-main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 767px) {
+      .brand-maleta-digital { display: none; }
+      .btn-header-action .btn-label { display: none; }
+
+      .layout-main { grid-template-columns: 1fr; }
+
+      .header { padding: 10px 12px; }
+
+      .header-bar { gap: 8px; }
+
+      .brand-maleta-digital { font-size: 0.625rem; }
+
+      .brand-nome { font-size: 1.125rem; }
+
+      .brand-logo { font-size: 1.375rem; }
+    }
+
+    @media (max-width: 380px) {
+      .header-tools { gap: 4px; }
+    }
+
+    .col-texto,
+    .col-metricas {
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra-card);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .panel-header h2 {
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .panel-body { padding: 16px; }
+
+    .texto-wrap { position: relative; }
+
+    #texto-input {
+      width: 100%;
+      min-height: 320px;
+      padding: 14px 16px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      font-size: 0.9375rem;
+      font-family: inherit;
+      line-height: 1.6;
+      resize: vertical;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      transition: border-color var(--transicao), box-shadow var(--transicao);
+    }
+
+    #texto-input:focus {
+      outline: none;
+      border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px var(--cor-primaria-suave);
+      background: var(--cor-superficie);
+    }
+
+    #texto-input::placeholder { color: var(--cor-texto-suave); opacity: 0.7; }
+
+    .texto-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Status bar */
+    #status-bar {
+      padding: 10px 16px;
+      background: var(--cor-fundo);
+      border-top: 1px solid var(--cor-borda);
+      font-size: 0.8125rem;
+      color: var(--cor-texto-suave);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    #status-bar strong { color: var(--cor-texto); font-weight: 600; }
+
+    /* Metrics grid */
+    #metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 479px) {
+      #metrics-grid { grid-template-columns: 1fr; }
+    }
+
+    .metric-card {
+      padding: 14px 16px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      background: var(--cor-fundo);
+      cursor: pointer;
+      transition: background var(--transicao), border-color var(--transicao), box-shadow var(--transicao), transform var(--transicao);
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
+      width: 100%;
+    }
+
+    .metric-card:hover {
+      background: var(--cor-superficie);
+      border-color: rgba(13, 148, 136, 0.35);
+      box-shadow: var(--sombra-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .metric-card:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+    .metric-card.highlight {
+      border-color: var(--cor-primaria);
+      background: var(--cor-primaria-suave);
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 1.625rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--cor-texto);
+      margin-bottom: 2px;
+    }
+
+    .metric-card.highlight .metric-value { color: var(--cor-primaria); }
+
+    .metric-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--cor-texto-suave);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-hint {
+      display: block;
+      font-size: 0.6875rem;
+      color: var(--cor-texto-suave);
+      margin-top: 4px;
+      opacity: 0.85;
+    }
+
+    .metrics-footer {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--cor-borda);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .metrics-aria-live {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--cor-texto);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      z-index: 500;
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 250ms ease, opacity 250ms ease, visibility 250ms ease;
+      pointer-events: none;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Drawer (prefs) */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transicao), visibility var(--transicao);
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(420px, 100vw);
+      height: 100vh;
+      background: var(--cor-superficie);
+      z-index: 201;
+      transform: translateX(100%);
+      transition: transform 250ms ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      border-bottom: 1px solid var(--cor-borda);
+      flex-shrink: 0;
+    }
+
+    .drawer-header h2 {
+      font-size: 1.125rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .drawer-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--cor-borda);
+      flex-shrink: 0;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--cor-texto);
+    }
+
+    .form-group input[type="number"],
+    .form-group input[type="range"] {
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .form-group input[type="number"] {
+      padding: 8px 10px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 6px;
+      font-size: 0.875rem;
+      transition: border-color var(--transicao);
+    }
+
+    .form-group input[type="number"]:focus {
+      outline: none;
+      border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px var(--cor-primaria-suave);
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .range-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--cor-primaria);
+    }
+
+    .range-value {
+      min-width: 52px;
+      text-align: right;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--cor-primaria);
+    }
+
+    .form-hint {
+      font-size: 0.75rem;
+      color: var(--cor-texto-suave);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .prefs-note {
+      font-size: 0.8rem;
+      color: var(--cor-texto-suave);
+      background: var(--cor-fundo);
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      padding: 10px 12px;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+
+    /* Help modal */
+    .help-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 300;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transicao), visibility var(--transicao);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .help-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .help-modal {
+      background: var(--cor-superficie);
+      border-radius: var(--raio);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+      width: min(640px, 100%);
+      max-height: min(85vh, 720px);
+      display: flex;
+      flex-direction: column;
+      transform: translateY(12px) scale(0.98);
+      transition: transform 250ms ease;
+    }
+
+    .help-overlay.open .help-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .help-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--cor-borda);
+      flex-shrink: 0;
+    }
+
+    .help-header h2 {
+      font-size: 1.125rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .help-intro {
+      padding: 12px 18px;
+      font-size: 0.875rem;
+      color: var(--cor-texto-suave);
+      border-bottom: 1px solid var(--cor-borda);
+      flex-shrink: 0;
+      line-height: 1.5;
+    }
+
+    .help-body {
+      overflow-y: auto;
+      padding: 12px 18px 18px;
+      flex: 1;
+    }
+
+    .help-topics {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .help-topic {
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color var(--transicao);
+    }
+
+    .help-topic.open { border-color: rgba(13, 148, 136, 0.35); }
+
+    .help-topic-toggle {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: none;
+      background: var(--cor-fundo);
+      cursor: pointer;
+      text-align: left;
+      transition: background var(--transicao);
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .help-topic-toggle:hover { background: #eef2f7; }
+
+    .help-topic-toggle:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: -2px;
+    }
+
+    .help-topic-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .help-topic-summary { flex: 1; min-width: 0; }
+
+    .help-topic-title {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .help-topic-preview {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--cor-texto-suave);
+      line-height: 1.35;
+    }
+
+    .help-topic-chevron {
+      font-size: 0.7rem;
+      color: var(--cor-texto-suave);
+      flex-shrink: 0;
+      margin-top: 4px;
+      transition: transform var(--transicao);
+    }
+
+    .help-topic.open .help-topic-chevron { transform: rotate(180deg); }
+
+    .help-topic-content {
+      display: none;
+      padding: 0 14px 14px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      border-top: 1px solid var(--cor-borda);
+      background: var(--cor-superficie);
+    }
+
+    .help-topic.open .help-topic-content { display: block; padding-top: 12px; }
+
+    .help-topic-content p { margin-bottom: 8px; }
+    .help-topic-content p:last-child { margin-bottom: 0; }
+
+    .help-callout {
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.25);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.8125rem;
+    }
+
+    .hidden { display: none !important; }
+  
+    .btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--cor-borda, #e7e5e4);
+      border-radius: 6px;
+      background: var(--cor-superficie, #fff);
+      color: var(--cor-texto, #1c1917);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-voltar[hidden] { display: none !important; }
+
+    .btn-voltar:hover { background: var(--cor-fundo, #f7f5f2); }
+
+    .btn-voltar:focus-visible {
+      outline: 2px solid var(--cor-primaria, #0d9488);
+      outline-offset: 2px;
+    }
+
+    .header-bar .btn-voltar { margin-right: 4px; }
+
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-bar">
+      <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+      <h1 class="header-brand" id="header-nome">
+        <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" fill="#0d9488" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 226" stroke="#0d9488" stroke-width="0.0022600000000000003"> <g> <path d="M210.12,39.812L115.688,0.537c-1.721-0.716-3.655-0.716-5.376,0L15.88,39.812c-2.611,1.086-4.312,3.636-4.312,6.463V219 c0,3.866,3.134,7,7,7h188.864c3.866,0,7-3.134,7-7V46.276C214.432,43.448,212.731,40.898,210.12,39.812z M200.432,212H25.568 V50.946L113,14.582l87.432,36.364V212z"></path> <path d="m76.94,95.529l-29.667,29.667c-2.734,2.734-2.734,7.166 0,9.899 1.367,1.367 3.158,2.05 4.95,2.05s3.583-0.684 4.95-2.05l29.667-29.667c5.019-5.019 12.952-5.422 18.455-0.936 11.09,9.042 27.083,8.23 37.201-1.887l24.283-24.283v7.907c0,3.866 3.134,7 7,7s7-3.134 7-7v-24.703c0-3.866-3.134-7-7-7h-24.703c-3.866,0-7,3.134-7,7s3.134,7 7,7h7.7l-24.18,24.18c-5.019,5.019-12.954,5.422-18.455,0.937-11.09-9.044-27.083-8.233-37.201,1.886z"></path> <path d="m35.256,150.711c0,3.866 3.134,7 7,7h141.487c3.866,0 7-3.134 7-7s-3.134-7-7-7h-141.487c-3.866,0-7,3.133-7,7z"></path> <path d="m183.744,164.139h-141.488c-3.866,0-7,3.134-7,7s3.134,7 7,7h141.487c3.866,0 7-3.134 7-7s-3.133-7-6.999-7z"></path> <path d="m183.744,184.567h-141.488c-3.866,0-7,3.134-7,7s3.134,7 7,7h141.487c3.866,0 7-3.134 7-7s-3.133-7-6.999-7z"></path> </g> </svg></span>
+        <span class="brand-inline">
+          <span class="brand-nome">Contagem Texto</span>
+          <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+        </span>
+      </h1>
+      <div class="header-tools">
+        <button type="button" class="btn btn-header-action btn-accent" id="btn-copiar-mobile">
+          <span aria-hidden="true">📋</span> Copiar resumo
+        </button>
+        <button type="button" class="btn btn-header-action" id="btn-limpar-mobile">
+          Limpar texto
+        </button>
+      </div>
+      <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions" aria-label="Menu">☰</button>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" id="btn-prefs" title="Velocidade de leitura e fala">
+          <span aria-hidden="true">⚙️</span> Preferências
+        </button>
+        <button type="button" class="btn" id="btn-ajuda" title="Como usar e privacidade">
+          <span aria-hidden="true">📖</span> Ajuda
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="layout-main">
+      <section class="col-texto" aria-labelledby="texto-titulo">
+        <div class="panel-header">
+          <h2 id="texto-titulo">Seu texto</h2>
+        </div>
+        <div class="panel-body">
+          <div class="texto-wrap">
+            <label for="texto-input" class="hidden">Área de texto para contagem</label>
+            <textarea
+              id="texto-input"
+              placeholder="Cole ou digite seu texto aqui… Redação, legenda, e-mail, post — as métricas atualizam na hora, sem enviar nada para a internet."
+              spellcheck="true"
+              autocomplete="off"
+            ></textarea>
+          </div>
+          <div class="texto-actions">
+            <button type="button" class="btn btn-accent" id="btn-copiar-resumo">
+              <span aria-hidden="true">📋</span> Copiar resumo
+            </button>
+            <button type="button" class="btn" id="btn-limpar">
+              Limpar texto
+            </button>
+          </div>
+        </div>
+        <div id="status-bar" aria-live="off">
+          <span><strong id="status-palavras">0</strong> palavras</span>
+          <span><strong id="status-chars">0</strong> caracteres</span>
+        </div>
+      </section>
+
+      <section class="col-metricas" aria-labelledby="metricas-titulo">
+        <div class="panel-header">
+          <h2 id="metricas-titulo">Métricas</h2>
+        </div>
+        <div class="panel-body">
+          <div id="metrics-grid" role="region" aria-label="Estatísticas do texto"></div>
+          <div class="metrics-aria-live" id="metrics-live" aria-live="polite" aria-atomic="true"></div>
+          <p class="form-hint" style="margin-top: 10px;">Clique em um card para copiar o valor.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Preferências -->
+  <div class="drawer-overlay" id="prefs-overlay" aria-hidden="true">
+    <aside class="drawer" id="prefs-drawer" role="dialog" aria-labelledby="prefs-title" aria-modal="true">
+      <div class="drawer-header">
+        <h2 id="prefs-title"><span aria-hidden="true">⚙️</span> Preferências</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-prefs" aria-label="Fechar preferências">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="form-group">
+          <label for="pref-wpm-leitura">Velocidade de leitura (palavras por minuto)</label>
+          <div class="range-row">
+            <input type="range" id="pref-wpm-leitura-range" min="100" max="500" step="5" value="250" aria-describedby="hint-wpm-leitura">
+            <span class="range-value" id="pref-wpm-leitura-display">250</span>
+          </div>
+          <input type="number" id="pref-wpm-leitura" min="100" max="500" step="5" value="250" aria-describedby="hint-wpm-leitura">
+          <p class="form-hint" id="hint-wpm-leitura">Padrão: 250 ppm — leitura silenciosa em português. Ajuste se você lê mais rápido ou devagar.</p>
+        </div>
+        <div class="form-group">
+          <label for="pref-wpm-fala">Velocidade de fala (palavras por minuto)</label>
+          <div class="range-row">
+            <input type="range" id="pref-wpm-fala-range" min="80" max="200" step="5" value="130" aria-describedby="hint-wpm-fala">
+            <span class="range-value" id="pref-wpm-fala-display">130</span>
+          </div>
+          <input type="number" id="pref-wpm-fala" min="80" max="200" step="5" value="130" aria-describedby="hint-wpm-fala">
+          <p class="form-hint" id="hint-wpm-fala">Padrão: 130 ppm — ritmo natural de apresentação ou narração.</p>
+        </div>
+        <div class="prefs-note">
+          Suas preferências ficam salvas neste navegador. O texto que você cola <strong>não é armazenado</strong> — fecha a aba e some.
+        </div>
+      </div>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-primary" id="btn-salvar-prefs">Salvar preferências</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Ajuda -->
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog" aria-labelledby="help-title" aria-modal="true">
+      <div class="help-header">
+        <h2 id="help-title"><span aria-hidden="true">📖</span> Ajuda — Contagem Texto</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-ajuda" aria-label="Fechar ajuda">✕</button>
+      </div>
+      <p class="help-intro">
+        Ferramenta offline da Maleta Digital. Cole texto e veja as estatísticas na hora. Clique em cada tópico para saber como cada métrica é calculada.
+      </p>
+      <div class="help-body">
+        <ul class="help-topics" id="help-topics">
+          <li class="help-topic">
+            <button type="button" class="help-topic-toggle" aria-expanded="false">
+              <span class="help-topic-icon" aria-hidden="true">📝</span>
+              <span class="help-topic-summary">
+                <span class="help-topic-title">Palavras</span>
+                <span class="help-topic-preview">Contagem por espaços em branco, após remover espaços das pontas.</span>
+              </span>
+              <span class="help-topic-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="help-topic-content">
+              <p>O texto é aparado (<em>trim</em>) e dividido por espaços, tabulações e quebras de linha. Sequências vazias são ignoradas.</p>
+              <p>Exemplo: <strong>"Olá mundo"</strong> → 2 palavras. Ideal para limites de redação, SEO e redes sociais.</p>
+            </div>
+          </li>
+          <li class="help-topic">
+            <button type="button" class="help-topic-toggle" aria-expanded="false">
+              <span class="help-topic-icon" aria-hidden="true">🔤</span>
+              <span class="help-topic-summary">
+                <span class="help-topic-title">Caracteres (com e sem espaço)</span>
+                <span class="help-topic-preview">Total de caracteres e versão sem espaços em branco.</span>
+              </span>
+              <span class="help-topic-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="help-topic-content">
+              <p><strong>Com espaço:</strong> todos os caracteres digitados, incluindo espaços e pontuação.</p>
+              <p><strong>Sem espaço:</strong> o mesmo texto, mas removendo espaços, tabs e quebras de linha. Útil quando a plataforma conta só letras e números.</p>
+            </div>
+          </li>
+          <li class="help-topic">
+            <button type="button" class="help-topic-toggle" aria-expanded="false">
+              <span class="help-topic-icon" aria-hidden="true">↵</span>
+              <span class="help-topic-summary">
+                <span class="help-topic-title">Linhas e parágrafos</span>
+                <span class="help-topic-preview">Linhas quebradas por Enter; parágrafos separados por linha em branco.</span>
+              </span>
+              <span class="help-topic-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="help-topic-content">
+              <p><strong>Linhas:</strong> quantidade de segmentos separados por quebra de linha (<kbd>Enter</kbd>). Texto vazio → 0 linhas.</p>
+              <p><strong>Parágrafos:</strong> blocos de texto separados por uma ou mais linhas em branco. Um único bloco sem linha vazia conta como 1 parágrafo (se houver conteúdo).</p>
+            </div>
+          </li>
+          <li class="help-topic">
+            <button type="button" class="help-topic-toggle" aria-expanded="false">
+              <span class="help-topic-icon" aria-hidden="true">💬</span>
+              <span class="help-topic-summary">
+                <span class="help-topic-title">Frases</span>
+                <span class="help-topic-preview">Estimativa por pontuação final (. ! ?).</span>
+              </span>
+              <span class="help-topic-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="help-topic-content">
+              <p>Contagem aproximada: o texto é dividido onde há ponto, exclamação ou interrogação seguidos de espaço ou fim de linha.</p>
+              <p>Não diferencia abreviações (ex.: "Dr.") — use como referência, não como regra gramatical rígida.</p>
+            </div>
+          </li>
+          <li class="help-topic">
+            <button type="button" class="help-topic-toggle" aria-expanded="false">
+              <span class="help-topic-icon" aria-hidden="true">⏱️</span>
+              <span class="help-topic-summary">
+                <span class="help-topic-title">Tempo de leitura e de fala</span>
+                <span class="help-topic-preview">Baseado nas palavras e na velocidade configurada em Preferências.</span>
+              </span>
+              <span class="help-topic-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="help-topic-content">
+              <p><strong>Leitura:</strong> palavras ÷ ppm de leitura (padrão 250). Mostra segundos se &lt; 1 minuto, senão minutos e segundos.</p>
+              <p><strong>Fala:</strong> palavras ÷ ppm de fala (padrão 130). Útil para roteiros, podcasts e apresentações.</p>
+              <p>Ajuste as velocidades em <strong>⚙️ Preferências</strong> conforme seu ritmo.</p>
+            </div>
+          </li>
+          <li class="help-topic">
+            <button type="button" class="help-topic-toggle" aria-expanded="false">
+              <span class="help-topic-icon" aria-hidden="true">🔒</span>
+              <span class="help-topic-summary">
+                <span class="help-topic-title">Privacidade — tudo local</span>
+                <span class="help-topic-preview">Sem internet, sem envio de texto, sem nuvem.</span>
+              </span>
+              <span class="help-topic-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="help-topic-content">
+              <p>Esta página roda 100% no seu navegador via <kbd>file://</kbd>. Nenhum dado é enviado para servidores externos.</p>
+              <p>O texto <strong>não é salvo</strong> automaticamente — ao fechar a aba, ele desaparece. Apenas suas preferências de velocidade ficam no <em>localStorage</em> deste dispositivo.</p>
+              <div class="help-callout">
+                <strong>Maleta Digital:</strong> ferramentas práticas para autônomos e redatores, sem depender de internet.
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  
+      function migrateStorageKey(newKey, oldKeys) {
+        if (localStorage.getItem(newKey) != null) return;
+        for (var i = 0; i < oldKeys.length; i++) {
+          var legacy = localStorage.getItem(oldKeys[i]);
+          if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+        }
+      }
+(function () {
+    'use strict';
+
+    var STORAGE_PREFS = 'maletadigital-contagem-prefs';
+      migrateStorageKey('maletadigital-contagem-prefs', ['kitlocal-contagem-prefs']);
+
+    var DEFAULT_PREFS = {
+      wpmLeitura: 250,
+      wpmFala: 130
+    };
+
+    var prefs = loadPrefs();
+    var lastMetrics = null;
+    var toastTimer = null;
+
+    var el = {
+      textoInput: document.getElementById('texto-input'),
+      metricsGrid: document.getElementById('metrics-grid'),
+      metricsLive: document.getElementById('metrics-live'),
+      statusPalavras: document.getElementById('status-palavras'),
+      statusChars: document.getElementById('status-chars'),
+      toast: document.getElementById('toast'),
+      prefsOverlay: document.getElementById('prefs-overlay'),
+      prefsDrawer: document.getElementById('prefs-drawer'),
+      helpOverlay: document.getElementById('help-overlay'),
+      headerActions: document.getElementById('header-actions'),
+      headerMenuBtn: document.getElementById('btn-header-menu'),
+      prefWpmLeitura: document.getElementById('pref-wpm-leitura'),
+      prefWpmLeituraRange: document.getElementById('pref-wpm-leitura-range'),
+      prefWpmLeituraDisplay: document.getElementById('pref-wpm-leitura-display'),
+      prefWpmFala: document.getElementById('pref-wpm-fala'),
+      prefWpmFalaRange: document.getElementById('pref-wpm-fala-range'),
+      prefWpmFalaDisplay: document.getElementById('pref-wpm-fala-display')
+    };
+
+    var METRIC_DEFS = [
+      { key: 'palavras', label: 'Palavras', highlight: true, format: formatNumber },
+      { key: 'charsComEspaco', label: 'Caracteres (com espaço)', format: formatNumber },
+      { key: 'charsSemEspaco', label: 'Caracteres (sem espaço)', format: formatNumber },
+      { key: 'linhas', label: 'Linhas', format: formatNumber },
+      { key: 'paragrafos', label: 'Parágrafos', format: formatNumber },
+      { key: 'frases', label: 'Frases', format: formatNumber },
+      { key: 'tempoLeituraLabel', label: 'Tempo de leitura', format: function (v) { return v; } },
+      { key: 'tempoFalaLabel', label: 'Tempo de fala', format: function (v) { return v; } }
+    ];
+
+    function loadPrefs() {
+      try {
+        var raw = localStorage.getItem(STORAGE_PREFS);
+        if (!raw) return Object.assign({}, DEFAULT_PREFS);
+        var parsed = JSON.parse(raw);
+        return {
+          wpmLeitura: clampNumber(parsed.wpmLeitura, 100, 500, DEFAULT_PREFS.wpmLeitura),
+          wpmFala: clampNumber(parsed.wpmFala, 80, 200, DEFAULT_PREFS.wpmFala)
+        };
+      } catch (e) {
+        return Object.assign({}, DEFAULT_PREFS);
+      }
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
+      } catch (e) {
+        showToast('Não foi possível salvar as preferências.');
+      }
+    }
+
+    function clampNumber(value, min, max, fallback) {
+      var n = Number(value);
+      if (isNaN(n)) return fallback;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function formatNumber(n) {
+      return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function formatarTempo(ms) {
+      if (!ms || ms <= 0) return '~0 s';
+      var totalSec = Math.max(1, Math.round(ms / 1000));
+      if (totalSec < 60) return '~' + totalSec + ' s';
+      var min = Math.floor(totalSec / 60);
+      var sec = totalSec % 60;
+      if (sec === 0) return '~' + min + ' min';
+      return '~' + min + ' min ' + sec + ' s';
+    }
+
+    function calcularMetricas(texto, userPrefs) {
+      var p = userPrefs || prefs;
+      var trimmed = texto.trim();
+
+      if (!trimmed) {
+        return {
+          palavras: 0,
+          charsComEspaco: 0,
+          charsSemEspaco: 0,
+          linhas: 0,
+          paragrafos: 0,
+          frases: 0,
+          tempoLeituraMs: 0,
+          tempoFalaMs: 0,
+          tempoLeituraLabel: '~0 s',
+          tempoFalaLabel: '~0 s'
+        };
+      }
+
+      var palavras = trimmed.split(/\s+/).filter(Boolean).length;
+      var charsComEspaco = texto.length;
+      var charsSemEspaco = texto.replace(/\s/g, '').length;
+      var linhas = texto.split('\n').length;
+      var paragrafos = trimmed.split(/\n\s*\n/).filter(function (block) {
+        return block.trim().length > 0;
+      }).length;
+      var frasesParts = trimmed.split(/[.!?]+(?:\s+|$)/).filter(function (s) {
+        return s.trim().length > 0;
+      });
+      var frases = frasesParts.length;
+
+      var wpmLeitura = Math.max(1, p.wpmLeitura || DEFAULT_PREFS.wpmLeitura);
+      var wpmFala = Math.max(1, p.wpmFala || DEFAULT_PREFS.wpmFala);
+      var tempoLeituraMs = (palavras / wpmLeitura) * 60000;
+      var tempoFalaMs = (palavras / wpmFala) * 60000;
+
+      return {
+        palavras: palavras,
+        charsComEspaco: charsComEspaco,
+        charsSemEspaco: charsSemEspaco,
+        linhas: linhas,
+        paragrafos: paragrafos,
+        frases: frases,
+        tempoLeituraMs: tempoLeituraMs,
+        tempoFalaMs: tempoFalaMs,
+        tempoLeituraLabel: formatarTempo(tempoLeituraMs),
+        tempoFalaLabel: formatarTempo(tempoFalaMs)
+      };
+    }
+
+    function renderMetrics(data) {
+      lastMetrics = data;
+      var html = METRIC_DEFS.map(function (def) {
+        var raw = data[def.key];
+        var display = def.format(raw);
+        var extraClass = def.highlight ? ' highlight' : '';
+        return (
+          '<button type="button" class="metric-card' + extraClass + '" data-metric-key="' + def.key + '" data-metric-label="' + escapeAttr(def.label) + '" title="Clique para copiar">' +
+            '<span class="metric-value">' + escapeHtml(display) + '</span>' +
+            '<span class="metric-label">' + escapeHtml(def.label) + '</span>' +
+            '<span class="metric-hint">Copiar valor</span>' +
+          '</button>'
+        );
+      }).join('');
+      el.metricsGrid.innerHTML = html;
+
+      el.statusPalavras.textContent = formatNumber(data.palavras);
+      el.statusChars.textContent = formatNumber(data.charsComEspaco);
+
+      el.metricsLive.textContent =
+        data.palavras + ' palavras, ' +
+        data.charsComEspaco + ' caracteres, ' +
+        data.tempoLeituraLabel + ' de leitura';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    function recalcular() {
+      var data = calcularMetricas(el.textoInput.value, prefs);
+      renderMetrics(data);
+    }
+
+    function buildResumoTexto(data) {
+      var lines = [
+        'Contagem Texto — Maleta Digital',
+        '─────────────────────────',
+        'Palavras: ' + data.palavras,
+        'Caracteres (com espaço): ' + data.charsComEspaco,
+        'Caracteres (sem espaço): ' + data.charsSemEspaco,
+        'Linhas: ' + data.linhas,
+        'Parágrafos: ' + data.paragrafos,
+        'Frases: ' + data.frases,
+        'Tempo de leitura: ' + data.tempoLeituraLabel + ' (' + prefs.wpmLeitura + ' ppm)',
+        'Tempo de fala: ' + data.tempoFalaLabel + ' (' + prefs.wpmFala + ' ppm)',
+        '',
+        'Gerado offline — nenhum dado enviado à rede.'
+      ];
+      return lines.join('\n');
+    }
+
+    function copyToClipboard(text, successMsg) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast(successMsg || 'Copiado!');
+        }).catch(function () {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Copiado!');
+      } catch (e) {
+        showToast('Não foi possível copiar. Selecione manualmente.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyResumo() {
+      if (!lastMetrics) recalcular();
+      copyToClipboard(buildResumoTexto(lastMetrics), '📋 Resumo copiado!');
+    }
+
+    function clearText() {
+      var texto = el.textoInput.value;
+      if (texto.length > 500) {
+        if (!window.confirm('Seu texto tem mais de 500 caracteres. Deseja limpar tudo?')) {
+          return;
+        }
+      }
+      el.textoInput.value = '';
+      recalcular();
+      el.textoInput.focus();
+      showToast('Texto limpo.');
+    }
+
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function openPrefs() {
+      syncPrefsToForm();
+      el.prefsOverlay.classList.add('open');
+      el.prefsOverlay.setAttribute('aria-hidden', 'false');
+      el.prefsDrawer.classList.add('open');
+      el.prefWpmLeitura.focus();
+    }
+
+    function closePrefs() {
+      el.prefsOverlay.classList.remove('open');
+      el.prefsOverlay.setAttribute('aria-hidden', 'true');
+      el.prefsDrawer.classList.remove('open');
+    }
+
+    function openHelp() {
+      el.helpOverlay.classList.add('open');
+      el.helpOverlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeHelp() {
+      el.helpOverlay.classList.remove('open');
+      el.helpOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    function syncPrefsToForm() {
+      el.prefWpmLeitura.value = prefs.wpmLeitura;
+      el.prefWpmLeituraRange.value = prefs.wpmLeitura;
+      el.prefWpmLeituraDisplay.textContent = prefs.wpmLeitura;
+      el.prefWpmFala.value = prefs.wpmFala;
+      el.prefWpmFalaRange.value = prefs.wpmFala;
+      el.prefWpmFalaDisplay.textContent = prefs.wpmFala;
+    }
+
+    function readPrefsFromForm() {
+      prefs.wpmLeitura = clampNumber(el.prefWpmLeitura.value, 100, 500, DEFAULT_PREFS.wpmLeitura);
+      prefs.wpmFala = clampNumber(el.prefWpmFala.value, 80, 200, DEFAULT_PREFS.wpmFala);
+      syncPrefsToForm();
+    }
+
+    function bindRangeSync(rangeEl, numberEl, displayEl, min, max) {
+      function updateFromRange() {
+        numberEl.value = rangeEl.value;
+        displayEl.textContent = rangeEl.value;
+      }
+      function updateFromNumber() {
+        var val = clampNumber(numberEl.value, min, max, numberEl.value);
+        numberEl.value = val;
+        rangeEl.value = val;
+        displayEl.textContent = val;
+      }
+      rangeEl.addEventListener('input', updateFromRange);
+      numberEl.addEventListener('input', updateFromNumber);
+      numberEl.addEventListener('change', updateFromNumber);
+    }
+
+    function closeHeaderMenu() {
+      el.headerActions.classList.remove('is-open');
+      el.headerMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleHeaderMenu() {
+      var open = !el.headerActions.classList.contains('is-open');
+      el.headerActions.classList.toggle('is-open', open);
+      el.headerMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function initHelpAccordion() {
+      var topics = document.querySelectorAll('.help-topic-toggle');
+      topics.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var topic = btn.closest('.help-topic');
+          var isOpen = topic.classList.contains('open');
+          document.querySelectorAll('.help-topic').forEach(function (t) {
+            t.classList.remove('open');
+            var toggle = t.querySelector('.help-topic-toggle');
+            if (toggle) toggle.setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            topic.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+
+    function initEvents() {
+      el.textoInput.addEventListener('input', recalcular);
+      el.textoInput.addEventListener('paste', function () {
+        setTimeout(recalcular, 0);
+      });
+
+      document.getElementById('btn-copiar-resumo').addEventListener('click', copyResumo);
+      document.getElementById('btn-limpar').addEventListener('click', clearText);
+      document.getElementById('btn-copiar-mobile').addEventListener('click', copyResumo);
+      document.getElementById('btn-limpar-mobile').addEventListener('click', clearText);
+
+      document.getElementById('btn-prefs').addEventListener('click', openPrefs);
+      document.getElementById('btn-fechar-prefs').addEventListener('click', closePrefs);
+      el.prefsOverlay.addEventListener('click', function (e) {
+        if (e.target === el.prefsOverlay) closePrefs();
+      });
+
+      document.getElementById('btn-salvar-prefs').addEventListener('click', function () {
+        readPrefsFromForm();
+        savePrefs();
+        recalcular();
+        closePrefs();
+        showToast('Preferências salvas.');
+      });
+
+      document.getElementById('btn-ajuda').addEventListener('click', openHelp);
+      document.getElementById('btn-fechar-ajuda').addEventListener('click', closeHelp);
+      el.helpOverlay.addEventListener('click', function (e) {
+        if (e.target === el.helpOverlay) closeHelp();
+      });
+
+      el.headerMenuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleHeaderMenu();
+      });
+
+      el.headerActions.addEventListener('click', function (e) { e.stopPropagation(); });
+
+      el.headerActions.querySelectorAll('.btn').forEach(function (btn) {
+        btn.addEventListener('click', closeHeaderMenu);
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!el.headerActions.classList.contains('is-open')) return;
+        if (el.headerActions.contains(e.target) || el.headerMenuBtn.contains(e.target)) return;
+        closeHeaderMenu();
+      });
+
+      el.metricsGrid.addEventListener('click', function (e) {
+        var card = e.target.closest('.metric-card');
+        if (!card || !lastMetrics) return;
+        var key = card.getAttribute('data-metric-key');
+        var label = card.getAttribute('data-metric-label');
+        var def = METRIC_DEFS.find(function (d) { return d.key === key; });
+        var value = def ? def.format(lastMetrics[key]) : String(lastMetrics[key]);
+        copyToClipboard(value, label + ' copiado!');
+      });
+
+      bindRangeSync(el.prefWpmLeituraRange, el.prefWpmLeitura, el.prefWpmLeituraDisplay, 100, 500);
+      bindRangeSync(el.prefWpmFalaRange, el.prefWpmFala, el.prefWpmFalaDisplay, 80, 200);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (el.prefsOverlay.classList.contains('open')) closePrefs();
+          if (el.helpOverlay.classList.contains('open')) closeHelp();
+          if (el.headerActions.classList.contains('is-open')) closeHeaderMenu();
+        }
+      });
+    }
+
+    function init() {
+      syncPrefsToForm();
+      initHelpAccordion();
+      initEvents();
+      recalcular();
+    }
+
+    init();
+  })();
+  </script>
+
+<script>
+(function () {
+  var btn = document.getElementById('btn-voltar');
+  if (!btn) return;
+  if (window.history.length <= 1) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    history.back();
+  });
+})();
+</script>
+</body>
+</html>

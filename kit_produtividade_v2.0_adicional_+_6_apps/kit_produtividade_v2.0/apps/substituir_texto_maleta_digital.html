@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20fill%3D%22%23000000%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpolyline%20points%3D%2221%2012%2021%2010%2013%2010%2013%2012%22%20style%3D%22fill%3A%20none%3B%20stroke%3A%20%230d9488%3B%20stroke-linecap%3A%20round%3B%20stroke-linejoin%3A%20round%3B%20stroke-width%3A%202%3B%22%3E%3C%2Fpolyline%3E%3Cpath%20d%3D%22M17%2C10V20m-2%2C0h4%22%20style%3D%22fill%3A%20none%3B%20stroke%3A%20%230d9488%3B%20stroke-linecap%3A%20round%3B%20stroke-linejoin%3A%20round%3B%20stroke-width%3A%202%3B%22%3E%3C%2Fpath%3E%3Cpolyline%20points%3D%223%206%203%204%2013%204%2013%206%22%20style%3D%22fill%3A%20none%3B%20stroke%3A%20%23d97706%3B%20stroke-linecap%3A%20round%3B%20stroke-linejoin%3A%20round%3B%20stroke-width%3A%202%3B%22%3E%3C%2Fpolyline%3E%3Cpath%20d%3D%22M8%2C4V20M6%2C20h4%22%20style%3D%22fill%3A%20none%3B%20stroke%3A%20%23d97706%3B%20stroke-linecap%3A%20round%3B%20stroke-linejoin%3A%20round%3B%20stroke-width%3A%202%3B%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Substituir Texto — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488;
+      --cor-accent: #d97706;
+      --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff;
+      --cor-texto: #1c1917;
+      --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4;
+      --cor-primaria-suave: rgba(13, 148, 136, 0.14);
+      --cor-erro-suave: rgba(220, 38, 38, 0.1);
+      --cor-erro: #dc2626;
+      --sombra-card: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --sombra-card-hover: 0 4px 14px rgba(28, 25, 23, 0.1);
+      --raio: 12px;
+      --transicao: 150ms ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--cor-superficie);
+      border-bottom: 1px solid var(--cor-borda);
+      padding: 6px 12px;
+    }
+
+    .header::before {
+      content: '';
+      display: block;
+      height: 3px;
+      margin: -6px -12px 6px;
+      background: linear-gradient(90deg, var(--cor-primaria), #14b8a6);
+    }
+
+    .header-bar {
+      display: flex; align-items: center; gap: 8px;
+      position: relative; min-height: 32px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .brand-inline {
+      display: flex; align-items: center; gap: 6px;
+      flex-wrap: wrap; min-width: 0;
+    }
+
+    .brand-logo { font-size: 1.125rem; line-height: 1; flex-shrink: 0; }
+    .brand-logo svg, .brand-logo .app-icone-svg-inner { width: 1.75rem; height: 1.75rem; display: block; }
+
+    .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+    a.brand-maleta-digital {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.brand-maleta-digital:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+.brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+
+.brand-nome { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+
+    .brand-word.brand-maleta { color: var(--cor-accent); font-weight: 700; }
+    .brand-word.brand-digital { color: var(--cor-primaria); font-weight: 800; }
+
+    .header-tools {
+      flex: 1; display: flex; align-items: center; gap: 6px;
+      min-width: 0; margin-left: auto; justify-content: flex-end;
+    }
+
+    .btn-header-action {
+      height: 28px; padding: 0 10px; font-size: 0.75rem;
+      flex-shrink: 0; line-height: 1;
+    }
+
+    .header-menu-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; padding: 0;
+      border: 1px solid var(--cor-borda); border-radius: 6px;
+      background: var(--cor-superficie); cursor: pointer;
+      font-family: inherit; font-size: 0.875rem; flex-shrink: 0;
+    }
+
+    .header-menu-btn:hover { background: var(--cor-fundo); }
+
+    .header-menu-btn:focus-visible {
+      outline: 2px solid var(--cor-primaria); outline-offset: 2px;
+    }
+
+    .header-menu-btn[aria-expanded="true"] {
+      background: var(--cor-fundo); border-color: var(--cor-primaria);
+      color: var(--cor-primaria);
+    }
+
+    .header-actions {
+      display: none; position: absolute; top: calc(100% + 4px); right: 0;
+      flex-direction: column; gap: 4px; min-width: 200px;
+      padding: 6px; background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda); border-radius: var(--raio);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 120;
+    }
+
+    .header-actions.is-open { display: flex; }
+
+    .header-actions .btn {
+      width: 100%; justify-content: flex-start;
+      font-size: 0.8125rem; padding: 7px 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      background: var(--cor-superficie);
+      color: var(--cor-texto);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--transicao), filter var(--transicao);
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn:hover:not(.btn-accent):not(.btn-primary):not(:disabled) { background: var(--cor-fundo); }
+    .btn:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-accent { background: var(--cor-accent); color: #fff; border-color: var(--cor-accent); }
+    .btn-accent:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-primary { background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .btn-danger { color: var(--cor-erro); border-color: rgba(220, 38, 38, 0.35); }
+    .btn-danger:hover:not(:disabled) { background: var(--cor-erro-suave); }
+
+    main { padding: 16px; max-width: 1280px; margin: 0 auto; }
+
+    .panel {
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra-card);
+      margin-bottom: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--cor-borda);
+      flex-wrap: wrap;
+    }
+
+    .panel-header h2 { font-size: 0.9375rem; font-weight: 600; }
+    .panel-body { padding: 16px; }
+
+    .regras-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .regras-toolbar span {
+      font-size: 0.8125rem;
+      color: var(--cor-texto-suave);
+      margin-left: auto;
+    }
+
+    #regras-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .regra-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      background: var(--cor-fundo);
+      align-items: center;
+    }
+
+    .regra-row.has-error { border-color: rgba(220, 38, 38, 0.45); background: var(--cor-erro-suave); }
+
+    .regra-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .regra-opcoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .regra-field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--cor-texto-suave);
+      margin-bottom: 4px;
+    }
+
+    .regra-field input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-family: inherit;
+      background: var(--cor-superficie);
+    }
+
+    .regra-field input[type="text"]:focus {
+      outline: none;
+      border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 2px var(--cor-primaria-suave);
+    }
+
+    .regra-opcoes label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8125rem;
+      cursor: pointer;
+    }
+
+    .regra-opcoes input { accent-color: var(--cor-primaria); }
+
+    .regra-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--cor-primaria);
+      background: var(--cor-primaria-suave);
+      padding: 2px 8px;
+      border-radius: 999px;
+      align-self: center;
+    }
+
+    .regra-erro {
+      width: 100%;
+      font-size: 0.8125rem;
+      color: var(--cor-erro);
+    }
+
+    .regras-empty {
+      text-align: center;
+      padding: 24px;
+      color: var(--cor-texto-suave);
+      font-size: 0.875rem;
+      border: 1px dashed var(--cor-borda);
+      border-radius: 8px;
+    }
+
+    .acoes-principais {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--cor-borda);
+    }
+
+    .kbd-hint {
+      font-size: 0.75rem;
+      color: var(--cor-texto-suave);
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 4px;
+      background: var(--cor-fundo);
+      font-size: 0.7rem;
+      font-family: inherit;
+    }
+
+    .layout-textos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 200px;
+      padding: 14px 16px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      font-size: 0.9375rem;
+      font-family: inherit;
+      line-height: 1.6;
+      resize: vertical;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      transition: border-color var(--transicao), box-shadow var(--transicao);
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px var(--cor-primaria-suave);
+      background: var(--cor-superficie);
+    }
+
+    #texto-saida { background: var(--cor-superficie); }
+
+    .output-wrap { position: relative; }
+
+    .empty-state {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      pointer-events: none;
+      color: var(--cor-texto-suave);
+      border-radius: 8px;
+      background: rgba(247, 245, 242, 0.92);
+      border: 1px dashed var(--cor-borda);
+      font-size: 0.875rem;
+    }
+
+    .empty-state.hidden { display: none; }
+
+    .texto-acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--cor-texto);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      z-index: 500;
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 250ms ease, opacity 250ms ease, visibility 250ms ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transicao), visibility var(--transicao);
+    }
+
+    .drawer-overlay.open { opacity: 1; visibility: visible; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(420px, 100vw);
+      height: 100vh;
+      background: var(--cor-superficie);
+      z-index: 201;
+      transform: translateX(100%);
+      transition: transform 250ms ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .drawer-header h2 { font-size: 1.125rem; display: flex; align-items: center; gap: 8px; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px; }
+    .drawer-footer { padding: 12px 16px; border-top: 1px solid var(--cor-borda); }
+
+    .form-group { margin-bottom: 14px; }
+
+    .form-group label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .form-group label input { accent-color: var(--cor-primaria); margin-top: 3px; }
+
+    .form-hint {
+      font-size: 0.75rem;
+      color: var(--cor-texto-suave);
+      margin-top: 4px;
+      margin-left: 24px;
+    }
+
+    .prefs-note {
+      font-size: 0.8rem;
+      color: var(--cor-texto-suave);
+      background: var(--cor-fundo);
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+
+    .help-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 300;
+      opacity: 0;
+      visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: opacity var(--transicao), visibility var(--transicao);
+    }
+
+    .help-overlay.open { opacity: 1; visibility: visible; }
+
+    .help-modal {
+      background: var(--cor-superficie);
+      border-radius: var(--raio);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+      width: min(640px, 100%);
+      max-height: min(85vh, 720px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .help-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .help-header h2 { font-size: 1.125rem; display: flex; align-items: center; gap: 8px; }
+
+    .help-intro {
+      padding: 12px 18px;
+      font-size: 0.875rem;
+      color: var(--cor-texto-suave);
+      border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .help-body { overflow-y: auto; padding: 12px 18px 18px; flex: 1; }
+
+    .help-topics { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+    .help-topic { border: 1px solid var(--cor-borda); border-radius: 8px; overflow: hidden; }
+    .help-topic.open { border-color: rgba(13, 148, 136, 0.35); }
+
+    .help-topic-toggle {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: none;
+      background: var(--cor-fundo);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .help-topic-toggle:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: -2px; }
+
+    .help-topic-icon { font-size: 1.25rem; flex-shrink: 0; }
+    .help-topic-summary { flex: 1; min-width: 0; }
+
+    .help-topic-title {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .help-topic-preview {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .help-topic-chevron {
+      font-size: 0.7rem;
+      color: var(--cor-texto-suave);
+      transition: transform var(--transicao);
+    }
+
+    .help-topic.open .help-topic-chevron { transform: rotate(180deg); }
+
+    .help-topic-content {
+      display: none;
+      padding: 0 14px 14px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      border-top: 1px solid var(--cor-borda);
+    }
+
+    .help-topic.open .help-topic-content { display: block; padding-top: 12px; }
+    .help-topic-content p { margin-bottom: 8px; }
+
+    .help-callout {
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.25);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.8125rem;
+    }
+
+    .help-example {
+      background: var(--cor-fundo);
+      border: 1px solid var(--cor-borda);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.75rem;
+      white-space: pre-wrap;
+      margin: 8px 0;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 767px) {
+      .brand-maleta-digital { display: none; }
+      .btn-header-action .btn-label { display: none; }
+
+      .header { padding: 10px 12px; }
+      .brand-maleta-digital { font-size: 0.625rem; }
+      .brand-nome { font-size: 1.125rem; }
+      .header-actions.is-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        right: 0;
+        padding: 8px;
+        background: var(--cor-superficie);
+        border: 1px solid var(--cor-borda);
+        border-radius: var(--raio);
+        box-shadow: var(--sombra-card-hover);
+        z-index: 120;
+      }
+
+      .header-actions .btn { width: 100%; justify-content: flex-start; }
+
+      .regra-row { grid-template-columns: 1fr; }
+      .regra-fields { grid-template-columns: 1fr; }
+      .layout-textos { grid-template-columns: 1fr; }
+
+      .acoes-principais .btn { flex: 1; min-width: calc(50% - 4px); }
+      .acoes-principais .btn-primary { flex: 1 1 100%; }
+
+      .texto-acoes .btn { flex: 1; min-width: calc(50% - 4px); }
+      .texto-acoes .btn-accent { flex: 1 1 100%; }
+
+      .help-overlay { padding: 0; align-items: flex-end; }
+      .help-modal { width: 100%; max-height: 92vh; border-radius: var(--raio) var(--raio) 0 0; }
+    }
+
+    @media (max-width: 380px) {
+      }
+  
+    .btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--cor-borda, #e7e5e4);
+      border-radius: 6px;
+      background: var(--cor-superficie, #fff);
+      color: var(--cor-texto, #1c1917);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-voltar[hidden] { display: none !important; }
+
+    .btn-voltar:hover { background: var(--cor-fundo, #f7f5f2); }
+
+    .btn-voltar:focus-visible {
+      outline: 2px solid var(--cor-primaria, #0d9488);
+      outline-offset: 2px;
+    }
+
+    .header-bar .btn-voltar { margin-right: 4px; }
+
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-bar">
+      <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+      <h1 class="header-brand" id="header-nome">
+        <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" fill="#000000" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polyline points="21 12 21 10 13 10 13 12" style="fill: none; stroke: #0d9488; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2;"></polyline><path d="M17,10V20m-2,0h4" style="fill: none; stroke: #0d9488; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2;"></path><polyline points="3 6 3 4 13 4 13 6" style="fill: none; stroke: #d97706; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2;"></polyline><path d="M8,4V20M6,20h4" style="fill: none; stroke: #d97706; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2;"></path></svg></span>
+        <span class="brand-inline">
+          <span class="brand-nome">Substituir Texto</span>
+          <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+        </span>
+      </h1>
+      <div class="header-tools">
+        <button type="button" class="btn btn-header-action btn-primary" id="btn-substituir-mobile">Substituir agora</button>
+        <button type="button" class="btn btn-header-action btn-accent" id="btn-copiar-mobile"><span aria-hidden="true">📋</span> Copiar resultado</button>
+      </div>
+      <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions">☰</button>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" id="btn-prefs"><span aria-hidden="true">⚙️</span> Preferências</button>
+        <button type="button" class="btn" id="btn-ajuda"><span aria-hidden="true">📖</span> Ajuda</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="regras-titulo">
+      <div class="panel-header">
+        <h2 id="regras-titulo">Regras de substituição</h2>
+      </div>
+      <div class="panel-body">
+        <div class="regras-toolbar">
+          <button type="button" class="btn btn-sm btn-primary" id="btn-add-regra">+ Adicionar regra</button>
+          <span id="regras-contador">0 / 20 regras</span>
+        </div>
+        <div id="regras-lista"></div>
+        <div class="acoes-principais">
+          <button type="button" class="btn btn-primary" id="btn-substituir">Substituir agora</button>
+        </div>
+        <p class="kbd-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> substitui o texto</p>
+      </div>
+    </section>
+
+    <div class="layout-textos">
+      <section class="panel" aria-labelledby="entrada-titulo">
+        <div class="panel-header">
+          <h2 id="entrada-titulo">Texto de entrada</h2>
+          <button type="button" class="btn btn-sm" id="btn-limpar">Limpar</button>
+        </div>
+        <div class="panel-body">
+          <label for="texto-entrada" class="hidden">Texto original</label>
+          <textarea
+            id="texto-entrada"
+            placeholder="Cole ou digite o texto aqui… Listas, relatórios, mensagens — aplique uma ou várias regras."
+            spellcheck="true"
+            autocomplete="off"
+          ></textarea>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="saida-titulo">
+        <div class="panel-header">
+          <h2 id="saida-titulo">Resultado</h2>
+        </div>
+        <div class="panel-body">
+          <div class="output-wrap">
+            <label for="texto-saida" class="hidden">Texto substituído</label>
+            <textarea id="texto-saida" readonly spellcheck="false"></textarea>
+            <div class="empty-state" id="empty-state">
+              <p>O resultado aparece aqui após Substituir agora.</p>
+            </div>
+          </div>
+          <div class="texto-acoes">
+            <button type="button" class="btn btn-accent" id="btn-copiar" disabled>
+              <span aria-hidden="true">📋</span> Copiar resultado
+            </button>
+            <button type="button" class="btn" id="btn-trocar" disabled>Trocar ↔</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="drawer-overlay" id="prefs-overlay" aria-hidden="true">
+    <aside class="drawer" id="prefs-drawer" role="dialog" aria-labelledby="prefs-title" aria-modal="true">
+      <div class="drawer-header">
+        <h2 id="prefs-title"><span aria-hidden="true">⚙️</span> Preferências</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-prefs" aria-label="Fechar">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="form-group">
+          <label for="pref-salvar-regras"><input type="checkbox" id="pref-salvar-regras" checked> Salvar regras entre sessões</label>
+          <p class="form-hint">As regras ficam no navegador. O texto colado nunca é salvo.</p>
+        </div>
+        <div class="prefs-note">Use <strong>Restaurar regras padrão</strong> para voltar ao exemplo inicial.</div>
+        <div style="margin-top:12px">
+          <button type="button" class="btn btn-sm" id="btn-restaurar-regras">Restaurar regras padrão</button>
+        </div>
+      </div>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-primary" id="btn-salvar-prefs">Salvar preferências</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog" aria-labelledby="help-title" aria-modal="true">
+      <div class="help-header">
+        <h2 id="help-title"><span aria-hidden="true">📖</span> Ajuda — Substituir Texto</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-ajuda" aria-label="Fechar">✕</button>
+      </div>
+      <p class="help-intro">Busque e substitua em massa — 100% offline.</p>
+      <div class="help-body">
+        <ul class="help-topics">
+          <li class="help-topic">
+            <button type="button" class="help-topic-toggle" aria-expanded="false">
+              <span class="help-topic-icon" aria-hidden="true">📋</span>
+              <span class="help-topic-summary">
+                <span class="help-topic-title">Como usar</span>
+                <span class="help-topic-preview">Regras e substituir.</span>
+              </span>
+              <span class="help-topic-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="help-topic-content">
+              <p>1. Cole o texto na entrada.</p>
+              <p>2. Configure regras — cada uma tem <em>buscar</em> e <em>substituir</em>.</p>
+              <p>3. Clique em <strong>Substituir agora</strong> para gerar o resultado na coluna ao lado.</p>
+              <p>Regras são aplicadas <strong>em ordem</strong>, de cima para baixo.</p>
+            </div>
+          </li>
+          <li class="help-topic">
+            <button type="button" class="help-topic-toggle" aria-expanded="false">
+              <span class="help-topic-icon" aria-hidden="true">🔤</span>
+              <span class="help-topic-summary">
+                <span class="help-topic-title">Literal vs regex</span>
+                <span class="help-topic-preview">Texto fixo ou padrão avançado.</span>
+              </span>
+              <span class="help-topic-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="help-topic-content">
+              <p><strong>Literal (padrão):</strong> busca o texto exato. Caracteres especiais são escapados automaticamente.</p>
+              <p><strong>Regex:</strong> use expressões regulares. No substituir, <code>$1</code>, <code>$2</code>… referem grupos capturados; <code>$&</code> repete o trecho encontrado.</p>
+              <p>Exemplo regex: buscar <code>(\d{2})/(\d{2})/(\d{4})</code> substituir <code>$3-$2-$1</code> inverte datas.</p>
+              <p>Regex inválida mostra mensagem de erro — nada quebra a página.</p>
+            </div>
+          </li>
+          <li class="help-topic">
+            <button type="button" class="help-topic-toggle" aria-expanded="false">
+              <span class="help-topic-icon" aria-hidden="true">🧪</span>
+              <span class="help-topic-summary">
+                <span class="help-topic-title">Exemplo para testar</span>
+                <span class="help-topic-preview">Padronizar status e datas.</span>
+              </span>
+              <span class="help-topic-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="help-topic-content">
+              <p><strong>Entrada:</strong></p>
+              <pre class="help-example" id="help-ex-entrada">Pedido #101 — status: pendente
+Pedido #102 — status: PENDENTE
+Pedido #103 — status: concluido
+Entrega: 15/03/2026</pre>
+              <p><strong>Regra 1:</strong> buscar <code>status: pendente</code> (ignorar maiúsculas) → substituir <code>status: aguardando</code></p>
+              <p><strong>Regra 2:</strong> buscar <code>status: concluido</code> → substituir <code>status: finalizado</code></p>
+              <button type="button" class="btn btn-sm btn-help-exemplo" id="btn-exemplo-help">Usar este exemplo</button>
+            </div>
+          </li>
+          <li class="help-topic">
+            <button type="button" class="help-topic-toggle" aria-expanded="false">
+              <span class="help-topic-icon" aria-hidden="true">🔒</span>
+              <span class="help-topic-summary">
+                <span class="help-topic-title">Privacidade</span>
+                <span class="help-topic-preview">Nada sai do seu computador.</span>
+              </span>
+              <span class="help-topic-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="help-topic-content">
+              <p>Todo processamento é local. O texto não é enviado à internet nem salvo automaticamente.</p>
+              <div class="help-callout"><strong>Maleta Digital:</strong> ideal para padronizar listas coladas de CRM, planilhas ou PDFs.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  
+      function migrateStorageKey(newKey, oldKeys) {
+        if (localStorage.getItem(newKey) != null) return;
+        for (var i = 0; i < oldKeys.length; i++) {
+          var legacy = localStorage.getItem(oldKeys[i]);
+          if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+        }
+      }
+(function () {
+    'use strict';
+
+    var STORAGE_PREFS = 'maletadigital-substituir-texto-prefs';
+      migrateStorageKey('maletadigital-substituir-texto-prefs', ['kitlocal-substituir-texto-kit-local-prefs']);
+    var MAX_REGRAS = 20;
+
+    var DEFAULT_REGRAS = [
+      { find: 'status: pendente', replace: 'status: aguardando', isRegex: false, caseSensitive: false, global: true },
+      { find: 'status: concluido', replace: 'status: finalizado', isRegex: false, caseSensitive: true, global: true }
+    ];
+
+    var TEXTO_EXEMPLO =
+      'Pedido #101 — status: pendente\n' +
+      'Pedido #102 — status: PENDENTE\n' +
+      'Pedido #103 — status: concluido\n' +
+      'Entrega: 15/03/2026';
+
+    var DEFAULT_PREFS = {
+      regras: DEFAULT_REGRAS,
+      salvarRegras: true
+    };
+
+    var prefs = loadPrefs();
+    var toastTimer = null;
+    var regraIdCounter = 0;
+
+    var el = {
+      regrasLista: document.getElementById('regras-lista'),
+      regrasContador: document.getElementById('regras-contador'),
+      textoEntrada: document.getElementById('texto-entrada'),
+      textoSaida: document.getElementById('texto-saida'),
+      emptyState: document.getElementById('empty-state'),
+      btnCopiar: document.getElementById('btn-copiar'),
+      btnTrocar: document.getElementById('btn-trocar'),
+      toast: document.getElementById('toast'),
+      prefsOverlay: document.getElementById('prefs-overlay'),
+      prefsDrawer: document.getElementById('prefs-drawer'),
+      helpOverlay: document.getElementById('help-overlay'),
+      headerActions: document.getElementById('header-actions'),
+      headerMenuBtn: document.getElementById('btn-header-menu'),
+      prefSalvarRegras: document.getElementById('pref-salvar-regras')
+    };
+
+    function escapeRegexLiteral(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function buildRegExp(regra) {
+      if (!regra.find) {
+        return { regexp: null, error: 'Campo buscar vazio.' };
+      }
+      try {
+        var flags = '';
+        if (regra.global !== false) flags += 'g';
+        if (!regra.caseSensitive) flags += 'i';
+        var source = regra.isRegex ? regra.find : escapeRegexLiteral(regra.find);
+        return { regexp: new RegExp(source, flags), error: null };
+      } catch (e) {
+        return { regexp: null, error: e.message || 'Expressão regular inválida.' };
+      }
+    }
+
+    function substituirTexto(texto, regras, opts) {
+      opts = opts || {};
+      var resultado = texto;
+      var totalSubstituicoes = 0;
+      var porRegra = [];
+      var erros = [];
+
+      regras.forEach(function (regra, index) {
+        if (!regra.find) {
+          porRegra.push({ index: index, find: regra.find, count: 0, error: null });
+          return;
+        }
+
+        var built = buildRegExp(regra);
+        if (built.error || !built.regexp) {
+          porRegra.push({ index: index, find: regra.find, count: 0, error: built.error });
+          erros.push({ index: index, message: built.error });
+          return;
+        }
+
+        var regexp = built.regexp;
+        var matches = resultado.match(regexp);
+        var count = matches ? matches.length : 0;
+        totalSubstituicoes += count;
+
+        if (count > 0) {
+          resultado = resultado.replace(regexp, regra.replace);
+        }
+
+        porRegra.push({ index: index, find: regra.find, count: count, error: null });
+      });
+
+      return {
+        resultado: resultado,
+        stats: {
+          totalSubstituicoes: totalSubstituicoes,
+          porRegra: porRegra
+        },
+        erros: erros
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function cloneRegras(regras) {
+      return regras.map(function (r) {
+        return {
+          find: r.find || '',
+          replace: r.replace || '',
+          isRegex: !!r.isRegex,
+          caseSensitive: !!r.caseSensitive,
+          global: r.global !== false
+        };
+      });
+    }
+
+    function loadPrefs() {
+      try {
+        var raw = localStorage.getItem(STORAGE_PREFS);
+        if (!raw) {
+          return {
+            regras: cloneRegras(DEFAULT_REGRAS),
+            salvarRegras: DEFAULT_PREFS.salvarRegras
+          };
+        }
+        var p = JSON.parse(raw);
+        var regras = Array.isArray(p.regras) && p.regras.length
+          ? cloneRegras(p.regras).slice(0, MAX_REGRAS)
+          : cloneRegras(DEFAULT_REGRAS);
+        return {
+          regras: regras,
+          salvarRegras: typeof p.salvarRegras === 'boolean' ? p.salvarRegras : DEFAULT_PREFS.salvarRegras
+        };
+      } catch (e) {
+        return {
+          regras: cloneRegras(DEFAULT_REGRAS),
+          salvarRegras: DEFAULT_PREFS.salvarRegras
+        };
+      }
+    }
+
+    function savePrefs() {
+      try {
+        var data = {
+          salvarRegras: prefs.salvarRegras,
+          regras: prefs.salvarRegras ? getRegrasFromUI() : prefs.regras
+        };
+        localStorage.setItem(STORAGE_PREFS, JSON.stringify(data));
+      } catch (e) {
+        showToast('Não foi possível salvar preferências.');
+      }
+    }
+
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, 2200);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast(msg || 'Copiado!');
+        }).catch(function () { fallbackCopy(text, msg); });
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg || 'Copiado!');
+      } catch (e) {
+        showToast('Não foi possível copiar.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getRegrasFromUI() {
+      var regras = [];
+      el.regrasLista.querySelectorAll('.regra-row').forEach(function (row) {
+        regras.push({
+          find: row.querySelector('[data-field="find"]').value,
+          replace: row.querySelector('[data-field="replace"]').value,
+          isRegex: row.querySelector('[data-field="isRegex"]').checked,
+          caseSensitive: row.querySelector('[data-field="caseSensitive"]').checked,
+          global: row.querySelector('[data-field="global"]').checked
+        });
+      });
+      return regras;
+    }
+
+    function updateRegrasContador() {
+      var n = el.regrasLista.querySelectorAll('.regra-row').length;
+      el.regrasContador.textContent = n + ' / ' + MAX_REGRAS + ' regras';
+      document.getElementById('btn-add-regra').disabled = n >= MAX_REGRAS;
+    }
+
+    function renderRegras(regras) {
+      regraIdCounter = 0;
+      if (!regras.length) {
+        el.regrasLista.innerHTML = '<p class="regras-empty">Nenhuma regra. Clique em + Adicionar regra.</p>';
+        updateRegrasContador();
+        return;
+      }
+
+      el.regrasLista.innerHTML = regras.map(function (regra, idx) {
+        regraIdCounter++;
+        var id = regraIdCounter;
+        var built = regra.find ? buildRegExp(regra) : { error: null };
+        var hasError = !!built.error;
+        return (
+          '<div class="regra-row' + (hasError ? ' has-error' : '') + '" data-id="' + id + '">' +
+            '<span class="regra-num">#' + (idx + 1) + '</span>' +
+            '<div class="regra-fields">' +
+              '<div class="regra-field">' +
+                '<label for="regra-find-' + id + '">Buscar</label>' +
+                '<input type="text" id="regra-find-' + id + '" data-field="find" value="' + escapeHtml(regra.find) + '" placeholder="Texto ou padrão regex" autocomplete="off">' +
+              '</div>' +
+              '<div class="regra-field">' +
+                '<label for="regra-replace-' + id + '">Substituir</label>' +
+                '<input type="text" id="regra-replace-' + id + '" data-field="replace" value="' + escapeHtml(regra.replace) + '" placeholder="Novo texto ($1, $&…)" autocomplete="off">' +
+              '</div>' +
+            '</div>' +
+            '<div class="regra-opcoes">' +
+              '<label><input type="checkbox" data-field="isRegex"' + (regra.isRegex ? ' checked' : '') + '> Regex</label>' +
+              '<label><input type="checkbox" data-field="caseSensitive"' + (regra.caseSensitive ? ' checked' : '') + '> Diferenciar maiúsculas</label>' +
+              '<label><input type="checkbox" data-field="global"' + (regra.global !== false ? ' checked' : '') + '> Todas as ocorrências</label>' +
+            '</div>' +
+            (hasError ? '<p class="regra-erro">' + escapeHtml(built.error) + '</p>' : '') +
+            '<button type="button" class="btn btn-sm btn-danger" data-action="remover" aria-label="Remover regra ' + (idx + 1) + '">✕</button>' +
+          '</div>'
+        );
+      }).join('');
+
+      bindRegraEvents();
+      updateRegrasContador();
+    }
+
+    function bindRegraEvents() {
+      el.regrasLista.querySelectorAll('[data-action="remover"]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('.regra-row');
+          if (el.regrasLista.querySelectorAll('.regra-row').length <= 1) {
+            showToast('Mantenha pelo menos uma regra ou adicione outra antes de remover.');
+            return;
+          }
+          row.remove();
+          if (!el.regrasLista.querySelectorAll('.regra-row').length) {
+            el.regrasLista.innerHTML = '<p class="regras-empty">Nenhuma regra. Clique em + Adicionar regra.</p>';
+          }
+          renumberRegras();
+          updateRegrasContador();
+          if (prefs.salvarRegras) savePrefs();
+        });
+      });
+
+      el.regrasLista.querySelectorAll('input').forEach(function (input) {
+        input.addEventListener('input', onRegraChange);
+        input.addEventListener('change', onRegraChange);
+      });
+    }
+
+    function renumberRegras() {
+      el.regrasLista.querySelectorAll('.regra-row').forEach(function (row, idx) {
+        var num = row.querySelector('.regra-num');
+        if (num) num.textContent = '#' + (idx + 1);
+      });
+    }
+
+    function onRegraChange() {
+      el.regrasLista.querySelectorAll('.regra-row').forEach(function (row) {
+        var regra = {
+          find: row.querySelector('[data-field="find"]').value,
+          replace: row.querySelector('[data-field="replace"]').value,
+          isRegex: row.querySelector('[data-field="isRegex"]').checked,
+          caseSensitive: row.querySelector('[data-field="caseSensitive"]').checked,
+          global: row.querySelector('[data-field="global"]').checked
+        };
+        var built = regra.find ? buildRegExp(regra) : { error: null };
+        row.classList.toggle('has-error', !!built.error);
+        var errEl = row.querySelector('.regra-erro');
+        if (built.error) {
+          if (!errEl) {
+            errEl = document.createElement('p');
+            errEl.className = 'regra-erro';
+            row.insertBefore(errEl, row.querySelector('[data-action="remover"]'));
+          }
+          errEl.textContent = built.error;
+        } else if (errEl) {
+          errEl.remove();
+        }
+      });
+      if (prefs.salvarRegras) savePrefs();
+    }
+
+    function addRegra(regra) {
+      var rows = el.regrasLista.querySelectorAll('.regra-row');
+      if (rows.length >= MAX_REGRAS) {
+        showToast('Máximo de ' + MAX_REGRAS + ' regras.');
+        return;
+      }
+      var empty = el.regrasLista.querySelector('.regras-empty');
+      if (empty) empty.remove();
+
+      var current = getRegrasFromUI();
+      current.push(regra || { find: '', replace: '', isRegex: false, caseSensitive: false, global: true });
+      renderRegras(current);
+    }
+
+    function doSubstituir() {
+      var texto = el.textoEntrada.value;
+      if (!texto.trim()) {
+        showToast('Cole ou digite um texto para substituir.');
+        el.textoEntrada.focus();
+        return;
+      }
+
+      var regras = getRegrasFromUI();
+      if (!regras.some(function (r) { return r.find; })) {
+        showToast('Preencha pelo menos uma regra com texto em buscar.');
+        return;
+      }
+
+      var result = substituirTexto(texto, regras);
+      if (result.erros.length) {
+        showToast('Corrija a regex inválida antes de substituir.');
+        return;
+      }
+
+      el.textoSaida.value = result.resultado;
+      el.emptyState.classList.add('hidden');
+      el.btnCopiar.disabled = false;
+      el.btnTrocar.disabled = false;
+      showToast(result.stats.totalSubstituicoes + ' substituição' + (result.stats.totalSubstituicoes !== 1 ? 'ões' : '') + ' aplicada' + (result.stats.totalSubstituicoes !== 1 ? 's' : '') + '.');
+    }
+
+    function trocarTextos() {
+      var entrada = el.textoEntrada.value;
+      var saida = el.textoSaida.value;
+      if (!saida) return;
+      el.textoEntrada.value = saida;
+      el.textoSaida.value = entrada;
+      el.emptyState.classList.toggle('hidden', !!el.textoSaida.value);
+      showToast('Entrada e resultado trocados.');
+    }
+
+    function limparTudo() {
+      var texto = el.textoEntrada.value;
+      if (!texto && !el.textoSaida.value) return;
+      if (texto.length > 500 && !window.confirm('A entrada tem mais de 500 caracteres. Deseja limpar?')) return;
+
+      el.textoEntrada.value = '';
+      el.textoSaida.value = '';
+      el.emptyState.classList.remove('hidden');
+      el.btnCopiar.disabled = true;
+      el.btnTrocar.disabled = true;
+      showToast('Textos limpos.');
+    }
+
+    function usarExemploHelp() {
+      el.textoEntrada.value = TEXTO_EXEMPLO;
+      prefs.regras = cloneRegras(DEFAULT_REGRAS);
+      renderRegras(prefs.regras);
+      closeHelp();
+      el.textoEntrada.focus();
+      doSubstituir();
+    }
+
+    function openPrefs() {
+      el.prefSalvarRegras.checked = prefs.salvarRegras;
+      el.prefsOverlay.classList.add('open');
+      el.prefsOverlay.setAttribute('aria-hidden', 'false');
+      el.prefsDrawer.classList.add('open');
+    }
+
+    function closePrefs() {
+      el.prefsOverlay.classList.remove('open');
+      el.prefsOverlay.setAttribute('aria-hidden', 'true');
+      el.prefsDrawer.classList.remove('open');
+    }
+
+    function openHelp() {
+      el.helpOverlay.classList.add('open');
+      el.helpOverlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeHelp() {
+      el.helpOverlay.classList.remove('open');
+      el.helpOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    function closeHeaderMenu() {
+      el.headerActions.classList.remove('is-open');
+      el.headerMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function initHelpAccordion() {
+      document.querySelectorAll('.help-topic-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var topic = btn.closest('.help-topic');
+          var isOpen = topic.classList.contains('open');
+          document.querySelectorAll('.help-topic').forEach(function (t) {
+            t.classList.remove('open');
+            var toggle = t.querySelector('.help-topic-toggle');
+            if (toggle) toggle.setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            topic.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.getElementById('btn-exemplo-help').addEventListener('click', usarExemploHelp);
+    }
+
+    function initEvents() {
+      document.getElementById('btn-add-regra').addEventListener('click', function () {
+        addRegra();
+      });
+
+      document.getElementById('btn-substituir').addEventListener('click', doSubstituir);
+      document.getElementById('btn-substituir-mobile').addEventListener('click', doSubstituir);
+
+      el.btnCopiar.addEventListener('click', function () {
+        if (!el.textoSaida.value) {
+          showToast('Nada para copiar.');
+          return;
+        }
+        copyText(el.textoSaida.value, 'Copiado!');
+      });
+
+      document.getElementById('btn-copiar-mobile').addEventListener('click', function () {
+        el.btnCopiar.click();
+      });
+
+      el.btnTrocar.addEventListener('click', trocarTextos);
+      document.getElementById('btn-limpar').addEventListener('click', limparTudo);
+
+      document.getElementById('btn-prefs').addEventListener('click', openPrefs);
+      document.getElementById('btn-fechar-prefs').addEventListener('click', closePrefs);
+      el.prefsOverlay.addEventListener('click', function (e) {
+        if (e.target === el.prefsOverlay) closePrefs();
+      });
+
+      document.getElementById('btn-salvar-prefs').addEventListener('click', function () {
+        prefs.salvarRegras = el.prefSalvarRegras.checked;
+        if (prefs.salvarRegras) prefs.regras = getRegrasFromUI();
+        savePrefs();
+        closePrefs();
+        showToast('Preferências salvas.');
+      });
+
+      document.getElementById('btn-restaurar-regras').addEventListener('click', function () {
+        prefs.regras = cloneRegras(DEFAULT_REGRAS);
+        renderRegras(prefs.regras);
+        savePrefs();
+        showToast('Regras padrão restauradas.');
+      });
+
+      document.getElementById('btn-ajuda').addEventListener('click', openHelp);
+      document.getElementById('btn-fechar-ajuda').addEventListener('click', closeHelp);
+      el.helpOverlay.addEventListener('click', function (e) {
+        if (e.target === el.helpOverlay) closeHelp();
+      });
+
+      el.headerMenuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = !el.headerActions.classList.contains('is-open');
+        el.headerActions.classList.toggle('is-open', open);
+        el.headerMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      el.headerActions.querySelectorAll('.btn').forEach(function (btn) {
+        btn.addEventListener('click', closeHeaderMenu);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (el.prefsOverlay.classList.contains('open')) closePrefs();
+          if (el.helpOverlay.classList.contains('open')) closeHelp();
+          closeHeaderMenu();
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          doSubstituir();
+        }
+      });
+    }
+
+    function seedExemploSeVazio() {
+      if (el.textoEntrada.value.trim()) return;
+      el.textoEntrada.value = TEXTO_EXEMPLO;
+      if (!getRegrasFromUI().some(function (r) { return r.find; })) {
+        prefs.regras = cloneRegras(DEFAULT_REGRAS);
+        renderRegras(prefs.regras);
+      }
+      doSubstituir();
+    }
+
+    function init() {
+      renderRegras(prefs.regras);
+      initHelpAccordion();
+      initEvents();
+      seedExemploSeVazio();
+    }
+
+    init();
+  })();
+  </script>
+
+<script>
+(function () {
+  var btn = document.getElementById('btn-voltar');
+  if (!btn) return;
+  if (window.history.length <= 1) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    history.back();
+  });
+})();
+</script>
+</body>
+</html>

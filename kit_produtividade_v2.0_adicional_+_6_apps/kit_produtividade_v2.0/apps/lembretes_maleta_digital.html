@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2024%2024%22%20xmlns%3Ardf%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20xmlns%3Acc%3D%22http%3A%2F%2Fcreativecommons.org%2Fns%23%22%20xmlns%3Adc%3D%22http%3A%2F%2Fpurl.org%2Fdc%2Felements%2F1.1%2F%22%20fill%3D%22%23000000%22%3E%20%3Cg%20transform%3D%22translate%280%20-1028.4%29%22%3E%20%3Cpath%20d%3D%22m6%203a3%203%200%201%201%20-6%200%203%203%200%201%201%206%200z%22%20transform%3D%22translate%289%201045.4%29%22%20fill%3D%22%23d97706%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22m12%200c-0.828%201.4803e-16%20-1.5%200.67157-1.5%201.5%200%200.1829%200.034%200.3691%200.094%200.5312-1.3613%200.1978-2.4534%200.6879-3.2502%201.4688-0.8462%200.8288-1.2501%201.9648-1.25%203.375-0.0001%202.2393-0.4576%204.381-1.3126%206.406-0.8549%202.017-2.1065%203.687-3.7812%205.063%200%200.444%200.1651%200.831%200.5%201.156s0.7292%200.5%201.1875%200.5h3.2813%202.625%200.4687%200.5937%200.4378%200.562%204.75%205.906c0.459%200%200.853-0.175%201.188-0.5s0.5-0.712%200.5-1.156c-1.675-1.376-2.926-3.046-3.781-5.063-0.855-2.025-1.313-4.1667-1.313-6.406%200-1.4102-0.404-2.5462-1.25-3.375-0.797-0.7809-1.889-1.271-3.25-1.4688%200.06-0.1621%200.094-0.3483%200.094-0.5312%200-0.82843-0.672-1.5-1.5-1.5z%22%20transform%3D%22translate%280%201028.4%29%22%20fill%3D%22%230d9488%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22m12%201045.4c-1.657%200-3%201.3-3%203%200%201.6%201.343%203%203%203v-6z%22%20fill%3D%22%2345968f%22%3E%3C%2Fpath%3E%20%3Cpath%20fill%3D%22%23d97706%22%20d%3D%22m12%201028.4c-0.828%200-1.5%200.6-1.5%201.5%200%200.1%200.034%200.3%200.094%200.5-1.3613%200.2-2.4534%200.7-3.2502%201.5-0.8462%200.8-1.2501%201.9-1.25%203.3-0.0001%202.3-0.4576%204.4-1.3126%206.4-0.8549%202.1-2.1065%203.7-3.7812%205.1%200%200.5%200.1651%200.8%200.5%201.2%200.3349%200.3%200.7292%200.5%201.1875%200.5h3.2813%202.625%200.4687%200.5937%200.4378%200.562%201.344v-20z%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22m9%201048.4c0%200.3%200.074%200.6%200.1875%201h5.6245c0.114-0.4%200.188-0.7%200.188-1h-6z%22%20fill%3D%22%2345968f%22%3E%3C%2Fpath%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Lembretes — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488;
+      --cor-accent: #d97706;
+      --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff;
+      --cor-texto: #1c1917;
+      --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4;
+      --cor-primaria-suave: rgba(13, 148, 136, 0.14);
+      --cor-accent-suave: rgba(217, 119, 6, 0.14);
+      --cor-erro: #dc2626;
+      --cor-erro-suave: #fef2f2;
+      --sombra-card: 0 1px 3px rgba(28, 25, 23, 0.06);
+      --raio: 12px;
+      --transicao: 150ms ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    .header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--cor-superficie);
+      border-bottom: 1px solid var(--cor-borda);
+      padding: 6px 12px;
+      }
+
+    .header::before {
+      content: ''; display: block; height: 3px;
+      margin: -6px -12px 6px;
+      background: linear-gradient(90deg, var(--cor-primaria), #14b8a6);
+    }
+
+    .header-bar {
+      display: flex; align-items: center; gap: 8px;
+      position: relative; min-height: 32px;
+    }
+    .header-brand { display: flex; align-items: center; gap: 10px; margin: 0; }
+
+    .brand-inline {
+      display: flex; align-items: center; gap: 6px;
+      flex-wrap: wrap; min-width: 0;
+    }
+
+    .brand-logo { font-size: 1.125rem; line-height: 1; flex-shrink: 0; }
+    .brand-logo svg, .brand-logo .app-icone-svg-inner { width: 1.75rem; height: 1.75rem; display: block; }
+    .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+    a.brand-maleta-digital {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.brand-maleta-digital:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+.brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+
+.brand-nome { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-word.brand-maleta { color: var(--cor-accent); font-weight: 700; }
+    .brand-word.brand-digital { color: var(--cor-primaria); font-weight: 800; }
+
+    .header-tools {
+      flex: 1; display: flex; align-items: center; gap: 6px;
+      min-width: 0; margin-left: auto; justify-content: flex-end;
+    }
+
+    .btn-header-action {
+      height: 28px; padding: 0 10px; font-size: 0.75rem;
+      flex-shrink: 0; line-height: 1;
+    }
+
+    .header-menu-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; padding: 0;
+      border: 1px solid var(--cor-borda); border-radius: 6px;
+      background: var(--cor-superficie); cursor: pointer;
+      font-family: inherit; font-size: 0.875rem; flex-shrink: 0;
+    }
+
+    .header-menu-btn:hover { background: var(--cor-fundo); }
+
+    .header-menu-btn:focus-visible {
+      outline: 2px solid var(--cor-primaria); outline-offset: 2px;
+    }
+
+    .header-menu-btn[aria-expanded="true"] {
+      background: var(--cor-fundo); border-color: var(--cor-primaria);
+      color: var(--cor-primaria);
+    }
+
+    .header-actions {
+      display: none; position: absolute; top: calc(100% + 4px); right: 0;
+      flex-direction: column; gap: 4px; min-width: 200px;
+      padding: 6px; background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda); border-radius: var(--raio);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 120;
+    }
+
+    .header-actions.is-open { display: flex; }
+
+    .header-actions .btn {
+      width: 100%; justify-content: flex-start;
+      font-size: 0.8125rem; padding: 7px 10px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border: 1px solid var(--cor-borda); border-radius: 8px;
+      background: var(--cor-superficie); font-size: 0.875rem; font-weight: 500;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+      transition: background var(--transicao), filter var(--transicao);
+    }
+
+    .btn:hover:not(:disabled):not(.btn-primary):not(.btn-accent) { background: var(--cor-fundo); }
+    .btn:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .btn-primary { background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-accent { background: var(--cor-accent); color: #fff; border-color: var(--cor-accent); }
+    .btn-accent:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--cor-texto-suave); }
+    .btn-ghost:hover { background: var(--cor-fundo); border-color: var(--cor-borda); color: var(--cor-texto); }
+
+    main { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+    .notify-banner {
+      display: none;
+      align-items: flex-start; gap: 10px;
+      padding: 12px 14px; margin-bottom: 12px;
+      background: #fffbeb; border: 1px solid #fde68a;
+      border-radius: var(--raio); font-size: 0.875rem;
+    }
+
+    .notify-banner.visible { display: flex; }
+
+    .notify-banner.retorno { background: #f5f3ff; border-color: #c4b5fd; }
+    .notify-banner.retorno p { color: #5b21b6; }
+
+    .notify-banner p { flex: 1; color: #92400e; line-height: 1.45; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+
+    .chip {
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--cor-borda); background: var(--cor-superficie);
+      font-size: 0.8125rem; cursor: pointer; font-family: inherit;
+      transition: all var(--transicao);
+    }
+
+    .chip.active {
+      background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria);
+    }
+
+    #contadores {
+      font-size: 0.8125rem; color: var(--cor-texto-suave);
+      margin-bottom: 12px;
+    }
+
+    #contadores strong { color: var(--cor-texto); }
+
+    .secao { margin-bottom: 20px; }
+
+    .secao-titulo {
+      font-size: 0.8125rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--cor-texto-suave);
+      margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+    }
+
+    .secao-count {
+      font-weight: 500; background: var(--cor-fundo);
+      padding: 2px 8px; border-radius: 999px; font-size: 0.75rem;
+    }
+
+    .lista-lembretes { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+    .lembrete-card {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px 14px; background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda); border-radius: var(--raio);
+      box-shadow: var(--sombra-card);
+      border-left-width: 3px; border-left-color: var(--cor-primaria);
+      transition: opacity var(--transicao);
+    }
+
+    .lembrete-card.prioridade-alta { border-left-color: var(--cor-accent); background: #fffbeb; }
+    .lembrete-card.concluido { opacity: 0.55; }
+    .lembrete-card.atrasado { border-left-color: var(--cor-erro); background: var(--cor-erro-suave); }
+
+    /* Aguardando disparo: venceu mas ainda não alertou */
+    .lembrete-card.precisa-alerta {
+      border-left-color: #ea580c;
+      background: #fff7ed;
+      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.25), var(--sombra-card);
+      animation: pulso-alerta 1.6s ease-in-out infinite;
+    }
+
+    /* Já alertou — destaque até o usuário marcar como visto */
+    .lembrete-card.alertado-novo {
+      border-left-color: #7c3aed;
+      background: #f5f3ff;
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2), var(--sombra-card);
+    }
+
+    /* Alertado e já visto — tom mais suave */
+    .lembrete-card.alertado-visto {
+      border-left-color: #a78bfa;
+      background: #faf5ff;
+      border-left-style: dashed;
+    }
+
+    @keyframes pulso-alerta {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.2), var(--sombra-card); }
+      50% { box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.35), var(--sombra-card); }
+    }
+
+    .lembrete-check { margin-top: 3px; flex-shrink: 0; width: 18px; height: 18px; cursor: pointer; accent-color: var(--cor-primaria); }
+
+    .lembrete-corpo { flex: 1; min-width: 0; }
+
+    .lembrete-texto {
+      font-size: 0.9375rem; font-weight: 500; line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .lembrete-card.concluido .lembrete-texto {
+      text-decoration: line-through; color: var(--cor-texto-suave);
+    }
+
+    .lembrete-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+      margin-top: 6px; font-size: 0.75rem; color: var(--cor-texto-suave);
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 0.6875rem;
+    }
+
+    .badge-hoje { background: var(--cor-primaria-suave); color: #0f766e; }
+    .badge-atrasado { background: #fecaca; color: #991b1b; }
+    .badge-vence { background: var(--cor-accent-suave); color: #b45309; }
+    .badge-precisa-alerta { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
+    .badge-alertado { background: #ede9fe; color: #6d28d9; border: 1px solid #c4b5fd; }
+    .badge-sem-data { background: var(--cor-fundo); color: var(--cor-texto-suave); border: 1px dashed var(--cor-borda); }
+
+    .lembrete-acoes { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+
+    .empty-state {
+      text-align: center; padding: 48px 20px;
+      background: var(--cor-superficie); border: 1px dashed var(--cor-borda);
+      border-radius: var(--raio); color: var(--cor-texto-suave);
+    }
+
+    .empty-state .icon { font-size: 2.5rem; margin-bottom: 10px; }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.45);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; opacity: 0; visibility: hidden;
+      transition: opacity var(--transicao), visibility var(--transicao);
+    }
+
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+
+    .modal {
+      background: var(--cor-superficie); border-radius: var(--raio);
+      width: min(440px, 100%); max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px; border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .modal-header h2 { font-size: 1.125rem; }
+
+    .modal-body { padding: 16px; }
+
+    .form-group { margin-bottom: 14px; }
+
+    .form-group label {
+      display: block; font-size: 0.8125rem; font-weight: 600;
+      margin-bottom: 6px; color: var(--cor-texto);
+    }
+
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 10px 12px;
+      border: 1px solid var(--cor-borda); border-radius: 8px;
+      font-size: 0.9375rem; font-family: inherit;
+    }
+
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none; border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px var(--cor-primaria-suave);
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .form-hint { font-size: 0.75rem; color: var(--cor-texto-suave); margin-top: 4px; }
+
+    .form-actions { display: flex; gap: 8px; justify-content: flex-end; padding: 0 16px 16px; }
+
+    .drawer-overlay, .help-overlay {
+      position: fixed; inset: 0; z-index: 250;
+      background: rgba(0,0,0,0.4); opacity: 0; visibility: hidden;
+      transition: opacity var(--transicao), visibility var(--transicao);
+    }
+
+    .drawer-overlay.open, .help-overlay.open { opacity: 1; visibility: visible; }
+
+    .drawer {
+      position: fixed; top: 0; right: 0; width: min(400px, 100vw); height: 100vh;
+      background: var(--cor-superficie); z-index: 251;
+      transform: translateX(100%); transition: transform 250ms ease;
+      display: flex; flex-direction: column;
+    }
+
+    .drawer-overlay.open .drawer { transform: translateX(0); }
+
+    .drawer-header, .help-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px; border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .drawer-body, .help-body { flex: 1; overflow-y: auto; padding: 16px; }
+    .drawer-footer { padding: 12px 16px; border-top: 1px solid var(--cor-borda); }
+
+    .help-overlay { display: flex; align-items: center; padding: 16px; z-index: 300; }
+
+    .help-modal {
+      background: var(--cor-superficie); border-radius: var(--raio);
+      width: min(520px, 100%); max-height: 85vh;
+      display: flex; flex-direction: column; margin: auto;
+    }
+
+    .help-topic { border-bottom: 1px solid var(--cor-borda); }
+    .help-topic-toggle {
+      width: 100%; padding: 12px 0; border: none; background: none;
+      font-weight: 600; text-align: left; cursor: pointer; font-family: inherit;
+    }
+    .help-topic-content { display: none; padding-bottom: 12px; font-size: 0.875rem; color: var(--cor-texto-suave); line-height: 1.55; }
+    .help-topic.open .help-topic-content { display: block; }
+    .help-topic-content ul { margin: 8px 0 8px 18px; }
+
+    .toast-alerta {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(120%);
+      z-index: 400; width: min(420px, calc(100vw - 32px));
+      background: var(--cor-texto); color: #fff;
+      padding: 14px 16px; border-radius: var(--raio);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      opacity: 0; visibility: hidden;
+      transition: transform 280ms ease, opacity 280ms ease, visibility 280ms ease;
+    }
+
+    .toast-alerta.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1; visibility: visible;
+    }
+
+    .toast-alerta strong { display: block; font-size: 0.8125rem; color: #99f6e4; margin-bottom: 4px; }
+    .toast-alerta p { font-size: 0.9375rem; line-height: 1.4; margin: 0; }
+
+    @media (max-width: 767px) {
+      .brand-maleta-digital { display: none; }
+      .btn-header-action .btn-label { display: none; }
+.form-row { grid-template-columns: 1fr; }
+      .help-overlay { align-items: flex-end; padding: 0; }
+      .help-modal { width: 100%; max-height: 92vh; border-radius: var(--raio) var(--raio) 0 0; }
+    }
+  
+    .btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--cor-borda, #e7e5e4);
+      border-radius: 6px;
+      background: var(--cor-superficie, #fff);
+      color: var(--cor-texto, #1c1917);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-voltar[hidden] { display: none !important; }
+
+    .btn-voltar:hover { background: var(--cor-fundo, #f7f5f2); }
+
+    .btn-voltar:focus-visible {
+      outline: 2px solid var(--cor-primaria, #0d9488);
+      outline-offset: 2px;
+    }
+
+    .header-bar .btn-voltar { margin-right: 4px; }
+
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-bar">
+      <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+      <h1 class="header-brand">
+        <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" viewBox="0 0 24 24" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" fill="#000000"> <g transform="translate(0 -1028.4)"> <path d="m6 3a3 3 0 1 1 -6 0 3 3 0 1 1 6 0z" transform="translate(9 1045.4)" fill="#d97706"></path> <path d="m12 0c-0.828 1.4803e-16 -1.5 0.67157-1.5 1.5 0 0.1829 0.034 0.3691 0.094 0.5312-1.3613 0.1978-2.4534 0.6879-3.2502 1.4688-0.8462 0.8288-1.2501 1.9648-1.25 3.375-0.0001 2.2393-0.4576 4.381-1.3126 6.406-0.8549 2.017-2.1065 3.687-3.7812 5.063 0 0.444 0.1651 0.831 0.5 1.156s0.7292 0.5 1.1875 0.5h3.2813 2.625 0.4687 0.5937 0.4378 0.562 4.75 5.906c0.459 0 0.853-0.175 1.188-0.5s0.5-0.712 0.5-1.156c-1.675-1.376-2.926-3.046-3.781-5.063-0.855-2.025-1.313-4.1667-1.313-6.406 0-1.4102-0.404-2.5462-1.25-3.375-0.797-0.7809-1.889-1.271-3.25-1.4688 0.06-0.1621 0.094-0.3483 0.094-0.5312 0-0.82843-0.672-1.5-1.5-1.5z" transform="translate(0 1028.4)" fill="#0d9488"></path> <path d="m12 1045.4c-1.657 0-3 1.3-3 3 0 1.6 1.343 3 3 3v-6z" fill="#45968f"></path> <path fill="#d97706" d="m12 1028.4c-0.828 0-1.5 0.6-1.5 1.5 0 0.1 0.034 0.3 0.094 0.5-1.3613 0.2-2.4534 0.7-3.2502 1.5-0.8462 0.8-1.2501 1.9-1.25 3.3-0.0001 2.3-0.4576 4.4-1.3126 6.4-0.8549 2.1-2.1065 3.7-3.7812 5.1 0 0.5 0.1651 0.8 0.5 1.2 0.3349 0.3 0.7292 0.5 1.1875 0.5h3.2813 2.625 0.4687 0.5937 0.4378 0.562 1.344v-20z"></path> <path d="m9 1048.4c0 0.3 0.074 0.6 0.1875 1h5.6245c0.114-0.4 0.188-0.7 0.188-1h-6z" fill="#45968f"></path> </g> </svg></span>
+        <span class="brand-inline">
+          <span class="brand-nome">Lembretes</span>
+          <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+        </span>
+      </h1>
+      <div class="header-tools">
+        <button type="button" class="btn btn-header-action btn-accent" id="btn-novo-header">+ Novo lembrete</button>
+      </div>
+      <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions">☰</button>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" id="btn-prefs">⚙️ Preferências</button>
+        <button type="button" class="btn" id="btn-exportar">💾 Backup JSON</button>
+        <button type="button" class="btn" id="btn-ajuda">📖 Ajuda</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="notify-banner" id="notify-banner" role="region" aria-label="Permissão de notificações">
+      <p>Ative as notificações do navegador para ser avisado no horário do lembrete. Sem permissão, mostramos um aviso na lista.</p>
+      <button type="button" class="btn btn-sm btn-primary" id="btn-permitir-notify">Permitir</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-dismiss-notify" aria-label="Dispensar">✕</button>
+    </div>
+
+    <div class="notify-banner retorno" id="banner-retorno" role="status" aria-live="polite" hidden>
+      <p id="banner-retorno-texto"></p>
+      <button type="button" class="btn btn-sm btn-primary" id="btn-ver-alertados">Ver na lista</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-dismiss-retorno" aria-label="Dispensar">✕</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-chips" role="toolbar" aria-label="Filtrar lembretes">
+        <button type="button" class="chip active" data-filtro="todos">Todos</button>
+        <button type="button" class="chip" data-filtro="pendentes">Pendentes</button>
+        <button type="button" class="chip" data-filtro="concluidos">Concluídos</button>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-novo">+ Novo lembrete</button>
+    </div>
+
+    <p id="contadores" aria-live="polite" aria-atomic="true"></p>
+    <div id="lista-container"></div>
+  </main>
+
+  <div class="toast-alerta" id="toast-alerta" role="status" aria-live="assertive" aria-atomic="true" hidden>
+    <strong>⏰ Lembrete</strong>
+    <p id="toast-alerta-texto"></p>
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-title">Novo lembrete</h2>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-fechar-modal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id" value="">
+        <div class="form-group">
+          <label for="lembrete-texto">O que lembrar? *</label>
+          <textarea id="lembrete-texto" rows="3" placeholder="Ex.: Ligar para o fornecedor" required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lembrete-data">Data</label>
+            <input type="date" id="lembrete-data">
+            <p class="form-hint"><button type="button" class="btn btn-sm btn-ghost" id="btn-hoje" style="padding:2px 6px;margin-top:4px;">Hoje</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-sem-data" style="padding:2px 6px;margin-top:4px;">Sem data</button></p>
+          </div>
+          <div class="form-group">
+            <label for="lembrete-hora">Hora (opcional)</label>
+            <input type="time" id="lembrete-hora">
+            <p class="form-hint">Necessário para aviso no horário (notificação ou alerta na página).</p>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="lembrete-prioridade">Prioridade</label>
+          <select id="lembrete-prioridade">
+            <option value="normal">Normal</option>
+            <option value="alta">Alta</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="btn-cancelar-modal">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-salvar-lembrete">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-overlay" id="prefs-overlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-labelledby="prefs-title" aria-modal="true">
+      <div class="drawer-header">
+        <h2 id="prefs-title">⚙️ Preferências</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-prefs" aria-label="Fechar">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="form-group">
+          <label><input type="checkbox" id="pref-notificacoes" checked> Tentar notificações locais</label>
+          <p class="form-hint">Requer permissão do navegador. Funciona melhor com a aba aberta ou recente.</p>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" id="pref-mostrar-concluidos" checked> Mostrar concluídos na lista</label>
+        </div>
+      </div>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-primary" id="btn-salvar-prefs">Salvar</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog" aria-labelledby="help-title" aria-modal="true">
+      <div class="help-header">
+        <h2 id="help-title">📖 Ajuda — Lembretes</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-ajuda" aria-label="Fechar">✕</button>
+      </div>
+      <div class="help-body">
+        <div class="help-topic open">
+          <button type="button" class="help-topic-toggle">Como funciona</button>
+          <div class="help-topic-content">
+            <p>Crie lembretes com texto e, se quiser, data e hora. Eles ficam salvos no navegador (offline).</p>
+            <ul>
+              <li><strong>Hoje</strong> — vence hoje ou está atrasado</li>
+              <li><strong>Amanhã</strong> — data de amanhã</li>
+              <li><strong>Depois</strong> — datas futuras</li>
+              <li><strong>Sem data</strong> — anotações sem prazo</li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Notificações</button>
+          <div class="help-topic-content">
+            <p>Com permissão (HTTPS ou localhost), o navegador avisa em outra aba. Em <strong>file://</strong>, o título da aba pisca, o favicon ganha um ponto vermelho e há som + destaque roxo nos cards alertados. Defina <strong>data e hora</strong>.</p>
+            <p>Notificações locais não substituem alarmes do celular com a aba fechada por muito tempo — depende do navegador.</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Privacidade</button>
+          <div class="help-topic-content">
+            <p>Dados só no <strong>localStorage</strong>. Use <strong>Backup JSON</strong> para exportar. Nada vai para a nuvem.</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Lembretes vs Tarefas</button>
+          <div class="help-topic-content">
+            <p><strong>Lembretes</strong> — avisos pontuais com data/hora opcional. <strong>Tarefas</strong> (futuro) — listas de afazeres com fluxo diferente. Este app não faz recorrência complexa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+      function migrateStorageKey(newKey, oldKeys) {
+        if (localStorage.getItem(newKey) != null) return;
+        for (var i = 0; i < oldKeys.length; i++) {
+          var legacy = localStorage.getItem(oldKeys[i]);
+          if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+        }
+      }
+(function () {
+      'use strict';
+
+      var STORAGE_DATA = 'maletadigital-lembretes-data';
+      migrateStorageKey('maletadigital-lembretes-data', ['kitlocal-lembretes-kit-local-data']);
+      var STORAGE_PREFS = 'maletadigital-lembretes-prefs';
+      migrateStorageKey('maletadigital-lembretes-notify-dismiss', ['kitlocal-lembretes-notify-dismiss']);
+      migrateStorageKey('maletadigital-lembretes-prefs', ['kitlocal-lembretes-kit-local-prefs']);
+      var CHECK_MS = 15000;
+      var MAX_TIMEOUT_MS = 2147483647;
+
+      var lembretes = [];
+      var prefs = { notificacoes: true, mostrarConcluidos: true };
+      var filtroAtivo = 'todos';
+      var timeouts = {};
+      var checkTimer = null;
+      var toastTimer = null;
+      var titleTimer = null;
+      var tituloOriginal = document.title;
+      var alertasForaDaAba = 0;
+      var audioCtx = null;
+
+      var FAVICON_NORMAL = document.querySelector('link[rel="icon"]').href;
+      var FAVICON_ALERTA = 'data:image/svg+xml,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="%23f5f3ff"/>' +
+        '<text x="50" y="54" font-size="52" text-anchor="middle" dominant-baseline="middle">⏰</text>' +
+        '<circle cx="78" cy="22" r="16" fill="%23dc2626"/>' +
+        '</svg>'
+      );
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+
+      function gerarId() {
+        return 'lr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+
+      function hojeStr() {
+        var d = new Date();
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+
+      function agoraHoraStr() {
+        var d = new Date();
+        return pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+
+      function amanhaStr() {
+        var d = new Date();
+        d.setDate(d.getDate() + 1);
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+
+      function parseDataLocal(str) {
+        if (!str) return null;
+        var p = str.split('-');
+        return new Date(+p[0], +p[1] - 1, +p[2]);
+      }
+
+      function getDateTime(lembrete) {
+        if (!lembrete.data || !lembrete.hora) return null;
+        var d = parseDataLocal(lembrete.data);
+        var hp = lembrete.hora.split(':');
+        d.setHours(+hp[0], +hp[1], 0, 0);
+        return d;
+      }
+
+      /** Vencimento só com data (sem hora): fim do dia local. */
+      function getDateTimeFimDia(lembrete) {
+        if (!lembrete.data) return null;
+        var d = parseDataLocal(lembrete.data);
+        d.setHours(23, 59, 59, 0);
+        return d;
+      }
+
+      function getScheduleKey(lembrete) {
+        return (lembrete.data || '') + '|' + (lembrete.hora || '');
+      }
+
+      function jaNotificado(lembrete) {
+        return lembrete.notificadoPara === getScheduleKey(lembrete);
+      }
+
+      function estaVencido(lembrete) {
+        if (!lembrete.data || lembrete.concluido) return false;
+        var dt = getDateTime(lembrete) || getDateTimeFimDia(lembrete);
+        return dt && dt.getTime() <= Date.now();
+      }
+
+      function precisaAlertar(lembrete) {
+        return !lembrete.concluido && !!lembrete.data && !!lembrete.hora &&
+          !jaNotificado(lembrete) && estaVencido(lembrete);
+      }
+
+      function foiAlertado(lembrete) {
+        return !lembrete.concluido && jaNotificado(lembrete);
+      }
+
+      function formatarHoraAlerta(iso) {
+        if (!iso) return '';
+        var d = new Date(iso);
+        return pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+
+      function prioridadeCard(lembrete) {
+        if (lembrete.concluido) return 4;
+        if (precisaAlertar(lembrete)) return 0;
+        if (foiAlertado(lembrete) && !lembrete.visto) return 1;
+        if (foiAlertado(lembrete)) return 2;
+        return 3;
+      }
+
+      function contarAlertadosNovos() {
+        return lembretes.filter(function (l) { return foiAlertado(l) && !l.visto; }).length;
+      }
+
+      function contarPrecisaAlerta() {
+        return lembretes.filter(function (l) { return precisaAlertar(l); }).length;
+      }
+
+      function agrupar(lembrete) {
+        if (!lembrete.data) return 'sem-data';
+        var h = hojeStr();
+        var a = amanhaStr();
+        if (lembrete.data < h) return 'hoje';
+        if (lembrete.data === h) return 'hoje';
+        if (lembrete.data === a) return 'amanha';
+        return 'depois';
+      }
+
+      function formatarData(str) {
+        if (!str) return 'Sem data';
+        var p = str.split('-');
+        return pad(+p[2]) + '/' + pad(+p[1]) + '/' + p[0];
+      }
+
+      function minutosAte(lembrete) {
+        var dt = getDateTime(lembrete) || getDateTimeFimDia(lembrete);
+        if (!dt) return null;
+        return Math.round((dt.getTime() - Date.now()) / 60000);
+      }
+
+      function badgeEstado(lembrete) {
+        if (lembrete.concluido || !lembrete.data) return '';
+        if (precisaAlertar(lembrete)) {
+          return '<span class="badge badge-precisa-alerta">⏰ Aguardando alerta</span>';
+        }
+        if (foiAlertado(lembrete)) {
+          var hora = formatarHoraAlerta(lembrete.alertadoEm);
+          return '<span class="badge badge-alertado">🔔 Alertado' + (hora ? ' às ' + hora : '') + '</span>';
+        }
+        return badgeVencimento(lembrete);
+      }
+
+      function badgeVencimento(lembrete) {
+        if (!prefs.notificacoes) return '';
+        if (lembrete.concluido || !lembrete.data) return '';
+        var min = minutosAte(lembrete);
+        if (min === null) return '';
+        if (min < 0) return '<span class="badge badge-atrasado">Atrasado</span>';
+        if (min === 0) return '<span class="badge badge-vence">Agora</span>';
+        if (min < 60) return '<span class="badge badge-vence">Vence em ' + min + ' min</span>';
+        if (min < 1440) return '<span class="badge badge-vence">Vence em ' + Math.round(min / 60) + ' h</span>';
+        return '';
+      }
+
+      function saveData(reschedule) {
+        try {
+          localStorage.setItem(STORAGE_DATA, JSON.stringify(lembretes));
+        } catch (e) { /* quota */ }
+        if (reschedule !== false) agendarNotificacoes();
+      }
+
+      function loadData() {
+        try {
+          var raw = localStorage.getItem(STORAGE_DATA);
+          if (raw) lembretes = JSON.parse(raw);
+          if (!Array.isArray(lembretes)) lembretes = [];
+        } catch (e) { lembretes = []; }
+      }
+
+      function loadPrefs() {
+        try {
+          var p = JSON.parse(localStorage.getItem(STORAGE_PREFS) || '{}');
+          if (typeof p.notificacoes === 'boolean') prefs.notificacoes = p.notificacoes;
+          if (typeof p.mostrarConcluidos === 'boolean') prefs.mostrarConcluidos = p.mostrarConcluidos;
+        } catch (e) {}
+        document.getElementById('pref-notificacoes').checked = prefs.notificacoes;
+        document.getElementById('pref-mostrar-concluidos').checked = prefs.mostrarConcluidos;
+      }
+
+      function savePrefs() {
+        try { localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs)); } catch (e) {}
+      }
+
+      function filtrarLista(items) {
+        return items.filter(function (l) {
+          if (filtroAtivo === 'pendentes') return !l.concluido;
+          if (filtroAtivo === 'concluidos') return l.concluido;
+          if (!prefs.mostrarConcluidos && l.concluido) return false;
+          return true;
+        });
+      }
+
+      function renderCard(l) {
+        var grupo = agrupar(l);
+        var atrasado = l.data && l.data < hojeStr() && !l.concluido && !foiAlertado(l);
+        var classes = 'lembrete-card';
+        if (l.concluido) classes += ' concluido';
+        else if (precisaAlertar(l)) classes += ' precisa-alerta';
+        else if (foiAlertado(l) && !l.visto) classes += ' alertado-novo';
+        else if (foiAlertado(l)) classes += ' alertado-visto';
+        else if (l.prioridade === 'alta') classes += ' prioridade-alta';
+        else if (atrasado) classes += ' atrasado';
+
+        var meta = '';
+        if (l.data) {
+          meta += '<span>📅 ' + escapeHtml(formatarData(l.data)) + '</span>';
+          if (l.hora) meta += '<span>🕐 ' + escapeHtml(l.hora) + '</span>';
+        } else {
+          meta += '<span class="badge badge-sem-data">Sem data</span>';
+        }
+        if (grupo === 'hoje' && l.data === hojeStr()) meta += '<span class="badge badge-hoje">Hoje</span>';
+        meta += badgeEstado(l);
+
+        return '<li class="' + classes + '" data-id="' + escapeHtml(l.id) + '" id="card-' + escapeHtml(l.id) + '">' +
+          '<input type="checkbox" class="lembrete-check" id="check-' + escapeHtml(l.id) + '" ' +
+            (l.concluido ? 'checked' : '') + ' aria-label="Concluir lembrete: ' + escapeHtml(l.texto) + '">' +
+          '<div class="lembrete-corpo">' +
+            '<div class="lembrete-texto">' + escapeHtml(l.texto) + '</div>' +
+            '<div class="lembrete-meta">' + meta + '</div>' +
+            '<div class="lembrete-acoes">' +
+              (foiAlertado(l) && !l.visto ?
+                '<button type="button" class="btn btn-sm btn-primary" data-action="visto" data-id="' + escapeHtml(l.id) + '">Entendi</button>' : '') +
+              (l.concluido ? '' :
+                '<button type="button" class="btn btn-sm" data-action="adiar" data-id="' + escapeHtml(l.id) + '">Adiar 1 dia</button>') +
+              '<button type="button" class="btn btn-sm" data-action="editar" data-id="' + escapeHtml(l.id) + '">Editar</button>' +
+              '<button type="button" class="btn btn-sm btn-ghost" data-action="excluir" data-id="' + escapeHtml(l.id) + '">Excluir</button>' +
+            '</div>' +
+          '</div></li>';
+      }
+
+      function renderSecao(titulo, items) {
+        if (!items.length) return '';
+        return '<section class="secao" aria-labelledby="sec-' + titulo + '">' +
+          '<h2 class="secao-titulo" id="sec-' + titulo + '">' + titulo +
+          ' <span class="secao-count">' + items.length + '</span></h2>' +
+          '<ul class="lista-lembretes">' + items.map(renderCard).join('') + '</ul></section>';
+      }
+
+      function render() {
+        var visiveis = filtrarLista(lembretes.slice());
+        var grupos = { hoje: [], amanha: [], depois: [], 'sem-data': [] };
+        visiveis.forEach(function (l) { grupos[agrupar(l)].push(l); });
+
+        ['hoje', 'amanha', 'depois', 'sem-data'].forEach(function (g) {
+          grupos[g].sort(function (a, b) {
+            var pa = prioridadeCard(a);
+            var pb = prioridadeCard(b);
+            if (pa !== pb) return pa - pb;
+            if (a.concluido !== b.concluido) return a.concluido ? 1 : -1;
+            if (a.data !== b.data) return (a.data || '9999') < (b.data || '9999') ? -1 : 1;
+            return (a.hora || '') < (b.hora || '') ? -1 : 1;
+          });
+        });
+
+        var pendentes = lembretes.filter(function (l) { return !l.concluido; }).length;
+        var concluidos = lembretes.filter(function (l) { return l.concluido; }).length;
+        var aguardando = contarPrecisaAlerta();
+        var alertadosNovos = contarAlertadosNovos();
+        var contadorHtml = '<strong>' + pendentes + '</strong> pendentes · <strong>' + concluidos + '</strong> concluídos';
+        if (aguardando) contadorHtml += ' · <strong>' + aguardando + '</strong> aguardam alerta';
+        if (alertadosNovos) contadorHtml += ' · <strong>' + alertadosNovos + '</strong> alertados novos';
+        document.getElementById('contadores').innerHTML = contadorHtml;
+
+        var container = document.getElementById('lista-container');
+        if (!visiveis.length) {
+          container.innerHTML =
+            '<div class="empty-state">' +
+              '<div class="icon" aria-hidden="true">⏰</div>' +
+              '<p>Nenhum lembrete por aqui. Clique em <strong>+ Novo lembrete</strong> ou pressione <kbd>Ctrl+N</kbd>.</p>' +
+            '</div>';
+          return;
+        }
+
+        container.innerHTML =
+          renderSecao('Hoje', grupos.hoje) +
+          renderSecao('Amanhã', grupos.amanha) +
+          renderSecao('Depois', grupos.depois) +
+          renderSecao('Sem data', grupos['sem-data']);
+
+        bindCardEvents();
+        atualizarSinaisAba();
+      }
+
+      function bindCardEvents() {
+        document.querySelectorAll('.lembrete-check').forEach(function (cb) {
+          cb.onchange = function () {
+            var id = cb.id.replace('check-', '');
+            var l = lembretes.find(function (x) { return x.id === id; });
+            if (l) {
+              l.concluido = cb.checked;
+              if (l.concluido) {
+                l.visto = true;
+              }
+              saveData();
+              render();
+            }
+          };
+        });
+
+        document.querySelectorAll('[data-action]').forEach(function (btn) {
+          btn.onclick = function () {
+            var id = btn.dataset.id;
+            var action = btn.dataset.action;
+            if (action === 'adiar') adiar(id, 1);
+            else if (action === 'editar') abrirModal(id);
+            else if (action === 'excluir') excluir(id);
+            else if (action === 'visto') marcarVisto(id);
+          };
+        });
+      }
+
+      function marcarVisto(id) {
+        var l = lembretes.find(function (x) { return x.id === id; });
+        if (!l) return;
+        l.visto = true;
+        saveData(false);
+        atualizarBannerRetorno();
+        atualizarSinaisAba();
+        render();
+      }
+
+      function marcarTodosVistos() {
+        var mudou = false;
+        lembretes.forEach(function (l) {
+          if (foiAlertado(l) && !l.visto) {
+            l.visto = true;
+            mudou = true;
+          }
+        });
+        if (mudou) saveData(false);
+      }
+
+      function adiar(id, dias) {
+        var l = lembretes.find(function (x) { return x.id === id; });
+        if (!l) return;
+        if (!l.data) l.data = hojeStr();
+        var d = parseDataLocal(l.data);
+        d.setDate(d.getDate() + dias);
+        l.data = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        l.concluido = false;
+        l.notificadoPara = null;
+        l.alertadoEm = null;
+        l.visto = false;
+        saveData();
+        render();
+      }
+
+      function excluir(id) {
+        if (!confirm('Excluir este lembrete?')) return;
+        lembretes = lembretes.filter(function (l) { return l.id !== id; });
+        if (timeouts[id]) {
+          clearTimeout(timeouts[id]);
+          delete timeouts[id];
+        }
+        saveData();
+        render();
+      }
+
+      function abrirModal(id) {
+        document.getElementById('edit-id').value = id || '';
+        document.getElementById('modal-title').textContent = id ? 'Editar lembrete' : 'Novo lembrete';
+        if (id) {
+          var l = lembretes.find(function (x) { return x.id === id; });
+          if (l) {
+            document.getElementById('lembrete-texto').value = l.texto;
+            document.getElementById('lembrete-data').value = l.data || '';
+            document.getElementById('lembrete-hora').value = l.hora || '';
+            document.getElementById('lembrete-prioridade').value = l.prioridade || 'normal';
+          }
+        } else {
+          document.getElementById('lembrete-texto').value = '';
+          document.getElementById('lembrete-data').value = hojeStr();
+          document.getElementById('lembrete-hora').value = agoraHoraStr();
+          document.getElementById('lembrete-prioridade').value = 'normal';
+        }
+        document.getElementById('modal-overlay').classList.add('open');
+        document.getElementById('modal-overlay').setAttribute('aria-hidden', 'false');
+        document.getElementById('lembrete-texto').focus();
+      }
+
+      function fecharModal() {
+        document.getElementById('modal-overlay').classList.remove('open');
+        document.getElementById('modal-overlay').setAttribute('aria-hidden', 'true');
+      }
+
+      function salvarLembrete() {
+        var texto = document.getElementById('lembrete-texto').value.trim();
+        if (!texto) { alert('Digite o texto do lembrete.'); return; }
+
+        var id = document.getElementById('edit-id').value;
+        var payload = {
+          texto: texto,
+          data: document.getElementById('lembrete-data').value || null,
+          hora: document.getElementById('lembrete-hora').value || null,
+          prioridade: document.getElementById('lembrete-prioridade').value,
+          concluido: false
+        };
+
+        if (id) {
+          var existente = lembretes.find(function (l) { return l.id === id; });
+          if (existente) {
+            existente.texto = payload.texto;
+            existente.data = payload.data;
+            existente.hora = payload.hora;
+            existente.prioridade = payload.prioridade;
+            existente.notificadoPara = null;
+            existente.alertadoEm = null;
+            existente.visto = false;
+          }
+        } else {
+          lembretes.unshift({
+            id: gerarId(),
+            texto: payload.texto,
+            data: payload.data,
+            hora: payload.hora,
+            prioridade: payload.prioridade,
+            concluido: false,
+            criadoEm: new Date().toISOString()
+          });
+        }
+        saveData();
+        render();
+        fecharModal();
+      }
+
+      function exportarBackup() {
+        var blob = new Blob([JSON.stringify({ lembretes: lembretes, exportadoEm: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'lembretes-backup-' + hojeStr() + '.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }
+
+      function notificacoesPermitidas() {
+        return prefs.notificacoes &&
+          window.isSecureContext &&
+          typeof Notification !== 'undefined' &&
+          Notification.permission === 'granted';
+      }
+
+      function notificacoesDisponiveis() {
+        return window.isSecureContext && typeof Notification !== 'undefined';
+      }
+
+      function updateNotifyBanner() {
+        var banner = document.getElementById('notify-banner');
+        var texto = banner.querySelector('p');
+        if (!notificacoesDisponiveis()) {
+          if (prefs.notificacoes && window.location.protocol === 'file:') {
+            texto.textContent = 'Aberto via file:// — o navegador bloqueia notificações do sistema. Use alertas na página (toast) ou sirva o arquivo em localhost. Com hora definida, o aviso aparece na tela mesmo offline.';
+            banner.classList.add('visible');
+          } else {
+            banner.classList.remove('visible');
+          }
+          return;
+        }
+        if (Notification.permission === 'granted' || Notification.permission === 'denied') {
+          banner.classList.remove('visible');
+        } else if (prefs.notificacoes && localStorage.getItem('maletadigital-lembretes-notify-dismiss') !== '1') {
+          texto.textContent = 'Ative as notificações do navegador para ser avisado no horário do lembrete. Sem permissão, mostramos um aviso na lista e um toast na página.';
+          banner.classList.add('visible');
+        }
+      }
+
+      function pedirPermissaoNotify() {
+        if (!notificacoesDisponiveis()) {
+          alert('Notificações do sistema exigem HTTPS ou localhost. Em file:// usamos alerta visual na página.');
+          return;
+        }
+        Notification.requestPermission().then(function () {
+          updateNotifyBanner();
+          agendarNotificacoes();
+        });
+      }
+
+      function tocarSomAlerta() {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          var agora = audioCtx.currentTime;
+          [0, 0.22].forEach(function (offset) {
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.frequency.value = 880;
+            gain.gain.setValueAtTime(0.0001, agora + offset);
+            gain.gain.exponentialRampToValueAtTime(0.12, agora + offset + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, agora + offset + 0.18);
+            osc.start(agora + offset);
+            osc.stop(agora + offset + 0.2);
+          });
+        } catch (e) { /* ignore */ }
+      }
+
+      function atualizarFaviconAlerta(ativo) {
+        var link = document.querySelector('link[rel="icon"]');
+        if (link) link.href = ativo ? FAVICON_ALERTA : FAVICON_NORMAL;
+      }
+
+      function iniciarPiscarTitulo() {
+        if (titleTimer) return;
+        var mostrarAlerta = true;
+        titleTimer = setInterval(function () {
+          var novos = contarAlertadosNovos();
+          var aguardando = contarPrecisaAlerta();
+          var total = novos + aguardando;
+          if (!total) {
+            pararPiscarTitulo();
+            return;
+          }
+          document.title = mostrarAlerta
+            ? ('⏰ (' + total + ') Lembrete — Maleta Digital')
+            : tituloOriginal;
+          mostrarAlerta = !mostrarAlerta;
+        }, 1100);
+      }
+
+      function pararPiscarTitulo() {
+        if (titleTimer) {
+          clearInterval(titleTimer);
+          titleTimer = null;
+        }
+        document.title = tituloOriginal;
+      }
+
+      function atualizarSinaisAba() {
+        var novos = contarAlertadosNovos();
+        var aguardando = contarPrecisaAlerta();
+        var ativo = novos > 0 || aguardando > 0;
+        atualizarFaviconAlerta(ativo);
+        if (document.hidden && ativo) iniciarPiscarTitulo();
+        else if (!ativo) pararPiscarTitulo();
+        else if (!document.hidden) pararPiscarTitulo();
+      }
+
+      function atualizarBannerRetorno() {
+        var banner = document.getElementById('banner-retorno');
+        var novos = contarAlertadosNovos();
+        if (!novos || document.hidden) {
+          banner.hidden = true;
+          banner.classList.remove('visible');
+          return;
+        }
+        var texto = novos === 1
+          ? '1 lembrete disparou enquanto você estava em outra aba.'
+          : novos + ' lembretes dispararam enquanto você estava em outra aba.';
+        document.getElementById('banner-retorno-texto').textContent = texto;
+        banner.hidden = false;
+        banner.classList.add('visible');
+      }
+
+      function scrollParaPrimeiroAlertado() {
+        var alvo = document.querySelector('.lembrete-card.alertado-novo, .lembrete-card.precisa-alerta');
+        if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function sinalizarForaDaAba() {
+        alertasForaDaAba++;
+        atualizarSinaisAba();
+        iniciarPiscarTitulo();
+      }
+
+      function mostrarToast(texto, persistir) {
+        var toast = document.getElementById('toast-alerta');
+        var corpo = document.getElementById('toast-alerta-texto');
+        corpo.textContent = texto;
+        toast.hidden = false;
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        if (!persistir) {
+          toastTimer = setTimeout(function () {
+            toast.classList.remove('show');
+            toast.hidden = true;
+          }, 10000);
+        }
+        tocarSomAlerta();
+      }
+
+      function marcarNotificado(lembrete, emOutraAba) {
+        lembrete.notificadoPara = getScheduleKey(lembrete);
+        lembrete.alertadoEm = new Date().toISOString();
+        lembrete.visto = !emOutraAba;
+        saveData(false);
+      }
+
+      function processarVencimento(lembrete) {
+        if (!prefs.notificacoes || lembrete.concluido || jaNotificado(lembrete)) return;
+
+        var dt = getDateTime(lembrete);
+        if (!dt || dt.getTime() > Date.now()) return;
+
+        var emOutraAba = document.hidden;
+        if (emOutraAba) sinalizarForaDaAba();
+
+        mostrarToast(lembrete.texto, emOutraAba);
+
+        if (notificacoesPermitidas()) {
+          try {
+            var n = new Notification('Lembrete — Maleta Digital', {
+              body: lembrete.texto,
+              icon: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="70" font-size="70">⏰</text></svg>'),
+              tag: 'lembrete-' + lembrete.id + '-' + getScheduleKey(lembrete),
+              requireInteraction: true
+            });
+            n.onclick = function () {
+              window.focus();
+              n.close();
+            };
+          } catch (e) { /* ignore */ }
+        }
+
+        marcarNotificado(lembrete, emOutraAba);
+        atualizarSinaisAba();
+        render();
+      }
+
+      function limparAgendamentos() {
+        Object.keys(timeouts).forEach(function (id) {
+          clearTimeout(timeouts[id]);
+        });
+        timeouts = {};
+      }
+
+      function agendarUm(lembrete) {
+        if (!prefs.notificacoes || lembrete.concluido || !lembrete.data || !lembrete.hora) return;
+        if (jaNotificado(lembrete)) return;
+
+        var dt = getDateTime(lembrete);
+        if (!dt) return;
+
+        var delay = dt.getTime() - Date.now();
+        if (delay <= 0) {
+          processarVencimento(lembrete);
+          return;
+        }
+        if (delay > MAX_TIMEOUT_MS) return;
+
+        if (timeouts[lembrete.id]) clearTimeout(timeouts[lembrete.id]);
+        timeouts[lembrete.id] = setTimeout(function () {
+          delete timeouts[lembrete.id];
+          processarVencimento(lembrete);
+        }, delay);
+      }
+
+      function agendarNotificacoes() {
+        limparAgendamentos();
+        if (!prefs.notificacoes) return;
+        lembretes.forEach(agendarUm);
+      }
+
+      function checarVencimentos() {
+        if (!prefs.notificacoes) return;
+        lembretes.forEach(function (l) {
+          if (l.concluido || !l.data || !l.hora || jaNotificado(l)) return;
+          var dt = getDateTime(l);
+          if (dt && dt.getTime() <= Date.now()) processarVencimento(l);
+        });
+      }
+
+      function iniciarChecagem() {
+        if (checkTimer) clearInterval(checkTimer);
+        checkTimer = setInterval(function () {
+          checarVencimentos();
+          render();
+        }, CHECK_MS);
+      }
+
+      document.getElementById('btn-novo').onclick = function () { abrirModal(); };
+      document.getElementById('btn-novo-header').onclick = function () { abrirModal(); closeMenu(); };
+      document.getElementById('btn-salvar-lembrete').onclick = salvarLembrete;
+      document.getElementById('btn-cancelar-modal').onclick = fecharModal;
+      document.getElementById('btn-fechar-modal').onclick = fecharModal;
+      document.getElementById('btn-hoje').onclick = function () {
+        document.getElementById('lembrete-data').value = hojeStr();
+      };
+      document.getElementById('btn-sem-data').onclick = function () {
+        document.getElementById('lembrete-data').value = '';
+        document.getElementById('lembrete-hora').value = '';
+      };
+
+      document.getElementById('modal-overlay').onclick = function (e) {
+        if (e.target.id === 'modal-overlay') fecharModal();
+      };
+
+      document.querySelectorAll('[data-filtro]').forEach(function (chip) {
+        chip.onclick = function () {
+          filtroAtivo = chip.dataset.filtro;
+          document.querySelectorAll('[data-filtro]').forEach(function (c) { c.classList.toggle('active', c === chip); });
+          render();
+        };
+      });
+
+      document.getElementById('btn-dismiss-retorno').onclick = function () {
+        marcarTodosVistos();
+        document.getElementById('banner-retorno').hidden = true;
+        document.getElementById('banner-retorno').classList.remove('visible');
+        atualizarSinaisAba();
+        render();
+      };
+
+      document.getElementById('btn-ver-alertados').onclick = function () {
+        scrollParaPrimeiroAlertado();
+        document.getElementById('banner-retorno').hidden = true;
+        document.getElementById('banner-retorno').classList.remove('visible');
+      };
+
+      document.getElementById('btn-exportar').onclick = exportarBackup;
+      document.getElementById('btn-permitir-notify').onclick = pedirPermissaoNotify;
+      document.getElementById('btn-dismiss-notify').onclick = function () {
+        localStorage.setItem('maletadigital-lembretes-notify-dismiss', '1');
+        document.getElementById('notify-banner').classList.remove('visible');
+      };
+
+      function openPrefs() {
+        document.getElementById('prefs-overlay').classList.add('open');
+        document.getElementById('prefs-overlay').setAttribute('aria-hidden', 'false');
+      }
+
+      function closePrefs() {
+        document.getElementById('prefs-overlay').classList.remove('open');
+        document.getElementById('prefs-overlay').setAttribute('aria-hidden', 'true');
+      }
+
+      document.getElementById('btn-prefs').onclick = function () { openPrefs(); closeMenu(); };
+      document.getElementById('btn-fechar-prefs').onclick = closePrefs;
+      document.getElementById('btn-salvar-prefs').onclick = function () {
+        prefs.notificacoes = document.getElementById('pref-notificacoes').checked;
+        prefs.mostrarConcluidos = document.getElementById('pref-mostrar-concluidos').checked;
+        savePrefs();
+        updateNotifyBanner();
+        agendarNotificacoes();
+        closePrefs();
+        render();
+      };
+      document.getElementById('prefs-overlay').onclick = function (e) {
+        if (e.target.id === 'prefs-overlay') closePrefs();
+      };
+
+      function openHelp() {
+        document.getElementById('help-overlay').classList.add('open');
+        document.getElementById('help-overlay').setAttribute('aria-hidden', 'false');
+      }
+
+      function closeHelp() {
+        document.getElementById('help-overlay').classList.remove('open');
+        document.getElementById('help-overlay').setAttribute('aria-hidden', 'true');
+      }
+
+      document.getElementById('btn-ajuda').onclick = function () { openHelp(); closeMenu(); };
+      document.getElementById('btn-fechar-ajuda').onclick = closeHelp;
+      document.getElementById('help-overlay').onclick = function (e) {
+        if (e.target.id === 'help-overlay') closeHelp();
+      };
+
+      document.querySelectorAll('.help-topic-toggle').forEach(function (btn) {
+        btn.onclick = function () { btn.closest('.help-topic').classList.toggle('open'); };
+      });
+
+      function closeMenu() {
+        document.getElementById('header-actions').classList.remove('is-open');
+        document.getElementById('btn-header-menu').setAttribute('aria-expanded', 'false');
+      }
+
+      document.getElementById('btn-header-menu').onclick = function () {
+        var p = document.getElementById('header-actions');
+        var o = !p.classList.contains('is-open');
+        p.classList.toggle('is-open', o);
+        this.setAttribute('aria-expanded', o);
+      };
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (document.getElementById('modal-overlay').classList.contains('open')) fecharModal();
+          else if (document.getElementById('prefs-overlay').classList.contains('open')) closePrefs();
+          else if (document.getElementById('help-overlay').classList.contains('open')) closeHelp();
+          return;
+        }
+        if (e.ctrlKey && (e.key === 'n' || e.key === 'N') && !document.getElementById('modal-overlay').classList.contains('open')) {
+          e.preventDefault();
+          abrirModal();
+        }
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          atualizarSinaisAba();
+          return;
+        }
+        pararPiscarTitulo();
+        checarVencimentos();
+        agendarNotificacoes();
+        atualizarBannerRetorno();
+        atualizarSinaisAba();
+        render();
+      });
+
+      document.addEventListener('click', function () {
+        if (!audioCtx) {
+          try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { /* ignore */ }
+        } else if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }, { once: false });
+
+      loadPrefs();
+      loadData();
+      updateNotifyBanner();
+      render();
+      iniciarChecagem();
+      agendarNotificacoes();
+      atualizarSinaisAba();
+      atualizarBannerRetorno();
+    })();
+  </script>
+
+<script>
+(function () {
+  var btn = document.getElementById('btn-voltar');
+  if (!btn) return;
+  if (window.history.length <= 1) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    history.back();
+  });
+})();
+</script>
+</body>
+</html>

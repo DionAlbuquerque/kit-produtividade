@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2048%2048%22%20version%3D%221%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22%23000000%22%3E%20%3Cpath%20fill%3D%22%230d9488%22%20d%3D%22M42%2C29H20.8c-0.5%2C0-1-0.2-1.4-0.6l-3.7-3.7c-0.4-0.4-0.4-1%2C0-1.4l3.7-3.7c0.4-0.4%2C0.9-0.6%2C1.4-0.6H42%20c0.6%2C0%2C1%2C0.4%2C1%2C1v8C43%2C28.6%2C42.6%2C29%2C42%2C29z%22%3E%3C%2Fpath%3E%20%3Crect%20x%3D%229%22%20y%3D%226%22%20fill%3D%22%23f39c12%22%20width%3D%222%22%20height%3D%2236%22%3E%3C%2Frect%3E%20%3Cg%20fill%3D%22%23d97706%22%3E%20%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%223%22%3E%3C%2Fcircle%3E%20%3Ccircle%20cx%3D%2210%22%20cy%3D%2224%22%20r%3D%223%22%3E%3C%2Fcircle%3E%20%3Ccircle%20cx%3D%2210%22%20cy%3D%2238%22%20r%3D%223%22%3E%3C%2Fcircle%3E%20%3C%2Fg%3E%20%3Cpath%20fill%3D%22%2386c9c3%22%20d%3D%22M34%2C43H20.8c-0.5%2C0-1-0.2-1.4-0.6l-3.7-3.7c-0.4-0.4-0.4-1%2C0-1.4l3.7-3.7c0.4-0.4%2C0.9-0.6%2C1.4-0.6H34%20c0.6%2C0%2C1%2C0.4%2C1%2C1v8C35%2C42.6%2C34.6%2C43%2C34%2C43z%22%3E%3C%2Fpath%3E%20%3Cpath%20fill%3D%22%2386c9c3%22%20d%3D%22M35%2C15H20.8c-0.5%2C0-1-0.2-1.4-0.6l-3.7-3.7c-0.4-0.4-0.4-1%2C0-1.4l3.7-3.7C19.8%2C5.2%2C20.3%2C5%2C20.8%2C5H35%20c0.6%2C0%2C1%2C0.4%2C1%2C1v8C36%2C14.6%2C35.6%2C15%2C35%2C15z%22%3E%3C%2Fpath%3E%20%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Mural de Vitórias — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488; --cor-accent: #d97706; --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff; --cor-texto: #1c1917; --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4; --cor-primaria-suave: rgba(13,148,136,0.14);
+      --cor-accent-suave: rgba(217,119,6,0.14); --sombra-card: 0 1px 3px rgba(28,25,23,0.06);
+      --raio: 12px; --transicao: 150ms ease;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--cor-fundo);color:var(--cor-texto);line-height:1.5;min-height:100vh}
+    .header{position:sticky;top:0;z-index:100;background:var(--cor-superficie);border-bottom:1px solid var(--cor-borda);padding:6px 12px}
+    .header::before{content:'';display:block;height:3px;margin:-6px -12px 6px;background:linear-gradient(90deg,var(--cor-primaria),#14b8a6)}
+    .header-bar{display:flex;align-items:center;gap:8px;position:relative;min-height:32px}
+    .header-brand{display:flex;align-items:center;gap:8px;margin:0;min-width:0;flex-shrink:0}
+    .brand-logo{font-size:1.125rem;line-height:1;flex-shrink:0}
+    .brand-logo svg, .brand-logo .app-icone-svg-inner { width: 1.75rem; height: 1.75rem; display: block; }
+    .brand-inline{display:flex;align-items: center; gap: 6px;flex-wrap:wrap;min-width:0}
+    .brand-nome{font-size:1rem;font-weight:700;letter-spacing:-0.02em;white-space:nowrap}
+            .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+    a.brand-maleta-digital {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.brand-maleta-digital:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+.brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+
+.brand-word.brand-maleta{color:var(--cor-accent);font-weight:700}
+    .brand-word.brand-digital{color:var(--cor-primaria);font-weight:800}
+    #contagem{font-size:.6875rem;color:var(--cor-texto-suave);white-space:nowrap;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+    #contagem strong{color:var(--cor-texto);font-weight:600}
+    .btn-header-novo{height:28px;padding:0 10px;font-size:.75rem;flex-shrink:0;line-height:1}
+    .header-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--cor-borda);border-radius:6px;background:var(--cor-superficie);cursor:pointer;font-family:inherit;font-size:.875rem;flex-shrink:0}
+    .header-actions{display:none;position:absolute;top:calc(100% + 4px);right:0;flex-direction:column;gap:4px;min-width:200px;padding:6px;background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:120}
+    .header-actions.is-open{display:flex}
+    .header-actions .btn{width:100%;justify-content:flex-start;font-size:.8125rem;padding:7px 10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border:1px solid var(--cor-borda);border-radius:8px;background:var(--cor-superficie);font-size:.875rem;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background var(--transicao),filter var(--transicao)}
+    .btn:hover:not(:disabled):not(.btn-primary):not(.btn-accent){background:var(--cor-fundo)}
+    .btn:focus-visible{outline:2px solid var(--cor-primaria);outline-offset:2px}
+    .btn-sm{padding:5px 10px;font-size:.8rem}
+    .btn-primary{background:var(--cor-primaria);color:#fff;border-color:var(--cor-primaria)}
+    .btn-primary:hover:not(:disabled){filter:brightness(1.08)}
+    .btn-accent{background:var(--cor-accent);color:#fff;border-color:var(--cor-accent)}
+    .btn-accent:hover:not(:disabled){filter:brightness(1.08)}
+    .btn-ghost{background:transparent;border-color:transparent;color:var(--cor-texto-suave)}
+    .btn-ghost:hover{background:var(--cor-fundo);color:var(--cor-texto)}
+    main{max-width:720px;margin:0 auto;padding:12px 16px 24px}
+    .hero{background:linear-gradient(135deg,var(--cor-accent-suave),var(--cor-primaria-suave));border:1px solid var(--cor-borda);border-radius:var(--raio);padding:20px;margin-bottom:16px;box-shadow:var(--sombra-card)}
+    .hero-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--cor-accent);margin-bottom:10px}
+    .hero-texto{font-size:clamp(1rem,2.5vw,1.25rem);font-weight:500;line-height:1.45;margin-bottom:8px}
+    .hero-data{font-size:.8125rem;color:var(--cor-texto-suave);margin-bottom:12px}
+    .hero-acoes{display:flex;flex-wrap:wrap;gap:8px}
+    .hero-empty{color:var(--cor-texto-suave);font-size:.9375rem}
+    .toolbar{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:12px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sombra-card)}
+    .toolbar-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+    .busca{flex:1;min-width:140px;padding:9px 12px;border:1px solid var(--cor-borda);border-radius:8px;font-size:.875rem;font-family:inherit}
+    .busca:focus{outline:none;border-color:var(--cor-primaria);box-shadow:0 0 0 3px var(--cor-primaria-suave)}
+    .chips{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0;width:100%}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{flex-shrink:0;padding:6px 12px;border-radius:999px;border:1px solid var(--cor-borda);background:var(--cor-superficie);font-size:.8125rem;cursor:pointer;font-family:inherit}
+    .chip.ativo{background:var(--cor-primaria);color:#fff;border-color:var(--cor-primaria)}
+    .timeline{position:relative;padding-left:28px}
+    .timeline::before{content:'';position:absolute;left:10px;top:8px;bottom:8px;width:2px;background:var(--cor-borda)}
+    .tl-item{position:relative;margin-bottom:16px}
+    .tl-item::before{content:'';position:absolute;left:-22px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--cor-primaria);border:2px solid var(--cor-superficie);box-shadow:0 0 0 2px var(--cor-primaria-suave)}
+    .tl-item.humor-alegre::before{background:#f59e0b}
+    .tl-item.humor-grato::before{background:#0d9488}
+    .tl-item.humor-orgulho::before{background:#7c3aed}
+    .tl-item.humor-calmo::before{background:#64748b}
+    .tl-card{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:14px 16px;box-shadow:var(--sombra-card)}
+    .tl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+    .tl-data{font-size:.75rem;color:var(--cor-texto-suave)}
+    .badge{display:inline-block;font-size:.6875rem;font-weight:600;padding:2px 8px;border-radius:999px;width:fit-content}
+    .badge-alegre{background:rgba(245,158,11,.15);color:#b45309;border:1px solid rgba(245,158,11,.3)}
+    .badge-grato{background:rgba(13,148,136,.15);color:#0f766e;border:1px solid rgba(13,148,136,.3)}
+    .badge-orgulho{background:rgba(124,58,237,.15);color:#6d28d9;border:1px solid rgba(124,58,237,.3)}
+    .badge-calmo{background:rgba(100,116,139,.15);color:#475569;border:1px solid rgba(100,116,139,.3)}
+    .tl-texto{font-size:.9375rem;line-height:1.5;word-break:break-word}
+    .tl-acoes{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+    .empty-state{text-align:center;padding:48px 20px;background:var(--cor-superficie);border:1px dashed var(--cor-borda);border-radius:var(--raio);color:var(--cor-texto-suave)}
+    .empty-state .icon{font-size:2.5rem;margin-bottom:10px}
+    .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity var(--transicao),visibility var(--transicao)}
+    .modal-overlay.open{opacity:1;visibility:visible}
+    .modal{background:var(--cor-superficie);border-radius:var(--raio);width:min(480px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.15)}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--cor-borda)}
+    .modal-header h2{font-size:1.125rem}
+    .modal-body{padding:16px}
+    .form-group{margin-bottom:14px}
+    .form-group label{display:block;font-size:.8125rem;font-weight:600;margin-bottom:6px}
+    .form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 12px;border:1px solid var(--cor-borda);border-radius:8px;font-size:.9375rem;font-family:inherit}
+    .form-group textarea{min-height:100px;resize:vertical}
+    .form-hint{font-size:.75rem;color:var(--cor-texto-suave);margin-top:4px}
+    .form-actions{display:flex;gap:8px;justify-content:flex-end;padding:0 16px 16px}
+    .drawer-overlay,.help-overlay{position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.4);opacity:0;visibility:hidden;transition:opacity var(--transicao),visibility var(--transicao)}
+    .drawer-overlay.open,.help-overlay.open{opacity:1;visibility:visible}
+    .drawer{position:fixed;top:0;right:0;width:min(400px,100vw);height:100vh;background:var(--cor-superficie);z-index:251;transform:translateX(100%);transition:transform 250ms ease;display:flex;flex-direction:column}
+    .drawer-overlay.open .drawer{transform:translateX(0)}
+    .drawer-header,.help-header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--cor-borda)}
+    .drawer-body,.help-body{flex:1;overflow-y:auto;padding:16px}
+    .drawer-footer{padding:12px 16px;border-top:1px solid var(--cor-borda)}
+    .help-overlay{display:flex;align-items:center;padding:16px;z-index:300}
+    .help-modal{background:var(--cor-superficie);border-radius:var(--raio);width:min(520px,100%);max-height:85vh;display:flex;flex-direction:column;margin:auto}
+    .help-topic{border-bottom:1px solid var(--cor-borda)}
+    .help-topic-toggle{width:100%;padding:12px 0;border:none;background:none;font-weight:600;text-align:left;cursor:pointer;font-family:inherit}
+    .help-topic-content{display:none;padding-bottom:12px;font-size:.875rem;color:var(--cor-texto-suave);line-height:1.55}
+    .help-topic.open .help-topic-content{display:block}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);z-index:400;background:var(--cor-texto);color:#fff;padding:10px 18px;border-radius:999px;font-size:.875rem;opacity:0;visibility:hidden;transition:all 280ms ease}
+    .toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+    #input-import-json{display:none}
+    @media(max-width:767px){.header{padding:5px 10px}.header::before{margin:-5px -10px 5px}.brand-maleta-digital,#contagem{display:none}.btn-header-novo span.btn-label{display:none}}
+    @media(max-width:480px){.brand-nome{display:none}}
+  
+    .btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--cor-borda, #e7e5e4);
+      border-radius: 6px;
+      background: var(--cor-superficie, #fff);
+      color: var(--cor-texto, #1c1917);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-voltar[hidden] { display: none !important; }
+
+    .btn-voltar:hover { background: var(--cor-fundo, #f7f5f2); }
+
+    .btn-voltar:focus-visible {
+      outline: 2px solid var(--cor-primaria, #0d9488);
+      outline-offset: 2px;
+    }
+
+    .header-top .btn-voltar { margin-right: 4px; }
+
+  </style>
+</head>
+<body>
+  <header class="header" title="Registre vitórias e celebre o progresso — offline.">
+    <div class="header-bar">
+      <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+      <h1 class="header-brand">
+        <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" viewBox="0 0 48 48" version="1" xmlns="http://www.w3.org/2000/svg" fill="#000000"> <path fill="#0d9488" d="M42,29H20.8c-0.5,0-1-0.2-1.4-0.6l-3.7-3.7c-0.4-0.4-0.4-1,0-1.4l3.7-3.7c0.4-0.4,0.9-0.6,1.4-0.6H42 c0.6,0,1,0.4,1,1v8C43,28.6,42.6,29,42,29z"></path> <rect x="9" y="6" fill="#f39c12" width="2" height="36"></rect> <g fill="#d97706"> <circle cx="10" cy="10" r="3"></circle> <circle cx="10" cy="24" r="3"></circle> <circle cx="10" cy="38" r="3"></circle> </g> <path fill="#86c9c3" d="M34,43H20.8c-0.5,0-1-0.2-1.4-0.6l-3.7-3.7c-0.4-0.4-0.4-1,0-1.4l3.7-3.7c0.4-0.4,0.9-0.6,1.4-0.6H34 c0.6,0,1,0.4,1,1v8C35,42.6,34.6,43,34,43z"></path> <path fill="#86c9c3" d="M35,15H20.8c-0.5,0-1-0.2-1.4-0.6l-3.7-3.7c-0.4-0.4-0.4-1,0-1.4l3.7-3.7C19.8,5.2,20.3,5,20.8,5H35 c0.6,0,1,0.4,1,1v8C36,14.6,35.6,15,35,15z"></path> </svg></span>
+        <span class="brand-inline">
+          <span class="brand-nome">Mural de Vitórias</span>
+          <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+        </span>
+      </h1>
+      <p id="contagem" aria-live="polite"></p>
+      <button type="button" class="btn btn-primary btn-header-novo" id="btn-nova-header">+<span class="btn-label"> Nova vitória</span></button>
+      <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions" aria-label="Menu">☰</button>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" id="btn-exportar">💾 Exportar backup</button>
+        <button type="button" class="btn" id="btn-importar-json">📂 Importar JSON</button>
+        <button type="button" class="btn" id="btn-prefs">⚙️ Preferências</button>
+        <button type="button" class="btn" id="btn-ajuda">📖 Ajuda</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-label">
+      <p class="hero-label" id="hero-label">⏳ Lembrete do passado</p>
+      <div id="hero-conteudo"></div>
+    </section>
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <input class="busca" id="busca" placeholder="Buscar vitórias…" aria-label="Buscar">
+      </div>
+      <div class="toolbar-row">
+        <div class="chips" id="chips-humor" role="tablist" aria-label="Humor / energia"></div>
+      </div>
+    </div>
+    <div class="timeline" id="timeline" role="list"></div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="input-import-json" accept="application/json,.json">
+  <div class="modal-overlay" id="modal-edit" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+      <div class="modal-header"><h2 id="modal-title">Nova vitória</h2><button type="button" class="btn btn-sm btn-ghost" id="btn-fechar-modal" aria-label="Fechar">✕</button></div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id" value="">
+        <div class="form-group"><label for="edit-texto">O que você conquistou? *</label><textarea id="edit-texto" rows="4" maxlength="2000" placeholder="Descreva sua vitória…"></textarea></div>
+        <div class="form-group"><label for="edit-data">Data (opcional)</label><input type="date" id="edit-data"></div>
+        <div class="form-group">
+          <label for="edit-humor">Humor / energia</label>
+          <select id="edit-humor">
+            <option value="alegre">😊 Alegre</option>
+            <option value="grato">🙏 Grato</option>
+            <option value="orgulho">💪 Orgulho</option>
+            <option value="calmo">🌿 Calmo</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions"><button type="button" class="btn" id="btn-cancelar">Cancelar</button><button type="button" class="btn btn-primary" id="btn-salvar">Salvar</button></div>
+    </div>
+  </div>
+  <div class="drawer-overlay" id="prefs-overlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-labelledby="prefs-title" aria-modal="true">
+      <div class="drawer-header"><h2 id="prefs-title">⚙️ Preferências</h2><button type="button" class="btn btn-sm" id="btn-fechar-prefs" aria-label="Fechar">✕</button></div>
+      <div class="drawer-body">
+        <div class="form-group">
+          <label for="pref-dias-passado">Lembrete do passado — mínimo de dias</label>
+          <input type="number" id="pref-dias-passado" min="7" max="365" value="30">
+          <p class="form-hint">Só mostra vitórias com pelo menos essa idade.</p>
+        </div>
+        <p class="form-hint">Dados salvos apenas neste navegador.</p>
+      </div>
+      <div class="drawer-footer"><button type="button" class="btn btn-primary" id="btn-salvar-prefs">Salvar</button></div>
+    </aside>
+  </div>
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog" aria-labelledby="help-title" aria-modal="true">
+      <div class="help-header"><h2 id="help-title">📖 Ajuda — Mural de Vitórias</h2><button type="button" class="btn btn-sm" id="btn-fechar-ajuda" aria-label="Fechar">✕</button></div>
+      <div class="help-body">
+        <div class="help-topic open"><button type="button" class="help-topic-toggle">Como funciona</button>
+          <div class="help-topic-content"><p>Registre conquistas grandes e pequenas. A timeline ordena por data. O hero traz uma vitória antiga para você relembrar o progresso.</p></div></div>
+        <div class="help-topic"><button type="button" class="help-topic-toggle">Humor / energia</button>
+          <div class="help-topic-content"><p>Tags: alegre, grato, orgulho, calmo — filtre pelo chip correspondente.</p></div></div>
+        <div class="help-topic"><button type="button" class="help-topic-toggle">Privacidade</button>
+          <div class="help-topic-content"><p>Tudo fica no <strong>localStorage</strong>. Nada é enviado à rede.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    
+      function migrateStorageKey(newKey, oldKeys) {
+        if (localStorage.getItem(newKey) != null) return;
+        for (var i = 0; i < oldKeys.length; i++) {
+          var legacy = localStorage.getItem(oldKeys[i]);
+          if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+        }
+      }
+(function () {
+      'use strict';
+      var STORAGE = 'maletadigital-vitorias-data';
+      migrateStorageKey('maletadigital-vitorias-data', ['kitlocal-vitorias-data']);
+      var HUMORES = [
+        { id: 'alegre', label: '😊 Alegre', emoji: '😊' },
+        { id: 'grato', label: '🙏 Grato', emoji: '🙏' },
+        { id: 'orgulho', label: '💪 Orgulho', emoji: '💪' },
+        { id: 'calmo', label: '🌿 Calmo', emoji: '🌿' }
+      ];
+      var items = [];
+      var prefs = { diasPassado: 30 };
+      var filtro = '';
+      var humorFiltro = 'Todos';
+      var toastTimer = null;
+
+      function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+      function gerarId() { if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID(); return 'vt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8); }
+      function agoraIso() { return new Date().toISOString(); }
+      function hojeStr() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+      function toast(msg) { var el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000); }
+      function closeMenu() { document.getElementById('header-actions').classList.remove('is-open'); document.getElementById('btn-header-menu').setAttribute('aria-expanded', 'false'); }
+      function openOverlay(id) { var el = document.getElementById(id); el.classList.add('open'); el.setAttribute('aria-hidden', 'false'); }
+      function closeOverlay(id) { var el = document.getElementById(id); el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); }
+      function porId(id) { return items.find(function (x) { return x.id === id; }); }
+      function humorInfo(h) { return HUMORES.find(function (x) { return x.id === h; }) || HUMORES[0]; }
+
+      function dataEfetiva(item) {
+        return item.data || (item.criadoEm ? item.criadoEm.slice(0, 10) : hojeStr());
+      }
+
+      function diasDesde(dataStr) {
+        var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+        var d = new Date(dataStr + 'T12:00:00');
+        return Math.floor((hoje - d) / 86400000);
+      }
+
+      function formatarData(dataStr) {
+        if (!dataStr) return '';
+        try {
+          var d = new Date(dataStr + 'T12:00:00');
+          return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+        } catch (e) { return dataStr; }
+      }
+
+      function save() {
+        try { localStorage.setItem(STORAGE, JSON.stringify({ items: items, prefs: prefs, versao: 1 })); } catch (e) {}
+      }
+
+      function load() {
+        try {
+          var d = JSON.parse(localStorage.getItem(STORAGE) || '{}');
+          if (Array.isArray(d.items)) items = d.items;
+          if (d.prefs && typeof d.prefs.diasPassado === 'number') prefs.diasPassado = d.prefs.diasPassado;
+        } catch (e) {}
+      }
+
+      function seedIfEmpty() {
+        if (items.length) return;
+        var hoje = new Date();
+        function diasAtras(n) {
+          var d = new Date(hoje); d.setDate(d.getDate() - n);
+          return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+        items = [
+          { id: gerarId(), texto: 'Finalizei o primeiro projeto do ano com feedback positivo do cliente.', data: diasAtras(45), humor: 'orgulho', criadoEm: agoraIso() },
+          { id: gerarId(), texto: 'Voltei a correr 5 km depois de meses parado.', data: diasAtras(60), humor: 'alegre', criadoEm: agoraIso() },
+          { id: gerarId(), texto: 'Recebi um elogio sincero de um colega sobre minha ajuda.', data: diasAtras(20), humor: 'grato', criadoEm: agoraIso() },
+          { id: gerarId(), texto: 'Organizei a semana inteira sem ansiedade.', data: diasAtras(5), humor: 'calmo', criadoEm: agoraIso() }
+        ];
+        save();
+      }
+
+      function poolPassado() {
+        var min = prefs.diasPassado || 30;
+        return items.filter(function (x) { return diasDesde(dataEfetiva(x)) >= min; });
+      }
+
+      function renderHero() {
+        var el = document.getElementById('hero-conteudo');
+        var pool = poolPassado();
+        if (!pool.length) {
+          el.innerHTML = '<p class="hero-empty">Cadastre vitórias antigas para ver lembretes do passado.</p>';
+          return;
+        }
+        var escolhida = pool[Math.floor(Math.random() * pool.length)];
+        var hi = humorInfo(escolhida.humor);
+        el.innerHTML =
+          '<p class="hero-texto">' + escapeHtml(escolhida.texto) + '</p>' +
+          '<p class="hero-data">' + escapeHtml(formatarData(dataEfetiva(escolhida))) + ' · ' + hi.emoji + ' ' + escapeHtml(hi.label.replace(/^[^\s]+\s/, '')) + '</p>' +
+          '<div class="hero-acoes"><button type="button" class="btn btn-accent" id="btn-outro-lembrete">Outro lembrete</button></div>';
+        document.getElementById('btn-outro-lembrete').onclick = renderHero;
+      }
+
+      function filtrados() {
+        return items.filter(function (x) {
+          if (humorFiltro !== 'Todos' && x.humor !== humorFiltro) return false;
+          if (filtro && x.texto.toLowerCase().indexOf(filtro.toLowerCase()) < 0) return false;
+          return true;
+        });
+      }
+
+      function ordenados(lista) {
+        return lista.slice().sort(function (a, b) {
+          return dataEfetiva(b).localeCompare(dataEfetiva(a));
+        });
+      }
+
+      function renderTimeline() {
+        var vis = ordenados(filtrados());
+        var el = document.getElementById('timeline');
+        if (!vis.length) {
+          el.innerHTML = '<div class="empty-state"><div class="icon">🏆</div><p>Nenhuma vitória encontrada.</p></div>';
+          return;
+        }
+        el.innerHTML = vis.map(function (x) {
+          var hi = humorInfo(x.humor);
+          return '<article class="tl-item humor-' + escapeHtml(x.humor) + '" role="listitem">' +
+            '<div class="tl-card">' +
+              '<div class="tl-meta"><span class="tl-data">' + escapeHtml(formatarData(dataEfetiva(x))) + '</span>' +
+              '<span class="badge badge-' + escapeHtml(x.humor) + '">' + escapeHtml(hi.label) + '</span></div>' +
+              '<p class="tl-texto">' + escapeHtml(x.texto) + '</p>' +
+              '<div class="tl-acoes">' +
+                '<button type="button" class="btn btn-sm btn-ghost" data-a="edit" data-id="' + x.id + '">Editar</button>' +
+                '<button type="button" class="btn btn-sm btn-ghost" data-a="del" data-id="' + x.id + '">Excluir</button>' +
+              '</div></div></article>';
+        }).join('');
+        el.querySelectorAll('[data-a]').forEach(function (b) {
+          b.onclick = function () {
+            var x = porId(b.dataset.id);
+            if (b.dataset.a === 'edit') abrirEdit(x);
+            else if (b.dataset.a === 'del' && confirm('Excluir esta vitória?')) {
+              items = items.filter(function (i) { return i.id !== x.id; });
+              save(); render();
+            }
+          };
+        });
+      }
+
+      function renderChips() {
+        var cats = ['Todos'].concat(HUMORES.map(function (h) { return h.id; }));
+        document.getElementById('chips-humor').innerHTML = cats.map(function (c) {
+          var lbl = c === 'Todos' ? 'Todos' : humorInfo(c).label;
+          return '<button type="button" class="chip' + (humorFiltro === c ? ' ativo' : '') + '" data-c="' + c + '">' + lbl + '</button>';
+        }).join('');
+        document.getElementById('chips-humor').querySelectorAll('.chip').forEach(function (ch) {
+          ch.onclick = function () { humorFiltro = ch.dataset.c; renderChips(); renderTimeline(); };
+        });
+      }
+
+      function render() {
+        renderHero(); renderChips(); renderTimeline();
+        document.getElementById('contagem').innerHTML = '<strong>' + items.length + '</strong> vitória' + (items.length !== 1 ? 's' : '');
+      }
+
+      function abrirEdit(x) {
+        document.getElementById('modal-title').textContent = x ? 'Editar vitória' : 'Nova vitória';
+        document.getElementById('edit-id').value = x ? x.id : '';
+        document.getElementById('edit-texto').value = x ? x.texto : '';
+        document.getElementById('edit-data').value = x ? (x.data || '') : hojeStr();
+        document.getElementById('edit-humor').value = x ? x.humor : 'grato';
+        openOverlay('modal-edit');
+      }
+
+      function salvarEdit() {
+        var texto = document.getElementById('edit-texto').value.trim();
+        if (!texto) { toast('Descreva a vitória.'); return; }
+        var id = document.getElementById('edit-id').value;
+        var dataVal = document.getElementById('edit-data').value || null;
+        var o = { texto: texto, data: dataVal, humor: document.getElementById('edit-humor').value, atualizadoEm: agoraIso() };
+        if (id) Object.assign(porId(id), o);
+        else { o.id = gerarId(); o.criadoEm = agoraIso(); items.unshift(o); }
+        save(); closeOverlay('modal-edit'); render(); toast('Salvo!');
+      }
+
+      function exportarJson() {
+        var blob = new Blob([JSON.stringify({ items: items, prefs: prefs, versao: 1, exportadoEm: agoraIso() }, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vitorias_maleta_digital_backup.json'; a.click();
+        toast('Backup exportado');
+      }
+
+      function importarJson(file) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var d = JSON.parse(reader.result);
+            if (d.prefs) prefs = Object.assign(prefs, d.prefs);
+            if (Array.isArray(d.items)) {
+              d.items.forEach(function (i) {
+                if (!i.texto) return;
+                var ex = i.id && porId(i.id);
+                if (ex) Object.assign(ex, i);
+                else items.push(i);
+              });
+            }
+            save(); render(); toast('Importado!');
+          } catch (e) { toast('Erro ao importar.'); }
+        };
+        reader.readAsText(file);
+      }
+
+      document.getElementById('btn-header-menu').onclick = function (e) {
+        e.stopPropagation(); var p = document.getElementById('header-actions');
+        var o = !p.classList.contains('is-open'); p.classList.toggle('is-open', o); this.setAttribute('aria-expanded', o);
+      };
+      document.addEventListener('click', closeMenu);
+      document.getElementById('header-actions').addEventListener('click', function (e) { e.stopPropagation(); });
+      document.getElementById('btn-nova-header').onclick = function () { abrirEdit(null); closeMenu(); };
+      document.getElementById('btn-salvar').onclick = salvarEdit;
+      document.getElementById('btn-cancelar').onclick = function () { closeOverlay('modal-edit'); };
+      document.getElementById('btn-fechar-modal').onclick = function () { closeOverlay('modal-edit'); };
+      document.getElementById('busca').oninput = function () { filtro = this.value.trim(); renderTimeline(); };
+      document.getElementById('btn-exportar').onclick = function () { exportarJson(); closeMenu(); };
+      document.getElementById('btn-importar-json').onclick = function () { document.getElementById('input-import-json').click(); closeMenu(); };
+      document.getElementById('input-import-json').onchange = function () { if (this.files && this.files[0]) importarJson(this.files[0]); this.value = ''; };
+      document.getElementById('btn-prefs').onclick = function () {
+        document.getElementById('pref-dias-passado').value = prefs.diasPassado;
+        openOverlay('prefs-overlay'); closeMenu();
+      };
+      document.getElementById('btn-salvar-prefs').onclick = function () {
+        prefs.diasPassado = Math.max(7, Math.min(365, parseInt(document.getElementById('pref-dias-passado').value, 10) || 30));
+        save(); closeOverlay('prefs-overlay'); render(); toast('Preferências salvas!');
+      };
+      document.getElementById('btn-fechar-prefs').onclick = function () { closeOverlay('prefs-overlay'); };
+      document.getElementById('prefs-overlay').onclick = function (e) { if (e.target.id === 'prefs-overlay') closeOverlay('prefs-overlay'); };
+      document.getElementById('btn-ajuda').onclick = function () { openOverlay('help-overlay'); closeMenu(); };
+      document.getElementById('btn-fechar-ajuda').onclick = function () { closeOverlay('help-overlay'); };
+      document.getElementById('help-overlay').onclick = function (e) { if (e.target.id === 'help-overlay') closeOverlay('help-overlay'); };
+      document.querySelectorAll('.help-topic-toggle').forEach(function (btn) {
+        btn.onclick = function () { btn.closest('.help-topic').classList.toggle('open'); };
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { closeMenu(); closeOverlay('modal-edit'); closeOverlay('prefs-overlay'); closeOverlay('help-overlay'); }
+      });
+
+      load(); seedIfEmpty(); render();
+    })();
+  </script>
+
+<script>
+(function () {
+  var btn = document.getElementById('btn-voltar');
+  if (!btn) return;
+  if (window.history.length <= 1) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    history.back();
+  });
+})();
+</script>
+</body>
+</html>

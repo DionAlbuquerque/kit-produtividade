@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M9.6%204H4.4C3.6268%204%203%204.6268%203%205.4V19.6C3%2020.3732%203.6268%2021%204.4%2021H9.6C10.3732%2021%2011%2020.3732%2011%2019.6V5.4C11%204.6268%2010.3732%204%209.6%204Z%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M19.6%204H15.4C14.6268%204%2014%204.6268%2014%205.4V14.6C14%2015.3732%2014.6268%2016%2015.4%2016H19.6C20.3732%2016%2021%2015.3732%2021%2014.6V5.4C21%204.6268%2020.3732%204%2019.6%204Z%22%20stroke%3D%22%230d9488%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%3E%3C%2Fpath%3E%20%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Quadro — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488; --cor-accent: #d97706; --cor-fundo: #f7f5f2;
+      --cor-superficie: #fff; --cor-texto: #1c1917; --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4; --cor-primaria-suave: rgba(13,148,136,0.14);
+      --cor-erro: #dc2626; --cor-erro-suave: rgba(220,38,38,0.1);
+      --cor-feito: #22c55e; --raio: 8px; --transicao: 150ms ease;
+      --postit-amarelo: #fef08a; --postit-rosa: #fbcfe8; --postit-azul: #bfdbfe;
+      --postit-verde: #bbf7d0; --postit-roxo: #e9d5ff; --postit-cinza: #e5e7eb;
+      --postit-sombra: 0 2px 6px rgba(0,0,0,.1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--cor-fundo);color:var(--cor-texto);line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+    .header{position:sticky;top:0;z-index:100;background:var(--cor-superficie);border-bottom:1px solid var(--cor-borda);padding:6px 12px;flex-shrink:0}
+    .header::before{content:'';display:block;height:3px;margin:-6px -12px 6px;background:linear-gradient(90deg,var(--cor-primaria),#14b8a6)}
+    .header-bar{display:flex;align-items:center;gap:8px;position:relative;min-height:32px}
+    .header-brand{display:flex;align-items:center;gap:8px;margin:0;min-width:0;flex-shrink:0}
+    .brand-logo{font-size:1.125rem;line-height:1}
+    .brand-logo svg, .brand-logo .app-icone-svg-inner { width: 1.75rem; height: 1.75rem; display: block; }
+    .brand-inline{display:flex;align-items: center; gap: 6px;flex-wrap:wrap}
+    .brand-nome{font-size:1rem;font-weight:700;letter-spacing:-0.02em;white-space:nowrap}
+            .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+    a.brand-maleta-digital {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.brand-maleta-digital:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+.brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+
+.brand-word.brand-maleta{color:var(--cor-accent);font-weight:700}
+    .brand-word.brand-digital{color:var(--cor-primaria);font-weight:800}
+    #contagem{font-size:.6875rem;color:var(--cor-texto-suave);white-space:nowrap;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+    #contagem strong{color:var(--cor-texto);font-weight:600}
+    .btn-header-coluna{height:28px;padding:0 10px;font-size:.75rem;flex-shrink:0;line-height:1}
+    .header-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--cor-borda);border-radius:6px;background:var(--cor-superficie);cursor:pointer;font-family:inherit;font-size:.875rem;flex-shrink:0}
+    .header-actions{display:none;position:absolute;top:calc(100% + 4px);right:0;flex-direction:column;gap:4px;min-width:200px;padding:6px;background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:120}
+    .header-actions.is-open{display:flex}
+    .header-actions .btn{width:100%;justify-content:flex-start;font-size:.8125rem;padding:7px 10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border:1px solid var(--cor-borda);border-radius:8px;background:var(--cor-superficie);font-size:.875rem;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background var(--transicao),filter var(--transicao),opacity var(--transicao)}
+    .btn:hover:not(:disabled):not(.btn-primary){background:var(--cor-fundo)}
+    .btn:focus-visible{outline:2px solid var(--cor-primaria);outline-offset:2px}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .btn-sm{padding:5px 10px;font-size:.8rem}
+    .btn-primary{background:var(--cor-primaria);color:#fff;border-color:var(--cor-primaria)}
+    .btn-primary:hover:not(:disabled){filter:brightness(1.08)}
+    .btn-ghost{background:transparent;border-color:transparent;color:var(--cor-texto-suave)}
+    .btn-ghost:hover{background:var(--cor-fundo);color:var(--cor-texto)}
+    .btn-block{width:100%}
+    .quadro-empty-banner{margin:12px 16px 0;padding:12px 16px;background:var(--cor-primaria-suave);border:1px dashed rgba(13,148,136,.35);border-radius:var(--raio);font-size:.875rem;color:var(--cor-texto-suave);text-align:center}
+    .quadro-empty-banner.hidden{display:none}
+    #quadro-scroll{flex:1;display:flex;gap:16px;overflow-x:auto;padding:16px 16px 24px;scroll-snap-type:x proximity;min-height:calc(100vh - 52px);align-items:stretch;width:100%}
+    #quadro-scroll::-webkit-scrollbar{height:8px}
+    #quadro-scroll::-webkit-scrollbar-thumb{background:#d6d3d1;border-radius:4px}
+    #quadro-scroll.quadro-expandir{overflow-x:auto}
+    .coluna{flex:0 0 min(280px,85vw);background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:var(--raio);border-top:3px solid var(--cor-primaria);display:flex;flex-direction:column;max-height:calc(100vh - 68px);scroll-snap-align:start}
+    #quadro-scroll.quadro-expandir .coluna{flex:1 1 0;min-width:min(240px,30vw);max-width:none}
+    .coluna.coluna-feito{border-top-color:var(--cor-feito)}
+    .coluna-head{display:flex;align-items:center;gap:6px;padding:10px 10px 8px;border-bottom:1px solid var(--cor-borda);flex-shrink:0}
+    .coluna-titulo{flex:1;font-size:.875rem;font-weight:700;border:none;background:transparent;font-family:inherit;padding:2px 4px;border-radius:4px;min-width:0}
+    .coluna-titulo:focus{outline:none;background:var(--cor-fundo);box-shadow:0 0 0 2px var(--cor-primaria-suave)}
+    .coluna-badge{font-size:.6875rem;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--cor-fundo);color:var(--cor-texto-suave);border:1px solid var(--cor-borda);flex-shrink:0}
+    .coluna-menu-wrap{position:relative;flex-shrink:0}
+    .coluna-menu-btn{width:28px;height:28px;padding:0;border:none;background:transparent;border-radius:6px;cursor:pointer;font-family:inherit;font-size:1rem;color:var(--cor-texto-suave)}
+    .coluna-menu-btn:hover{background:var(--cor-fundo)}
+    .coluna-menu{position:absolute;top:100%;right:0;min-width:160px;background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.12);z-index:50;display:none;padding:4px}
+    .coluna-menu.open{display:block}
+    .coluna-menu button{display:block;width:100%;text-align:left;padding:8px 12px;border:none;background:none;font-family:inherit;font-size:.8125rem;cursor:pointer;border-radius:4px}
+    .coluna-menu button:hover{background:var(--cor-fundo)}
+    .coluna-menu button.danger{color:var(--cor-erro)}
+    .coluna-cards{flex:1;overflow-y:auto;padding:8px;background:#fafaf9;min-height:120px;transition:background var(--transicao),outline var(--transicao)}
+    .coluna-cards.drag-over{outline:2px dashed var(--cor-primaria);outline-offset:-2px;background:rgba(13,148,136,.05)}
+    .coluna-empty{padding:16px 8px;text-align:center;font-size:.8125rem;color:var(--cor-texto-suave);pointer-events:none}
+    .coluna-foot{padding:8px;border-top:1px solid var(--cor-borda);flex-shrink:0}
+    .kanban-card{margin-bottom:8px;border-radius:6px;box-shadow:var(--postit-sombra);transition:transform var(--transicao),opacity var(--transicao),box-shadow var(--transicao);position:relative}
+    .kanban-card:focus-visible{outline:2px solid var(--cor-primaria);outline-offset:2px}
+    .kanban-card.focado{box-shadow:0 0 0 2px var(--cor-primaria),var(--postit-sombra)}
+    .kanban-card.dragging{opacity:.85;transform:rotate(1deg);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+    .kanban-card.ghost{opacity:.35;border:2px dashed var(--cor-borda);background:transparent!important;box-shadow:none;min-height:48px}
+    .kanban-card.cor-amarelo{background:var(--postit-amarelo)}
+    .kanban-card.cor-rosa{background:var(--postit-rosa)}
+    .kanban-card.cor-azul{background:var(--postit-azul)}
+    .kanban-card.cor-verde{background:var(--postit-verde)}
+    .kanban-card.cor-roxo{background:var(--postit-roxo)}
+    .kanban-card.cor-cinza{background:var(--postit-cinza)}
+    .card-handle{display:flex;align-items:center;justify-content:center;height:14px;cursor:grab;color:rgba(0,0,0,.25);font-size:.625rem;letter-spacing:1px;user-select:none;padding-top:4px}
+    .card-handle:active{cursor:grabbing}
+    .card-bar{height:4px;border-radius:6px 6px 0 0;background:rgba(0,0,0,.06);margin:-0px 0 0}
+    .card-body{padding:6px 10px 4px;font-size:.875rem;white-space:pre-wrap;word-break:break-word;min-height:2.5em;cursor:text}
+    .card-body textarea{width:100%;border:none;background:transparent;font-family:inherit;font-size:.875rem;line-height:1.45;resize:none;min-height:2.5em;padding:0;color:inherit}
+    .card-body textarea:focus{outline:none}
+    .card-foot{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 8px;gap:4px}
+    .card-actions{display:flex;align-items:center;gap:2px;flex-shrink:0}
+    .btn-prox-col{width:28px;height:28px;padding:0;border:none;background:transparent;border-radius:6px;cursor:pointer;font-size:1rem;line-height:1;color:var(--cor-primaria);font-weight:700;font-family:inherit}
+    .btn-prox-col:hover{background:rgba(13,148,136,.12)}
+    .btn-prox-col:focus-visible{outline:2px solid var(--cor-primaria);outline-offset:1px}
+    .cor-picker{display:flex;gap:3px;flex-wrap:wrap}
+    .cor-btn{width:16px;height:16px;border-radius:50%;border:2px solid rgba(0,0,0,.12);padding:0;cursor:pointer;flex-shrink:0}
+    .cor-btn.ativo{border-color:var(--cor-texto);box-shadow:0 0 0 1px var(--cor-texto)}
+    .cor-btn.cor-amarelo{background:var(--postit-amarelo)}
+    .cor-btn.cor-rosa{background:var(--postit-rosa)}
+    .cor-btn.cor-azul{background:var(--postit-azul)}
+    .cor-btn.cor-verde{background:var(--postit-verde)}
+    .cor-btn.cor-roxo{background:var(--postit-roxo)}
+    .cor-btn.cor-cinza{background:var(--postit-cinza)}
+    .btn-del-card{width:28px;height:28px;padding:0;border:none;background:transparent;border-radius:6px;cursor:pointer;font-size:.875rem;opacity:.6}
+    .btn-del-card:hover{opacity:1;background:rgba(0,0,0,.06)}
+    .composer{padding:8px;background:var(--cor-superficie);border:1px solid var(--cor-primaria);border-radius:6px;margin-bottom:8px;box-shadow:var(--postit-sombra)}
+    .composer textarea{width:100%;border:none;font-family:inherit;font-size:.875rem;resize:none;min-height:3em;padding:0;background:transparent}
+    .composer textarea:focus{outline:none}
+    .composer-hint{font-size:.6875rem;color:var(--cor-texto-suave);margin-top:4px}
+    .modal-overlay,.help-overlay,.drawer-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity var(--transicao),visibility var(--transicao)}
+    .modal-overlay.open,.help-overlay.open,.drawer-overlay.open{opacity:1;visibility:visible}
+    .modal,.help-modal{background:var(--cor-superficie);border-radius:var(--raio);width:min(480px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.15)}
+    .modal-header,.help-header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--cor-borda)}
+    .modal-header h2,.help-header h2{font-size:1.125rem}
+    .modal-body,.help-body{padding:16px}
+    .form-group{margin-bottom:14px}
+    .form-group label{display:block;font-size:.8125rem;font-weight:600;margin-bottom:6px}
+    .form-group input,.form-group select{width:100%;padding:10px 12px;border:1px solid var(--cor-borda);border-radius:8px;font-size:.9375rem;font-family:inherit}
+    .form-hint{font-size:.75rem;color:var(--cor-texto-suave);margin-top:4px}
+    .form-actions{display:flex;gap:8px;justify-content:flex-end;padding:0 16px 16px}
+    .toggle-row{display:flex;align-items:center;gap:8px;font-size:.875rem;cursor:pointer}
+    .toggle-row input{accent-color:var(--cor-primaria)}
+    .cor-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+    .cor-grid .cor-btn{width:28px;height:28px}
+    .help-topic{border-bottom:1px solid var(--cor-borda)}
+    .help-topic-toggle{width:100%;padding:12px 0;border:none;background:none;font-weight:600;text-align:left;cursor:pointer;font-family:inherit}
+    .help-topic-content{display:none;padding-bottom:12px;font-size:.875rem;color:var(--cor-texto-suave);line-height:1.55}
+    .help-topic.open .help-topic-content{display:block}
+    .help-topic-content ul{margin:8px 0 8px 18px}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);z-index:400;background:var(--cor-texto);color:#fff;padding:10px 18px;border-radius:999px;font-size:.875rem;opacity:0;visibility:hidden;transition:all 280ms ease}
+    .toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+    #sr-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+    #input-import-json{display:none}
+    @media(max-width:767px){
+      .brand-maleta-digital,#contagem{display:none}
+      .header{padding:5px 10px}
+      .header::before{margin:-5px -10px 5px}
+      .btn-header-coluna span.btn-label-coluna{display:none}
+      #quadro-scroll.quadro-expandir .coluna{flex:0 0 min(280px,85vw);min-width:min(280px,85vw)}
+    }
+    @media(max-width:480px){.brand-nome{display:none}}
+  
+    .btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--cor-borda, #e7e5e4);
+      border-radius: 6px;
+      background: var(--cor-superficie, #fff);
+      color: var(--cor-texto, #1c1917);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-voltar[hidden] { display: none !important; }
+
+    .btn-voltar:hover { background: var(--cor-fundo, #f7f5f2); }
+
+    .btn-voltar:focus-visible {
+      outline: 2px solid var(--cor-primaria, #0d9488);
+      outline-offset: 2px;
+    }
+
+    .header-top .btn-voltar { margin-right: 4px; }
+
+  </style>
+</head>
+<body>
+  <header class="header" title="Organize ideias em colunas — arraste, anote, conclua.">
+    <div class="header-bar">
+      <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+      <h1 class="header-brand">
+        <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9.6 4H4.4C3.6268 4 3 4.6268 3 5.4V19.6C3 20.3732 3.6268 21 4.4 21H9.6C10.3732 21 11 20.3732 11 19.6V5.4C11 4.6268 10.3732 4 9.6 4Z" stroke="#d97706" stroke-width="1.7" stroke-linecap="round"></path> <path d="M19.6 4H15.4C14.6268 4 14 4.6268 14 5.4V14.6C14 15.3732 14.6268 16 15.4 16H19.6C20.3732 16 21 15.3732 21 14.6V5.4C21 4.6268 20.3732 4 19.6 4Z" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round"></path> </svg></span>
+        <span class="brand-inline">
+          <span class="brand-nome">Quadro</span>
+          <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+        </span>
+      </h1>
+      <p id="contagem" aria-live="polite"></p>
+      <button type="button" class="btn btn-primary btn-sm btn-header-coluna" id="btn-add-coluna">+<span class="btn-label-coluna"> Coluna</span></button>
+      <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions" aria-label="Menu">☰</button>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" id="btn-ajuda">📖 Ajuda</button>
+        <button type="button" class="btn" id="btn-prefs">⚙️ Preferências</button>
+        <button type="button" class="btn" id="btn-exportar">💾 Exportar</button>
+        <button type="button" class="btn" id="btn-importar">📂 Importar</button>
+      </div>
+    </div>
+  </header>
+
+  <p class="quadro-empty-banner hidden" id="quadro-empty-banner">Comece com + Card na coluna A fazer.</p>
+
+  <main id="quadro-scroll" aria-label="Quadro Kanban"></main>
+
+  <div id="sr-live" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <input type="file" id="input-import-json" accept="application/json,.json">
+
+  <div class="modal-overlay" id="modal-coluna" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modal-coluna-title" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-coluna-title">Nova coluna</h2>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-fechar-coluna" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="input-coluna-titulo">Nome da coluna</label>
+          <input type="text" id="input-coluna-titulo" maxlength="40" placeholder="Ex.: Revisão">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="btn-cancelar-coluna">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-salvar-coluna">Criar coluna</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-overlay" id="prefs-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="prefs-title" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="prefs-title">⚙️ Preferências</h2>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-fechar-prefs" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Cor padrão de novos cards</label>
+          <div class="cor-grid" id="prefs-cores"></div>
+        </div>
+        <label class="toggle-row">
+          <input type="checkbox" id="pref-confirmar-excluir" checked>
+          Confirmar antes de excluir card
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" id="btn-salvar-prefs">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog" aria-labelledby="help-title" aria-modal="true">
+      <div class="help-header">
+        <h2 id="help-title">📖 Ajuda — Quadro</h2>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-fechar-ajuda" aria-label="Fechar">✕</button>
+      </div>
+      <div class="help-body">
+        <div class="help-topic open">
+          <button type="button" class="help-topic-toggle">Como funciona</button>
+          <div class="help-topic-content">
+            <p>Organize tarefas e ideias em <strong>colunas</strong> (A fazer → Fazendo → Feito). Arraste cards entre colunas, edite com duplo-clique e escolha cores estilo post-it. Na <strong>primeira abertura</strong>, o quadro vem com exemplos que você pode editar, mover ou excluir.</p>
+            <ul>
+              <li><strong>+ Card</strong> — novo card na coluna</li>
+              <li><strong>→</strong> — move o card para a próxima coluna</li>
+              <li><strong>Arrastar</strong> — use a barra ⋮⋮ ou o card inteiro</li>
+              <li><strong>Duplo-clique</strong> — editar texto</li>
+              <li><strong>Enter</strong> salva · <strong>Esc</strong> cancela</li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Diferença de outras páginas</button>
+          <div class="help-topic-content">
+            <ul>
+              <li><strong>Post-it</strong> — mural livre com posição x,y; sem colunas</li>
+              <li><strong>Lembretes</strong> — lista com data/hora e notificação</li>
+              <li><strong>Tarefas</strong> — lista com checkbox, não fluxo visual</li>
+              <li><strong>Quadro</strong> — Kanban com drag entre estágios</li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Backup e limites</button>
+          <div class="help-topic-content">
+            <p>Exporte e importe JSON pelo menu. Máximo de <strong>6 colunas</strong>. Texto do card: até 500 caracteres. Dados na chave <code>maletadigital-quadro-data</code>.</p>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Privacidade</button>
+          <div class="help-topic-content"><p>Tudo fica no <strong>localStorage</strong> do navegador. Nada é enviado à rede.</p></div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Atalhos (desktop)</button>
+          <div class="help-topic-content">
+            <p><kbd>Ctrl+N</kbd> novo card · <kbd>Delete</kbd> excluir card focado · <kbd>Esc</kbd> cancelar edição ou fechar painéis</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+      function migrateStorageKey(newKey, oldKeys) {
+        if (localStorage.getItem(newKey) != null) return;
+        for (var i = 0; i < oldKeys.length; i++) {
+          var legacy = localStorage.getItem(oldKeys[i]);
+          if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+        }
+      }
+(function () {
+      'use strict';
+
+      var STORAGE_DATA = 'maletadigital-quadro-data';
+      migrateStorageKey('maletadigital-quadro-data', ['kitlocal-quadro-kit-local-data']);
+      var STORAGE_PREFS = 'maletadigital-quadro-prefs';
+      migrateStorageKey('maletadigital-quadro-prefs', ['kitlocal-quadro-kit-local-prefs']);
+      var MAX_COLUNAS = 6;
+      var MAX_TEXTO = 500;
+      var CORES = ['amarelo', 'rosa', 'azul', 'verde', 'roxo', 'cinza'];
+
+      var state = { versao: 1, colunas: [], cards: [] };
+      var prefs = { corPadraoCard: 'amarelo', confirmarExcluir: true, colunasInicializadas: true };
+
+      var dragCardId = null;
+      var focusedCardId = null;
+      var focusedColunaId = null;
+      var editingCardId = null;
+      var composerColunaId = null;
+      var saveTextTimer = null;
+      var toastTimer = null;
+      var openColunaMenuId = null;
+
+      function gerarId() {
+        if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
+        return 'qd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      }
+      function agoraIso() { return new Date().toISOString(); }
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function toast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+      }
+      function anunciar(msg) {
+        document.getElementById('sr-live').textContent = msg;
+      }
+      function openOverlay(id) {
+        var el = document.getElementById(id);
+        el.classList.add('open');
+        el.setAttribute('aria-hidden', 'false');
+      }
+      function closeOverlay(id) {
+        var el = document.getElementById(id);
+        el.classList.remove('open');
+        el.setAttribute('aria-hidden', 'true');
+      }
+      function closeMenu() {
+        document.getElementById('header-actions').classList.remove('is-open');
+        document.getElementById('btn-header-menu').setAttribute('aria-expanded', 'false');
+      }
+
+      function estadoInicial() {
+        return {
+          versao: 1,
+          colunas: [
+            { id: 'todo', titulo: 'A fazer', ordem: 0 },
+            { id: 'doing', titulo: 'Fazendo', ordem: 1 },
+            { id: 'done', titulo: 'Feito', ordem: 2 }
+          ],
+          cards: []
+        };
+      }
+
+      var CARDS_EXEMPLO = [
+        { seedKey: 'ex-wa-maria', colunaId: 'todo', ordem: 0, cor: 'amarelo',
+          texto: 'Responder WhatsApp da Maria — enviar orçamento da consultoria' },
+        { seedKey: 'ex-estoque', colunaId: 'todo', ordem: 1, cor: 'rosa',
+          texto: 'Conferir estoque da promoção de fim de semana' },
+        { seedKey: 'ex-instagram', colunaId: 'todo', ordem: 2, cor: 'azul',
+          texto: 'Postar foto do produto novo no Instagram + legenda' },
+        { seedKey: 'ex-fornecedor', colunaId: 'todo', ordem: 3, cor: 'amarelo',
+          texto: 'Ligar fornecedor — confirmar prazo de entrega' },
+        { seedKey: 'ex-proposta', colunaId: 'doing', ordem: 0, cor: 'verde',
+          texto: 'Montar proposta em PDF para o cliente João' },
+        { seedKey: 'ex-pedidos', colunaId: 'doing', ordem: 1, cor: 'amarelo',
+          texto: 'Separar e embalar pedidos da manhã' },
+        { seedKey: 'ex-nf', colunaId: 'done', ordem: 0, cor: 'cinza',
+          texto: 'Enviar NF para a cliente Silva' },
+        { seedKey: 'ex-vitrine', colunaId: 'done', ordem: 1, cor: 'roxo',
+          texto: 'Atualizar preços na vitrine e na planilha' }
+      ];
+
+      function cardsFromExemplos() {
+        var agora = agoraIso();
+        return CARDS_EXEMPLO.map(function (ex) {
+          return {
+            id: gerarId(),
+            seedKey: ex.seedKey,
+            colunaId: ex.colunaId,
+            texto: ex.texto,
+            cor: ex.cor,
+            ordem: ex.ordem,
+            criadoEm: agora,
+            atualizadoEm: agora
+          };
+        });
+      }
+
+      function seedIfEmpty() {
+        if (state.cards.length) return;
+        if (localStorage.getItem(STORAGE_DATA) !== null) return;
+        state.cards = cardsFromExemplos();
+        saveState();
+      }
+
+      function loadPrefs() {
+        try {
+          var d = JSON.parse(localStorage.getItem(STORAGE_PREFS) || '{}');
+          if (d.corPadraoCard && CORES.indexOf(d.corPadraoCard) >= 0) prefs.corPadraoCard = d.corPadraoCard;
+          if (typeof d.confirmarExcluir === 'boolean') prefs.confirmarExcluir = d.confirmarExcluir;
+          if (typeof d.colunasInicializadas === 'boolean') prefs.colunasInicializadas = d.colunasInicializadas;
+        } catch (e) {}
+      }
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
+        } catch (e) { toast('Erro ao salvar preferências.'); }
+      }
+
+      function corrigirTitulosPadrao() {
+        var alterou = false;
+        state.colunas.forEach(function (col) {
+          if (col.id === 'doing' && col.titulo === 'Fazando') {
+            col.titulo = 'Fazendo';
+            alterou = true;
+          }
+        });
+        if (alterou) saveState();
+      }
+
+      function loadState() {
+        try {
+          var d = JSON.parse(localStorage.getItem(STORAGE_DATA) || '{}');
+          if (!d.versao) d.versao = 1;
+          if (Array.isArray(d.colunas) && d.colunas.length) {
+            state.colunas = d.colunas;
+            state.cards = Array.isArray(d.cards) ? d.cards : [];
+            state.versao = d.versao;
+          } else {
+            state = estadoInicial();
+          }
+        } catch (e) {
+          state = estadoInicial();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_DATA, JSON.stringify(state));
+        } catch (e) { toast('Erro ao salvar.'); }
+      }
+
+      function colunasOrdenadas() {
+        return state.colunas.slice().sort(function (a, b) { return a.ordem - b.ordem; });
+      }
+
+      function cardsNaColuna(colunaId) {
+        return state.cards.filter(function (c) { return c.colunaId === colunaId; })
+          .sort(function (a, b) { return a.ordem - b.ordem; });
+      }
+
+      function contarCards(colunaId) {
+        return state.cards.filter(function (c) { return c.colunaId === colunaId; }).length;
+      }
+
+      function findCard(id) {
+        return state.cards.find(function (c) { return c.id === id; });
+      }
+
+      function findColuna(id) {
+        return state.colunas.find(function (c) { return c.id === id; });
+      }
+
+      function colunaTodo() {
+        return state.colunas.find(function (c) { return c.id === 'todo'; }) ||
+          state.colunas.find(function (c) { return c.titulo === 'A fazer'; }) ||
+          colunasOrdenadas()[0];
+      }
+
+      function reindexColuna(colunaId) {
+        cardsNaColuna(colunaId).forEach(function (c, i) { c.ordem = i; });
+      }
+
+      function criarCard(colunaId, texto, cor) {
+        var t = (texto != null ? String(texto) : '').trim();
+        if (!t) return null;
+        cor = cor || prefs.corPadraoCard;
+        if (CORES.indexOf(cor) < 0) cor = 'amarelo';
+        var lista = cardsNaColuna(colunaId);
+        lista.forEach(function (c) { c.ordem++; });
+        var card = {
+          id: gerarId(),
+          colunaId: colunaId,
+          texto: t.slice(0, MAX_TEXTO),
+          cor: cor,
+          ordem: 0,
+          criadoEm: agoraIso(),
+          atualizadoEm: agoraIso()
+        };
+        state.cards.push(card);
+        saveState();
+        return card;
+      }
+
+      function moverCard(cardId, colunaDestinoId, ordemDestino) {
+        var card = findCard(cardId);
+        if (!card) return;
+        var origemId = card.colunaId;
+        var lista = state.cards
+          .filter(function (c) { return c.colunaId === colunaDestinoId && c.id !== cardId; })
+          .sort(function (a, b) { return a.ordem - b.ordem; });
+        ordemDestino = Math.max(0, Math.min(ordemDestino, lista.length));
+        card.colunaId = colunaDestinoId;
+        lista.splice(ordemDestino, 0, card);
+        lista.forEach(function (c, i) { c.ordem = i; });
+        if (origemId !== colunaDestinoId) reindexColuna(origemId);
+        card.atualizadoEm = agoraIso();
+        saveState();
+      }
+
+      function proximaColuna(colunaId) {
+        var cols = colunasOrdenadas();
+        var idx = cols.findIndex(function (c) { return c.id === colunaId; });
+        if (idx < 0 || idx >= cols.length - 1) return null;
+        return cols[idx + 1];
+      }
+
+      function avancarCard(cardId) {
+        var card = findCard(cardId);
+        if (!card) return;
+        var prox = proximaColuna(card.colunaId);
+        if (!prox) return;
+        var lista = cardsNaColuna(prox.id);
+        moverCard(cardId, prox.id, lista.length);
+        focusedCardId = cardId;
+        toast('Card movido para ' + prox.titulo);
+        anunciar('Movido para ' + prox.titulo);
+        render();
+      }
+
+      function editarCard(cardId, patch) {
+        var card = findCard(cardId);
+        if (!card) return;
+        if (patch.texto != null) {
+          card.texto = String(patch.texto).slice(0, MAX_TEXTO);
+        }
+        if (patch.cor != null && CORES.indexOf(patch.cor) >= 0) card.cor = patch.cor;
+        card.atualizadoEm = agoraIso();
+        saveState();
+      }
+
+      function excluirCard(cardId, skipConfirm) {
+        var card = findCard(cardId);
+        if (!card) return;
+        if (!skipConfirm && prefs.confirmarExcluir && !confirm('Excluir este card? Esta ação não pode ser desfeita.')) return;
+        var colId = card.colunaId;
+        state.cards = state.cards.filter(function (c) { return c.id !== cardId; });
+        reindexColuna(colId);
+        if (focusedCardId === cardId) focusedCardId = null;
+        if (editingCardId === cardId) editingCardId = null;
+        saveState();
+        toast('Card excluído');
+      }
+
+      function criarColuna(titulo) {
+        if (state.colunas.length >= MAX_COLUNAS) {
+          toast('Limite de 6 colunas atingido.');
+          return null;
+        }
+        titulo = String(titulo || '').trim();
+        if (!titulo) return null;
+        var maxOrd = state.colunas.reduce(function (m, c) { return Math.max(m, c.ordem); }, -1);
+        var col = { id: gerarId(), titulo: titulo, ordem: maxOrd + 1 };
+        state.colunas.push(col);
+        saveState();
+        return col;
+      }
+
+      function renomearColuna(colunaId, titulo) {
+        var col = findColuna(colunaId);
+        if (!col) return;
+        titulo = String(titulo || '').trim();
+        if (!titulo) return;
+        col.titulo = titulo;
+        saveState();
+      }
+
+      function excluirColuna(colunaId) {
+        var col = findColuna(colunaId);
+        if (!col) return;
+        var n = contarCards(colunaId);
+        if (n === 0) {
+          state.colunas = state.colunas.filter(function (c) { return c.id !== colunaId; });
+          colunasOrdenadas().forEach(function (c, i) { c.ordem = i; });
+          saveState();
+          toast('Coluna excluída');
+          return;
+        }
+        var dest = colunaTodo();
+        if (!dest) return;
+        var msg = 'Mover ' + n + ' card' + (n !== 1 ? 's' : '') + ' para “' + dest.titulo + '” e excluir a coluna “' + col.titulo + '”?';
+        if (!confirm(msg)) return;
+        state.cards.forEach(function (c) {
+          if (c.colunaId === colunaId) c.colunaId = dest.id;
+        });
+        reindexColuna(dest.id);
+        state.colunas = state.colunas.filter(function (c) { return c.id !== colunaId; });
+        colunasOrdenadas().forEach(function (c, i) { c.ordem = i; });
+        saveState();
+        toast('Coluna excluída');
+      }
+
+      function exportarJson() {
+        var d = new Date();
+        var dataStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        var blob = new Blob([JSON.stringify({ app: 'quadro-kit-local', versao: state.versao, colunas: state.colunas, cards: state.cards, exportadoEm: agoraIso() }, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'quadro_maleta_digital_backup_' + dataStr + '.json';
+        a.click();
+        toast('Backup exportado');
+      }
+
+      function importarJson(file) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var d = JSON.parse(reader.result);
+            if (!Array.isArray(d.colunas)) { toast('JSON inválido.'); return; }
+            if (!confirm('Substituir quadro atual? Os dados atuais serão perdidos.')) return;
+            state = {
+              versao: d.versao || 1,
+              colunas: d.colunas,
+              cards: Array.isArray(d.cards) ? d.cards : []
+            };
+            if (!state.versao) state.versao = 1;
+            composerColunaId = null;
+            editingCardId = null;
+            focusedCardId = null;
+            saveState();
+            render();
+            toast('Quadro restaurado');
+            anunciar('Quadro restaurado do backup');
+          } catch (e) { toast('Erro ao importar JSON.'); }
+        };
+        reader.readAsText(file);
+      }
+
+      function autoResizeTextarea(ta) {
+        ta.style.height = 'auto';
+        ta.style.height = ta.scrollHeight + 'px';
+      }
+
+      function renderCard(card) {
+        var isEditing = editingCardId === card.id;
+        var isFocused = focusedCardId === card.id;
+        var isDragging = dragCardId === card.id;
+        var prox = proximaColuna(card.colunaId);
+        var bodyHtml;
+        if (isEditing) {
+          bodyHtml = '<textarea class="card-textarea" data-id="' + escapeHtml(card.id) + '" maxlength="' + MAX_TEXTO + '">' + escapeHtml(card.texto) + '</textarea>';
+        } else {
+          bodyHtml = '<div class="card-body" data-id="' + escapeHtml(card.id) + '" tabindex="0">' + escapeHtml(card.texto || ' ') + '</div>';
+        }
+        var btnProx = prox
+          ? '<button type="button" class="btn-prox-col" data-prox="' + escapeHtml(card.id) + '" aria-label="Mover para próxima coluna: ' + escapeHtml(prox.titulo) + '" title="→ ' + escapeHtml(prox.titulo) + '">→</button>'
+          : '';
+        return '<article class="kanban-card cor-' + escapeHtml(card.cor) +
+          (isFocused ? ' focado' : '') + (isDragging ? ' dragging' : '') + '" role="article" data-card-id="' + escapeHtml(card.id) + '" draggable="true" aria-grabbed="' + isDragging + '">' +
+          '<div class="card-bar" aria-hidden="true"></div>' +
+          '<div class="card-handle" aria-label="Arrastar card" title="Arrastar">⋮⋮</div>' +
+          bodyHtml +
+          '<div class="card-foot">' +
+            '<div class="cor-picker">' + CORES.map(function (cor) {
+              return '<button type="button" class="cor-btn cor-' + cor + (card.cor === cor ? ' ativo' : '') + '" data-cor="' + cor + '" data-card="' + escapeHtml(card.id) + '" aria-label="Cor ' + cor + '"></button>';
+            }).join('') + '</div>' +
+            '<div class="card-actions">' + btnProx +
+            '<button type="button" class="btn-del-card" data-del="' + escapeHtml(card.id) + '" aria-label="Excluir card">🗑</button></div>' +
+          '</div></article>';
+      }
+
+      function renderColuna(col) {
+        var cards = cardsNaColuna(col.id);
+        var isFeito = col.id === 'done';
+        var cardsHtml = cards.map(renderCard).join('');
+        var emptyHtml = cards.length ? '' : '<p class="coluna-empty">Arraste um card aqui ou clique em + Card.</p>';
+        var composerHtml = composerColunaId === col.id
+          ? '<div class="composer"><textarea id="composer-text" maxlength="' + MAX_TEXTO + '" placeholder="Digite o card…"></textarea><p class="composer-hint">Enter salva · Esc cancela</p></div>'
+          : '';
+        return '<section class="coluna' + (isFeito ? ' coluna-feito' : '') + '" role="region" aria-label="Coluna ' + escapeHtml(col.titulo) + '" data-coluna-id="' + escapeHtml(col.id) + '">' +
+          '<div class="coluna-head">' +
+            '<input type="text" class="coluna-titulo" value="' + escapeHtml(col.titulo) + '" data-coluna-titulo="' + escapeHtml(col.id) + '" aria-label="Renomear coluna ' + escapeHtml(col.titulo) + '">' +
+            '<span class="coluna-badge" aria-label="' + cards.length + ' cards">' + cards.length + '</span>' +
+            '<div class="coluna-menu-wrap">' +
+              '<button type="button" class="coluna-menu-btn" data-menu-col="' + escapeHtml(col.id) + '" aria-label="Menu da coluna" aria-expanded="' + (openColunaMenuId === col.id) + '">⋮</button>' +
+              '<div class="coluna-menu' + (openColunaMenuId === col.id ? ' open' : '') + '" data-menu-panel="' + escapeHtml(col.id) + '">' +
+                '<button type="button" data-renomear-col="' + escapeHtml(col.id) + '">Renomear coluna</button>' +
+                '<button type="button" class="danger" data-excluir-col="' + escapeHtml(col.id) + '">Excluir coluna</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="coluna-cards" data-drop-col="' + escapeHtml(col.id) + '" aria-dropeffect="move">' +
+            composerHtml + cardsHtml + emptyHtml +
+          '</div>' +
+          '<div class="coluna-foot">' +
+            '<button type="button" class="btn btn-sm btn-block" data-add-card="' + escapeHtml(col.id) + '" aria-label="Adicionar card em ' + escapeHtml(col.titulo) + '">+ Card</button>' +
+          '</div></section>';
+      }
+
+      function render() {
+        var board = document.getElementById('quadro-scroll');
+        var totalCols = state.colunas.length;
+        board.classList.toggle('quadro-expandir', totalCols >= 3);
+        board.innerHTML = colunasOrdenadas().map(renderColuna).join('');
+
+        var totalCards = state.cards.length;
+        document.getElementById('contagem').innerHTML =
+          '<strong>' + totalCards + '</strong> card' + (totalCards !== 1 ? 's' : '') +
+          ' · <strong>' + totalCols + '</strong> coluna' + (totalCols !== 1 ? 's' : '');
+        document.getElementById('quadro-empty-banner').classList.toggle('hidden', totalCards > 0);
+        document.getElementById('btn-add-coluna').disabled = totalCols >= MAX_COLUNAS;
+
+        if (composerColunaId) {
+          var ta = document.getElementById('composer-text');
+          if (ta) { ta.focus(); autoResizeTextarea(ta); }
+        }
+        if (editingCardId) {
+          var eta = board.querySelector('.card-textarea[data-id="' + editingCardId + '"]');
+          if (eta) { eta.focus(); autoResizeTextarea(eta); eta.setSelectionRange(eta.value.length, eta.value.length); }
+        }
+
+        bindBoardEvents();
+      }
+
+      function bindBoardEvents() {
+        var board = document.getElementById('quadro-scroll');
+
+        board.querySelectorAll('[data-add-card]').forEach(function (btn) {
+          btn.onclick = function () {
+            composerColunaId = btn.dataset.addCard;
+            focusedColunaId = composerColunaId;
+            render();
+          };
+        });
+
+        board.querySelectorAll('.coluna-titulo').forEach(function (inp) {
+          inp.onblur = function () {
+            var titulo = inp.value.trim();
+            if (titulo && titulo !== findColuna(inp.dataset.colunaTitulo).titulo) {
+              renomearColuna(inp.dataset.colunaTitulo, titulo);
+            } else {
+              inp.value = findColuna(inp.dataset.colunaTitulo).titulo;
+            }
+          };
+          inp.onkeydown = function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); inp.blur(); }
+            if (e.key === 'Escape') { inp.value = findColuna(inp.dataset.colunaTitulo).titulo; inp.blur(); }
+          };
+        });
+
+        board.querySelectorAll('[data-menu-col]').forEach(function (btn) {
+          btn.onclick = function (e) {
+            e.stopPropagation();
+            openColunaMenuId = openColunaMenuId === btn.dataset.menuCol ? null : btn.dataset.menuCol;
+            render();
+          };
+        });
+
+        board.querySelectorAll('[data-renomear-col]').forEach(function (btn) {
+          btn.onclick = function () {
+            openColunaMenuId = null;
+            var inp = board.querySelector('[data-coluna-titulo="' + btn.dataset.renomearCol + '"]');
+            if (inp) { inp.focus(); inp.select(); }
+          };
+        });
+
+        board.querySelectorAll('[data-excluir-col]').forEach(function (btn) {
+          btn.onclick = function () {
+            openColunaMenuId = null;
+            excluirColuna(btn.dataset.excluirCol);
+            render();
+          };
+        });
+
+        board.querySelectorAll('[data-del]').forEach(function (btn) {
+          btn.onclick = function (e) {
+            e.stopPropagation();
+            excluirCard(btn.dataset.del);
+            render();
+          };
+        });
+
+        board.querySelectorAll('[data-prox]').forEach(function (btn) {
+          btn.onclick = function (e) {
+            e.stopPropagation();
+            avancarCard(btn.dataset.prox);
+          };
+        });
+
+        board.querySelectorAll('.cor-btn[data-card]').forEach(function (btn) {
+          btn.onclick = function (e) {
+            e.stopPropagation();
+            editarCard(btn.dataset.card, { cor: btn.dataset.cor });
+            render();
+          };
+        });
+
+        board.querySelectorAll('.card-body').forEach(function (el) {
+          el.ondblclick = function () {
+            editingCardId = el.dataset.id;
+            focusedCardId = el.dataset.id;
+            render();
+          };
+          el.onfocus = function () { focusedCardId = el.dataset.id; el.closest('.kanban-card').classList.add('focado'); };
+          el.onblur = function () { el.closest('.kanban-card').classList.remove('focado'); };
+          el.onclick = function () { focusedCardId = el.dataset.id; focusedColunaId = findCard(el.dataset.id).colunaId; };
+        });
+
+        board.querySelectorAll('.card-textarea').forEach(function (ta) {
+          ta.oninput = function () {
+            autoResizeTextarea(ta);
+            if (saveTextTimer) clearTimeout(saveTextTimer);
+            saveTextTimer = setTimeout(function () {
+              editarCard(ta.dataset.id, { texto: ta.value });
+            }, 300);
+          };
+          ta.onkeydown = function (e) {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); finalizarEdicao(ta.dataset.id, ta.value); }
+            if (e.key === 'Escape') { editingCardId = null; render(); }
+          };
+          ta.onblur = function () {
+            setTimeout(function () {
+              if (editingCardId === ta.dataset.id) finalizarEdicao(ta.dataset.id, ta.value);
+            }, 120);
+          };
+        });
+
+        var composer = document.getElementById('composer-text');
+        if (composer) {
+          composer.oninput = function () { autoResizeTextarea(composer); };
+          composer.onkeydown = function (e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              var t = composer.value.trim();
+              if (t) {
+                var card = criarCard(composerColunaId, t);
+                composerColunaId = null;
+                if (card) { focusedCardId = card.id; toast('Card criado'); }
+              } else {
+                composerColunaId = null;
+              }
+              render();
+            }
+            if (e.key === 'Escape') { composerColunaId = null; render(); }
+          };
+        }
+
+        board.querySelectorAll('.kanban-card').forEach(function (cardEl) {
+          var cardId = cardEl.dataset.cardId;
+          cardEl.addEventListener('dragstart', function (e) {
+            dragCardId = cardId;
+            cardEl.classList.add('dragging');
+            cardEl.setAttribute('aria-grabbed', 'true');
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', cardId);
+          });
+          cardEl.addEventListener('dragend', function () {
+            dragCardId = null;
+            cardEl.classList.remove('dragging');
+            cardEl.setAttribute('aria-grabbed', 'false');
+            board.querySelectorAll('.coluna-cards').forEach(function (z) { z.classList.remove('drag-over'); });
+            render();
+          });
+        });
+
+        board.querySelectorAll('.coluna-cards').forEach(function (zone) {
+          zone.addEventListener('dragover', function (e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            zone.classList.add('drag-over');
+            zone.setAttribute('aria-dropeffect', 'move');
+          });
+          zone.addEventListener('dragleave', function (e) {
+            if (!zone.contains(e.relatedTarget)) zone.classList.remove('drag-over');
+          });
+          zone.addEventListener('drop', function (e) {
+            e.preventDefault();
+            zone.classList.remove('drag-over');
+            var cardId = e.dataTransfer.getData('text/plain') || dragCardId;
+            if (!cardId) return;
+            var colId = zone.dataset.dropCol;
+            var targetCard = e.target.closest('.kanban-card:not(.ghost)');
+            var ordem;
+            if (targetCard && targetCard.dataset.cardId && targetCard.dataset.cardId !== cardId) {
+              var lista = cardsNaColuna(colId).filter(function (c) { return c.id !== cardId; });
+              ordem = lista.findIndex(function (c) { return c.id === targetCard.dataset.cardId; });
+              if (ordem < 0) ordem = lista.length;
+            } else {
+              var lista2 = cardsNaColuna(colId).filter(function (c) { return c.id !== cardId; });
+              ordem = lista2.length;
+            }
+            moverCard(cardId, colId, ordem);
+            var col = findColuna(colId);
+            toast('Card movido');
+            anunciar('Movido para ' + (col ? col.titulo : 'coluna'));
+            render();
+          });
+        });
+      }
+
+      function finalizarEdicao(cardId, texto) {
+        texto = String(texto || '').trim();
+        if (!texto) {
+          excluirCard(cardId, true);
+        } else {
+          editarCard(cardId, { texto: texto });
+        }
+        editingCardId = null;
+        render();
+      }
+
+      function renderPrefsCores() {
+        document.getElementById('prefs-cores').innerHTML = CORES.map(function (cor) {
+          return '<button type="button" class="cor-btn cor-' + cor + (prefs.corPadraoCard === cor ? ' ativo' : '') + '" data-pref-cor="' + cor + '" aria-label="Cor ' + cor + '"></button>';
+        }).join('');
+        document.querySelectorAll('[data-pref-cor]').forEach(function (btn) {
+          btn.onclick = function () {
+            prefs.corPadraoCard = btn.dataset.prefCor;
+            renderPrefsCores();
+          };
+        });
+      }
+
+      document.getElementById('btn-header-menu').onclick = function (e) {
+        e.stopPropagation();
+        var p = document.getElementById('header-actions');
+        var o = !p.classList.contains('is-open');
+        p.classList.toggle('is-open', o);
+        this.setAttribute('aria-expanded', o);
+      };
+      document.addEventListener('click', function () {
+        closeMenu();
+        if (openColunaMenuId) { openColunaMenuId = null; render(); }
+      });
+      document.getElementById('header-actions').addEventListener('click', function (e) { e.stopPropagation(); });
+
+      document.getElementById('btn-add-coluna').onclick = function () {
+        if (state.colunas.length >= MAX_COLUNAS) return;
+        document.getElementById('input-coluna-titulo').value = '';
+        openOverlay('modal-coluna');
+      };
+      document.getElementById('btn-salvar-coluna').onclick = function () {
+        var t = document.getElementById('input-coluna-titulo').value.trim();
+        if (!t) { toast('Digite um nome.'); return; }
+        criarColuna(t);
+        closeOverlay('modal-coluna');
+        render();
+        toast('Coluna criada');
+      };
+      document.getElementById('btn-cancelar-coluna').onclick = function () { closeOverlay('modal-coluna'); };
+      document.getElementById('btn-fechar-coluna').onclick = function () { closeOverlay('modal-coluna'); };
+      document.getElementById('modal-coluna').onclick = function (e) { if (e.target.id === 'modal-coluna') closeOverlay('modal-coluna'); };
+      document.getElementById('input-coluna-titulo').onkeydown = function (e) {
+        if (e.key === 'Enter') document.getElementById('btn-salvar-coluna').click();
+      };
+
+      document.getElementById('btn-prefs').onclick = function () {
+        document.getElementById('pref-confirmar-excluir').checked = prefs.confirmarExcluir;
+        renderPrefsCores();
+        openOverlay('prefs-overlay');
+        closeMenu();
+      };
+      document.getElementById('btn-salvar-prefs').onclick = function () {
+        prefs.confirmarExcluir = document.getElementById('pref-confirmar-excluir').checked;
+        savePrefs();
+        closeOverlay('prefs-overlay');
+        toast('Preferências salvas');
+      };
+      document.getElementById('btn-fechar-prefs').onclick = function () { closeOverlay('prefs-overlay'); };
+      document.getElementById('prefs-overlay').onclick = function (e) { if (e.target.id === 'prefs-overlay') closeOverlay('prefs-overlay'); };
+
+      document.getElementById('btn-exportar').onclick = function () { exportarJson(); closeMenu(); };
+      document.getElementById('btn-importar').onclick = function () {
+        document.getElementById('input-import-json').click();
+        closeMenu();
+      };
+      document.getElementById('input-import-json').onchange = function () {
+        if (this.files && this.files[0]) importarJson(this.files[0]);
+        this.value = '';
+      };
+
+      document.getElementById('btn-ajuda').onclick = function () { openOverlay('help-overlay'); closeMenu(); };
+      document.getElementById('btn-fechar-ajuda').onclick = function () { closeOverlay('help-overlay'); };
+      document.getElementById('help-overlay').onclick = function (e) { if (e.target.id === 'help-overlay') closeOverlay('help-overlay'); };
+      document.querySelectorAll('.help-topic-toggle').forEach(function (btn) {
+        btn.onclick = function () { btn.closest('.help-topic').classList.toggle('open'); };
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeMenu();
+          closeOverlay('modal-coluna');
+          closeOverlay('prefs-overlay');
+          closeOverlay('help-overlay');
+          if (composerColunaId) { composerColunaId = null; render(); return; }
+          if (editingCardId) { editingCardId = null; render(); return; }
+        }
+        if (e.ctrlKey && e.key === 'n') {
+          e.preventDefault();
+          var col = focusedColunaId ? findColuna(focusedColunaId) : colunaTodo();
+          if (col) { composerColunaId = col.id; render(); }
+        }
+        if (e.key === 'Delete' && focusedCardId && !editingCardId && !composerColunaId) {
+          var active = document.activeElement;
+          if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) return;
+          excluirCard(focusedCardId);
+          render();
+        }
+      });
+
+      loadPrefs();
+      loadState();
+      if (!state.colunas.length) state = estadoInicial();
+      corrigirTitulosPadrao();
+      seedIfEmpty();
+      render();
+    })();
+  </script>
+
+<script>
+(function () {
+  var btn = document.getElementById('btn-voltar');
+  if (!btn) return;
+  if (window.history.length <= 1) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    history.back();
+  });
+})();
+</script>
+</body>
+</html>

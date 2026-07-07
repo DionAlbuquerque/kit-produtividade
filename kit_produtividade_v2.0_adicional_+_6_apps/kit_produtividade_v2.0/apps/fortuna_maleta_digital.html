@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%201024%201024%22%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22%23000000%22%3E%3Cpath%20d%3D%22M804.6%20473.9v292.6c0%2021.9-17.8%2039.7-39.7%2039.7H259.7c-21.9%200-39.7-17.8-39.7-39.7V473.9h-18.8c-21.9%200-39.7-17.8-39.7-39.7v-68.3c0-21.9%2017.8-39.7%2039.7-39.7h622.1c21.9%200%2039.7%2017.8%2039.7%2039.7v68.3c0%2021.9-17.8%2039.7-39.7%2039.7h-18.7z%22%20fill%3D%22%23ffffff%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M764.9%20832.7H259.7c-36.5%200-66.2-29.7-66.2-66.2V499.9c-32.9-3.8-58.5-31.9-58.5-65.7v-68.3c0-36.5%2029.7-66.2%2066.2-66.2h622.1c36.5%200%2066.2%2029.7%2066.2%2066.2v68.3c0%2033.9-25.6%2061.9-58.5%2065.7v266.6c0.1%2036.5-29.6%2066.2-66.1%2066.2z%20m-563.7-480c-7.3%200-13.2%205.9-13.2%2013.2v68.3c0%207.3%205.9%2013.2%2013.2%2013.2h45.2v319.1c0%207.3%205.9%2013.2%2013.2%2013.2h505.3c7.3%200%2013.2-5.9%2013.2-13.2V447.4h45.2c7.3%200%2013.2-5.9%2013.2-13.2v-68.3c0-7.3-5.9-13.2-13.2-13.2H201.2z%22%20fill%3D%22%23d97706%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M473.3%20492.3h78v295.4h-78z%22%20fill%3D%22%23f39c12%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M239.5%20447.4h545.6v51.7H239.5z%22%20fill%3D%22%23d97706%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M305.751%20228.226l19.659-11.35c15.502-8.95%2035.246-3.952%2044.665%2011.163l41.115%2066.213-104.068%202.35-13.486-23.16c-9.237-15.799-3.82-36.016%2011.979-45.252%200.05%200.086%200.05%200.086%200.136%200.036z%22%20fill%3D%22%23f39c12%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M277.11%20350.417l-29.174-50.129c-23.786-41-9.93-93.801%2031.069-117.588l0.26-0.15%2019.658-11.35c40.444-23.35%2091.48-10.553%20116.078%2029.053l90.15%20144.944-228.041%205.22z%20m28.641-122.19l-0.346%200.2c-15.539%209.086-20.906%2029.39-11.806%2045.151l13.437%2023.073%20104.154-2.399-41.115-66.213c-9.52-15.288-29.163-20.113-44.665-11.163l-19.659%2011.35zM414.8%20492.3h58.5v295.4h-58.5zM551.3%20492.3h58.5v295.4h-58.5z%22%20fill%3D%22%23d97706%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M716.76%20228.266l-19.66-11.35c-15.501-8.95-35.245-3.952-44.665%2011.163l-41.115%2066.213%20104.068%202.349%2013.437-23.073c9.237-15.798%203.82-36.015-11.979-45.252l-0.086-0.05z%22%20fill%3D%22%23f39c12%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M745.364%20350.32l-228.041-5.22%2090.15-144.943c24.649-39.694%2075.634-52.404%20116.078-29.054l20.611%2011.9c19.509%2011.61%2033.455%2030.054%2039.262%2051.997%205.88%2022.217%202.787%2045.373-8.8%2065.241l-29.26%2050.08zM611.27%20294.38l104.068%202.349%2013.487-23.16c4.4-7.62%205.655-16.596%203.386-25.065-2.22-8.556-7.707-15.65-15.278-20.137l-19.832-11.45c-15.589-9-35.196-4.039-44.666%2011.163l-41.165%2066.3z%22%20fill%3D%22%23d97706%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>Fortuna — Maleta Digital</title>
+  <style>
+    :root {
+      --cor-primaria: #0d9488; --cor-accent: #d97706; --cor-fundo: #f7f5f2;
+      --cor-superficie: #ffffff; --cor-texto: #1c1917; --cor-texto-suave: #78716c;
+      --cor-borda: #e7e5e4; --cor-primaria-suave: rgba(13, 148, 136, 0.14);
+      --cor-accent-suave: rgba(217, 119, 6, 0.14); --sombra-card: 0 1px 3px rgba(28, 25, 23, 0.06);
+      --raio: 12px; --transicao: 150ms ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--cor-fundo); color: var(--cor-texto); line-height: 1.5; min-height: 100vh; }
+    .header { position: sticky; top: 0; z-index: 100; background: var(--cor-superficie); border-bottom: 1px solid var(--cor-borda); padding: 6px 12px; }
+    .header::before { content: ''; display: block; height: 3px; margin: -6px -12px 6px; background: linear-gradient(90deg, var(--cor-primaria), #14b8a6); }
+    .header-bar { display: flex; align-items: center; gap: 8px; position: relative; min-height: 32px; }
+    .header-brand { display: flex; align-items: center; gap: 8px; margin: 0; min-width: 0; flex-shrink: 0; }
+    .brand-logo { font-size: 1.125rem; line-height: 1; flex-shrink: 0; }
+    .brand-logo svg, .brand-logo .app-icone-svg-inner { width: 1.75rem; height: 1.75rem; display: block; }
+    .brand-inline { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+    .brand-nome { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+            .brand-maleta-digital {
+      display: inline-flex; align-items: center; gap: 0.35em;
+      padding: 3px 7px 3px 5px; border-radius: 999px;
+      background: var(--cor-primaria-suave);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      font-size: 0.625rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+    a.brand-maleta-digital {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.brand-maleta-digital:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    a.brand-maleta-digital:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+
+.brand-maleta-digital .brand-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 1em; height: 1em;
+      font-size: 0.6875rem; line-height: 1;
+    }
+
+    .brand-maleta-digital .brand-label {
+      display: inline-flex; align-items: center; gap: 0.15em;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .brand-word { line-height: 1; display: inline-block; }
+
+.brand-word.brand-maleta { color: var(--cor-accent); font-weight: 700; }
+    .brand-word.brand-digital { color: var(--cor-primaria); font-weight: 800; }
+    #contagem { font-size: 0.6875rem; color: var(--cor-texto-suave); white-space: nowrap; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    #contagem strong { color: var(--cor-texto); font-weight: 600; }
+    .btn-header-novo { height: 28px; padding: 0 10px; font-size: 0.75rem; flex-shrink: 0; line-height: 1; }
+    .header-menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--cor-borda); border-radius: 6px; background: var(--cor-superficie); cursor: pointer; font-family: inherit; font-size: 0.875rem; flex-shrink: 0; }
+    .header-actions { display: none; position: absolute; top: calc(100% + 4px); right: 0; flex-direction: column; gap: 4px; min-width: 200px; padding: 6px; background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 120; }
+    .header-actions.is-open { display: flex; }
+    .header-actions .btn { width: 100%; justify-content: flex-start; font-size: 0.8125rem; padding: 7px 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--cor-borda); border-radius: 8px; background: var(--cor-superficie); font-size: 0.875rem; font-weight: 500; cursor: pointer; font-family: inherit; white-space: nowrap; transition: background var(--transicao), filter var(--transicao); }
+    .btn:hover:not(:disabled):not(.btn-primary):not(.btn-accent) { background: var(--cor-fundo); }
+    .btn:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .btn-primary { background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-accent { background: var(--cor-accent); color: #fff; border-color: var(--cor-accent); }
+    .btn-accent:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--cor-texto-suave); }
+    .btn-ghost:hover { background: var(--cor-fundo); color: var(--cor-texto); }
+    .btn-fav.ativo { color: var(--cor-accent); }
+    main { max-width: 1100px; margin: 0 auto; padding: 12px 16px 16px; }
+    #gacha-area { background: linear-gradient(135deg, var(--cor-primaria-suave), var(--cor-accent-suave)); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 32px 20px; margin-bottom: 16px; box-shadow: var(--sombra-card); text-align: center; }
+    .gacha-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cor-primaria); margin-bottom: 16px; }
+    .gacha-resultado { min-height: 80px; margin-bottom: 20px; }
+    .gacha-texto { font-size: clamp(1.125rem, 3vw, 1.5rem); font-weight: 600; line-height: 1.45; margin-bottom: 8px; }
+    .gacha-meta { font-size: 0.875rem; color: var(--cor-texto-suave); }
+    .gacha-placeholder { color: var(--cor-texto-suave); font-size: 0.9375rem; }
+    .btn-abrir-sorte {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 200px; padding: 18px 36px; font-size: 1.25rem; font-weight: 700;
+      border: none; border-radius: 999px; cursor: pointer; font-family: inherit;
+      background: linear-gradient(135deg, var(--cor-accent), #ea580c);
+      color: #fff; box-shadow: 0 6px 20px rgba(217, 119, 6, 0.4);
+      transition: transform var(--transicao), box-shadow var(--transicao);
+    }
+    .btn-abrir-sorte:hover:not(:disabled) { transform: scale(1.03); box-shadow: 0 8px 28px rgba(217, 119, 6, 0.5); }
+    .btn-abrir-sorte.shaking { animation: shake 0.55s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0) rotate(0); }
+      10% { transform: translateX(-6px) rotate(-3deg); }
+      20% { transform: translateX(6px) rotate(3deg); }
+      30% { transform: translateX(-5px) rotate(-2deg); }
+      40% { transform: translateX(5px) rotate(2deg); }
+      50% { transform: translateX(-4px) rotate(-1deg); }
+      60% { transform: translateX(4px) rotate(1deg); }
+      70% { transform: translateX(-2px); }
+      80% { transform: translateX(2px); }
+    }
+    .gacha-acoes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+    .gacha-cooldown { font-size: 0.8125rem; color: var(--cor-accent); margin-top: 10px; font-weight: 600; }
+    .badge-raridade { display: inline-block; font-size: 0.6875rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .badge-raridade.comum { background: var(--cor-fundo); color: var(--cor-texto-suave); border: 1px solid var(--cor-borda); }
+    .badge-raridade.rara { background: var(--cor-primaria-suave); color: var(--cor-primaria); border: 1px solid rgba(13,148,136,0.3); }
+    .badge-raridade.favorita { background: var(--cor-accent-suave); color: var(--cor-accent); border: 1px solid rgba(217,119,6,0.35); }
+    #toolbar { background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 12px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--sombra-card); }
+    .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    #busca { flex: 1; min-width: 160px; padding: 9px 12px; border: 1px solid var(--cor-borda); border-radius: 8px; font-size: 0.875rem; font-family: inherit; }
+    #busca:focus { outline: none; border-color: var(--cor-primaria); box-shadow: 0 0 0 3px var(--cor-primaria-suave); }
+    #chips-categorias, #chips-raridade { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; width: 100%; }
+    #chips-categorias::-webkit-scrollbar, #chips-raridade::-webkit-scrollbar { display: none; }
+    .chip-cat { flex-shrink: 0; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cor-borda); background: var(--cor-superficie); font-size: 0.8125rem; cursor: pointer; font-family: inherit; }
+    .chip-cat[aria-selected="true"] { background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria); }
+    .toggle-fav { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; cursor: pointer; user-select: none; }
+    .toggle-fav input { accent-color: var(--cor-accent); }
+    #ordem-lista { padding: 7px 10px; border: 1px solid var(--cor-borda); border-radius: 8px; font-size: 0.8125rem; font-family: inherit; }
+    #lista-frases { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .fortuna-card { background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 14px 16px; box-shadow: var(--sombra-card); display: flex; flex-direction: column; gap: 8px; }
+    .fortuna-card.focado { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+    .fortuna-card.favorito { border-left: 3px solid var(--cor-accent); }
+    .fortuna-card-texto { font-size: 0.9375rem; line-height: 1.45; word-break: break-word; flex: 1; }
+    .badge-cat { display: inline-block; font-size: 0.6875rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--cor-fundo); color: var(--cor-texto-suave); border: 1px solid var(--cor-borda); width: fit-content; }
+    .fortuna-card-acoes { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: var(--cor-superficie); border: 1px dashed var(--cor-borda); border-radius: var(--raio); color: var(--cor-texto-suave); }
+    .empty-state .icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; padding: 16px; opacity: 0; visibility: hidden; transition: opacity var(--transicao), visibility var(--transicao); }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+    .modal { background: var(--cor-superficie); border-radius: var(--raio); width: min(480px, 100%); max-height: 90vh; overflow-y: auto; box-shadow: 0 8px 32px rgba(0,0,0,0.15); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px; border-bottom: 1px solid var(--cor-borda); }
+    .modal-header h2 { font-size: 1.125rem; }
+    .modal-body { padding: 16px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid var(--cor-borda); border-radius: 8px; font-size: 0.9375rem; font-family: inherit; }
+    .form-group textarea { min-height: 100px; resize: vertical; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--cor-primaria); box-shadow: 0 0 0 3px var(--cor-primaria-suave); }
+    .form-hint { font-size: 0.75rem; color: var(--cor-texto-suave); margin-top: 4px; }
+    .form-row { display: flex; gap: 8px; align-items: flex-end; }
+    .form-row .form-group { flex: 1; margin-bottom: 0; }
+    .form-actions { display: flex; gap: 8px; justify-content: flex-end; padding: 0 16px 16px; }
+    .drawer-overlay, .help-overlay { position: fixed; inset: 0; z-index: 250; background: rgba(0,0,0,0.4); opacity: 0; visibility: hidden; transition: opacity var(--transicao), visibility var(--transicao); }
+    .drawer-overlay.open, .help-overlay.open { opacity: 1; visibility: visible; }
+    .drawer { position: fixed; top: 0; right: 0; width: min(400px, 100vw); height: 100vh; background: var(--cor-superficie); z-index: 251; transform: translateX(100%); transition: transform 250ms ease; display: flex; flex-direction: column; }
+    .drawer-overlay.open .drawer { transform: translateX(0); }
+    .drawer-header, .help-header { display: flex; justify-content: space-between; align-items: center; padding: 16px; border-bottom: 1px solid var(--cor-borda); }
+    .drawer-body, .help-body { flex: 1; overflow-y: auto; padding: 16px; }
+    .drawer-footer { padding: 12px 16px; border-top: 1px solid var(--cor-borda); }
+    .help-overlay { display: flex; align-items: center; padding: 16px; z-index: 300; }
+    .help-modal { background: var(--cor-superficie); border-radius: var(--raio); width: min(520px, 100%); max-height: 85vh; display: flex; flex-direction: column; margin: auto; }
+    .help-topic { border-bottom: 1px solid var(--cor-borda); }
+    .help-topic-toggle { width: 100%; padding: 12px 0; border: none; background: none; font-weight: 600; text-align: left; cursor: pointer; font-family: inherit; }
+    .help-topic-content { display: none; padding-bottom: 12px; font-size: 0.875rem; color: var(--cor-texto-suave); line-height: 1.55; }
+    .help-topic.open .help-topic-content { display: block; }
+    .help-topic-content ul { margin: 8px 0 8px 18px; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px); z-index: 400; background: var(--cor-texto); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.875rem; opacity: 0; visibility: hidden; transition: all 280ms ease; }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
+    #input-import-json { display: none; }
+    @media (max-width: 767px) {
+      .brand-maleta-digital, #contagem { display: none; }
+      .btn-header-novo span.btn-label { display: none; }
+      #lista-frases { grid-template-columns: 1fr; }
+      .btn-abrir-sorte { min-width: 160px; padding: 16px 28px; font-size: 1.1rem; }
+      .help-overlay { align-items: flex-end; padding: 0; }
+      .help-modal { width: 100%; max-height: 92vh; border-radius: var(--raio) var(--raio) 0 0; }
+    }
+    @media (max-width: 480px) { .brand-nome { display: none; } }
+  
+    .btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--cor-borda, #e7e5e4);
+      border-radius: 6px;
+      background: var(--cor-superficie, #fff);
+      color: var(--cor-texto, #1c1917);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-voltar[hidden] { display: none !important; }
+
+    .btn-voltar:hover { background: var(--cor-fundo, #f7f5f2); }
+
+    .btn-voltar:focus-visible {
+      outline: 2px solid var(--cor-primaria, #0d9488);
+      outline-offset: 2px;
+    }
+
+    .header-top .btn-voltar { margin-right: 4px; }
+
+  </style>
+</head>
+<body>
+  <header class="header" title="Sorteie frases e mensagens — copie na hora, offline.">
+    <div class="header-bar">
+      <button type="button" class="btn-voltar" id="btn-voltar" hidden aria-label="Voltar à página anterior">← Voltar</button>
+      <h1 class="header-brand">
+        <span class="brand-logo" aria-hidden="true"><svg class="app-icone-svg-inner" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" fill="#000000"><path d="M804.6 473.9v292.6c0 21.9-17.8 39.7-39.7 39.7H259.7c-21.9 0-39.7-17.8-39.7-39.7V473.9h-18.8c-21.9 0-39.7-17.8-39.7-39.7v-68.3c0-21.9 17.8-39.7 39.7-39.7h622.1c21.9 0 39.7 17.8 39.7 39.7v68.3c0 21.9-17.8 39.7-39.7 39.7h-18.7z" fill="#ffffff"></path><path d="M764.9 832.7H259.7c-36.5 0-66.2-29.7-66.2-66.2V499.9c-32.9-3.8-58.5-31.9-58.5-65.7v-68.3c0-36.5 29.7-66.2 66.2-66.2h622.1c36.5 0 66.2 29.7 66.2 66.2v68.3c0 33.9-25.6 61.9-58.5 65.7v266.6c0.1 36.5-29.6 66.2-66.1 66.2z m-563.7-480c-7.3 0-13.2 5.9-13.2 13.2v68.3c0 7.3 5.9 13.2 13.2 13.2h45.2v319.1c0 7.3 5.9 13.2 13.2 13.2h505.3c7.3 0 13.2-5.9 13.2-13.2V447.4h45.2c7.3 0 13.2-5.9 13.2-13.2v-68.3c0-7.3-5.9-13.2-13.2-13.2H201.2z" fill="#d97706"></path><path d="M473.3 492.3h78v295.4h-78z" fill="#f39c12"></path><path d="M239.5 447.4h545.6v51.7H239.5z" fill="#d97706"></path><path d="M305.751 228.226l19.659-11.35c15.502-8.95 35.246-3.952 44.665 11.163l41.115 66.213-104.068 2.35-13.486-23.16c-9.237-15.799-3.82-36.016 11.979-45.252 0.05 0.086 0.05 0.086 0.136 0.036z" fill="#f39c12"></path><path d="M277.11 350.417l-29.174-50.129c-23.786-41-9.93-93.801 31.069-117.588l0.26-0.15 19.658-11.35c40.444-23.35 91.48-10.553 116.078 29.053l90.15 144.944-228.041 5.22z m28.641-122.19l-0.346 0.2c-15.539 9.086-20.906 29.39-11.806 45.151l13.437 23.073 104.154-2.399-41.115-66.213c-9.52-15.288-29.163-20.113-44.665-11.163l-19.659 11.35zM414.8 492.3h58.5v295.4h-58.5zM551.3 492.3h58.5v295.4h-58.5z" fill="#d97706"></path><path d="M716.76 228.266l-19.66-11.35c-15.501-8.95-35.245-3.952-44.665 11.163l-41.115 66.213 104.068 2.349 13.437-23.073c9.237-15.798 3.82-36.015-11.979-45.252l-0.086-0.05z" fill="#f39c12"></path><path d="M745.364 350.32l-228.041-5.22 90.15-144.943c24.649-39.694 75.634-52.404 116.078-29.054l20.611 11.9c19.509 11.61 33.455 30.054 39.262 51.997 5.88 22.217 2.787 45.373-8.8 65.241l-29.26 50.08zM611.27 294.38l104.068 2.349 13.487-23.16c4.4-7.62 5.655-16.596 3.386-25.065-2.22-8.556-7.707-15.65-15.278-20.137l-19.832-11.45c-15.589-9-35.196-4.039-44.666 11.163l-41.165 66.3z" fill="#d97706"></path></svg></span>
+        <span class="brand-inline">
+          <span class="brand-nome">Fortuna</span>
+          <a class="brand-maleta-digital" href="https://maletadigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Maleta Digital — abrir site em nova aba"><span class="brand-icon" aria-hidden="true">🧰</span><span class="brand-label"><span class="brand-word brand-maleta">Maleta</span><span class="brand-word brand-digital">Digital</span></span></a>
+        </span>
+      </h1>
+      <p id="contagem" aria-live="polite" aria-atomic="true"></p>
+      <button type="button" class="btn btn-primary btn-header-novo" id="btn-nova-header" aria-label="Nova frase">+<span class="btn-label"> Nova frase</span></button>
+      <button type="button" class="header-menu-btn" id="btn-header-menu" aria-expanded="false" aria-controls="header-actions" aria-label="Menu">☰</button>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" id="btn-exportar">💾 Exportar JSON</button>
+        <button type="button" class="btn" id="btn-importar-json">📂 Importar JSON</button>
+        <button type="button" class="btn" id="btn-prefs">⚙️ Preferências</button>
+        <button type="button" class="btn" id="btn-ajuda">📖 Ajuda</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="gacha-area" aria-labelledby="gacha-label">
+      <p class="gacha-label" id="gacha-label">🎲 Abra sua sorte</p>
+      <div class="gacha-resultado" id="gacha-resultado">
+        <p class="gacha-placeholder">Toque no botão para sortear uma mensagem!</p>
+      </div>
+      <button type="button" class="btn-abrir-sorte" id="btn-abrir-sorte">Abrir sorte</button>
+      <p class="gacha-cooldown" id="gacha-cooldown" hidden></p>
+      <div class="gacha-acoes" id="gacha-acoes" hidden>
+        <button type="button" class="btn btn-accent" id="btn-copiar-resultado">Copiar resultado</button>
+        <button type="button" class="btn btn-ghost btn-fav" id="btn-fav-resultado">★ Favoritar</button>
+      </div>
+    </section>
+
+    <div id="toolbar" role="toolbar" aria-label="Filtrar frases">
+      <div class="toolbar-row">
+        <input type="search" id="busca" placeholder="Buscar frases…" aria-label="Buscar frases">
+        <select id="ordem-lista" aria-label="Ordenar lista">
+          <option value="recentes">Mais recentes</option>
+          <option value="antigas">Mais antigas</option>
+          <option value="az">A → Z</option>
+          <option value="za">Z → A</option>
+        </select>
+      </div>
+      <div class="toolbar-row">
+        <div id="chips-categorias" role="tablist" aria-label="Categorias"></div>
+      </div>
+      <div class="toolbar-row">
+        <div id="chips-raridade" role="tablist" aria-label="Raridade"></div>
+      </div>
+      <div class="toolbar-row">
+        <label class="toggle-fav">
+          <input type="checkbox" id="filtro-favoritos"> ★ Só favoritos
+        </label>
+      </div>
+    </div>
+
+    <div id="lista-frases" role="list"></div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="input-import-json" accept="application/json,.json">
+
+  <div class="modal-overlay" id="modal-frase" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modal-frase-title" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-frase-title">Nova frase</h2>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-fechar-frase" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-frase-id" value="">
+        <div class="form-group">
+          <label for="frase-texto">Texto *</label>
+          <textarea id="frase-texto" rows="4" maxlength="2000" required placeholder="Digite a mensagem…"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="flex:1;margin-bottom:14px">
+            <label for="frase-categoria">Categoria</label>
+            <select id="frase-categoria"></select>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-nova-categoria" style="margin-bottom:14px">+ Nova categoria</button>
+        </div>
+        <div class="form-group">
+          <label for="frase-raridade">Raridade</label>
+          <select id="frase-raridade">
+            <option value="comum">Comum</option>
+            <option value="rara">Rara</option>
+            <option value="favorita">Favorita</option>
+          </select>
+          <p class="form-hint">Raras e favoritas têm menor chance no sorteio.</p>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="btn-cancelar-frase">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-salvar-frase">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-overlay" id="prefs-overlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-labelledby="prefs-title" aria-modal="true">
+      <div class="drawer-header">
+        <h2 id="prefs-title">⚙️ Preferências</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-prefs" aria-label="Fechar">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="form-group">
+          <label><input type="checkbox" id="pref-cooldown"> Cooldown de 1 hora entre sorteios</label>
+          <p class="form-hint">Limita quantas vezes você pode abrir a sorte por hora.</p>
+        </div>
+        <div class="form-group">
+          <label for="pref-ordem">Ordenação padrão</label>
+          <select id="pref-ordem">
+            <option value="recentes">Mais recentes</option>
+            <option value="antigas">Mais antigas</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+          </select>
+        </div>
+        <p class="form-hint">Dados salvos apenas neste navegador.</p>
+      </div>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-primary" id="btn-salvar-prefs">Salvar</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="help-overlay" id="help-overlay" aria-hidden="true">
+    <div class="help-modal" role="dialog" aria-labelledby="help-title" aria-modal="true">
+      <div class="help-header">
+        <h2 id="help-title">📖 Ajuda — Fortuna</h2>
+        <button type="button" class="btn btn-sm" id="btn-fechar-ajuda" aria-label="Fechar">✕</button>
+      </div>
+      <div class="help-body">
+        <div class="help-topic open">
+          <button type="button" class="help-topic-toggle">Como funciona</button>
+          <div class="help-topic-content">
+            <p>Sorteie mensagens inspiradoras, engraçadas ou motivacionais. Cadastre as suas e marque favoritos.</p>
+            <ul>
+              <li><strong>Abrir sorte</strong> — sorteio ponderado por raridade</li>
+              <li><strong>Comum</strong> 70% · <strong>Rara</strong> 25% · <strong>Favorita</strong> 5%</li>
+              <li><strong>Cooldown</strong> — opcional, 1 hora entre sorteios</li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Backup JSON</button>
+          <div class="help-topic-content"><p>Exporte e importe com mesclagem por id.</p></div>
+        </div>
+        <div class="help-topic">
+          <button type="button" class="help-topic-toggle">Privacidade</button>
+          <div class="help-topic-content"><p>Tudo fica no <strong>localStorage</strong>. Nada é enviado à rede.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+      function migrateStorageKey(newKey, oldKeys) {
+        if (localStorage.getItem(newKey) != null) return;
+        for (var i = 0; i < oldKeys.length; i++) {
+          var legacy = localStorage.getItem(oldKeys[i]);
+          if (legacy != null) { localStorage.setItem(newKey, legacy); return; }
+        }
+      }
+(function () {
+      'use strict';
+      var STORAGE_DATA = 'maletadigital-fortuna-data';
+      migrateStorageKey('maletadigital-fortuna-data', ['kitlocal-fortuna-data']);
+      var STORAGE_PREFS = 'maletadigital-fortuna-prefs';
+      migrateStorageKey('maletadigital-fortuna-prefs', ['kitlocal-fortuna-prefs']);
+      var STORAGE_COOLDOWN = 'maletadigital-fortuna-cooldown';
+      migrateStorageKey('maletadigital-fortuna-cooldown', ['kitlocal-fortuna-cooldown']);
+      var CATEGORIAS_PADRAO = ['Geral', 'Motivação', 'Humor', 'Gratidão', 'Sabedoria'];
+      var RARIDADES = ['comum', 'rara', 'favorita'];
+      var PESOS_RARIDADE = { comum: 70, rara: 25, favorita: 5 };
+      var COOLDOWN_MS = 60 * 60 * 1000;
+
+      var frases = [];
+      var categoriasCustom = [];
+      var prefs = { cooldownAtivo: false, ordemLista: 'recentes' };
+      var filtroBusca = '';
+      var filtroCategoria = 'Todas';
+      var filtroRaridade = 'Todas';
+      var filtroFavoritos = false;
+      var focadoId = null;
+      var resultadoId = null;
+      var toastTimer = null;
+      var cooldownTimer = null;
+
+      var SEED = [
+        { texto: 'Hoje é um bom dia para começar de novo.', categoria: 'Motivação', raridade: 'comum' },
+        { texto: 'Pequenos passos levam a grandes conquistas.', categoria: 'Motivação', raridade: 'comum' },
+        { texto: 'A sorte favorece quem se prepara.', categoria: 'Sabedoria', raridade: 'rara' },
+        { texto: 'Você é mais capaz do que imagina. Confie.', categoria: 'Motivação', raridade: 'rara' },
+        { texto: '✨ Mensagem especial: o universo conspira a seu favor!', categoria: 'Gratidão', raridade: 'favorita' },
+        { texto: 'Ria mais. A vida é curta demais para levar tudo a sério.', categoria: 'Humor', raridade: 'comum' }
+      ];
+
+      function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+      function gerarId() { return (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : 'ft_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8); }
+      function agoraIso() { return new Date().toISOString(); }
+
+      function labelRaridade(r) {
+        if (r === 'rara') return 'Rara';
+        if (r === 'favorita') return 'Favorita';
+        return 'Comum';
+      }
+
+      function todasCategorias() {
+        var set = {};
+        CATEGORIAS_PADRAO.forEach(function (c) { set[c] = true; });
+        categoriasCustom.forEach(function (c) { if (c) set[c] = true; });
+        frases.forEach(function (f) { if (f.categoria) set[f.categoria] = true; });
+        return Object.keys(set).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
+      }
+
+      function seedIfEmpty() {
+        if (frases.length) return;
+        SEED.forEach(function (s) {
+          frases.push({ id: gerarId(), texto: s.texto, categoria: s.categoria, raridade: s.raridade, favorito: false, criadoEm: agoraIso(), atualizadoEm: agoraIso() });
+        });
+        saveData();
+      }
+
+      function saveData() {
+        try { localStorage.setItem(STORAGE_DATA, JSON.stringify({ frases: frases, categoriasCustom: categoriasCustom, versao: 1 })); } catch (e) {}
+      }
+
+      function loadData() {
+        try {
+          var raw = localStorage.getItem(STORAGE_DATA);
+          if (!raw) return;
+          var data = JSON.parse(raw);
+          if (data && Array.isArray(data.frases)) frases = data.frases;
+          if (data && Array.isArray(data.categoriasCustom)) categoriasCustom = data.categoriasCustom;
+        } catch (e) { frases = []; categoriasCustom = []; }
+      }
+
+      function getUltimoSorteio() {
+        try { return parseInt(localStorage.getItem(STORAGE_COOLDOWN) || '0', 10); } catch (e) { return 0; }
+      }
+
+      function setUltimoSorteio(ts) {
+        try { localStorage.setItem(STORAGE_COOLDOWN, String(ts)); } catch (e) {}
+      }
+
+      function cooldownRestante() {
+        if (!prefs.cooldownAtivo) return 0;
+        var ultimo = getUltimoSorteio();
+        if (!ultimo) return 0;
+        var rest = COOLDOWN_MS - (Date.now() - ultimo);
+        return rest > 0 ? rest : 0;
+      }
+
+      function formatarTempo(ms) {
+        var min = Math.ceil(ms / 60000);
+        if (min >= 60) {
+          var h = Math.floor(min / 60);
+          var m = min % 60;
+          return h + 'h' + (m ? ' ' + m + 'min' : '');
+        }
+        return min + ' min';
+      }
+
+      function savePrefs() { try { localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs)); } catch (e) {} }
+      function loadPrefs() {
+        try {
+          var p = JSON.parse(localStorage.getItem(STORAGE_PREFS) || '{}');
+          if (typeof p.cooldownAtivo === 'boolean') prefs.cooldownAtivo = p.cooldownAtivo;
+          if (p.ordemLista) prefs.ordemLista = p.ordemLista;
+        } catch (e) {}
+        document.getElementById('pref-cooldown').checked = prefs.cooldownAtivo;
+        document.getElementById('pref-ordem').value = prefs.ordemLista;
+        document.getElementById('ordem-lista').value = prefs.ordemLista;
+      }
+
+      function toast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg; el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000);
+      }
+
+      function porId(id) { return frases.find(function (f) { return f.id === id; }); }
+
+      function copiarTexto(texto) {
+        function ok() { toast('Copiado!'); }
+        function fb() {
+          var ta = document.createElement('textarea');
+          ta.value = texto; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); ok(); } catch (e) { toast('Não foi possível copiar.'); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(texto).then(ok).catch(fb);
+        fb(); return Promise.resolve();
+      }
+
+      function sortearFrase() {
+        if (!frases.length) return null;
+        var pool = [];
+        frases.forEach(function (f) {
+          var peso = PESOS_RARIDADE[f.raridade] || PESOS_RARIDADE.comum;
+          for (var i = 0; i < peso; i++) pool.push(f);
+        });
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function atualizarCooldownUI() {
+        var rest = cooldownRestante();
+        var btn = document.getElementById('btn-abrir-sorte');
+        var el = document.getElementById('gacha-cooldown');
+        if (rest > 0) {
+          btn.disabled = true;
+          el.hidden = false;
+          el.textContent = 'Aguarde ' + formatarTempo(rest) + ' para abrir de novo';
+        } else {
+          btn.disabled = false;
+          el.hidden = true;
+        }
+      }
+
+      function iniciarCooldownTimer() {
+        if (cooldownTimer) clearInterval(cooldownTimer);
+        atualizarCooldownUI();
+        cooldownTimer = setInterval(function () {
+          atualizarCooldownUI();
+          if (!cooldownRestante() && cooldownTimer) { clearInterval(cooldownTimer); cooldownTimer = null; }
+        }, 30000);
+      }
+
+      function renderResultado(frase) {
+        var container = document.getElementById('gacha-resultado');
+        var acoes = document.getElementById('gacha-acoes');
+        var favBtn = document.getElementById('btn-fav-resultado');
+        if (!frase) {
+          container.innerHTML = '<p class="gacha-placeholder">Toque no botão para sortear uma mensagem!</p>';
+          acoes.hidden = true;
+          resultadoId = null;
+          return;
+        }
+        resultadoId = frase.id;
+        container.innerHTML =
+          '<p class="gacha-texto">' + escapeHtml(frase.texto) + '</p>' +
+          '<p class="gacha-meta">' +
+            '<span class="badge-raridade ' + escapeHtml(frase.raridade || 'comum') + '">' + escapeHtml(labelRaridade(frase.raridade)) + '</span> ' +
+            '<span class="badge-cat">' + escapeHtml(frase.categoria) + '</span>' +
+          '</p>';
+        acoes.hidden = false;
+        favBtn.classList.toggle('ativo', !!frase.favorito);
+        favBtn.setAttribute('aria-pressed', frase.favorito ? 'true' : 'false');
+        favBtn.textContent = frase.favorito ? '★ Favoritada' : '★ Favoritar';
+      }
+
+      function abrirSorte() {
+        if (cooldownRestante() > 0) return;
+        if (!frases.length) { toast('Cadastre frases primeiro.'); return; }
+        var btn = document.getElementById('btn-abrir-sorte');
+        btn.classList.add('shaking');
+        setTimeout(function () {
+          btn.classList.remove('shaking');
+          var frase = sortearFrase();
+          if (frase) {
+            renderResultado(frase);
+            if (prefs.cooldownAtivo) { setUltimoSorteio(Date.now()); iniciarCooldownTimer(); }
+          }
+        }, 550);
+      }
+
+      function filtrar(lista) {
+        return lista.filter(function (f) {
+          if (filtroFavoritos && !f.favorito) return false;
+          if (filtroCategoria !== 'Todas' && f.categoria !== filtroCategoria) return false;
+          if (filtroRaridade !== 'Todas' && f.raridade !== filtroRaridade) return false;
+          if (filtroBusca) {
+            var q = filtroBusca.toLowerCase();
+            if (f.texto.toLowerCase().indexOf(q) < 0) return false;
+          }
+          return true;
+        });
+      }
+
+      function ordenar(lista) {
+        var ordem = document.getElementById('ordem-lista').value || prefs.ordemLista;
+        var copia = lista.slice();
+        if (ordem === 'recentes') copia.sort(function (a, b) { return b.atualizadoEm.localeCompare(a.atualizadoEm); });
+        else if (ordem === 'antigas') copia.sort(function (a, b) { return a.criadoEm.localeCompare(b.criadoEm); });
+        else if (ordem === 'az') copia.sort(function (a, b) { return a.texto.localeCompare(b.texto, 'pt-BR'); });
+        else if (ordem === 'za') copia.sort(function (a, b) { return b.texto.localeCompare(a.texto, 'pt-BR'); });
+        return copia;
+      }
+
+      function preencherSelectCategorias(el, val) {
+        el.innerHTML = todasCategorias().map(function (c) {
+          return '<option value="' + escapeHtml(c) + '"' + (c === val ? ' selected' : '') + '>' + escapeHtml(c) + '</option>';
+        }).join('');
+      }
+
+      function renderChips() {
+        var cats = ['Todas'].concat(todasCategorias());
+        document.getElementById('chips-categorias').innerHTML = cats.map(function (c) {
+          return '<button type="button" class="chip-cat" role="tab" data-cat="' + escapeHtml(c) + '" aria-selected="' + (filtroCategoria === c ? 'true' : 'false') + '">' + escapeHtml(c) + '</button>';
+        }).join('');
+        document.querySelectorAll('#chips-categorias .chip-cat').forEach(function (chip) {
+          chip.onclick = function () { filtroCategoria = chip.dataset.cat; renderLista(); renderChips(); };
+        });
+
+        var rars = ['Todas'].concat(RARIDADES.map(labelRaridade));
+        document.getElementById('chips-raridade').innerHTML = rars.map(function (label, i) {
+          var val = i === 0 ? 'Todas' : RARIDADES[i - 1];
+          return '<button type="button" class="chip-cat" role="tab" data-rar="' + escapeHtml(val) + '" aria-selected="' + (filtroRaridade === val ? 'true' : 'false') + '">' + escapeHtml(label) + '</button>';
+        }).join('');
+        document.querySelectorAll('#chips-raridade .chip-cat').forEach(function (chip) {
+          chip.onclick = function () { filtroRaridade = chip.dataset.rar; renderLista(); renderChips(); };
+        });
+      }
+
+      function toggleFavorito(id) {
+        var f = porId(id);
+        if (!f) return;
+        f.favorito = !f.favorito;
+        f.atualizadoEm = agoraIso();
+        saveData();
+        if (resultadoId === id) renderResultado(f);
+        renderLista();
+      }
+
+      function renderLista() {
+        var visiveis = ordenar(filtrar(frases));
+        var container = document.getElementById('lista-frases');
+        var total = frases.length;
+        var favs = frases.filter(function (f) { return f.favorito; }).length;
+        document.getElementById('contagem').innerHTML = '<strong>' + total + '</strong> frase' + (total !== 1 ? 's' : '') +
+          (favs ? ' · <strong>' + favs + '</strong> favorita' + (favs !== 1 ? 's' : '') : '') +
+          (visiveis.length !== total ? ' · <strong>' + visiveis.length + '</strong> exibida' + (visiveis.length !== 1 ? 's' : '') : '');
+
+        if (!total) {
+          container.innerHTML = '<div class="empty-state" role="listitem"><div class="icon" aria-hidden="true">🎁</div><p>Adicione frases para sortear.</p><button type="button" class="btn btn-primary" style="margin-top:12px" id="btn-empty-nova">+ Nova frase</button></div>';
+          var b = document.getElementById('btn-empty-nova');
+          if (b) b.onclick = abrirModalNova;
+          return;
+        }
+        if (!visiveis.length) {
+          container.innerHTML = '<div class="empty-state" role="listitem"><p>Nenhuma frase encontrada.</p></div>';
+          return;
+        }
+        container.innerHTML = visiveis.map(function (f) {
+          return '<article class="fortuna-card' + (f.favorito ? ' favorito' : '') + (focadoId === f.id ? ' focado' : '') + '" role="listitem" data-id="' + escapeHtml(f.id) + '" tabindex="0">' +
+            '<span class="badge-raridade ' + escapeHtml(f.raridade || 'comum') + '">' + escapeHtml(labelRaridade(f.raridade)) + '</span> ' +
+            '<span class="badge-cat">' + escapeHtml(f.categoria) + '</span>' +
+            '<p class="fortuna-card-texto">' + escapeHtml(f.texto) + '</p>' +
+            '<div class="fortuna-card-acoes">' +
+              '<button type="button" class="btn btn-sm btn-accent" data-action="copiar" data-id="' + escapeHtml(f.id) + '">Copiar</button>' +
+              '<button type="button" class="btn btn-sm btn-ghost btn-fav' + (f.favorito ? ' ativo' : '') + '" data-action="fav" data-id="' + escapeHtml(f.id) + '" aria-pressed="' + f.favorito + '">★</button>' +
+              '<button type="button" class="btn btn-sm btn-ghost" data-action="editar" data-id="' + escapeHtml(f.id) + '">Editar</button>' +
+              '<button type="button" class="btn btn-sm btn-ghost" data-action="excluir" data-id="' + escapeHtml(f.id) + '">Excluir</button>' +
+            '</div></article>';
+        }).join('');
+
+        container.querySelectorAll('.fortuna-card').forEach(function (card) {
+          card.onclick = function (e) {
+            if (e.target.closest('button')) return;
+            focadoId = card.dataset.id; renderLista();
+          };
+        });
+        container.querySelectorAll('[data-action]').forEach(function (btn) {
+          btn.onclick = function (e) {
+            e.stopPropagation();
+            var id = btn.dataset.id;
+            if (btn.dataset.action === 'copiar') copiarTexto(porId(id).texto);
+            else if (btn.dataset.action === 'fav') toggleFavorito(id);
+            else if (btn.dataset.action === 'editar') abrirModalEditar(id);
+            else if (btn.dataset.action === 'excluir') excluirFrase(id);
+          };
+        });
+      }
+
+      function render() { renderChips(); renderLista(); iniciarCooldownTimer(); }
+
+      function abrirModalNova() {
+        document.getElementById('modal-frase-title').textContent = 'Nova frase';
+        document.getElementById('edit-frase-id').value = '';
+        document.getElementById('frase-texto').value = '';
+        document.getElementById('frase-raridade').value = 'comum';
+        preencherSelectCategorias(document.getElementById('frase-categoria'), 'Geral');
+        document.getElementById('modal-frase').classList.add('open');
+        document.getElementById('modal-frase').setAttribute('aria-hidden', 'false');
+        document.getElementById('frase-texto').focus();
+      }
+
+      function abrirModalEditar(id) {
+        var f = porId(id);
+        if (!f) return;
+        document.getElementById('modal-frase-title').textContent = 'Editar frase';
+        document.getElementById('edit-frase-id').value = id;
+        document.getElementById('frase-texto').value = f.texto;
+        document.getElementById('frase-raridade').value = f.raridade || 'comum';
+        preencherSelectCategorias(document.getElementById('frase-categoria'), f.categoria);
+        document.getElementById('modal-frase').classList.add('open');
+        document.getElementById('modal-frase').setAttribute('aria-hidden', 'false');
+      }
+
+      function fecharModal() {
+        document.getElementById('modal-frase').classList.remove('open');
+        document.getElementById('modal-frase').setAttribute('aria-hidden', 'true');
+      }
+
+      function salvarModal() {
+        var texto = document.getElementById('frase-texto').value.trim();
+        if (!texto) { alert('Digite o texto.'); return; }
+        var payload = {
+          texto: texto,
+          categoria: document.getElementById('frase-categoria').value,
+          raridade: document.getElementById('frase-raridade').value
+        };
+        var id = document.getElementById('edit-frase-id').value;
+        if (id) {
+          var f = porId(id);
+          if (f) { Object.assign(f, payload); f.atualizadoEm = agoraIso(); if (resultadoId === id) renderResultado(f); }
+        } else {
+          frases.unshift(Object.assign({ id: gerarId(), favorito: false, criadoEm: agoraIso(), atualizadoEm: agoraIso() }, payload));
+        }
+        saveData(); fecharModal(); render();
+      }
+
+      function excluirFrase(id) {
+        if (!confirm('Excluir esta frase permanentemente?')) return;
+        frases = frases.filter(function (f) { return f.id !== id; });
+        if (focadoId === id) focadoId = null;
+        if (resultadoId === id) renderResultado(null);
+        saveData(); render(); toast('Frase excluída');
+      }
+
+      function exportarJson() {
+        var blob = new Blob([JSON.stringify({ frases: frases, categoriasCustom: categoriasCustom, versao: 1, exportadoEm: agoraIso() }, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'fortuna_maleta_digital.json';
+        a.click(); URL.revokeObjectURL(a.href);
+        toast('JSON exportado');
+      }
+
+      function importarJson(file) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(reader.result);
+            var lista = Array.isArray(data) ? data : (data.frases || []);
+            if (!Array.isArray(lista)) throw new Error('formato');
+            var novas = 0, atualizadas = 0;
+            if (data.categoriasCustom) data.categoriasCustom.forEach(function (c) { if (c && categoriasCustom.indexOf(c) < 0) categoriasCustom.push(c); });
+            lista.forEach(function (item) {
+              var texto = String(item.texto || '').trim();
+              if (!texto) return;
+              var existente = item.id && porId(item.id);
+              var obj = {
+                texto: texto,
+                categoria: item.categoria || 'Geral',
+                raridade: RARIDADES.indexOf(item.raridade) >= 0 ? item.raridade : 'comum',
+                favorito: !!item.favorito
+              };
+              if (existente) {
+                Object.assign(existente, obj);
+                existente.atualizadoEm = agoraIso();
+                atualizadas++;
+              } else {
+                frases.push(Object.assign({ id: item.id || gerarId(), criadoEm: item.criadoEm || agoraIso(), atualizadoEm: agoraIso() }, obj));
+                novas++;
+              }
+            });
+            saveData(); render();
+            toast('Importado: ' + novas + ' nova(s), ' + atualizadas + ' atualizada(s)');
+          } catch (e) { alert('Arquivo JSON inválido.'); }
+        };
+        reader.readAsText(file);
+      }
+
+      function closeMenu() {
+        document.getElementById('header-actions').classList.remove('is-open');
+        document.getElementById('btn-header-menu').setAttribute('aria-expanded', 'false');
+      }
+
+      document.getElementById('btn-abrir-sorte').onclick = abrirSorte;
+      document.getElementById('btn-copiar-resultado').onclick = function () {
+        var f = resultadoId ? porId(resultadoId) : null;
+        if (f) copiarTexto(f.texto);
+      };
+      document.getElementById('btn-fav-resultado').onclick = function () {
+        if (resultadoId) toggleFavorito(resultadoId);
+      };
+      document.getElementById('btn-nova-header').onclick = function () { abrirModalNova(); closeMenu(); };
+      document.getElementById('btn-salvar-frase').onclick = salvarModal;
+      document.getElementById('btn-cancelar-frase').onclick = fecharModal;
+      document.getElementById('btn-fechar-frase').onclick = fecharModal;
+      document.getElementById('modal-frase').onclick = function (e) { if (e.target.id === 'modal-frase') fecharModal(); };
+      document.getElementById('btn-nova-categoria').onclick = function () {
+        var nome = prompt('Nome da nova categoria:');
+        if (!nome || !nome.trim()) return;
+        nome = nome.trim();
+        if (todasCategorias().indexOf(nome) < 0) { categoriasCustom.push(nome); saveData(); }
+        preencherSelectCategorias(document.getElementById('frase-categoria'), nome);
+      };
+      document.getElementById('busca').oninput = function () { filtroBusca = this.value.trim(); renderLista(); };
+      document.getElementById('filtro-favoritos').onchange = function () { filtroFavoritos = this.checked; renderLista(); };
+      document.getElementById('ordem-lista').onchange = function () { prefs.ordemLista = this.value; savePrefs(); renderLista(); };
+      document.getElementById('btn-exportar').onclick = function () { exportarJson(); closeMenu(); };
+      document.getElementById('btn-importar-json').onclick = function () { document.getElementById('input-import-json').click(); closeMenu(); };
+      document.getElementById('input-import-json').onchange = function () { if (this.files && this.files[0]) importarJson(this.files[0]); this.value = ''; };
+      document.getElementById('btn-prefs').onclick = function () { document.getElementById('prefs-overlay').classList.add('open'); closeMenu(); };
+      document.getElementById('btn-fechar-prefs').onclick = function () { document.getElementById('prefs-overlay').classList.remove('open'); };
+      document.getElementById('btn-salvar-prefs').onclick = function () {
+        prefs.cooldownAtivo = document.getElementById('pref-cooldown').checked;
+        prefs.ordemLista = document.getElementById('pref-ordem').value;
+        document.getElementById('ordem-lista').value = prefs.ordemLista;
+        savePrefs();
+        document.getElementById('prefs-overlay').classList.remove('open');
+        iniciarCooldownTimer();
+      };
+      document.getElementById('prefs-overlay').onclick = function (e) { if (e.target.id === 'prefs-overlay') document.getElementById('prefs-overlay').classList.remove('open'); };
+      document.getElementById('btn-ajuda').onclick = function () { document.getElementById('help-overlay').classList.add('open'); closeMenu(); };
+      document.getElementById('btn-fechar-ajuda').onclick = function () { document.getElementById('help-overlay').classList.remove('open'); };
+      document.getElementById('help-overlay').onclick = function (e) { if (e.target.id === 'help-overlay') document.getElementById('help-overlay').classList.remove('open'); };
+      document.querySelectorAll('.help-topic-toggle').forEach(function (btn) { btn.onclick = function () { btn.closest('.help-topic').classList.toggle('open'); }; });
+      document.getElementById('btn-header-menu').onclick = function (e) {
+        e.stopPropagation();
+        var p = document.getElementById('header-actions');
+        var o = !p.classList.contains('is-open');
+        p.classList.toggle('is-open', o);
+        this.setAttribute('aria-expanded', o);
+      };
+      document.addEventListener('click', closeMenu);
+      document.getElementById('header-actions').addEventListener('click', function (e) { e.stopPropagation(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { closeMenu(); fecharModal(); document.getElementById('prefs-overlay').classList.remove('open'); document.getElementById('help-overlay').classList.remove('open'); }
+        if (e.ctrlKey && (e.key === 'n' || e.key === 'N')) { e.preventDefault(); abrirModalNova(); }
+        if (e.ctrlKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); document.getElementById('busca').focus(); }
+      });
+
+      loadPrefs();
+      loadData();
+      seedIfEmpty();
+      render();
+    })();
+  </script>
+
+<script>
+(function () {
+  var btn = document.getElementById('btn-voltar');
+  if (!btn) return;
+  if (window.history.length <= 1) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    history.back();
+  });
+})();
+</script>
+</body>
+</html>
